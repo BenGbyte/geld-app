@@ -1,0 +1,9 @@
+{
+  "appId": "de.geld.app",
+  "appName": "Geld",
+  "webDir": "www",
+  "backgroundColor": "#f2f3f7",
+  "ios": {
+    "contentInset": "never"
+  }
+}
