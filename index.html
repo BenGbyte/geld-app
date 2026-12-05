@@ -242,6 +242,14 @@ body.glass{background:radial-gradient(70% 34% at 10% 3%,var(--gb1),transparent 7
 .glass .mth{background:radial-gradient(120% 60% at 30% 0%,var(--gsp),transparent 60%),color-mix(in srgb,var(--red) 10%,transparent);box-shadow:var(--rim)}
 .glass :is(.dtp,.qd button,.cn,.ct,.cmo,.qx){position:relative;overflow:hidden;touch-action:none}.glass .ct{isolation:isolate}
 .ct .t,.cn .t,#top .t{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+
+/* Kategorie-Leiste: Wischen übernimmt die App selbst */
+.en .chips,.en .chip,.glass .en .chip{touch-action:pan-y}
+/* Emoji-Auswahl nach Themen + eigenes Zeichen */
+.ecu{display:flex;align-items:center;gap:10px}.ecu span{font-size:14px;font-weight:700;color:var(--mu);white-space:nowrap}.ecu .in{flex:1;min-width:0;margin:0;font-size:16px}
+.egw{max-height:min(38vh,320px);overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px 4px;-webkit-mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent)}
+.egw h5{margin:12px 2px 6px;font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.egw h5:first-child{margin-top:8px}
+.glass .em{background:var(--gk);box-shadow:var(--rim)}.glass .em.on{box-shadow:0 0 0 3px var(--blue),var(--rim)}
 /* Querformat: Navigation als Leiste links (mehr Höhe für den Inhalt).
    Eingabe: Betrag + Kategorien links, Tasten rechts – passt ohne Scrollen auf den Schirm.
    Übersicht/Verlauf/Einstellungen: Überschrift oben, darunter zwei bündige Spalten. */
@@ -257,7 +265,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .en>.seg{grid-area:s}.en>.amt{grid-area:a}.en>.chips{grid-area:c}.en>.nt{grid-area:n}.en>.pad{grid-area:p}.en>.go{grid-area:g}
 .seg button{padding:9px 4px}
 .amt{font-size:clamp(40px,12vh,64px);padding:0;flex:none;max-height:none;align-self:center}
-.chips{flex-wrap:wrap;align-content:flex-start;overflow-x:visible;overflow-y:auto;min-height:0;margin:0;padding:3px;pointer-events:auto;z-index:auto;padding-bottom:10px;margin-bottom:-7px}.chips:empty{display:none}.chip{padding:8px 12px;font-size:13px}.glass .chip{touch-action:pan-y}
+.chips{flex-wrap:wrap;align-content:flex-start;overflow-x:visible;overflow-y:auto;min-height:0;margin:0;padding:3px;pointer-events:auto;z-index:auto;padding-bottom:10px;margin-bottom:-7px}.chips:empty{display:none}.chip{padding:8px 12px;font-size:13px}.glass .chip,.en .chips,.en .chip{touch-action:pan-y}
 .in.nt{margin:0}.in.nt input{padding:11px 0}
 .pad{min-height:0;gap:8px}.key{font-size:24px;border-radius:20px}.go{padding:14px;font-size:16px}
 /* Übersicht, Verlauf, Einstellungen: zwei Spalten, nach unten scrollen (Aufteilung per lay()) */
@@ -287,7 +295,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DC=[[0,'🛒','Essen'],[1,'🚗','Mobil'],[2,'🏠','Wohnen'],[3,'🎉','Freizeit'],[4,'🛍️','Shopping'],[5,'💊','Gesundheit'],[6,'📦','Sonstiges']];
-const EM='🛒 🍔 ☕ 🍕 🚗 ⛽ 🚌 ✈️ 🏠 💡 📱 🎉 🎬 🎮 🛍️ 👕 💊 🏥 🐶 🎁 📚 💇 🔧 📦'.split(' ');
+const EGS=[["Essen & Trinken", ["🛒", "🍔", "🍕", "🍝", "🍣", "🥗", "🥖", "🥐", "🍰", "🍫", "🍦", "🍿", "☕", "🧃", "🍺", "🍷", "🍸", "🥤", "🍎", "🥦"]], ["Wohnen & Haushalt", ["🏠", "🏡", "🛋️", "🛏️", "🧹", "🧺", "🧼", "🧽", "💡", "🔌", "🔥", "💧", "🪴", "🔧", "🔨", "🧰", "🔑", "🗑️"]], ["Mobilität & Reisen", ["🚗", "⛽", "🔋", "🚌", "🚆", "🚇", "🚲", "🛴", "🛵", "🏍️", "🚕", "✈️", "🧳", "🏨", "🏖️", "⛺", "🗺️", "🅿️"]], ["Unterhaltung & Freizeit", ["🎉", "🎬", "🎮", "🕹️", "🎵", "🎧", "🎤", "🎸", "📺", "🎟️", "🎭", "🎨", "📷", "🎲", "🧩", "🎳", "🎯", "🍻"]], ["Shopping & Kosmetik", ["🛍️", "👕", "👖", "👗", "👟", "👠", "👜", "🕶️", "💍", "⌚", "💄", "💅", "💇", "🧴", "🪒", "🪥", "🧖", "💎"]], ["Gesundheit & Sport", ["💊", "🏥", "🩺", "🦷", "👓", "🩹", "🧘", "🏋️", "⚽", "🏀", "🎾", "🏊", "🚴", "🏃", "⛷️", "🥊"]], ["Technik & Abos", ["📱", "💻", "🖥️", "⌨️", "🖨️", "📡", "🌐", "☁️", "🔁", "📶", "🎮", "🔒"]], ["Arbeit & Bildung", ["💼", "📚", "📖", "✏️", "🎓", "🏫", "🖊️", "📎", "📊", "🏢"]], ["Finanzen", ["💰", "💶", "💳", "🏦", "📈", "📉", "🧾", "💸", "🪙", "🐷", "📄", "⚖️"]], ["Familie & Tiere", ["👶", "🧸", "🍼", "🎒", "👪", "💕", "🎁", "🎂", "🐶", "🐱", "🐾", "🐟", "🐴", "🌳"]], ["Sonstiges", ["📦", "⭐", "❤️", "✨", "🔔", "📌", "🏷️", "❓", "♻️", "🚬", "🍀", "🙏"]]],EM=[...new Set(EGS.flatMap(g=>g[1]))];
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 const norm=o=>{o=o&&typeof o=='object'&&!Array.isArray(o)?o:{};const ok=x=>x&&typeof x=='object'&&typeof x.f=='string'&&isFinite(x.a);
 o.tx=(Array.isArray(o.tx)?o.tx:[]).filter(t=>t&&typeof t.d=='string'&&isFinite(t.a));o.bud=o.bud&&typeof o.bud=='object'?o.bud:{};o.glass=!!o.glass;
@@ -437,8 +445,8 @@ function add(){if(er)endErase();const a=amtVal();if(!a){vib();return}if(typ=='s'
 /* Kategorien-Editor */
 function drawSheet(){const h=`<div class="shh"><div class="gr"></div><h4>${ed.id==null?'Neue Kategorie':'Kategorie bearbeiten'}</h4></div>
 <div class="erow"><span class="ic" id="pe">${ed.e}</span><div class="in"><input id="sn" maxlength="20" placeholder="Name" value="${esc(ed.n)}"></div></div>
-<div class="eg">${EM.map(x=>`<button class="em ${x==ed.e?'on':''}" data-a="ep" data-v="${x}">${x}</button>`).join('')}</div>
-<div class="in" style="font-size:16px;margin:0"><input id="se" placeholder="Eigenes Emoji tippen"></div>
+<div class="ecu"><span>Eigenes Zeichen</span><div class="in"><input id="se" maxlength="8" autocomplete="off" placeholder="Buchstabe, Symbol oder Emoji" value="${EM.includes(ed.e)?'':esc(ed.e)}"></div></div>
+<div class="egw">${EGS.map(([t,L])=>`<h5>${t}</h5><div class="eg">${L.map(x=>`<button class="em ${x==ed.e?'on':''}" data-a="ep" data-v="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
 <button class="go" data-a="ss">Speichern</button>${ed.id!=null?`<button class="btn" data-a="sd">${ed.arm?'Wirklich löschen?':'Kategorie löschen'}</button>${ed.arm?'<span class="mu">Bestehende Einträge erscheinen dann als „Sonstiges“.</span>':''}`:''}`;const sp=$('#sh.open .sp');if(sp)sp.innerHTML=h;else openSheet(h)}
 function sheet(c){ed=c?{id:c.id,e:c.e,n:c.n,arm:0}:{id:null,e:'📦',n:'',arm:0};drawSheet()}
 const closeSheet=()=>$('#sh').classList.remove('open');
@@ -498,7 +506,7 @@ else if(a=='cd'){}/* Tage laufen über die Wisch-Logik */
 else if(a=='wm'){const[g,i]=v.split(':'),w=b.parentNode;if(w.moved){w.moved=0;return}w.scrollTo({left:i*w.clientWidth/3,behavior:'smooth'})}
 else if(a=='gl'){S.glass=!S.glass;save();render()}
 else if(a=='ce')sheet(S.cats.find(c=>c.id==v));else if(a=='cn')sheet();else if(a=='sx')closeSheet();
-else if(a=='ep'){ed.e=v;$('#pe').textContent=v;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
+else if(a=='ep'){ed.e=v;$('#pe').textContent=v;const se=$('#se');if(se)se.value='';document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
 else if(a=='ss'){const n=ed.n.trim();if(!n){vib();$('#sn').focus();return}if(ed.id==null)S.cats.push({id:S.nid++,e:ed.e,n});else{const c=S.cats.find(x=>x.id==ed.id);if(c){c.e=ed.e;c.n=n}}save();closeSheet();render()}
 else if(a=='sd'){if(S.cats.length<2){toast('Mindestens eine Kategorie behalten');return}if(!ed.arm){ed.arm=1;drawSheet();return}const i=S.cats.findIndex(x=>x.id==ed.id),c=S.cats[i];S.cats.splice(i,1);save();closeSheet();render();toast('Kategorie gelöscht',()=>{S.cats.splice(i,0,c);save();render()})}
 else if(a=='ya'){const x=Math.round(parseFloat(($('#yra').value||'').replace(',','.'))*100)/100;if(!x||x<=0){vib();$('#yra').focus();return}S.yr.push({id:S.nid++,n:($('#yrn').value||'').trim(),a:x,m:+$('#yrm').value,f:cur()});save();render();toast('Jährliche Ausgabe '+f(x)+' hinzugefügt')}
@@ -539,7 +547,7 @@ document.addEventListener('pointerup',stop);document.addEventListener('pointerca
 document.addEventListener('pointermove',e=>{if(el&&Math.hypot(e.clientX-x0,e.clientY-y0)>14)stop()})})();
 const setDt=v=>{const t=ymd(new Date());dt=!v||v>=t?null:v;const l=$('#dtl');if(l){l.textContent=dtLab();l.closest('.dtp').classList.toggle('on',!!dt)}};
 document.addEventListener('change',async e=>{if(e.target.id!='imp')return;const fl=e.target.files&&e.target.files[0];e.target.value='';if(!fl)return;try{const j=JSON.parse(await fl.text()),d=j&&j.data&&typeof j.data=='object'?j.data:j;if(!d||!Array.isArray(d.tx))throw 0;if(!confirm('Alle aktuellen Daten durch die Datei ersetzen? ('+d.tx.length+' Einträge)'))return;try{localStorage.setItem(K+'_backup',JSON.stringify(S))}catch(x){}S=norm(d);save();render();toast('Daten importiert')}catch(x){toast('Datei konnte nicht gelesen werden')}});
-document.addEventListener('input',e=>{const i=e.target.id;if(i=='q'){vq=e.target.value;vUpd();return}if(i=='note')note=e.target.value;else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value){ed.e=first(e.target.value);$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='q'){vq=e.target.value;vUpd();return}if(i=='note')note=e.target.value;else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value.trim()){const g=(()=>{try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(e.target.value.trim())].pop().segment}catch(_){return Array.from(e.target.value.trim()).pop()}})();e.target.value=g;ed.e=g;$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
 addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'){e.target.blur();return}if(e.target.id=='note'&&e.key=='Enter'){e.target.blur();add();return}if(tab||e.target.tagName=='INPUT')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==','||e.key=='.')key(',');else if(e.key=='Backspace')key('b');else if(e.key=='Enter')add()});
 document.addEventListener('focusout',()=>setTimeout(()=>scrollTo(0,0),60));
 /* Schieberegler (Navigationsleisten) mit Feder-Physik */
@@ -674,5 +682,15 @@ $('#pg').addEventListener('scroll',topBtn,{passive:true});
 const wrapT=b=>{if(b.classList.contains('sw')||b.querySelector(':scope>.t'))return;const w=document.createElement('span');w.className='t';while(b.firstChild)w.appendChild(b.firstChild);b.appendChild(w)},
 wrapIn=n=>{if(n.nodeType!=1)return;if(n.matches(RB))wrapT(n);n.querySelectorAll(RB).forEach(wrapT)};
 new MutationObserver(ms=>ms.forEach(m=>{if(m.target.nodeType==1&&m.target.matches&&m.target.matches(RB))wrapT(m.target);m.addedNodes.forEach(wrapIn)})).observe(document.body,{childList:true,subtree:true});
+/* Kategorie-Leiste in der Eingabe: seitlich wischen (mit Schwung, an den Enden federnd) – unabhängig vom Gummieffekt der Knöpfe */
+(()=>{let d=null,mo=0;const C=()=>$('.en .chips'),flat=c=>c&&getComputedStyle(c).flexWrap=='nowrap'&&c.scrollWidth>c.clientWidth+1;
+const over=(c,v)=>{c.style.transform=v?`translateX(${v}px)`:''};
+const fling=(c,v)=>{cancelAnimationFrame(mo);let ov=0;const st=()=>{const mx=c.scrollWidth-c.clientWidth;if(ov){ov*=.8;if(Math.abs(ov)<.5)ov=0;over(c,ov)}else if(Math.abs(v)>.3){const p=c.scrollLeft;c.scrollLeft=Math.max(0,Math.min(mx,p-v));if((c.scrollLeft<=0&&v>0)||(c.scrollLeft>=mx&&v<0)){ov=Math.max(-40,Math.min(40,v*4));v=0}v*=.95}else return;mo=requestAnimationFrame(st)};mo=requestAnimationFrame(st)};
+document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.en .chips');if(!c||e.button||!flat(c))return;cancelAnimationFrame(mo);c.style.transition='';d={c,id:e.pointerId,x0:e.clientX,y0:e.clientY,lx:e.clientX,lt:performance.now(),v:0,on:0,ov:0}},true);
+document.addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;const dx=e.clientX-d.x0;if(!d.on){if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(e.clientY-d.y0))return;d.on=1;rbs.forEach(o=>{if(o.id==e.pointerId){o.dn=0;o.id=-1}});kick()}
+const c=d.c,mx=c.scrollWidth-c.clientWidth,step=e.clientX-d.lx,n=performance.now();d.v=.7*d.v+.3*step*16/Math.max(1,n-d.lt);d.lx=e.clientX;d.lt=n;
+let t=c.scrollLeft-step+(d.ov?-d.ov:0);if(t<0||t>mx){d.ov=t<0?-t:mx-t;c.scrollLeft=t<0?0:mx;over(c,30*Math.tanh(d.ov/90))}else{d.ov=0;c.scrollLeft=t;over(c,0)}});
+const end=e=>{if(!d||e.pointerId!=d.id)return;const{c,on,v,ov}=d;d=null;if(!on)return;sup=1;setTimeout(()=>sup=0,80);if(ov){c.style.transition='transform .45s cubic-bezier(.3,1.4,.5,1)';over(c,0);setTimeout(()=>c.style.transition='',460)}else fling(c,v)};
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
 render();wrapIn(document.body);
 </script></body></html>
