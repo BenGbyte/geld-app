@@ -202,6 +202,46 @@ body.glass{background:radial-gradient(70% 34% at 10% 3%,var(--gb1),transparent 7
 #top{position:fixed;z-index:14;right:20px;bottom:calc(var(--sab) + 90px);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);box-shadow:0 8px 24px rgba(0,0,0,.16);opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
 #top svg{width:22px;height:22px}#top.on{opacity:1;transform:none;pointer-events:auto}#top:active{transform:scale(.9)}
 .glass #top{background:var(--gbar);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--rim),0 8px 24px rgba(0,0,0,.14)}
+
+/* Meldung ganz nach oben aus dem Bild (auch zweizeilig + Kamera-Aussparung) */
+#toast{transform:translate(-50%,calc(-100% - var(--sat) - 30px));visibility:hidden;transition:transform .3s,visibility 0s linear .3s}#toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .3s}
+/* Kalender-Wischfeld */
+.cg{touch-action:none}.cn{transition:opacity .2s,background-color .2s,color .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}.cn.hot{background:var(--ca);color:#fff;transform:scale(1.14)}
+#mcs .mb.on{touch-action:none}#mcs.drg .mb{transition:none}
+/* Liquid Glass in der Übersicht */
+:root{--hh:.34}@media(prefers-color-scheme:dark){:root{--hh:.16}}
+.glass .hero{background:radial-gradient(130% 85% at 25% -25%,rgba(255,255,255,var(--hh)),transparent 55%),linear-gradient(135deg,color-mix(in srgb,#1fbf8a 86%,transparent),color-mix(in srgb,#13a1a3 86%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 30px rgba(19,161,163,.26)}
+.glass .hero.neg{background:radial-gradient(130% 85% at 25% -25%,rgba(255,255,255,var(--hh)),transparent 55%),linear-gradient(135deg,color-mix(in srgb,#ff5a5f 86%,transparent),color-mix(in srgb,#e63f78 86%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 30px rgba(230,63,120,.26)}
+.glass .pb{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 2px rgba(0,0,0,.14)}.glass .pb i{background:linear-gradient(#fff,rgba(255,255,255,.8));box-shadow:0 0 10px rgba(255,255,255,.45)}
+.glass .pill{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.1)}
+.glass .mb i,.glass .bars i{background:var(--gk);box-shadow:var(--rim)}
+.glass .mb.on{background:color-mix(in srgb,var(--red) 9%,transparent);box-shadow:var(--rim)}
+.glass :is(.mb.on i,.bars i.on,.bp i){background:linear-gradient(180deg,color-mix(in srgb,#fff 30%,var(--red)),var(--red) 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 10px color-mix(in srgb,var(--red) 30%,transparent)}
+.glass .bars i.sel:not(.on){background:var(--mu);box-shadow:none}
+.glass .bp{background:var(--gf);box-shadow:var(--gin)}
+.glass #pg[data-t="1"] .ic{background:var(--gk);box-shadow:var(--rim)}
+.glass .sec em{box-shadow:var(--rim)}.glass .dd{border-top-color:var(--gf)}
+
+/* Kalender: Randschienen zum Monatswechsel, gleitender Auswahl-Tropfen */
+.cvp{position:relative;overflow:hidden;margin:0 -4px;padding:0 4px;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}.cbd{position:relative;padding:0 22px 5px;will-change:transform}
+.ce{position:absolute;top:22px;bottom:0;width:20px;display:grid;place-items:center;border-radius:12px;color:var(--mu);opacity:0;transition:opacity .2s,background-color .2s,color .2s}.ce.l{left:0}.ce.r{right:0}.ce.r svg{transform:scaleX(-1)}.ce svg{width:14px;height:14px}
+.cal.scr .ce{opacity:.55}.ce.hot{opacity:1!important;background:color-mix(in srgb,var(--ca) 16%,transparent);color:var(--ca)}
+.cg{position:relative}.cd{z-index:1}.cd.dis{opacity:.25}.cd.on{background:transparent;box-shadow:none}
+.cth{position:absolute;left:0;top:0;z-index:0;border-radius:14px;background:var(--ca);box-shadow:0 4px 12px color-mix(in srgb,var(--ca) 35%,transparent);opacity:0;pointer-events:none;transition:translate .38s cubic-bezier(.3,1.45,.5,1),width .3s,height .3s,opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.cal.scr .cth{scale:1.12}
+.glass .cth{background:radial-gradient(120% 80% at 30% -15%,var(--gsa),transparent 60%),color-mix(in srgb,var(--ca) 86%,transparent);box-shadow:var(--rima),0 6px 16px color-mix(in srgb,var(--ca) 32%,transparent)}
+.glass .cd.td{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ca) 40%,transparent),var(--rim)}
+.glass .ct{background:var(--gk);box-shadow:var(--rim)}.glass .ce.hot{box-shadow:var(--rim)}
+.glass .cmo.on{background:color-mix(in srgb,var(--ca) 86%,transparent);box-shadow:var(--rima),0 4px 12px color-mix(in srgb,var(--ca) 30%,transparent)}
+.glass .qd button.on{background:color-mix(in srgb,var(--ca) 86%,transparent);box-shadow:var(--rima),0 4px 12px color-mix(in srgb,var(--ca) 30%,transparent)}
+.glass .dtp.on{box-shadow:var(--rima)}.glass .qx{box-shadow:var(--rim)}
+/* Monatsdiagramm: gleitende Markierung */
+.mb{position:relative;z-index:1}.mb.on,.glass .mb.on{background:transparent;box-shadow:none}
+.mth{position:absolute;left:0;top:0;z-index:0;border-radius:16px;background:color-mix(in srgb,var(--red) 12%,transparent);pointer-events:none;transition:transform .42s cubic-bezier(.3,1.4,.5,1)}
+#mcs.drg .mth{transition:transform .2s cubic-bezier(.3,1.3,.5,1)}
+.glass .mth{background:radial-gradient(120% 60% at 30% 0%,var(--gsp),transparent 60%),color-mix(in srgb,var(--red) 10%,transparent);box-shadow:var(--rim)}
+.glass :is(.dtp,.qd button,.cn,.ct,.cmo,.qx){position:relative;overflow:hidden;touch-action:none}.glass .ct{isolation:isolate}
+.ct .t,.cn .t,#top .t{display:inline-flex;align-items:center;justify-content:center;gap:5px}
 /* Querformat: Navigation als Leiste links (mehr Höhe für den Inhalt).
    Eingabe: Betrag + Kategorien links, Tasten rechts – passt ohne Scrollen auf den Schirm.
    Übersicht/Verlauf/Einstellungen: Überschrift oben, darunter zwei bündige Spalten. */
@@ -231,6 +271,10 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 /* Verlauf quer: links Suche + Kalender (bleibt stehen), rechts die Liste */
 .vl{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:18px;align-items:start}
 .vside{position:sticky;top:0}
+#pg[data-t="2"]>h2{margin:0 4px 8px}.vside .srch{margin-bottom:8px}.vside .srch input{padding:10px 0}
+.vside .calc{padding:10px 12px}.vside .calh{margin-bottom:2px}.vside .cn{width:30px;height:30px}.vside .ct{padding:4px;font-size:15px}.vside .cw{margin-bottom:2px}
+.vside .cbd{padding:0 18px}.vside .ce{top:18px}.cth{border-radius:12px}
+.vside .cd{height:clamp(24px,calc((100vh - var(--sat) - var(--sab) - 222px)/6 - 3px),34px)}
 #top{right:calc(max(16px,var(--sar)) + 4px);bottom:calc(var(--sab) + 16px)}.vlist>.dgp:first-child h3,.vlist>p:first-child{margin-top:0}
 .cd{height:34px;font-size:14px;border-radius:12px}
 .dsw{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:start}.dsw .qd{flex-direction:column}.dsw .qd button{padding:12px 6px}.cmo{height:42px}.calh{margin-bottom:4px}.cn{width:34px;height:34px}
@@ -325,7 +369,7 @@ return`<div class="card"><h4>Wofür ausgegeben</h4>${br.length?br.map(x=>`<div c
 let om=cur(),od=new Date().getDate();
 const mkey=(m,d)=>{const t=new Date(+m.slice(0,4),+m.slice(5)-1+d,1);return t.getFullYear()+'-'+P(t.getMonth()+1)},
 mlist=()=>{const a=mkey(cur(),-11),f0=months()[0],r=[];for(let k=f0<a?f0:a;k<=cur();k=mkey(k,1))r.push(k);return r},
-mcH=()=>{const L=mlist(),f0=months()[0],v=L.map(k=>k<f0?0:st(k).e),mx=Math.max(...v,1);return L.map((k,i)=>{const d=k<f0;return`<button class="mb${k==om?' on':''}" ${d?'disabled':''} data-a="om" data-v="${k}"><small>${d?'':Math.round(v[i])}</small><u><i style="height:${d?4:Math.max(v[i]/mx*100,4)}%"></i></u><b>${mon(k).replace('.','')}</b><span>${k.slice(2,4)}</span></button>`}).join('')},
+mcH=()=>{const L=mlist(),f0=months()[0],v=L.map(k=>k<f0?0:st(k).e),mx=Math.max(...v,1);return'<i class="mth"></i>'+L.map((k,i)=>{const d=k<f0;return`<button class="mb${k==om?' on':''}" ${d?'disabled':''} data-a="om" data-v="${k}"><small>${d?'':Math.round(v[i])}</small><u><i style="height:${d?4:Math.max(v[i]/mx*100,4)}%"></i></u><b>${mon(k).replace('.','')}</b><span>${k.slice(2,4)}</span></button>`}).join('')},
 initMs=()=>{const m=$('#mcs'),e=m&&m.querySelector('.on');if(e)m.scrollLeft=e.offsetLeft-(m.clientWidth-e.offsetWidth)/2},
 dsum=m=>{const ds=Array(new Date(+m.slice(0,4),+m.slice(5),0).getDate()).fill(0);S.tx.forEach(t=>{if(t.t=='e'&&t.d.slice(0,7)==m)ds[+t.d.slice(8)-1]+=t.a});return ds},
 txRow=t=>{const c=cg(t.c);return`<div class="tr"><span class="ic">${c.e}</span><b>${esc(c.n)}${t.n?`<small>${esc(t.n)}</small>`:''}</b><em class="${t.t}">${sgn(t)}${f(t.a)}</em></div>`},
@@ -344,7 +388,7 @@ document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(!w||e.pointerId!=id)return;const dx=e.clientX-x0;if(Math.abs(dx)>6&&!w.moved){w.moved=1;try{w.setPointerCapture(id)}catch(_){}}if(!w.moved)return;w.scrollLeft=s0-dx;const n=performance.now(),dt=n-lt||1;v=.7*v+.3*((lx-e.clientX)/dt);lx=e.clientX;lt=n});
 const end=e=>{if(!w||e.pointerId!=id)return;const t=w;w=null;if(!t.moved)return;let vv=performance.now()-lt>90?0:v*20;const mx=11*t.clientWidth/3,st=()=>{t.scrollLeft+=vv;vv*=.965;if(t.scrollLeft<0||t.scrollLeft>mx){t.scrollLeft=Math.max(0,Math.min(mx,t.scrollLeft));vv=0}if(Math.abs(vv)>.7)raf=requestAnimationFrame(st);else snap(t)};st()};
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
-function render(){document.body.classList.toggle('glass',!!S.glass);document.body.classList.toggle('inc',typ=='i');document.body.classList.toggle('lnd',typ=='l');document.body.classList.toggle('sav',typ=='s');document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',i==tab));$('#nav').style.setProperty('--p',tab);$('#pg').dataset.t=tab;topBtn();$('#pg').innerHTML=[vEntry,vOver,vList,vSet][tab]();lay();initWh();initMs()}
+function render(){document.body.classList.toggle('glass',!!S.glass);document.body.classList.toggle('inc',typ=='i');document.body.classList.toggle('lnd',typ=='l');document.body.classList.toggle('sav',typ=='s');document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',i==tab));$('#nav').style.setProperty('--p',tab);$('#pg').dataset.t=tab;topBtn();$('#pg').innerHTML=[vEntry,vOver,vList,vSet][tab]();lay();initWh();initMs();placeMth(false);placeAll()}
 const fmtA=()=>{if(!S.cm)return amt||'0';const p=(amt||'0').padStart(3,'0');return p.slice(0,-2).replace(/^0+(?=\d)/,'')+','+p.slice(-2)},amtVal=()=>S.cm?(parseInt(amt||'0',10)||0)/100:parseFloat(amt.replace(',','.'));
 /* Betragsanzeige: jede Ziffer ist ein eigenes Element. Neue Ziffer springt federnd von unten herein, die Nachbarn wippen als Welle mit,
    gelöschte Ziffern fallen weg, der Rest gleitet weich nach (FLIP). Ohne Argument wird ohne Animation neu aufgebaut. */
@@ -399,24 +443,37 @@ function drawSheet(){const h=`<div class="shh"><div class="gr"></div><h4>${ed.id
 function sheet(c){ed=c?{id:c.id,e:c.e,n:c.n,arm:0}:{id:null,e:'📦',n:'',arm:0};drawSheet()}
 const closeSheet=()=>$('#sh').classList.remove('open');
 /* Fenster: Inhalt einsetzen, Startlage berechnen lassen, dann im nächsten Bild hochgleiten */
-function openSheet(h){const s=$('#sh');s.classList.remove('open');s.innerHTML='<div class="bg" data-a="sx"></div><div class="sp">'+h+'</div>';s.querySelector('.sp').getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('open')))}
+function openSheet(h){const s=$('#sh');s.classList.remove('open');s.innerHTML='<div class="bg" data-a="sx"></div><div class="sp">'+h+'</div>';s.querySelector('.sp').getBoundingClientRect();placeAll();requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('open')))}
 /* Eigener Kalender (gleich auf Android und iPhone) */
 const CAL={},WDS=['Mo','Di','Mi','Do','Fr','Sa','So'],CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const dLong=d=>{const x=new Date(d+'T12:00');return x.toLocaleDateString('de-DE',{day:'numeric',month:'long',...(x.getFullYear()!=new Date().getFullYear()?{year:'numeric'}:{})})};
-function calSet(id,d){const o=id=='vl'?{min:()=>months()[0],flt:vMatch,pick:jumpDay}:{min:()=>'2000-01',flt:()=>true,pick:v=>{setDt(v);setTimeout(closeSheet,140)}},k=d||ymd(new Date());CAL[id]={...o,y:+k.slice(0,4),m:+k.slice(5,7),sel:d,mode:'d',anim:''}}
+function calSet(id,d){const o=id=='vl'?{min:()=>months()[0],flt:vMatch,pick:(v,fin)=>jumpDay(v,fin),live:v=>{if(LQ.matches)jumpDay(v,0)}}:{min:()=>'2000-01',flt:()=>true,pick:(v,fin)=>{if(fin){setDt(v);setTimeout(closeSheet,160)}},live:()=>{}},k=d||ymd(new Date());CAL[id]={...o,y:+k.slice(0,4),m:+k.slice(5,7),sel:d,mode:'d',anim:''}}
 function calH(id){const c=CAL[id],T=ymd(new Date()),cm=cur(),mn=c.min(),key=c.y+'-'+P(c.m),M=c.mode=='m';let h;
 if(M)h=`<div class="cgm">${MN.map((n,i)=>{const k=c.y+'-'+P(i+1);return`<button class="cmo${k==key?' on':''}${k==cm?' td':''}" ${k>cm||k<mn?'disabled':''} data-a="cmo" data-c="${id}" data-v="${i+1}">${n.slice(0,3)}</button>`}).join('')}</div>`;
 else{const fd=(new Date(c.y,c.m-1,1).getDay()+6)%7,dim=new Date(c.y,c.m,0).getDate(),D={};S.tx.forEach(t=>{if(t.d.slice(0,7)==key&&c.flt(t)){const n=+t.d.slice(8);(D[n]||(D[n]=new Set)).add(t.t)}});
-h=`<div class="cw">${WDS.map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${'<span></span>'.repeat(fd)}${Array.from({length:dim},(_,i)=>{const d=key+'-'+P(i+1),q=D[i+1];return`<button class="cd${d==c.sel?' on':''}${d==T?' td':''}" ${d>T?'disabled':''} data-a="cd" data-c="${id}" data-v="${d}"><span>${i+1}</span>${q?`<i>${[...'eils'].filter(x=>q.has(x)).map(x=>`<u class="${x}"></u>`).join('')}</i>`:''}</button>`}).join('')}</div>`}
+const rl=(c,d)=>`<i class="ce ${c}" data-d="${d}">${CHV}</i>`;h=`${rl('l',-1)}${rl('r',1)}<div class="cw">${WDS.map(x=>`<span>${x}</span>`).join('')}</div><div class="cg" data-fd="${fd}" data-dim="${dim}"><i class="cth"></i>${'<span></span>'.repeat(fd)}${Array.from({length:dim},(_,i)=>{const d=key+'-'+P(i+1),q=D[i+1];return`<button class="cd${d==c.sel?' on':''}${d==T?' td':''}${d>T?' dis':''}" data-a="cd" data-c="${id}" data-v="${d}"><span>${i+1}</span>${q?`<i>${[...'eils'].filter(x=>q.has(x)).map(x=>`<u class="${x}"></u>`).join('')}</i>`:''}</button>`}).join('')}</div>`}
 const cp=M?(c.y-1)+'-12'>=mn:mkey(key,-1)>=mn,cn=M?(c.y+1)+'-01'<=cm:mkey(key,1)<=cm,a=c.anim;c.anim='';
-return`<div class="cal" data-c="${id}"><div class="calh"><button class="cn" data-a="cp" data-c="${id}" data-v="-1" ${cp?'':'disabled'}>${CHV}</button><button class="ct" data-a="ct" data-c="${id}">${M?c.y:MN[c.m-1]+' '+c.y}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${M?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg></button><button class="cn nx" data-a="cp" data-c="${id}" data-v="1" ${cn?'':'disabled'}>${CHV}</button></div><div class="cbd ${a}">${h}</div></div>`}
-const calR=id=>{const e=document.querySelector(`.cal[data-c="${id}"]`);if(e)e.outerHTML=calH(id)};
-function calNav(id,dir){const c=CAL[id];if(!c)return;if(c.mode=='m')c.y+=dir;else{const k=mkey(c.y+'-'+P(c.m),dir);c.y=+k.slice(0,4);c.m=+k.slice(5)}c.anim=dir>0?'an':'ap';calR(id);vib()}
+return`<div class="cal" data-c="${id}"><div class="calh"><button class="cn" data-a="cp" data-c="${id}" data-v="-1" ${cp?'':'disabled'}>${CHV}</button><button class="ct" data-a="ct" data-c="${id}">${M?c.y:MN[c.m-1]+' '+c.y}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${M?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg></button><button class="cn nx" data-a="cp" data-c="${id}" data-v="1" ${cn?'':'disabled'}>${CHV}</button></div><div class="cvp"><div class="cbd ${a}">${h}</div></div></div>`}
+const calR=id=>{const e=document.querySelector(`.cal[data-c="${id}"]`);if(!e)return;const sc=e.classList.contains('scr');e.outerHTML=calH(id);const n=document.querySelector(`.cal[data-c="${id}"]`);if(sc)n.classList.add('scr');placeTh(n,false)};
+/* Gleitender Auswahl-"Tropfen" im Kalender: federt von Tag zu Tag */
+function placeTh(k,anim){const g=k&&k.querySelector('.cg'),t=g&&g.querySelector('.cth');if(!t)return;const b=g.querySelector('.cd.on');if(!b){t.style.opacity=0;return}const hid=t.style.opacity!=='1';
+if(hid||!anim)t.style.transition='none';t.style.width=b.offsetWidth+'px';t.style.height=b.offsetHeight+'px';t.style.translate=`${b.offsetLeft}px ${b.offsetTop}px`;if(hid||!anim){t.offsetWidth;t.style.transition=''}t.style.opacity=1}
+const placeAll=()=>document.querySelectorAll('.cal').forEach(k=>placeTh(k,false));
+/* Gleitende Markierung im Monatsdiagramm */
+function placeMth(anim){const m=$('#mcs'),t=m&&m.querySelector('.mth'),b=m&&m.querySelector('.mb.on');if(!t||!b)return;if(!anim)t.style.transition='none';t.style.width=b.offsetWidth+'px';t.style.height=b.offsetHeight+'px';t.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;if(!anim){t.offsetWidth;t.style.transition=''}}
+/* Monatswechsel: alter Monat gleitet komplett hinaus, neuer herein (Höhe passt sich mit an) – erst danach geht es weiter */
+function calNav(id,dir){const c=CAL[id];if(!c||c.busy)return;if(c.mode=='m')c.y+=dir;else{const k=mkey(c.y+'-'+P(c.m),dir);c.y=+k.slice(0,4);c.m=+k.slice(5)}vib();
+const k=document.querySelector(`.cal[data-c="${id}"]`),vp=k&&k.querySelector('.cvp');if(!vp){calR(id);return}
+const tmp=document.createElement('div');tmp.innerHTML=calH(id);const nk=tmp.firstElementChild,nb=nk.querySelector('.cbd'),ob=vp.querySelector('.cbd');k.querySelector('.calh').replaceWith(nk.querySelector('.calh'));
+const h0=vp.offsetHeight;nb.style.cssText='position:absolute;left:0;right:0;top:0';vp.append(nb);placeTh(nb,false);const h1=nb.offsetHeight;c.busy=1;
+const E='cubic-bezier(.22,.9,.3,1)',D=340;vp.style.height=h1+'px';vp.animate([{height:h0+'px'},{height:h1+'px'}],{duration:D,easing:E});
+ob.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-dir*100}%)`,opacity:.2}],{duration:D,easing:E,fill:'forwards'});
+nb.animate([{transform:`translateX(${dir*100}%)`,opacity:.2},{transform:'translateX(0)',opacity:1}],{duration:D,easing:E}).onfinish=()=>{ob.remove();nb.style.cssText='';vp.style.height='';c.busy=0;k.dispatchEvent(new Event('calnav'))}}
 function dateSheet(){const d=dt||ymd(new Date());calSet('ed',d);openSheet(`<div class="dsw"><div class="dsl"><div class="shh"><div class="gr"></div><h4>Datum wählen</h4></div><div class="qd">${['Heute','Gestern','Vorgestern'].map((x,i)=>{const t=new Date();t.setDate(t.getDate()-i);const v=ymd(t);return`<button class="${v==d?'on':''}" data-a="qd" data-v="${v}">${x}</button>`}).join('')}</div></div>${calH('ed')}</div>`)}
 /* Verlauf: Suche + Sprung zu einem Tag */
 function vUpd(){const l=$('#vlist');if(l)l.innerHTML=listH();calR('vl');const x=$('.qx');if(x)x.classList.toggle('hid',!vq)}
-function jumpDay(v){const el=document.getElementById('d-'+v);if(!el){toast((vq.trim()?'Keine Treffer am ':'Keine Einträge am ')+dLong(v),()=>{dt=v>=ymd(new Date())?null:v;tab=0;render();$('#pg').scrollTo(0,0)},'Nachtragen');return}
-const pg=$('#pg');pg.scrollTo({top:pg.scrollTop+el.getBoundingClientRect().top-pg.getBoundingClientRect().top-parseFloat(getComputedStyle(pg).paddingTop),behavior:'smooth'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}
+let lastJ=null;function jumpDay(v,fin){const el=document.getElementById('d-'+v);if(!el){if(!fin)return;lastJ=null;toast((vq.trim()?'Keine Treffer am ':'Keine Einträge am ')+dLong(v),()=>{dt=v>=ymd(new Date())?null:v;tab=0;render();$('#pg').scrollTo(0,0)},'Nachtragen');return}
+if(fin&&lastJ==v)return;lastJ=v;const pg=$('#pg');pg.scrollTo({top:pg.scrollTop+el.getBoundingClientRect().top-pg.getBoundingClientRect().top-parseFloat(getComputedStyle(pg).paddingTop),behavior:'smooth'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}
 document.addEventListener('click',e=>{if(sup){e.stopPropagation();e.preventDefault();sup=0}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
 if(a=='k'){}/* Ziffern laufen über pointerdown (schnelles Tippen) */
@@ -430,14 +487,14 @@ else if(a=='wa'){const x=Math.round(parseFloat(($('#wka').value||'').replace(','
 else if(a=='wx'){const i=S.wk.findIndex(x=>x.id==v),w=S.wk[i];if(w){S.wk.splice(i,1);save();render();toast('Wöchentliche Ausgabe gelöscht',()=>{S.wk.splice(i,0,w);save();render()})}}
 else if(a=='ra'){const g=v,x=Math.round(parseFloat(($('#'+g+'a').value||'').replace(',','.'))*100)/100;if(!x||x<=0){vib();$('#'+g+'a').focus();return}const o={id:S.nid++,n:($('#'+g+'n').value||'').trim(),a:x,f:cur(),fr:RF[g]};if(o.fr=='w')o.d=wkd;if(o.fr=='y')o.m=WM[g];S[g].push(o);save();render();toast(RG[g].t+' '+f(x)+' hinzugefügt')}
 else if(a=='rx'){const[g,id]=v.split(':'),L=S[g],i=L.findIndex(x=>x.id==id),w=L[i];if(w){const rem=w.f>=cur();if(rem)L.splice(i,1);else w.u=cur();save();render();toast('Eintrag gelöscht',()=>{if(rem)L.splice(i,0,w);else delete w.u;save();render()})}}
-else if(a=='om'){if(v==om)return;om=v;od=om==cur()?new Date().getDate():1;document.querySelectorAll('.mb').forEach(x=>x.classList.toggle('on',x.dataset.v==v));$('#ov').innerHTML=ovH(om);layOv();vib()}
+else if(a=='om'){if(v==om)return;om=v;od=om==cur()?new Date().getDate():1;document.querySelectorAll('.mb').forEach(x=>x.classList.toggle('on',x.dataset.v==v));placeMth(true);$('#ov').innerHTML=ovH(om);layOv();vib()}
 else if(a=='top')toTop();
 else if(a=='nt'){dt=v>=ymd(new Date())?null:v;tab=0;render();$('#pg').scrollTo(0,0)}
 else if(a=='dtp')dateSheet();else if(a=='qd'){setDt(v);vib();closeSheet()}
 else if(a=='qx'){vq='';const q=$('#q');if(q)q.value='';vUpd()}
 else if(a=='cp')calNav(b.dataset.c,+v);else if(a=='ct'){const c=CAL[b.dataset.c];c.mode=c.mode=='m'?'d':'m';c.anim='az';calR(b.dataset.c)}
 else if(a=='cmo'){const c=CAL[b.dataset.c];c.m=+v;c.mode='d';c.anim='az';calR(b.dataset.c)}
-else if(a=='cd'){const c=CAL[b.dataset.c];c.sel=v;calR(b.dataset.c);vib();c.pick(v)}
+else if(a=='cd'){}/* Tage laufen über die Wisch-Logik */
 else if(a=='wm'){const[g,i]=v.split(':'),w=b.parentNode;if(w.moved){w.moved=0;return}w.scrollTo({left:i*w.clientWidth/3,behavior:'smooth'})}
 else if(a=='gl'){S.glass=!S.glass;save();render()}
 else if(a=='ce')sheet(S.cats.find(c=>c.id==v));else if(a=='cn')sheet();else if(a=='sx')closeSheet();
@@ -480,7 +537,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
 const stop=()=>{clearTimeout(tm);if(el){el.classList.remove('hold');if(fired)setTimeout(()=>{sup=0},350)}el=null;fired=0};
 document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
 document.addEventListener('pointermove',e=>{if(el&&Math.hypot(e.clientX-x0,e.clientY-y0)>14)stop()})})();
-const setDt=v=>{const t=ymd(new Date());dt=!v||v>=t?null:v;const l=$('#dtl');if(l){l.textContent=dtLab();l.parentNode.classList.toggle('on',!!dt)}};
+const setDt=v=>{const t=ymd(new Date());dt=!v||v>=t?null:v;const l=$('#dtl');if(l){l.textContent=dtLab();l.closest('.dtp').classList.toggle('on',!!dt)}};
 document.addEventListener('change',async e=>{if(e.target.id!='imp')return;const fl=e.target.files&&e.target.files[0];e.target.value='';if(!fl)return;try{const j=JSON.parse(await fl.text()),d=j&&j.data&&typeof j.data=='object'?j.data:j;if(!d||!Array.isArray(d.tx))throw 0;if(!confirm('Alle aktuellen Daten durch die Datei ersetzen? ('+d.tx.length+' Einträge)'))return;try{localStorage.setItem(K+'_backup',JSON.stringify(S))}catch(x){}S=norm(d);save();render();toast('Daten importiert')}catch(x){toast('Datei konnte nicht gelesen werden')}});
 document.addEventListener('input',e=>{const i=e.target.id;if(i=='q'){vq=e.target.value;vUpd();return}if(i=='note')note=e.target.value;else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value){ed.e=first(e.target.value);$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
 addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'){e.target.blur();return}if(e.target.id=='note'&&e.key=='Enter'){e.target.blur();add();return}if(tab||e.target.tagName=='INPUT')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==','||e.key=='.')key(',');else if(e.key=='Backspace')key('b');else if(e.key=='Enter')add()});
@@ -517,7 +574,7 @@ function drop(b,e){const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clie
 add=(c,d,kf,o)=>{const q=document.createElement('span');q.className=c;q.style.cssText=`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px`;b.appendChild(q);q.animate(kf,o).onfinish=()=>q.remove();setTimeout(()=>q.remove(),1600)};
 add('dr',54,[{transform:'scale(.15)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.22},{transform:'scale(.95)',opacity:1,offset:.4},{transform:'scale(1.9)',opacity:0}],{duration:760,easing:'cubic-bezier(.2,.8,.3,1)'});
 [0,130].forEach(dl=>add('rg',m,[{transform:'scale(.05)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:800,delay:dl,easing:'cubic-bezier(.15,.6,.3,1)',fill:'backwards'}))}
-const RB='.key,.go,.chip,.btn,.cb,.x,.sw,.bb',rbs=new Set();let raf=0,lt=0;
+const RB='.key,.go,.chip,.btn,.cb,.x,.sw,.bb,.dtp,.qd button,.cn,.ct,.cmo,.qx,#top',rbs=new Set();let raf=0,lt=0;
 function tick(t){const dt=Math.min((t-lt)/1000||.016,.032);lt=t;
 rbs.forEach(o=>{const dn=o.dn,tg={x:dn?o.tx:0,y:dn?o.ty:0,s:dn?(o.k?1.13:1.07):1};
 for(const k of['x','y','s']){o.v[k]+=((tg[k]-o[k])*320-o.v[k]*(dn?26:9))*dt;o[k]+=o.v[k]*dt}
@@ -558,8 +615,35 @@ document.addEventListener('pointerdown',e=>{if(e.button)return;const k=e.target.
 document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('#bars');if(!el||e.button)return;b={r:el.getBoundingClientRect(),n:el.children.length,id:e.pointerId};pick(e.clientX)});
 document.addEventListener('pointermove',e=>{if(b&&e.pointerId==b.id)pick(e.clientX)});
 const end=e=>{if(b&&e.pointerId==b.id)b=null};document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
-/* Kalender: seitlich wischen wechselt den Monat */
-(()=>{let w=null;document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.cal');w=c?{c,x:e.clientX,y:e.clientY,id:e.pointerId}:null});
+/* Kalender als 2D-Wischfeld: Tag sofort beim Aufsetzen gewählt, beim Wischen folgt die Auswahl dem Finger.
+   Finger über den linken/rechten Rand hinaus und kurz halten -> Monat blättert weiter (wie App auf andere Homescreen-Seite ziehen). */
+(()=>{let s=null;const cal=()=>document.querySelector(`.cal[data-c="${s.id}"]`);
+const sel=v=>{const c=CAL[s.id];if(!v||v==c.sel||c.busy)return;c.sel=v;const k=cal();if(k){k.querySelectorAll('.cd').forEach(b=>b.classList.toggle('on',b.dataset.v==v));placeTh(k,true)}vib();c.live(v)};
+/* nächster wählbarer Tag zur Fingerposition: Zeile wird auf die wählbaren Zeilen begrenzt, dann nächste Spalte – so kann man auch über graue Tage wischen */
+const near=(x,y)=>{const k=cal(),g=k&&k.querySelector('.cvp>.cbd:last-child .cg');if(!g)return null;const r=g.getBoundingClientRect(),fd=+g.dataset.fd,rows=Math.ceil((fd+ +g.dataset.dim)/7),
+B=[...g.querySelectorAll('.cd:not(.dis)')].map(b=>{const n=fd+ +b.dataset.v.slice(8)-1;return{b,r:Math.floor(n/7),c:n%7}});if(!B.length)return null;
+const tc=Math.max(0,Math.min(6,Math.floor((x-r.left)/(r.width/7)))),tr0=Math.max(0,Math.min(rows-1,Math.floor((y-r.top)/(r.height/rows)))),tr=Math.max(B[0].r,Math.min(B[B.length-1].r,tr0));
+let best=B[0],bd=1e9;B.forEach(o=>{const d=Math.abs(o.r-tr)*10+Math.abs(o.c-tc);if(d<bd){bd=d;best=o}});return best.b.dataset.v};
+const edge=x=>{const g=cal()&&cal().querySelector('.cvp>.cbd:last-child .cg');if(!g)return 0;const r=g.getBoundingClientRect();return x<r.left-2?-1:x>r.right+2?1:0};
+const hot=d=>{const k=cal();if(k)k.querySelectorAll('.cn,.ce').forEach(b=>b.classList.toggle('hot',!!d&&+(b.dataset.v||b.dataset.d)==d));if(k){const g=k.querySelector('.cvp');if(g)g.style.transform=d?`translateX(${d*6}px)`:''}};
+const dwell=d=>{if(s.ed==d)return;s.ed=d;clearTimeout(s.t);hot(d);if(!d)return;const go=()=>{if(!s||s.ed!=d)return;const k=cal(),b=k&&k.querySelector(`.cn[data-v="${d}"]`);if(!b||b.disabled)return;k.addEventListener('calnav',()=>{if(!s)return;hot(s.ed);sel(near(s.x,s.y));if(s.ed==d)s.t=setTimeout(go,380)},{once:true});calNav(s.id,d)};s.t=setTimeout(go,280)};
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.cg');if(!g||e.button)return;const k=g.closest('.cal');s={id:k.dataset.c,pid:e.pointerId,ed:0,x:e.clientX,y:e.clientY};k.classList.add('scr');try{e.target.releasePointerCapture(e.pointerId)}catch(_){}sel(near(e.clientX,e.clientY))});
+document.addEventListener('pointermove',e=>{if(!s||e.pointerId!=s.pid)return;s.x=e.clientX;s.y=e.clientY;if(CAL[s.id].busy)return;dwell(edge(e.clientX));sel(near(e.clientX,e.clientY))});
+const end=e=>{if(!s||e.pointerId!=s.pid)return;clearTimeout(s.t);hot(0);const k=cal();if(k)k.classList.remove('scr');const c=CAL[s.id],fin=()=>c.pick(c.sel,1),S0={...s,pid:-1};s=null;if(e.type=='pointerup'){sup=1;setTimeout(()=>sup=0,80);if(c.busy&&k)k.addEventListener('calnav',()=>{s=S0;sel(near(S0.x,S0.y));s=null;fin()},{once:true});else fin()}};
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
+/* Ausgaben pro Monat: Wischen auf dem gewählten Monat verschiebt die Auswahl; am Rand läuft der Streifen weiter */
+(()=>{let d=null,raf=0,ovt=0;const M=()=>$('#mcs');
+const schedOv=()=>{if(!ovt)ovt=requestAnimationFrame(()=>{ovt=0;const o=$('#ov');if(o){o.innerHTML=ovH(om);layOv()}})};
+const pickAt=x=>{const m=M(),bs=[...m.querySelectorAll('.mb:not(:disabled)')];if(!bs.length)return;let b=bs.find(b=>{const r=b.getBoundingClientRect();return x>=r.left-2&&x<=r.right+2});if(!b)b=x<bs[0].getBoundingClientRect().left?bs[0]:bs[bs.length-1];
+if(b.dataset.v!=om){om=b.dataset.v;od=om==cur()?new Date().getDate():1;m.querySelectorAll('.mb').forEach(x=>x.classList.toggle('on',x==b));placeMth(true);vib();schedOv()}};
+const loop=()=>{raf=0;if(!d)return;const m=M();if(!m)return;const r=m.getBoundingClientRect(),Z=44,v=d.x<r.left+Z?d.x-(r.left+Z):d.x>r.right-Z?d.x-(r.right-Z):0;if(!v)return;
+m.scrollLeft+=Math.sign(v)*Math.min(18,3+Math.abs(v)*.32);pickAt(Math.min(Math.max(d.x,r.left+12),r.right-12));raf=requestAnimationFrame(loop)};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#mcs .mb.on');if(!b||e.button)return;d={id:e.pointerId,x:e.clientX};M().classList.add('drg')});
+document.addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;d.x=e.clientX;const r=M().getBoundingClientRect();pickAt(Math.min(Math.max(d.x,r.left+12),r.right-12));if(!raf)raf=requestAnimationFrame(loop)});
+const end=e=>{if(!d||e.pointerId!=d.id)return;d=null;cancelAnimationFrame(raf);raf=0;const m=M();if(m)m.classList.remove('drg');sup=1;setTimeout(()=>sup=0,80)};
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
+/* Kalender: Wischen über Kopfzeile/Leerflächen wechselt den Monat */
+(()=>{let w=null;document.addEventListener('pointerdown',e=>{const c=e.target.closest&&!e.target.closest('.cg')&&e.target.closest('.cal');w=c?{c,x:e.clientX,y:e.clientY,id:e.pointerId}:null});
 document.addEventListener('pointerup',e=>{if(!w||e.pointerId!=w.id)return;const dx=e.clientX-w.x,dy=e.clientY-w.y,c=w.c;w=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){const b=c.querySelector(`.cn[data-v="${dx<0?1:-1}"]`);if(b&&!b.disabled){sup=1;setTimeout(()=>sup=0,80);calNav(c.dataset.c,dx<0?1:-1)}}})})();
 /* Kategorien sortieren: Griff rechts gedrückt halten und hoch/runter ziehen */
 (()=>{let c=null;
@@ -586,5 +670,9 @@ document.addEventListener('pointerdown',e=>{if(tta&&e.target.closest&&e.target.c
 /* Nach-oben-Knopf im Verlauf: erscheint nach etwas Scrollen */
 function topBtn(){const b=$('#top');if(b)b.classList.toggle('on',tab==2&&$('#pg').scrollTop>window.innerHeight*.6)}
 $('#pg').addEventListener('scroll',topBtn,{passive:true});
-render();
+/* Knopfinhalte sofort beim Erscheinen in die Gummi-Hülle packen (nicht erst beim Drücken – sonst verwirft der Browser den Tipp) */
+const wrapT=b=>{if(b.classList.contains('sw')||b.querySelector(':scope>.t'))return;const w=document.createElement('span');w.className='t';while(b.firstChild)w.appendChild(b.firstChild);b.appendChild(w)},
+wrapIn=n=>{if(n.nodeType!=1)return;if(n.matches(RB))wrapT(n);n.querySelectorAll(RB).forEach(wrapT)};
+new MutationObserver(ms=>ms.forEach(m=>{if(m.target.nodeType==1&&m.target.matches&&m.target.matches(RB))wrapT(m.target);m.addedNodes.forEach(wrapIn)})).observe(document.body,{childList:true,subtree:true});
+render();wrapIn(document.body);
 </script></body></html>
