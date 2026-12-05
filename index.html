@@ -246,6 +246,19 @@ body.glass{background:radial-gradient(70% 34% at 10% 3%,var(--gb1),transparent 7
 /* Kategorie-Leiste: Wischen übernimmt die App selbst */
 .en .chips,.en .chip,.glass .en .chip{touch-action:pan-y}
 /* Emoji-Auswahl nach Themen + eigenes Zeichen */
+.row[data-a],.tr[data-a]{cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background-color .2s;-webkit-tap-highlight-color:transparent}
+.row[data-a]:active{transform:scale(.975)}.tr[data-a]{margin:0 -8px;padding:6px 8px;border-radius:16px}.tr[data-a]:active{background:var(--fill);transform:scale(.985)}
+.glass .row[data-a]:active{transform:scale(.97)}.glass .tr[data-a]:active{background:var(--gf,var(--fill))}
+.etr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-6px}.esub{font-size:14px;font-weight:600}.etr .dtp{margin:0;padding:8px 14px;font-size:14px}
+.ecg,.etc,.etr,.eam,#sh .nt{flex-shrink:0}
+.etc{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.9,.3,1),opacity .3s;margin:-10px 0 0}.etc>div{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.etc.open{grid-template-rows:1fr;opacity:1;margin:0}.etc .qd{padding-top:2px}.etc .cal{padding-bottom:2px}
+.eam{font-size:30px;font-weight:800;padding:6px 18px;margin:0}.eam input{font-weight:800;font-variant-numeric:tabular-nums}.eam span{font-weight:800;color:var(--mu)}
+
+.eh{margin:6px 2px 0;font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.ecg{display:flex;flex-wrap:wrap;gap:8px;max-height:min(30vh,240px);overflow-y:auto;overscroll-behavior:contain;margin:-4px -8px -8px;padding:4px 8px 16px}
+#sh .ecg .chip{background:var(--fill);padding:10px 14px;font-size:14px;touch-action:manipulation}#sh .ecg .chip.on{background:var(--acc);color:#fff}
+.glass #sh .ecg .chip:not(.on){background:var(--gf,var(--fill));box-shadow:var(--rim)}.glass #sh .ecg .chip.on{background:color-mix(in srgb,var(--acc) 86%,transparent);box-shadow:var(--rima),0 6px 18px color-mix(in srgb,var(--acc) 26%,transparent)}
 .ecu{display:flex;align-items:center;gap:10px}.ecu span{font-size:14px;font-weight:700;color:var(--mu);white-space:nowrap}.ecu .in{flex:1;min-width:0;margin:0;font-size:16px}
 .egw{max-height:min(38vh,320px);overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px 4px;-webkit-mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent)}
 .egw h5{margin:12px 2px 6px;font-size:12px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.egw h5:first-child{margin-top:8px}
@@ -323,7 +336,7 @@ const pk=(o,m)=>{const k=Object.keys(o).sort(),h=k.filter(x=>x<=m).pop()||k[0];r
 const st=m=>{let i=bud(m),e=fix(m)+wkSum(m)+yrSum(m),o=0,r=0,z=spSum(m),w=0;S.tx.forEach(t=>{const k=t.d.slice(0,7);if(t.t=='l'){if(k==m)o+=t.a;if(t.r&&t.r.slice(0,7)==m)r+=t.a}else if(k==m){if(t.t=='i')i+=t.a;else if(t.t=='s'){if(t.w)w+=t.a;else z+=t.a}else e+=t.a}});return{i,e,z,w,l:i-e-o+r-z+w}},savTot=()=>months().reduce((a,k)=>{const s=st(k);return a+s.z-s.w},0),outst=()=>S.tx.filter(t=>t.t=='l'&&!t.r).reduce((a,t)=>a+t.a,0);
 const months=()=>{const c=cur();let[y,m]=[...S.tx.map(t=>t.d.slice(0,7)),...S.inc.map(x=>x.f),...S.fx.map(x=>x.f),...S.wk.map(w=>w.f),...S.yr.map(x=>x.f),...S.sp.map(x=>x.f),c].sort()[0].split('-').map(Number),r=[];for(;;){const k=y+'-'+P(m);r.push(k);if(k>=c)break;if(++m>12){m=1;y++}}return r};
 const mon=k=>new Date(+k.slice(0,4),+k.slice(5)-1,1).toLocaleDateString('de-DE',{month:'short'});
-const dtLab=()=>{const t=new Date(),d=dt||ymd(t);if(d==ymd(t))return'📅 Heute';if(d==ymd(new Date(Date.now()-864e5)))return'📅 Gestern';const x=new Date(d+'T12:00');return'📅 '+x.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',...(x.getFullYear()!=t.getFullYear()?{year:'numeric'}:{})})};
+const dtLab=()=>dLab(dt);const dLab=v=>{const t=new Date(),d=v||ymd(t);if(d==ymd(t))return'📅 Heute';if(d==ymd(new Date(Date.now()-864e5)))return'📅 Gestern';const x=new Date(d+'T12:00');return'📅 '+x.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',...(x.getFullYear()!=t.getFullYear()?{year:'numeric'}:{})})};
 const dlab=d=>d==ymd(new Date())?'Heute':d==ymd(new Date(Date.now()-864e5))?'Gestern':(x=>x.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',...(x.getFullYear()!=new Date().getFullYear()?{year:'numeric'}:{})}))(new Date(d+'T12:00'));
 const LQ=matchMedia('(orientation:landscape) and (min-width:560px)');
 const vib=()=>navigator.vibrate&&navigator.vibrate(8);
@@ -343,7 +356,7 @@ return`<h2>Übersicht</h2>
 <div class="tot"><div class="card"><h4>Zurückgelegt</h4><div class="big s">${f(sa)}</div><span class="mu">Beiseitegelegt – nicht mehr in deinem Monatsgeld</span>${sa>0?'<button class="cb" data-a="wdr" style="color:var(--pur)">🔓 Geld entnehmen</button>':''}</div>
 <div class="card"><h4>Gespart seit Start</h4><div class="big ${sv<0?'m':'p'}">${f(sv)}</div><span class="mu">Summe aller Monatsüberschüsse</span>${out>0?`<div class="mu" style="margin-top:6px;opacity:.75">${f(sv+out)} inkl. ${f(out)} verliehen</div>`:''}</div></div>`}
 const sgn=t=>t.t=='i'?'+':t.t=='l'?'→ ':t.t=='s'?(t.w?'↑ ':'↓ '):'−',
-rowV=t=>{const c=cg(t.c);return`<div class="card row ${t.t=='l'&&t.r?'ret':''}"><span class="ic">${c.e}</span><b>${esc(c.n)}${t.n||t.t=='l'?`<small>${esc(t.n||'')}${t.t=='l'?(t.n?' · ':'')+(t.r?'zurück erhalten':'noch offen'):''}</small>`:''}</b><em class="${t.t}">${sgn(t)}${f(t.a)}</em>${t.t=='l'&&!t.r?`<button class="x" data-a="rt" data-v="${t.id}">✓</button>`:''}<button class="x" data-a="del" data-v="${t.id}">✕</button></div>`},
+rowV=t=>{const c=cg(t.c);return`<div class="card row ${t.t=='l'&&t.r?'ret':''}" data-a="tx" data-v="${t.id}"><span class="ic">${c.e}</span><b>${esc(c.n)}${t.n||t.t=='l'?`<small>${esc(t.n||'')}${t.t=='l'?(t.n?' · ':'')+(t.r?'zurück erhalten':'noch offen'):''}</small>`:''}</b><em class="${t.t}">${sgn(t)}${f(t.a)}</em>${t.t=='l'&&!t.r?`<button class="x" data-a="rt" data-v="${t.id}">✓</button>`:''}<button class="x" data-a="del" data-v="${t.id}">✕</button></div>`},
 vMatch=t=>!vq||((t.n||'')+' '+cg(t.c).n+' '+f(t.a)).toLowerCase().includes(vq.trim().toLowerCase()),
 listH=()=>{if(!S.tx.length)return'<p class="mu" style="margin:6px">Noch keine Einträge.</p>';const l=S.tx.filter(vMatch).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id);if(!l.length)return`<p class="mu" style="margin:10px 6px">Keine Treffer für „${esc(vq.trim())}“.</p>`;
 const G=[];l.forEach(t=>{const g=G[G.length-1];if(g&&g.d==t.d)g.L.push(t);else G.push({d:t.d,L:[t]})});
@@ -380,7 +393,7 @@ mlist=()=>{const a=mkey(cur(),-11),f0=months()[0],r=[];for(let k=f0<a?f0:a;k<=cu
 mcH=()=>{const L=mlist(),f0=months()[0],v=L.map(k=>k<f0?0:st(k).e),mx=Math.max(...v,1);return'<i class="mth"></i>'+L.map((k,i)=>{const d=k<f0;return`<button class="mb${k==om?' on':''}" ${d?'disabled':''} data-a="om" data-v="${k}"><small>${d?'':Math.round(v[i])}</small><u><i style="height:${d?4:Math.max(v[i]/mx*100,4)}%"></i></u><b>${mon(k).replace('.','')}</b><span>${k.slice(2,4)}</span></button>`}).join('')},
 initMs=()=>{const m=$('#mcs'),e=m&&m.querySelector('.on');if(e)m.scrollLeft=e.offsetLeft-(m.clientWidth-e.offsetWidth)/2},
 dsum=m=>{const ds=Array(new Date(+m.slice(0,4),+m.slice(5),0).getDate()).fill(0);S.tx.forEach(t=>{if(t.t=='e'&&t.d.slice(0,7)==m)ds[+t.d.slice(8)-1]+=t.a});return ds},
-txRow=t=>{const c=cg(t.c);return`<div class="tr"><span class="ic">${c.e}</span><b>${esc(c.n)}${t.n?`<small>${esc(t.n)}</small>`:''}</b><em class="${t.t}">${sgn(t)}${f(t.a)}</em></div>`},
+txRow=t=>{const c=cg(t.c);return`<div class="tr" data-a="tx" data-v="${t.id}"><span class="ic">${c.e}</span><b>${esc(c.n)}${t.n?`<small>${esc(t.n)}</small>`:''}</b><em class="${t.t}">${sgn(t)}${f(t.a)}</em></div>`},
 ddH=m=>{const ds=dsum(m),d=m+'-'+P(od),L=S.tx.filter(t=>t.d==d).sort((a,b)=>b.id-a.id),fu=d>ymd(new Date());return`<div class="ddh"><b>${dlab(d)}</b>${ds[od-1]?`<em>−${f(ds[od-1])}</em>`:''}</div>${L.length?L.map(txRow).join(''):`<p class="mu">${fu?'Dieser Tag liegt noch in der Zukunft.':'Keine Einträge an diesem Tag.'}</p>`}${fu?'':`<button class="cb dda" data-a="nt" data-v="${d}">＋ Für diesen Tag eintragen</button>`}`},
 dlyH=m=>{const ds=dsum(m),mx=Math.max(...ds,1),td=m==cur()?new Date().getDate():0;od=Math.min(od,ds.length);return`<div class="card" id="dly"><div class="dh"><h4>Tägliche Ausgaben</h4><span class="mu">${f(ds.reduce((a,b)=>a+b,0))}</span></div><div class="bars" id="bars">${ds.map((x,i)=>`<i class="${x>0?'on':''}${i+1==od?' sel':''}${td&&i+1>td?' fu':''}" style="height:${Math.max(x/mx*100,4)}%"></i>`).join('')}</div><div class="ax mu"><span>1.</span><span>${ds.length}.</span></div><div class="dd" id="dd">${ddH(m)}</div></div>`},
 ovH=m=>{const isC=m==cur(),now=new Date(),s=st(m),lm=S.tx.filter(t=>t.t=='l'&&t.d.slice(0,7)==m).reduce((a,t)=>a+t.a,0),y=+m.slice(0,4),mo=+m.slice(5),dim=new Date(y,mo,0).getDate(),dd=m==cur()?new Date().getDate():dim,
@@ -442,6 +455,21 @@ function setWd(i,el){wkd=WD[i];document.querySelectorAll('.seg[data-k=wd]').forE
 function setType(v){typ=v;const i=TI[v];document.body.classList.toggle('inc',v=='i');document.body.classList.toggle('lnd',v=='l');document.body.classList.toggle('sav',v=='s');const s=$('.seg');if(tab||!s)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i));$('.chips').innerHTML=chipsH();$('.go').textContent=goT();$('#note').placeholder=phT()}
 function key(k){if(er)endErase();const a0=amt;if(k=='b')amt=amt.slice(0,-1);else if(S.cm){if(k!=','){const d=String(k);if(!(amt==''&&/^0+$/.test(d))&&(amt+d).length<=9)amt+=d}}else if(k==','){if(!amt.includes(','))amt=(amt||'0')+','}else{if(amt=='0')amt='';const[a,b]=(amt+k).split(',');if(a.length<=7&&(b===undefined||b.length<=2))amt+=k}const ch=amt!==a0,m=k=='b'?(ch?'d':'p'):ch?'a':(a0==''||a0=='0'||(S.cm&&k==','))?'p':'x';upd(m,Math.abs(amt.length-a0.length));if(m=='x')navigator.vibrate&&navigator.vibrate([10,35,10]);else vib()}
 function add(){if(er)endErase();const a=amtVal();if(!a){vib();return}if(typ=='s'&&sm&&a>savTot()+.004){vib();toast('Nur '+f(Math.max(0,savTot()))+' zurückgelegt');return}const t={id:Date.now(),t:typ,a,c:typ=='i'?7:typ=='l'?8:typ=='s'?(sm?10:9):cat,d:dt||ymd(new Date()),n:note.trim()};if(typ=='s'&&sm)t.w=1;S.tx.push(t);save();amt='';note='';cat=dc();vib();toast((typ=='s'?(sm?'Entnahme':'Zurückgelegt'):LB[TI[typ]])+' '+f(a)+(dt?' für '+dtLab().slice(3):'')+' gespeichert',()=>{S.tx=S.tx.filter(x=>x.id!=t.id);save();render()});render()}
+/* Eintrag bearbeiten */
+let et=null;const TNM={e:'Ausgabe',i:'Einnahme',l:'Verliehen',s:'Sparen'};
+function txSheet(id){const t=S.tx.find(x=>x.id==id);if(!t)return;et={id,c:t.c,d:t.d};const av=(Math.round(t.a*100)/100).toFixed(2).replace('.',',').replace(/,00$/,''),sub=(t.t=='s'?(t.w?'Entnahme':'Zurückgelegt'):TNM[t.t]);
+openSheet(`<div class="shh"><div class="gr"></div><h4>Eintrag bearbeiten</h4></div>
+<div class="etr"><span class="mu esub">${esc(sub)}</span><button class="dtp on" data-a="etd"><span id="etl">${dLab(t.d)}</span></button></div><div class="etc" id="etc"><div></div></div>
+<div class="in eam ${t.t}"><input id="ea" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="11" placeholder="Betrag" value="${av}"><span>€</span></div>
+<div class="in nt"><input id="en" maxlength="60" enterkeyhint="done" autocomplete="off" placeholder="Beschreibung (optional)" value="${esc(t.n||'')}"></div>
+${t.t=='e'?`<h5 class="eh">Kategorie</h5><div class="ecg">${S.cats.map(c=>`<button class="chip ${c.id==t.c?'on':''}" data-a="ec" data-v="${c.id}">${c.e} ${esc(c.n)}</button>`).join('')}</div>`:''}
+<button class="go" data-a="ts">Speichern</button><button class="btn" data-a="del" data-v="${t.id}">Eintrag löschen</button>`)}
+function txSave(){const t=S.tx.find(x=>x.id==et.id);if(!t)return closeSheet();const i=$('#ea'),a=Math.round(parseFloat((i.value||'').replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))*100)/100;
+if(!a||a<=0||a>9999999){vib();i.focus();return}if(t.t=='s'&&t.w&&a>savTot()+t.a+.004){vib();toast('Nur '+f(Math.max(0,savTot()+t.a))+' zurückgelegt');return}
+const o={a:t.a,n:t.n,c:t.c,d:t.d};t.a=a;t.d=et.d;t.n=$('#en').value.trim();if(t.t=='e')t.c=et.c;
+if(o.a==t.a&&o.n==t.n&&o.c==t.c&&o.d==t.d){closeSheet();return}save();vib();closeSheet();render();toast('Eintrag geändert',()=>{Object.assign(t,o);save();render()})}
+function etSet(v,fin){et.d=v;const l=$('#etl');if(l)l.textContent=dLab(v);document.querySelectorAll('#etc .qd button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(fin)setTimeout(()=>etCal(0),220)}
+function etCal(op){const w=$('#etc');if(!w)return;if(op==null)op=!w.classList.contains('open');if(op){calSet('tx',et.d);const T=new Date(),q=['Heute','Gestern','Vorgestern'].map((x,i)=>{const t=new Date();t.setDate(T.getDate()-i);const v=ymd(t);return`<button class="${v==et.d?'on':''}" data-a="etq" data-v="${v}">${x}</button>`}).join('');w.firstElementChild.innerHTML=`<div class="qd">${q}</div>${calH('tx')}`;const c=w.querySelector('.cal');w.getBoundingClientRect();w.classList.add('open');if(c)placeTh(c,false);$('#ea').blur();$('#en').blur()}else w.classList.remove('open');const b=$('[data-a=etd]');if(b)b.classList.toggle('opn',!!op)}
 /* Kategorien-Editor */
 function drawSheet(){const h=`<div class="shh"><div class="gr"></div><h4>${ed.id==null?'Neue Kategorie':'Kategorie bearbeiten'}</h4></div>
 <div class="erow"><span class="ic" id="pe">${ed.e}</span><div class="in"><input id="sn" maxlength="20" placeholder="Name" value="${esc(ed.n)}"></div></div>
@@ -455,7 +483,7 @@ function openSheet(h){const s=$('#sh');s.classList.remove('open');s.innerHTML='<
 /* Eigener Kalender (gleich auf Android und iPhone) */
 const CAL={},WDS=['Mo','Di','Mi','Do','Fr','Sa','So'],CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const dLong=d=>{const x=new Date(d+'T12:00');return x.toLocaleDateString('de-DE',{day:'numeric',month:'long',...(x.getFullYear()!=new Date().getFullYear()?{year:'numeric'}:{})})};
-function calSet(id,d){const o=id=='vl'?{min:()=>months()[0],flt:vMatch,pick:(v,fin)=>jumpDay(v,fin),live:v=>{if(LQ.matches)jumpDay(v,0)}}:{min:()=>'2000-01',flt:()=>true,pick:(v,fin)=>{if(fin){setDt(v);setTimeout(closeSheet,160)}},live:()=>{}},k=d||ymd(new Date());CAL[id]={...o,y:+k.slice(0,4),m:+k.slice(5,7),sel:d,mode:'d',anim:''}}
+function calSet(id,d){const o=id=='tx'?{min:()=>'2000-01',flt:()=>true,pick:(v,fin)=>etSet(v,fin),live:()=>{}}:id=='vl'?{min:()=>months()[0],flt:vMatch,pick:(v,fin)=>jumpDay(v,fin),live:v=>{if(LQ.matches)jumpDay(v,0)}}:{min:()=>'2000-01',flt:()=>true,pick:(v,fin)=>{if(fin){setDt(v);setTimeout(closeSheet,160)}},live:()=>{}},k=d||ymd(new Date());CAL[id]={...o,y:+k.slice(0,4),m:+k.slice(5,7),sel:d,mode:'d',anim:''}}
 function calH(id){const c=CAL[id],T=ymd(new Date()),cm=cur(),mn=c.min(),key=c.y+'-'+P(c.m),M=c.mode=='m';let h;
 if(M)h=`<div class="cgm">${MN.map((n,i)=>{const k=c.y+'-'+P(i+1);return`<button class="cmo${k==key?' on':''}${k==cm?' td':''}" ${k>cm||k<mn?'disabled':''} data-a="cmo" data-c="${id}" data-v="${i+1}">${n.slice(0,3)}</button>`}).join('')}</div>`;
 else{const fd=(new Date(c.y,c.m-1,1).getDay()+6)%7,dim=new Date(c.y,c.m,0).getDate(),D={};S.tx.forEach(t=>{if(t.d.slice(0,7)==key&&c.flt(t)){const n=+t.d.slice(8);(D[n]||(D[n]=new Set)).add(t.t)}});
@@ -487,7 +515,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 if(a=='k'){}/* Ziffern laufen über pointerdown (schnelles Tippen) */
 else if(a=='c'){cat=+v;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.v==cat))}
 else if(a=='add')add();
-else if(a=='del'){const t=S.tx.find(x=>x.id==v);S.tx=S.tx.filter(x=>x!=t);save();render();toast('Eintrag gelöscht',()=>{S.tx.push(t);save();render()})}
+else if(a=='del'){const t=S.tx.find(x=>x.id==v);if(!t)return;if(b.closest('#sh'))closeSheet();S.tx=S.tx.filter(x=>x!=t);save();render();toast('Eintrag gelöscht',()=>{S.tx.push(t);save();render()})}
 else if(a=='rt'){const t=S.tx.find(x=>x.id==v);if(t){t.r=ymd(new Date());save();render();toast('Als zurückerhalten markiert',()=>{delete t.r;save();render()})}}
 else if(a=='fa'){const x=Math.round(parseFloat(($('#fxa').value||'').replace(',','.'))*100)/100;if(!x||x<=0){vib();$('#fxa').focus();return}S.fx.push({id:S.nid++,n:($('#fxn').value||'').trim(),a:x,f:cur()});save();render();toast('Monatliche Ausgabe '+f(x)+' hinzugefügt')}
 else if(a=='fx'){const i=S.fx.findIndex(x=>x.id==v),w=S.fx[i];if(w){const rem=w.f>=cur();if(rem)S.fx.splice(i,1);else w.u=cur();save();render();toast('Monatliche Ausgabe gelöscht',()=>{if(rem)S.fx.splice(i,0,w);else delete w.u;save();render()})}}
@@ -505,6 +533,8 @@ else if(a=='cmo'){const c=CAL[b.dataset.c];c.m=+v;c.mode='d';c.anim='az';calR(b.
 else if(a=='cd'){}/* Tage laufen über die Wisch-Logik */
 else if(a=='wm'){const[g,i]=v.split(':'),w=b.parentNode;if(w.moved){w.moved=0;return}w.scrollTo({left:i*w.clientWidth/3,behavior:'smooth'})}
 else if(a=='gl'){S.glass=!S.glass;save();render()}
+else if(a=='tx')txSheet(v);else if(a=='etd')etCal();else if(a=='etq'){etSet(v,1);vib();const c=CAL.tx;if(c){c.sel=v;c.y=+v.slice(0,4);c.m=+v.slice(5,7);calR('tx')}}else if(a=='ts')txSave();
+else if(a=='ec'){et.c=+v;document.querySelectorAll('.ecg .chip').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
 else if(a=='ce')sheet(S.cats.find(c=>c.id==v));else if(a=='cn')sheet();else if(a=='sx')closeSheet();
 else if(a=='ep'){ed.e=v;$('#pe').textContent=v;const se=$('#se');if(se)se.value='';document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}
 else if(a=='ss'){const n=ed.n.trim();if(!n){vib();$('#sn').focus();return}if(ed.id==null)S.cats.push({id:S.nid++,e:ed.e,n});else{const c=S.cats.find(x=>x.id==ed.id);if(c){c.e=ed.e;c.n=n}}save();closeSheet();render()}
@@ -548,7 +578,7 @@ document.addEventListener('pointermove',e=>{if(el&&Math.hypot(e.clientX-x0,e.cli
 const setDt=v=>{const t=ymd(new Date());dt=!v||v>=t?null:v;const l=$('#dtl');if(l){l.textContent=dtLab();l.closest('.dtp').classList.toggle('on',!!dt)}};
 document.addEventListener('change',async e=>{if(e.target.id!='imp')return;const fl=e.target.files&&e.target.files[0];e.target.value='';if(!fl)return;try{const j=JSON.parse(await fl.text()),d=j&&j.data&&typeof j.data=='object'?j.data:j;if(!d||!Array.isArray(d.tx))throw 0;if(!confirm('Alle aktuellen Daten durch die Datei ersetzen? ('+d.tx.length+' Einträge)'))return;try{localStorage.setItem(K+'_backup',JSON.stringify(S))}catch(x){}S=norm(d);save();render();toast('Daten importiert')}catch(x){toast('Datei konnte nicht gelesen werden')}});
 document.addEventListener('input',e=>{const i=e.target.id;if(i=='q'){vq=e.target.value;vUpd();return}if(i=='note')note=e.target.value;else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value.trim()){const g=(()=>{try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(e.target.value.trim())].pop().segment}catch(_){return Array.from(e.target.value.trim()).pop()}})();e.target.value=g;ed.e=g;$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
-addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'){e.target.blur();return}if(e.target.id=='note'&&e.key=='Enter'){e.target.blur();add();return}if(tab||e.target.tagName=='INPUT')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==','||e.key=='.')key(',');else if(e.key=='Backspace')key('b');else if(e.key=='Enter')add()});
+addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'){e.target.blur();return}if(/^(note|ea|en)$/.test(e.target.id)&&(e.key=='Enter'||e.keyCode==13)){e.preventDefault();e.target.blur();return}if(tab||e.target.tagName=='INPUT')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==','||e.key=='.')key(',');else if(e.key=='Backspace')key('b');else if(e.key=='Enter')add()});
 document.addEventListener('focusout',()=>setTimeout(()=>scrollTo(0,0),60));
 /* Schieberegler (Navigationsleisten) mit Feder-Physik */
 let sd=null,sup=0;const sps=new Set();let sraf=0,slt=0;
