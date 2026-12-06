@@ -81,6 +81,7 @@ em{font-style:normal;font-weight:800}em.i{color:var(--grn)}em.l{color:var(--blue
 .glass #lock{background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(36px) saturate(1.4);backdrop-filter:blur(36px) saturate(1.4)}
 .lki{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(320px,80vw);transform:scale(.94);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}#lock.on .lki{transform:none}
 .lki b{font-size:20px}.lki .go{width:100%;margin-top:8px}
+.lkx{background:none;color:var(--mu);font-weight:700;font-size:14px;padding:8px}
 .lkl{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:46px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8ccbfb,#6aaefb);box-shadow:0 12px 30px rgba(90,160,250,.35)}
 #toast{position:fixed;z-index:30;left:50%;top:calc(var(--sat) + 10px);transform:translate(-50%,-90px);background:#1b1d25;color:#fff;border-radius:22px;padding:12px 18px;font-weight:700;font-size:14px;width:max-content;max-width:calc(100vw - 24px);text-align:center;transition:.3s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #toast.show{transform:translate(-50%,0)}#toast button{color:#7fa2ff;margin-left:10px;font-weight:800}
@@ -358,7 +359,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 #sh .sp{left:max(0px,calc(50% - 300px));right:max(0px,calc(50% - 300px))}
 }
 </style></head><body>
-<div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <script>
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -421,7 +422,7 @@ let vq='';
 function vList(){if(!CAL.vl)calSet('vl',null);return`<h2>Verlauf</h2><div class="vl"><div class="vside"><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="In Beschreibungen suchen" value="${esc(vq)}"><button class="qx ${vq?'':'hid'}" data-a="qx">✕</button></div><div class="card calc">${calH('vl')}</div></div><div class="vlist" id="vlist">${listH()}</div></div>`}
 function vSet(){return`<h2>Einstellungen</h2>${rcard("inc")}${rcard("fx")}${rcard("sp")}
 <div class="card"><h4>Kategorien</h4>${S.cats.map(c=>`<div class="crw"><button class="cr" data-a="ce" data-v="${c.id}"><span class="ic">${c.e}</span><b>${esc(c.n)}</b><span class="mu">Bearbeiten</span></button><span class="hd" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8h12M6 12h12M6 16h12"/></svg></span></div>`).join('')}<button class="cb" data-a="cn">＋ Neue Kategorie</button></div>
-${LK.ok?`<div class="card"><div class="lkr"><b>🔒 App-Sperre<small class="mu" style="display:block;font-weight:500">Mit Fingerabdruck, Gesicht oder der PIN deines Handys entsperren</small></b><div class="sw ${LK.on?'on':''}" data-a="lk"><i></i></div></div>${LK.on?`<p class="mu" style="margin:12px 0 8px;font-size:13px;font-weight:600">Sperren, wenn die App im Hintergrund war:</p><div class="rmo">${[[0,'Sofort'],[60,'Nach 1 Min.'],[300,'Nach 5 Min.']].map(([k,n])=>`<button class="${LK.t==k?'on':''}" data-a="lkt" data-v="${k}">${n}</button>`).join('')}</div>`:''}</div>`:''}<div class="card row" style="padding:16px 18px"><b>Liquid Glass</b><div class="sw ${S.glass?'on':''}" data-a="gl"><i></i></div></div>
+${LK.ok?`<div class="card"><div class="lkr"><b>🔒 App-Sperre<small class="mu" style="display:block;font-weight:500">Mit ${lkName()} entsperren</small></b><div class="sw ${LK.on?'on':''}" data-a="lk"><i></i></div></div>${LK.on?`<p class="mu" style="margin:12px 0 8px;font-size:13px;font-weight:600">Sperren, wenn die App im Hintergrund war:</p><div class="rmo">${[[0,'Sofort'],[60,'Nach 1 Min.'],[300,'Nach 5 Min.']].map(([k,n])=>`<button class="${LK.t==k?'on':''}" data-a="lkt" data-v="${k}">${n}</button>`).join('')}</div>`:''}</div>`:''}<div class="card row" style="padding:16px 18px"><b>Liquid Glass</b><div class="sw ${S.glass?'on':''}" data-a="gl"><i></i></div></div>
 <div class="card row" style="padding:16px 18px"><b>Cent-Eingabe<small class="mu" style="display:block;font-weight:500">1 = 0,01 € · Ziffern rücken nach links</small></b><div class="sw ${S.cm?'on':''}" data-a="cm"><i></i></div></div>
 <div class="card"><h4>Daten</h4><div style="display:flex;gap:10px"><button class="cb" data-a="ex" style="flex:1;width:auto;margin:0">Exportieren</button><button class="cb" data-a="im" style="flex:1;width:auto;margin:0">Importieren</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div>
 <button class="btn" data-a="rs">${arm?'Wirklich alles löschen?':'Alle Einträge löschen'}</button>`}
@@ -514,16 +515,32 @@ function tabTo(i,keep){const o=tab;if(!keep)dt=null;if(i==1){om=cur();od=new Dat
 function setTab(i,keep){if(i==tab&&!keep){toTop();return}tabTo(i,keep);if(i&&!hTab){hPush('tab');hTab=1}else if(!i&&hTab){hBack(1+hSh);if(hSh){hSh=0;shHide()}hTab=0}}
 /* Android-APK (Capacitor): Zurück-Taste/-Geste an dieselbe Logik geben */
 try{if(window.Capacitor&&NP()=='android'){const A=plug('App');if(A&&A.addListener){const r=A.addListener('backButton',()=>{if(LK.locked){try{(A.minimizeApp?A.minimizeApp():A.exitApp()).catch(()=>{})}catch(e){}return}if(hSh||hTab)history.back();else{try{(A.minimizeApp?A.minimizeApp():A.exitApp()).catch(()=>{})}catch(e){}}});if(r&&r.catch)r.catch(()=>{})}}}catch(e){}
-/* App-Sperre (nur Android-APK): Displaysperre des Handys über das eigene Plugin AppLock */
-const LK={ok:false,on:false,t:0,auth:false,hid:0,skip:0,locked:false};try{const o=JSON.parse(localStorage.getItem('geldlock')||'{}');LK.on=!!o.on;LK.t=+o.t||0}catch(e){}
-const lkSave=()=>{try{localStorage.setItem('geldlock',JSON.stringify({on:LK.on,t:LK.t}))}catch(e){}},lkP=()=>window.Capacitor&&NP()=='android'?plug('AppLock'):null;
-function lkShow(){LK.locked=true;const l=$('#lock');l.classList.add('on');document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
-function lkHide(){LK.locked=false;$('#lock').classList.remove('on')}
-async function lkAuth(){const P=lkP();if(!P||LK.auth)return;LK.auth=true;try{const a=await P.available();if(!a.available){lkHide();LK.auth=false;return}await P.authenticate({title:'Geld entsperren'});lkHide();vib()}catch(e){}setTimeout(()=>LK.auth=false,600)}
-async function lkToggle(){const P=lkP();if(!P)return;try{const a=await P.available();if(!a.available&&!LK.on){toast('Richte zuerst in den Handy-Einstellungen eine Displaysperre ein (PIN, Muster, Fingerabdruck).');return}if(a.available){LK.auth=true;await P.authenticate({title:LK.on?'App-Sperre ausschalten':'App-Sperre einschalten'})}LK.on=!LK.on;lkSave();vib();render();toast(LK.on?'App-Sperre ist an':'App-Sperre ist aus')}catch(e){}setTimeout(()=>LK.auth=false,600)}
-(async()=>{const P=lkP();if(!P)return;try{await P.available();LK.ok=true}catch(e){LK.ok=false}if(LK.ok){if(tab==3)render();if(LK.on){lkShow();lkAuth()}}})();
-if(LK.on&&window.Capacitor&&NP()=='android')lkShow();
-document.addEventListener('visibilitychange',()=>{if(!LK.ok||!LK.on||LK.auth)return;if(document.hidden){LK.hid=Date.now();if(Date.now()-LK.skip>4000)$('#lock').classList.add('on')}else if(LK.hid){const away=(Date.now()-LK.hid)/1000,own=LK.hid-LK.skip<4000;LK.hid=0;if(own){LK.skip=0;if(!LK.locked)lkHide();return}if(LK.locked||away>=LK.t){lkShow();lkAuth()}else lkHide()}});
+/* App-Sperre: Android-APK über das eigene Plugin AppLock, installierte Web-App über WebAuthn (Face ID / Touch ID / Fingerabdruck / Gerätecode) */
+const LK={ok:false,web:false,on:false,t:0,auth:false,hid:0,skip:0,locked:false,cid:'',fail:0};try{const o=JSON.parse(localStorage.getItem('geldlock')||'{}');LK.on=!!o.on;LK.t=+o.t||0;LK.cid=o.cid||''}catch(e){}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),
+lkSave=()=>{try{localStorage.setItem('geldlock',JSON.stringify({on:LK.on,t:LK.t,cid:LK.cid}))}catch(e){}},lkP=()=>window.Capacitor&&NP()=='android'?plug('AppLock'):null,
+STD=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,
+b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const lkName=()=>LK.web?(IOS?'Face ID oder Gerätecode':'Fingerabdruck, Gesicht oder Displaysperre'):'Fingerabdruck, Gesicht oder der PIN deines Handys';
+/* Web: Passkey nur auf diesem Gerät anlegen bzw. abfragen. Muss direkt im Tipp-Handler starten (Safari verlangt eine Nutzeraktion). */
+const wCreate=()=>navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Geld'},user:{id:rnd(16),name:'Geld-App',displayName:'Geld-App Sperre'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}}).then(c=>{LK.cid=b64(c.rawId)}),
+wGet=()=>navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:LK.cid?[{type:'public-key',id:ub64(LK.cid),transports:['internal','hybrid']}]:[],userVerification:'required',timeout:60000}});
+function lkShow(){LK.locked=true;$('#lock').classList.add('on');lkUi();document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}
+function lkHide(){LK.locked=false;LK.fail=0;$('#lock').classList.remove('on')}
+function lkUi(){const r=$('#lkr');if(r)r.style.display=LK.web&&LK.fail>=2?'':'none';const b=$('[data-a=lku]');if(b)(b.querySelector('.t')||b).textContent=LK.web&&IOS?'Mit Face ID entsperren':'Entsperren'}
+function lkAuth(){if(LK.auth)return;LK.auth=true;const done=ok=>{if(ok){lkHide();vib()}else{LK.fail++;lkUi()}setTimeout(()=>LK.auth=false,600)};
+if(LK.web){let pr;try{pr=wGet()}catch(e){return done(0)}pr.then(()=>done(1),()=>done(0));return}
+const P=lkP();if(!P){LK.auth=false;return}P.available().then(a=>{if(!a.available){lkHide();LK.auth=false;return}return P.authenticate({title:'Geld entsperren'}).then(()=>done(1))}).catch(()=>done(0))}
+function lkToggle(){const fin=()=>{LK.on=!LK.on;if(!LK.on)LK.cid='';lkSave();vib();render();toast(LK.on?'App-Sperre ist an':'App-Sperre ist aus')},end=()=>setTimeout(()=>LK.auth=false,600);LK.auth=true;
+if(LK.web){let pr;try{pr=LK.on?wGet():wCreate()}catch(e){LK.auth=false;return}pr.then(fin,e=>{if(!LK.on&&e&&e.name!='NotAllowedError')toast('Face ID / Gerätecode ist hier nicht verfügbar.')}).finally(end);return}
+const P=lkP();if(!P){LK.auth=false;return}P.available().then(a=>{if(!a.available&&!LK.on){toast('Richte zuerst in den Handy-Einstellungen eine Displaysperre ein (PIN, Muster, Fingerabdruck).');return}return(a.available?P.authenticate({title:LK.on?'App-Sperre ausschalten':'App-Sperre einschalten'}):Promise.resolve()).then(fin)}).catch(()=>{}).finally(end)}
+/* Passkey verloren (z. B. im Schlüsselbund gelöscht): mit Face ID / Gerätecode einen neuen anlegen */
+function lkReset(){if(LK.auth)return;LK.auth=true;let pr;try{pr=wCreate()}catch(e){LK.auth=false;return}pr.then(()=>{lkSave();lkHide();vib();toast('Sperre neu eingerichtet')},()=>{}).finally(()=>setTimeout(()=>LK.auth=false,600))}
+(async()=>{const P=lkP();if(P){try{await P.available();LK.ok=true}catch(e){}}
+else if(!window.Capacitor&&window.isSecureContext&&window.PublicKeyCredential&&STD()){try{LK.ok=LK.web=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()}catch(e){}}
+if(!LK.ok){if(LK.on)lkHide();return}if(tab==3)render();if(LK.on){lkShow();if(!(LK.web&&IOS))lkAuth()}})();
+if(LK.on&&(window.Capacitor&&NP()=='android'||!window.Capacitor&&STD()))lkShow();
+document.addEventListener('visibilitychange',()=>{if(!LK.ok||!LK.on||LK.auth)return;if(document.hidden){LK.hid=Date.now();if(Date.now()-LK.skip>4000)$('#lock').classList.add('on')}else if(LK.hid){const away=(Date.now()-LK.hid)/1000,own=LK.hid-LK.skip<4000;LK.hid=0;if(own){LK.skip=0;if(!LK.locked)lkHide();return}if(LK.locked||away>=LK.t){lkShow();if(!(LK.web&&IOS))lkAuth()}else lkHide()}});
 addEventListener('popstate',()=>{if(hIgn){hIgn--;if(!hIgn&&hQ.length)hQ.splice(0).forEach(g=>{try{history.pushState({g},'')}catch(e){}});return}
 if(hSh){hSh=0;shHide();return}if(hTab){hTab=0;if(tab)tabTo(0)}});
 function setWd(i,el){wkd=WD[i];document.querySelectorAll('.seg[data-k=wd]').forEach(s=>{if(s==el)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i))})}
@@ -699,7 +716,7 @@ else if(a=='cp')calNav(b.dataset.c,+v);else if(a=='ct'){const c=CAL[b.dataset.c]
 else if(a=='cmo'){const c=CAL[b.dataset.c];c.m=+v;c.mode='d';c.anim='az';calR(b.dataset.c)}
 else if(a=='cd'){}/* Tage laufen über die Wisch-Logik */
 else if(a=='wm'){const[g,i]=v.split(':'),w=b.parentNode;if(w.moved){w.moved=0;return}w.scrollTo({left:i*w.clientWidth/3,behavior:'smooth'})}
-else if(a=='lk')lkToggle();else if(a=='lkt'){LK.t=+v;lkSave();render()}else if(a=='lku')lkAuth();
+else if(a=='lk')lkToggle();else if(a=='lkt'){LK.t=+v;lkSave();render()}else if(a=='lku')lkAuth();else if(a=='lkr')lkReset();
 else if(a=='gl'){S.glass=!S.glass;save();render()}
 else if(a=='re'){const[g,id]=v.split(':');recSheet(g,+id)}else if(a=='rem'){const[g,id,m]=v.split(':');recSheet(g,+id,m)}
 else if(a=='grp')grpSheet(v);else if(a=='rgo')goReg(v);else if(a=='rtg'){RX[v]=!RX[v];render()}else if(a=='mp')mpTog(v);else if(a=='mpy'){if(b.classList.contains('dis'))return;const[k,d]=v.split(':');MPY[k]+=+d;mpRen(k)}
