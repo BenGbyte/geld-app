@@ -499,7 +499,14 @@ nw.forEach((x,i)=>x.animate(POP,{duration:470,delay:i*45+(!cm&&rm?150:0),fill:'b
 if(!cm){const last=Q.length-1;Q.forEach((x,i)=>{if(nS.has(x))return;x.animate([{transform:'none'},{transform:m=='a'?'translateY(-.05em) scale(1.08)':'translateY(.03em) scale(.94)',offset:.4},{transform:'none'}],{duration:380,delay:Math.min(last-i,6)*24,easing:'ease-in-out',composite:'add'})})}
 }
 function setSf(i){spf=SF[i];const s=$('.seg[data-k=sf]');if(s)s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i));const a=$('#spdw'),b=$('#spmw');if(a)a.style.display=spf=='w'?'':'none';if(b)b.style.display=spf=='y'?'':'none'}
-function setTab(i){if(i==tab){toTop();return}if(i!=tab){dt=null;if(i==1){om=cur();od=new Date().getDate()}if(i==2){vq='';delete CAL.vl}}tab=i;render();$('#pg').scrollTo(0,0)}
+/* Zurück-Geste: Fenster schließen, dann zur Eingabe, dann App verlassen */
+let hTab=0,hSh=0,hIgn=0;const hQ=[];try{history.replaceState({g:'base'},'')}catch(e){}
+const hPush=g=>{if(hIgn){hQ.push(g);return}try{history.pushState({g},'')}catch(e){}},hBack=n=>{if(n<1)return;hIgn++;try{history.go(-n)}catch(e){hIgn--}};
+function pgAnim(d){const p=$('#pg');if(p&&p.animate)p.animate([{opacity:0,transform:`translateX(${d*26}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1)'})}
+function tabTo(i,keep){const o=tab;if(!keep)dt=null;if(i==1){om=cur();od=new Date().getDate()}if(i==2){vq='';delete CAL.vl}tab=i;render();$('#pg').scrollTo(0,0);if(o!=i)pgAnim(i>o?1:-1)}
+function setTab(i,keep){if(i==tab&&!keep){toTop();return}tabTo(i,keep);if(i&&!hTab){hPush('tab');hTab=1}else if(!i&&hTab){hBack(1+hSh);if(hSh){hSh=0;shHide()}hTab=0}}
+addEventListener('popstate',()=>{if(hIgn){hIgn--;if(!hIgn&&hQ.length)hQ.splice(0).forEach(g=>{try{history.pushState({g},'')}catch(e){}});return}
+if(hSh){hSh=0;shHide();return}if(hTab){hTab=0;if(tab)tabTo(0)}});
 function setWd(i,el){wkd=WD[i];document.querySelectorAll('.seg[data-k=wd]').forEach(s=>{if(s==el)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i))})}
 function setType(v){typ=v;const i=TI[v];document.body.classList.toggle('inc',v=='i');document.body.classList.toggle('lnd',v=='l');document.body.classList.toggle('sav',v=='s');const s=$('.seg');if(tab||!s)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i));$('.chips').innerHTML=chipsH();$('.go').textContent=goT();$('#note').placeholder=phT()}
 function key(k){if(er)endErase();const a0=amt;if(k=='b')amt=amt.slice(0,-1);else if(S.cm){if(k!=','){const d=String(k);if(!(amt==''&&/^0+$/.test(d))&&(amt+d).length<=9)amt+=d}}else if(k==','){if(!amt.includes(','))amt=(amt||'0')+','}else{if(amt=='0')amt='';const[a,b]=(amt+k).split(',');if(a.length<=7&&(b===undefined||b.length<=2))amt+=k}const ch=amt!==a0,m=k=='b'?(ch?'d':'p'):ch?'a':(a0==''||a0=='0'||(S.cm&&k==','))?'p':'x';upd(m,Math.abs(amt.length-a0.length));if(m=='x')navigator.vibrate&&navigator.vibrate([10,35,10]);else vib()}
@@ -618,9 +625,9 @@ function drawSheet(){const h=`<div class="shh"><div class="gr"></div><h4>${ed.id
 <div class="egw">${EGS.map(([t,L])=>`<h5>${t}</h5><div class="eg">${L.map(x=>`<button class="em ${x==ed.e?'on':''}" data-a="ep" data-v="${x}">${x}</button>`).join('')}</div>`).join('')}</div>
 <button class="go" data-a="ss">Speichern</button>${ed.id!=null?`<button class="btn" data-a="sd">${ed.arm?'Wirklich löschen?':'Kategorie löschen'}</button>${ed.arm?'<span class="mu">Bestehende Einträge erscheinen dann als „Sonstiges“.</span>':''}`:''}`;const sp=$('#sh.open .sp');if(sp)sp.innerHTML=h;else openSheet(h)}
 function sheet(c){ed=c?{id:c.id,e:c.e,n:c.n,arm:0}:{id:null,e:'📦',n:'',arm:0};drawSheet()}
-const closeSheet=()=>$('#sh').classList.remove('open');
+const shHide=()=>$('#sh').classList.remove('open'),closeSheet=()=>{shHide();if(hSh){hSh=0;hBack(1)}};
 /* Fenster: Inhalt einsetzen, Startlage berechnen lassen, dann im nächsten Bild hochgleiten */
-function openSheet(h){const s=$('#sh');s.classList.remove('open');s.innerHTML='<div class="bg" data-a="sx"></div><div class="sp">'+h+'</div>';s.querySelector('.sp').getBoundingClientRect();placeAll();requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('open')))}
+function openSheet(h){const s=$('#sh');if(!hSh){hPush('sh');hSh=1}s.classList.remove('open');s.innerHTML='<div class="bg" data-a="sx"></div><div class="sp">'+h+'</div>';s.querySelector('.sp').getBoundingClientRect();placeAll();requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('open')))}
 /* Eigener Kalender (gleich auf Android und iPhone) */
 const CAL={},WDS=['Mo','Di','Mi','Do','Fr','Sa','So'],CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 const dLong=d=>{const x=new Date(d+'T12:00');return x.toLocaleDateString('de-DE',{day:'numeric',month:'long',...(x.getFullYear()!=new Date().getFullYear()?{year:'numeric'}:{})})};
@@ -649,7 +656,7 @@ nb.animate([{transform:`translateX(${dir*100}%)`,opacity:.2},{transform:'transla
 function dateSheet(){const d=dt||ymd(new Date());calSet('ed',d);openSheet(`<div class="dsw"><div class="dsl"><div class="shh"><div class="gr"></div><h4>Datum wählen</h4></div><div class="qd">${['Heute','Gestern','Vorgestern'].map((x,i)=>{const t=new Date();t.setDate(t.getDate()-i);const v=ymd(t);return`<button class="${v==d?'on':''}" data-a="qd" data-v="${v}">${x}</button>`}).join('')}</div></div>${calH('ed')}</div>`)}
 /* Verlauf: Suche + Sprung zu einem Tag */
 function vUpd(){const l=$('#vlist');if(l)l.innerHTML=listH();calR('vl');const x=$('.qx');if(x)x.classList.toggle('hid',!vq)}
-let lastJ=null;function jumpDay(v,fin){const el=document.getElementById('d-'+v);if(!el){if(!fin)return;lastJ=null;toast((vq.trim()?'Keine Treffer am ':'Keine Einträge am ')+dLong(v),()=>{dt=v>=ymd(new Date())?null:v;tab=0;render();$('#pg').scrollTo(0,0)},'Nachtragen');return}
+let lastJ=null;function jumpDay(v,fin){const el=document.getElementById('d-'+v);if(!el){if(!fin)return;lastJ=null;toast((vq.trim()?'Keine Treffer am ':'Keine Einträge am ')+dLong(v),()=>{dt=v>=ymd(new Date())?null:v;setTab(0,1)},'Nachtragen');return}
 if(fin&&lastJ==v)return;lastJ=v;const pg=$('#pg');pg.scrollTo({top:pg.scrollTop+el.getBoundingClientRect().top-pg.getBoundingClientRect().top-parseFloat(getComputedStyle(pg).paddingTop),behavior:'smooth'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}
 document.addEventListener('click',e=>{if(sup){e.stopPropagation();e.preventDefault();sup=0}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
@@ -666,7 +673,7 @@ else if(a=='ra'){const g=v,x=Math.round(parseFloat(($('#'+g+'a').value||'').repl
 else if(a=='rx'){const[g,id]=v.split(':'),L=S[g],i=L.findIndex(x=>x.id==id),w=L[i];if(w){const rem=w.f>=cur(),o=recSnap(w);if(rem)L.splice(i,1);else{w.u=cur();delete w.ld;tidy(w)}save();render();toast('Eintrag gelöscht',()=>{if(rem)L.splice(i,0,w);else{Object.keys(w).forEach(k=>delete w[k]);Object.assign(w,o)}save();render()})}}
 else if(a=='om'){if(v==om)return;om=v;od=om==cur()?new Date().getDate():1;document.querySelectorAll('.mb').forEach(x=>x.classList.toggle('on',x.dataset.v==v));placeMth(true);$('#ov').innerHTML=ovH(om);layOv();vib()}
 else if(a=='top')toTop();
-else if(a=='nt'){dt=v>=ymd(new Date())?null:v;tab=0;render();$('#pg').scrollTo(0,0)}
+else if(a=='nt'){dt=v>=ymd(new Date())?null:v;setTab(0,1)}
 else if(a=='dtp')dateSheet();else if(a=='qd'){setDt(v);vib();closeSheet()}
 else if(a=='qx'){vq='';const q=$('#q');if(q)q.value='';vUpd()}
 else if(a=='cp')calNav(b.dataset.c,+v);else if(a=='ct'){const c=CAL[b.dataset.c];c.mode=c.mode=='m'?'d':'m';c.anim='az';calR(b.dataset.c)}
