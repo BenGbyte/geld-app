@@ -20,6 +20,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    registerPlugin(AppLockPlugin.class);
     super.onCreate(savedInstanceState);
     if (Build.VERSION.SDK_INT >= 28) {
       getWindow().getAttributes().layoutInDisplayCutoutMode =
@@ -42,6 +43,66 @@ public class MainActivity extends BridgeActivity {
   }
 }
 JAVA
+
+# App-Sperre: kleines eigenes Plugin, das die Displaysperre des Handys abfragt (Fingerabdruck, Gesicht, PIN, Muster)
+cat > android/app/src/main/java/de/geld/app/AppLockPlugin.java <<'JAVA'
+package de.geld.app;
+
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.FragmentActivity;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+
+@CapacitorPlugin(name = "AppLock")
+public class AppLockPlugin extends Plugin {
+  private static final int AUTH =
+      BiometricManager.Authenticators.BIOMETRIC_WEAK | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
+
+  @PluginMethod
+  public void available(PluginCall call) {
+    int r = BiometricManager.from(getContext()).canAuthenticate(AUTH);
+    JSObject o = new JSObject();
+    o.put("available", r == BiometricManager.BIOMETRIC_SUCCESS);
+    o.put("code", r);
+    call.resolve(o);
+  }
+
+  @PluginMethod
+  public void authenticate(PluginCall call) {
+    final String title = call.getString("title", "Geld entsperren");
+    getActivity().runOnUiThread(() -> {
+      try {
+        BiometricPrompt p = new BiometricPrompt(
+            (FragmentActivity) getActivity(),
+            ContextCompat.getMainExecutor(getContext()),
+            new BiometricPrompt.AuthenticationCallback() {
+              @Override
+              public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                call.resolve();
+              }
+              @Override
+              public void onAuthenticationError(int code, CharSequence msg) {
+                call.reject(String.valueOf(msg), String.valueOf(code));
+              }
+            });
+        p.authenticate(new BiometricPrompt.PromptInfo.Builder()
+            .setTitle(title)
+            .setSubtitle("Fingerabdruck, Gesicht oder Displaysperre")
+            .setAllowedAuthenticators(AUTH)
+            .build());
+      } catch (Exception e) {
+        call.reject(String.valueOf(e.getMessage()));
+      }
+    });
+  }
+}
+JAVA
+printf '\ndependencies {\n    implementation "androidx.biometric:biometric:1.1.0"\n}\n' >> android/app/build.gradle
 
 # App-Symbol: Euro statt Capacitor-Standardsymbol (Dateien icon-*.png liegen neben diesem Skript)
 if [ -f icon-fg.png ] && [ -f icon-bg.png ] && [ -f icon-legacy.png ]; then
