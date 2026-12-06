@@ -2,6 +2,9 @@ name: App bauen
 on:
   workflow_dispatch:
   push:
+    branches: [main]
+permissions:
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -15,20 +18,11 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: bash build-android.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Geld-APK
-          path: out/*.apk
-  ios:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: bash build-ios.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Geld-IPA
-          path: out/*.ipa
-          
+        env:
+          GELD_KEYSTORE: ${{ secrets.GELD_KEYSTORE }}
+      - name: APK als Download bereitstellen (Releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes 2>/dev/null || true
+          gh release create latest out/geld-app.apk --title "Geld-App (aktuell)" --notes "Neueste Version der Geld-App. Datei geld-app.apk herunterladen und installieren." --latest
