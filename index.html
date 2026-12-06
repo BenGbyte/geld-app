@@ -384,7 +384,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 <div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <script>
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=23,NATV=2;
+const APPV=24,NATV=2;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -616,11 +616,13 @@ const infB=k=>`<button class="inf" data-a="inf" data-v="${k}" aria-label="Erklä
 const UPB='https://bengbyte.github.io/geld-app-web/',APKU='https://github.com/BenGbyte/geld-app-web/releases/download/latest/geld-app.apk',
 APK=()=>!!(window.Capacitor&&NP()=='android'),UPP=()=>APK()?plug('LiveUpdate'):null;
 const UP={st:'',v:0,nat:0,html:null,busy:0,last:0,auto:true,my:0,armed:0};try{UP.auto=JSON.parse(localStorage.getItem('geldupd')||'{}').auto!==false}catch(e){}
-async function upGet(){if(APK()){const P=UPP();const r=await P.get({url:UPB+'index.html?u='+Date.now()});return r.data}const r=await fetch(new URL('index.html',location.href).href+'?u='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.text()}
+/* APK: erst über den Android-Teil laden, sonst direkt (GitHub Pages erlaubt das). Fehlertext wird für die Meldung gemerkt. */
+async function upFetch(u){let r;try{r=await fetch(u,{cache:'no-store'})}catch(e){throw new Error('Netzwerkfehler')}if(!r.ok)throw new Error(r.status==404?'Update-Seite nicht gefunden (404)':'HTTP '+r.status);return r.text()}
+async function upGet(){const q='index.html?u='+Date.now();if(APK()){const P=UPP();if(UP.my){try{return(await P.get({url:UPB+q})).data}catch(e){}}return upFetch(UPB+q)}return upFetch(new URL('index.html',location.href).href.split('?')[0].replace(/index\.html$/,'')+q)}
 async function upCheck(man){if(UP.busy)return;if(!APK()&&location.protocol=='file:'){if(man)toast('Updates gibt es nur in der installierten App.');return}UP.busy=1;UP.st='chk';upUi();
 try{if(APK()&&!UP.my){try{UP.my=(await UPP().info()).nat||0}catch(e){UP.my=0}}const h=await upGet(),v=+((h.match(/const APPV=(\d+)/)||[])[1]||0),n=+((h.match(/NATV=(\d+)/)||[])[1]||1);UP.last=Date.now();
-if(v>APPV&&h.length>50000&&h.includes('</html>')){UP.v=v;UP.nat=n;UP.html=h;UP.st=APK()&&n>UP.my?'apk':'new'}else UP.st='ok'}catch(e){UP.st='off'}UP.busy=0;upUi();
-if(UP.st=='new'){if(!man&&UP.auto){UP.armed=1}else toast('Version '+UP.v+' ist da',()=>upApply(),'Aktualisieren')}else if(UP.st=='apk'){if(man||!UP.told){UP.told=1;toast('Neue App-Version (APK) nötig',()=>upApk(),'Laden')}}else if(man)toast(UP.st=='ok'?'Du hast die neueste Version.':'Keine Verbindung – versuch es später nochmal.')}
+if(!/const APPV=\d+/.test(h))throw new Error('Unerwartete Antwort');if(v>APPV&&h.length>50000&&h.includes('</html>')){UP.v=v;UP.nat=n;UP.html=h;UP.st=APK()&&n>UP.my?'apk':'new'}else UP.st='ok'}catch(e){UP.st='off';UP.err=e&&e.message||''}UP.busy=0;upUi();
+if(UP.st=='new'){if(!man&&UP.auto){UP.armed=1}else toast('Version '+UP.v+' ist da',()=>upApply(),'Aktualisieren')}else if(UP.st=='apk'){if(man||!UP.told){UP.told=1;toast('Neue App-Version (APK) nötig',()=>upApk(),'Laden')}}else if(man)toast(UP.st=='ok'?'Du hast die neueste Version.':'Update-Suche fehlgeschlagen'+(UP.err?': '+UP.err:'')+'.')}
 async function upApply(){if(UP.st!='new')return;toast('Wird aktualisiert …');if(APK()){try{await UPP().install({html:UP.html,v:UP.v})}catch(e){toast('Update fehlgeschlagen');UP.st='';upUi()}return}
 try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}setTimeout(()=>location.reload(),300)}
 function upApk(){const P=UPP();if(P&&P.open)P.open({url:APKU}).catch(()=>location.href=APKU);else location.href=APKU}
