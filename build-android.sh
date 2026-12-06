@@ -21,6 +21,7 @@ public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     registerPlugin(AppLockPlugin.class);
+    registerPlugin(LiveUpdatePlugin.class);
     super.onCreate(savedInstanceState);
     if (Build.VERSION.SDK_INT >= 28) {
       getWindow().getAttributes().layoutInDisplayCutoutMode =
@@ -103,6 +104,138 @@ public class AppLockPlugin extends Plugin {
 }
 JAVA
 printf '\ndependencies {\n    implementation "androidx.biometric:biometric:1.1.0"\n}\n' >> android/app/build.gradle
+
+# Live-Update: neue index.html von GitHub Pages laden und ohne neue APK verwenden.
+# Startet eine neue Version nicht sauber (kein ok() vom JavaScript), wird beim nächsten Start automatisch die eingebaute Version genommen.
+cat > android/app/src/main/java/de/geld/app/LiveUpdatePlugin.java <<'JAVA'
+package de.geld.app;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+@CapacitorPlugin(name = "LiveUpdate")
+public class LiveUpdatePlugin extends Plugin {
+  // Version des Android-Teils. Muss zu NATV in der index.html passen.
+  static final int NAT = 2;
+
+  private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
+  private SharedPreferences cap() {
+    return getContext().getSharedPreferences(com.getcapacitor.plugin.WebView.WEBVIEW_PREFS_NAME, Context.MODE_PRIVATE);
+  }
+
+  @Override
+  public void load() {
+    if (up().getBoolean("pending", false)) {
+      up().edit().putBoolean("pending", false).putInt("v", 0).commit();
+      cap().edit().putString(com.getcapacitor.plugin.WebView.CAP_SERVER_PATH, "").commit();
+      try { getBridge().setServerAssetPath("public"); } catch (Exception ignored) {}
+    }
+  }
+
+  private static void del(File f) {
+    File[] c = f.listFiles();
+    if (c != null) for (File x : c) del(x);
+    f.delete();
+  }
+
+  @PluginMethod
+  public void info(PluginCall call) {
+    JSObject o = new JSObject();
+    o.put("nat", NAT);
+    o.put("live", up().getInt("v", 0));
+    call.resolve(o);
+  }
+
+  @PluginMethod
+  public void ok(PluginCall call) {
+    up().edit().putBoolean("pending", false).apply();
+    String curPath = cap().getString(com.getcapacitor.plugin.WebView.CAP_SERVER_PATH, "");
+    File[] fs = new File(getContext().getFilesDir(), "live").listFiles();
+    if (fs != null) for (File f : fs) if (curPath == null || !f.getAbsolutePath().equals(curPath)) del(f);
+    call.resolve();
+  }
+
+  @PluginMethod
+  public void get(PluginCall call) {
+    final String url = call.getString("url");
+    new Thread(() -> {
+      try {
+        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        h.setConnectTimeout(10000);
+        h.setReadTimeout(30000);
+        h.setUseCaches(false);
+        h.setRequestProperty("Cache-Control", "no-cache");
+        int code = h.getResponseCode();
+        if (code != 200) { call.reject("HTTP " + code); return; }
+        InputStream in = h.getInputStream();
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+        in.close();
+        JSObject o = new JSObject();
+        o.put("data", b.toString("UTF-8"));
+        call.resolve(o);
+      } catch (Exception e) {
+        call.reject(String.valueOf(e.getMessage()));
+      }
+    }).start();
+  }
+
+  @PluginMethod
+  public void install(PluginCall call) {
+    String html = call.getString("html");
+    Integer v = call.getInt("v", 0);
+    if (html == null || !html.contains("const APPV=") || !html.contains("</html>")) { call.reject("invalid"); return; }
+    try {
+      final File d = new File(new File(getContext().getFilesDir(), "live"), "v" + v);
+      d.mkdirs();
+      FileOutputStream o = new FileOutputStream(new File(d, "index.html"));
+      o.write(html.getBytes("UTF-8"));
+      o.close();
+      up().edit().putBoolean("pending", true).putInt("v", v).commit();
+      cap().edit().putString(com.getcapacitor.plugin.WebView.CAP_SERVER_PATH, d.getAbsolutePath()).commit();
+      call.resolve();
+      getBridge().executeOnMainThread(() -> getBridge().setServerBasePath(d.getAbsolutePath()));
+    } catch (Exception e) {
+      call.reject(String.valueOf(e.getMessage()));
+    }
+  }
+
+  @PluginMethod
+  public void reset(PluginCall call) {
+    up().edit().putBoolean("pending", false).putInt("v", 0).commit();
+    cap().edit().putString(com.getcapacitor.plugin.WebView.CAP_SERVER_PATH, "").commit();
+    call.resolve();
+    getBridge().executeOnMainThread(() -> getBridge().setServerAssetPath("public"));
+  }
+
+  @PluginMethod
+  public void open(PluginCall call) {
+    try {
+      Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(call.getString("url")));
+      i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      getContext().startActivity(i);
+      call.resolve();
+    } catch (Exception e) {
+      call.reject(String.valueOf(e.getMessage()));
+    }
+  }
+}
+JAVA
 
 # App-Symbol: Euro statt Capacitor-Standardsymbol (Dateien icon-*.png liegen neben diesem Skript)
 if [ -f icon-fg.png ] && [ -f icon-bg.png ] && [ -f icon-legacy.png ]; then
