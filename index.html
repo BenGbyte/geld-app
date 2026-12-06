@@ -505,6 +505,8 @@ const hPush=g=>{if(hIgn){hQ.push(g);return}try{history.pushState({g},'')}catch(e
 function pgAnim(d){const p=$('#pg');if(p&&p.animate)p.animate([{opacity:0,transform:`translateX(${d*26}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1)'})}
 function tabTo(i,keep){const o=tab;if(!keep)dt=null;if(i==1){om=cur();od=new Date().getDate()}if(i==2){vq='';delete CAL.vl}tab=i;render();$('#pg').scrollTo(0,0);if(o!=i)pgAnim(i>o?1:-1)}
 function setTab(i,keep){if(i==tab&&!keep){toTop();return}tabTo(i,keep);if(i&&!hTab){hPush('tab');hTab=1}else if(!i&&hTab){hBack(1+hSh);if(hSh){hSh=0;shHide()}hTab=0}}
+/* Android-APK (Capacitor): Zurück-Taste/-Geste an dieselbe Logik geben */
+try{if(window.Capacitor&&NP()=='android'){const A=plug('App');if(A&&A.addListener){const r=A.addListener('backButton',()=>{if(hSh||hTab)history.back();else{try{(A.minimizeApp?A.minimizeApp():A.exitApp()).catch(()=>{})}catch(e){}}});if(r&&r.catch)r.catch(()=>{})}}}catch(e){}
 addEventListener('popstate',()=>{if(hIgn){hIgn--;if(!hIgn&&hQ.length)hQ.splice(0).forEach(g=>{try{history.pushState({g},'')}catch(e){}});return}
 if(hSh){hSh=0;shHide();return}if(hTab){hTab=0;if(tab)tabTo(0)}});
 function setWd(i,el){wkd=WD[i];document.querySelectorAll('.seg[data-k=wd]').forEach(s=>{if(s==el)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i))})}

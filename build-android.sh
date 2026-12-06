@@ -66,12 +66,45 @@ fi
 # Vibration erlauben
 sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
 
+# Fester Signaturschlüssel: Nur so kann eine neue APK die installierte App aktualisieren (ohne Löschen).
+# Der Schlüssel kommt aus dem GitHub-Secret GELD_KEYSTORE (Base64-Text).
+if [ -n "$GELD_KEYSTORE" ]; then
+  echo "$GELD_KEYSTORE" | tr -d ' \r\n' | base64 -d > android/app/geld.keystore
+  cat >> android/app/build.gradle <<'GRADLE'
+
+android {
+    signingConfigs {
+        geld {
+            storeFile file("geld.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.geld }
+        release { signingConfig signingConfigs.geld }
+    }
+}
+GRADLE
+  echo "Signatur: fester Schlüssel aus dem Secret GELD_KEYSTORE"
+else
+  echo "::warning::Secret GELD_KEYSTORE fehlt – die APK bekommt einen zufälligen Schlüssel und kann die installierte App nicht aktualisieren."
+fi
+
+# Versionsnummer steigt mit jedem Build, damit Android die neue APK als Update erkennt
+N=${GITHUB_RUN_NUMBER:-1}
+sed -i -E "s/versionCode [0-9]+/versionCode $N/; s/versionName \"[^\"]*\"/versionName \"1.$N\"/" android/app/build.gradle
+
 npx cap sync android
 cd android
 chmod +x gradlew
-./gradlew assembleDebug assembleRelease
+if [ -n "$GELD_KEYSTORE" ]; then ./gradlew assembleRelease; else ./gradlew assembleDebug; fi
 cd ..
 mkdir -p out
-cp android/app/build/outputs/apk/debug/*.apk out/
-cp android/app/build/outputs/apk/release/*.apk out/
+if [ -n "$GELD_KEYSTORE" ]; then
+  cp android/app/build/outputs/apk/release/app-release.apk out/geld-app.apk
+else
+  cp android/app/build/outputs/apk/debug/app-debug.apk out/geld-app.apk
+fi
 ls -la out
