@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 11;
+  static final int NAT = 12;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -379,6 +379,7 @@ public class WidgetDataPlugin extends Plugin {
         .putString("per", call.getString("per", "{}"))
         .putString("va", call.getString("va", "c"))
         .putInt("yo", call.getInt("yo", 0))
+        .putBoolean("ol", Boolean.TRUE.equals(call.getBoolean("ol", false)))
         .apply();
     GeldWidget.updateAll(getContext());
     call.resolve(new JSObject());
@@ -555,7 +556,16 @@ public class GeldWidget extends AppWidgetProvider {
     return o;
   }
 
-  static Bitmap bubBmp(Context ctx, int wdp, int hdp, double[] n, String[] t, boolean glass, String md) {
+  // Schrift mit Kontur: dieselbe Vorlage mit Schatten-Umrandung (…_o), sonst die normale
+  static int lay(Context ctx, int id, boolean ol) {
+    if (!ol) return id;
+    try {
+      int r = ctx.getResources().getIdentifier(ctx.getResources().getResourceEntryName(id) + "_o", "layout", ctx.getPackageName());
+      return r != 0 ? r : id;
+    } catch (Exception e) { return id; }
+  }
+
+  static Bitmap bubBmp(Context ctx, int wdp, int hdp, double[] n, String[] t, boolean glass, String md, boolean ol) {
     float d = Math.min(ctx.getResources().getDisplayMetrics().density, 2.5f);
     int W = Math.max(1, Math.round(wdp * d)), H = Math.max(1, Math.round(hdp * d));
     Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
@@ -566,6 +576,7 @@ public class GeldWidget extends AppWidgetProvider {
     String[] lab = {"Einnahmen", "Ausgaben", "Zur\u00fcckgelegt"};
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
+    if (ol) q.setShadowLayer(1.6f * d, 0, 0, 0x99000000);
     int[] draw = {ord[0], ord[2], ord[1]};
     for (int i : draw) {
       float X = L[i][0] * d, Y = L[i][1] * d, R0 = L[i][2] * d;
@@ -584,6 +595,7 @@ public class GeldWidget extends AppWidgetProvider {
         p.setStyle(Paint.Style.FILL);
       }
       p.setColor(0xFFFFFFFF);
+      if (ol) p.setShadowLayer(1.6f * d, 0, 0, 0x99000000);
       p.setTextAlign(Paint.Align.CENTER);
       p.setTypeface(Typeface.DEFAULT_BOLD);
       float fv = R0 * 0.42f;
@@ -602,6 +614,7 @@ public class GeldWidget extends AppWidgetProvider {
       } else {
         c.drawText(t[i], X, Y + fv * 0.35f, p);
       }
+      p.clearShadowLayer();
     }
     return bm;
   }
@@ -635,9 +648,10 @@ public class GeldWidget extends AppWidgetProvider {
     String td = new SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(new Date());
     String items = p.getString("items", "[]"), bg = p.getString("bg", "g"), va = "c";
     int yo = p.getInt("yo", 0);
+    boolean ol = p.getBoolean("ol", false);
     try {
       JSONObject c = new JSONObject(p.getString("per", "{}")).optJSONObject(String.valueOf(id));
-      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); yo = c.optInt("yo", yo); }
+      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); yo = c.optInt("yo", yo); ol = c.optBoolean("ol", ol); }
     } catch (Exception ignored) {}
     JSONArray a;
     try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
@@ -650,10 +664,12 @@ public class GeldWidget extends AppWidgetProvider {
       for (int o = -24; o < 0; o++) if (fitCount(a, w, h + o) >= n0) { lo = o; break; }
       for (int o = 24; o > 0; o--) if (fitCount(a, w, h - o) >= n0) { hi = o; break; }
       int df = Math.max(lo, Math.min(hi, -6));
-      off = Math.max(lo, Math.min(hi, df + Math.max(-24, Math.min(24, yo))));
+      // yo: -100 … 100, Mitte (0) = Standard; links bis ganz hoch, rechts bis ganz tief – gleich wie wgMap() in der index.html
+      float s = Math.max(-100, Math.min(100, yo)) / 100f;
+      off = s < 0 ? df + s * (df - lo) : df + s * (hi - df);
     }
 
-    RemoteViews v = new RemoteViews(pkg, R.layout.widget_geld);
+    RemoteViews v = new RemoteViews(pkg, lay(ctx, R.layout.widget_geld, ol));
     if (off != 0) {
       try {
         v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_TOP, Math.max(0f, off), TypedValue.COMPLEX_UNIT_DIP);
@@ -691,7 +707,7 @@ public class GeldWidget extends AppWidgetProvider {
         String bt = it.optString("bt", "e");
         int dr = "i".equals(bt) ? R.drawable.widget_btn_i : "l".equals(bt) ? R.drawable.widget_btn_l : "s".equals(bt) ? R.drawable.widget_btn_s : R.drawable.widget_btn;
         int rc = "i".equals(bt) ? 2 : "l".equals(bt) ? 3 : "s".equals(bt) ? 4 : 1;
-        RemoteViews b = new RemoteViews(pkg, hz ? R.layout.widget_bt_h : R.layout.widget_bt_v);
+        RemoteViews b = new RemoteViews(pkg, lay(ctx, hz ? R.layout.widget_bt_h : R.layout.widget_bt_v, ol));
         b.setTextViewText(R.id.wb, it.optString("l", "+"));
         b.setInt(R.id.wb, "setBackgroundResource", dr);
         Intent ai = new Intent(ctx, MainActivity.class);
@@ -710,7 +726,7 @@ public class GeldWidget extends AppWidgetProvider {
         String zz = it.optString("z", "");
         String[] tx = {stale ? zz : it.optString("v1", ""), stale ? zz : it.optString("v2", ""), stale ? zz : it.optString("v3", "")};
         int bw = hz ? BHW[z] : aw, bh = hz ? BHN[z] : BVH[z];
-        b.setImageViewBitmap(R.id.bimg, bubBmp(ctx, bw, bh, n, tx, it.optBoolean("gl", false), md));
+        b.setImageViewBitmap(R.id.bimg, bubBmp(ctx, bw, bh, n, tx, it.optBoolean("gl", false), md, ol));
         String[] g = {"inc", "fx", "sp"};
         int[] zid = {R.id.bz1, R.id.bz2, R.id.bz3};
         int[] ord = new int[3];
@@ -743,7 +759,7 @@ public class GeldWidget extends AppWidgetProvider {
         }
         v.addView(cont, b);
       } else {
-        RemoteViews t = new RemoteViews(pkg, IT[hz ? 1 : 0][Math.min(2, sz(it.optString("sz", "s")))]);
+        RemoteViews t = new RemoteViews(pkg, lay(ctx, IT[hz ? 1 : 0][Math.min(2, sz(it.optString("sz", "s")))], ol));
         boolean ln = "lent".equals(it.optString("k", ""));
         Intent ti = new Intent(ctx, MainActivity.class);
         ti.setAction(Intent.ACTION_VIEW);
@@ -980,6 +996,10 @@ for x in l:FF4A7DFF s:FF9B6BFF; do
 </shape>
 XML
 done
+# Varianten mit Schrift-Kontur (Option „Mit Kontur“): gleiche Vorlage, jeder Text bekommt eine dezente Umrandung
+for f in "$R"/layout/widget_geld.xml "$R"/layout/widget_it_*.xml "$R"/layout/widget_bt_*.xml; do
+  sed 's#<TextView#<TextView android:shadowColor="@color/widget_ol" android:shadowDx="0" android:shadowDy="0" android:shadowRadius="5"#' "$f" > "${f%.xml}_o.xml"
+done
 for sz in $GW_SIZES; do
   c=${sz:0:1}; r=${sz:1:1}
   cat > "$R/xml/widget_info_${sz}.xml" <<XML
@@ -1053,6 +1073,7 @@ cat > "$R/values/widget_colors.xml" <<'XML'
     <color name="widget_sub">#B31C1C1E</color>
     <color name="widget_glass">#40FFFFFF</color>
     <color name="widget_solid">#FFF2F2F7</color>
+    <color name="widget_ol">#B3FFFFFF</color>
 </resources>
 XML
 cat > "$R/values-night/widget_colors.xml" <<'XML'
@@ -1062,6 +1083,7 @@ cat > "$R/values-night/widget_colors.xml" <<'XML'
     <color name="widget_sub">#B3FFFFFF</color>
     <color name="widget_glass">#33FFFFFF</color>
     <color name="widget_solid">#FF1C1C1E</color>
+    <color name="widget_ol">#B3000000</color>
 </resources>
 XML
 cat > "$R/values/widget_strings.xml" <<'XML'
