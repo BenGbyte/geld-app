@@ -384,7 +384,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .nrow .in{flex:1;min-width:0}
 .nbt{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(127,127,127,.16);color:inherit;transition:background .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .nbt svg{width:20px;height:20px}
-.nbt.on{background:#ff6b6b;color:#fff;transform:rotate(-30deg)}
+.nbt.on{background:var(--acc);color:#fff;transform:rotate(-30deg)}
 .nsug{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease,margin .32s}
 .nsug.on{grid-template-rows:1fr;opacity:1;margin-top:8px}
 .nsw{min-height:0;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:0 2px;scrollbar-width:none}
@@ -647,12 +647,33 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .wgst>span{padding-top:5px}
 .wgn{overflow:hidden}
 #sh .sp:has(#wgl){overflow-x:hidden}
+.wcell{flex:none;box-sizing:border-box;border:1.5px dashed rgba(255,255,255,.28);border-radius:26px;transform-origin:center}
+.wcell .wpv{box-sizing:border-box}
+.wyr{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--mu)}
+.wyt{position:relative;flex:1;height:36px;display:flex;align-items:center}
+.wyt i{position:absolute;left:50%;top:9px;width:2px;height:18px;margin-left:-1px;border-radius:1px;background:color-mix(in srgb,var(--tx) 30%,transparent);pointer-events:none}
+#wyo{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:color-mix(in srgb,var(--tx) 14%,transparent);outline:0;margin:0}
+#wyo::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.06);position:relative;z-index:1}
+#wyo::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.cub{overflow:visible}
+.cgh{position:absolute;left:50%;font-style:normal;font-size:.62em;line-height:1;opacity:.22;transform:translateX(-50%);pointer-events:none;transition:opacity .2s}
+.cgh.cu{top:-.95em}.cgh.cd{bottom:-.95em}
+.cub:active .cgh{opacity:.4}
+/* Liquid Glass für weitere Knöpfe */
+.glass :is(.nbt,.fbt,.cst,.ynb,.upx,.wgx,.wgpl,.mpb){background:var(--gk);box-shadow:var(--rim),var(--gds);position:relative;isolation:isolate;overflow:hidden}
+.glass :is(.nbt,.fbt,.cst,.ynb,.upx,.wgx,.wgpl,.mpb,.inf)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 75% at var(--hx,30%) -12%,var(--gsp),transparent 62%)}
+.glass :is(.nbt.on,.fbt.on){background:color-mix(in srgb,var(--acc) 86%,transparent);box-shadow:var(--rima),0 6px 18px color-mix(in srgb,var(--acc) 26%,transparent);color:#fff}
+.glass :is(.nbt.on,.fbt.on)::before{background:radial-gradient(120% 75% at var(--hx,30%) -12%,var(--gsa),transparent 62%)}
+.glass .cst.on{color:#f5b301}
+.glass .inf{background:color-mix(in srgb,var(--gk) 70%,transparent);box-shadow:var(--rim);position:relative;isolation:isolate;overflow:hidden}
+.glass .inf.on{background:color-mix(in srgb,var(--acc) 80%,transparent);box-shadow:var(--rima)}
+.glass .cxr.on{background:var(--gf,var(--fill));box-shadow:var(--rim)}
 </style></head><body>
 <div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="rwW" class="rvw" aria-hidden="true"><button class="rvx" data-a="rvx" aria-label="Schließen">✕</button><div class="rwS" id="rwS"></div><div class="rwD" id="rwD"></div><button class="rwN" id="rwN" data-a="rwn">Weiter</button></div>
 <script>
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=36,NATV=9;
+const APPV=37,NATV=10;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -661,14 +682,14 @@ const EGS=[["Essen & Trinken", ["🛒", "🍔", "🍕", "🍝", "🍣", "🥗", 
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 const WGD=[['mon',1,'m'],['addE',1,'s'],['today',1,'s'],['left',0,'m'],['week',0,'s'],['inc',0,'s'],['sav',0,'s'],['lent',0,'s'],['bub',0,'m'],['addI',0,'s'],['pday',0,'s'],['sq',0,'s'],['addL',0,'s'],['addS',0,'s']],WGK=WGD.map(x=>x[0]),
 wgNI=A=>{const it=Array.isArray(A)?A.filter((x,i,B)=>x&&WGK.includes(x.k)&&B.findIndex(y=>y&&y.k==x.k)==i):WGD.map(([k,on,sz])=>({k,on:!!on,sz}));WGD.forEach(([k,on,sz])=>{if(!it.some(x=>x.k==k))it.push({k,on:false,sz})});return it.map(x=>({k:x.k,on:!!x.on,sz:(x.k=='bub'?['s','m','l','x']:['s','m','l']).includes(x.sz)?x.sz:'s',al:['l','c','r'].includes(x.al)?x.al:'l',gl:!!x.gl,ba:['v','t','c','b','p'].includes(x.ba)?x.ba:'v'}))},
-wgNB=b=>['g','c','s'].includes(b)?b:'g';
+wgNB=b=>['g','c','s'].includes(b)?b:'g',wgNY=y=>Math.max(-20,Math.min(20,Math.round(+y||0)));
 const norm=o=>{o=o&&typeof o=='object'&&!Array.isArray(o)?o:{};const ok=x=>x&&typeof x=='object'&&typeof x.f=='string'&&isFinite(x.a);
 o.tx=(Array.isArray(o.tx)?o.tx:[]).filter(t=>t&&typeof t.d=='string'&&isFinite(t.a));o.bud=o.bud&&typeof o.bud=='object'?o.bud:{};o.glass=!!o.glass;
 o.cats=Array.isArray(o.cats)&&o.cats.length&&o.cats.every(c=>c&&c.n!=null&&c.e!=null)?o.cats:DC.map(([id,e,n])=>({id,e,n}));
 o.nid=+o.nid||100;o.fix=o.fix&&typeof o.fix=='object'?o.fix:{};o.wk=(Array.isArray(o.wk)?o.wk:[]).filter(w=>ok(w)&&w.d>=0&&w.d<=6);
 if(!Array.isArray(o.fx)){const fx=[],k=Object.keys(o.fix).sort();k.forEach((m,i)=>{const v=+o.fix[m];if(v>0)fx.push({id:o.nid++,n:'Bisherige Summe',a:v,f:m,u:k[i+1]})});o.fx=fx;o.fix={}}
 if(!Array.isArray(o.inc)){const k=Object.keys(o.bud).sort(),inc=[];k.forEach((m,i)=>{const v=+o.bud[m];if(v>0)inc.push({id:o.nid++,n:'Bisherige Summe',a:v,f:m,u:k[i+1]})});o.inc=inc;o.bud={}}
-o.inc=o.inc.filter(ok);o.pin=(Array.isArray(o.pin)?o.pin:[]).filter(p=>p&&typeof p.n=='string'&&p.n.trim()).slice(0,20);o.rem=!!o.rem;o.act=Array.isArray(o.act)?o.act.filter(k=>/^\d{4}-\d\d$/.test(k)):[...new Set(o.tx.map(t=>t.d.slice(0,7)))].sort();{const g=o.wg&&typeof o.wg=='object'?o.wg:{};let it;if(Array.isArray(g.items))it=wgNI(g.items);else{it=wgNI(null);if(g.v=='l'){it[0].on=false;it[3].on=true;[it[0],it[3]]=[it[3],it[0]]}if(g.bt===false)it[1].on=false;if(g.td===false)it[2].on=false}const per={};if(g.per&&typeof g.per=='object')Object.entries(g.per).forEach(([k,c])=>{if(c&&typeof c=='object')per[k]={items:wgNI(c.items),bg:wgNB(c.bg),va:['t','c','b'].includes(c.va)?c.va:'c'}});o.wg={items:it,bg:wgNB(g.bg),va:['t','c','b'].includes(g.va)?g.va:'c',per}}o.reml=!!o.reml;o.cm=!!o.cm;const CV=c=>typeof c=='string'&&/^[A-Z]{3}$/.test(c);o.cur=CV(o.cur)?o.cur:'EUR';o.cfav=Array.isArray(o.cfav)?o.cfav.filter(CV).slice(0,12):[];o.fxm=o.fxm&&typeof o.fxm=='object'&&!Array.isArray(o.fxm)?o.fxm:{};o.tx.forEach(t=>{if(!CV(t.cu)||t.cu==o.cur||!(t.oa>0)){delete t.cu;delete t.oa;delete t.bm;delete t.rp}});o.fx=o.fx.filter(ok);o.yr=(Array.isArray(o.yr)?o.yr:[]).filter(y=>ok(y)&&y.m>=1&&y.m<=12);o.sp=(Array.isArray(o.sp)?o.sp:[]).filter(p=>ok(p)&&(p.fr=='m'||(p.fr=='w'&&p.d>=0&&p.d<=6)||(p.fr=='y'&&p.m>=1&&p.m<=12)));o.fx.push(...o.wk.map(w=>({...w,fr:'w'})),...o.yr.map(y=>({...y,fr:'y'})));o.wk=[];o.yr=[];[...o.inc,...o.fx,...o.sp].forEach(x=>{x.h=Array.isArray(x.h)?x.h.filter(c=>c&&typeof c.f=='string'&&/^\d{4}-\d\d$/.test(c.f)&&isFinite(c.a)&&c.a>=0).map(c=>({f:c.f,a:+c.a})):[];const DR=/^\d{4}-\d\d-\d\d$/;if(!(typeof x.cu=='string'&&/^[A-Z]{3}$/.test(x.cu))||x.cu==o.cur)delete x.cu;x.iv=Math.floor(+x.iv);if(!(x.iv>1&&x.iv<=99))delete x.iv;if(x.fr!='w'||!DR.test(x.fd||'')||x.fd.slice(0,7)!=x.f)delete x.fd;if(x.fr!='w'||!DR.test(x.ld||'')||!x.u||mkey(x.ld.slice(0,7),1)!=x.u)delete x.ld;tidy(x)});return o};
+o.inc=o.inc.filter(ok);o.pin=(Array.isArray(o.pin)?o.pin:[]).filter(p=>p&&typeof p.n=='string'&&p.n.trim()).slice(0,20);o.rem=!!o.rem;o.act=Array.isArray(o.act)?o.act.filter(k=>/^\d{4}-\d\d$/.test(k)):[...new Set(o.tx.map(t=>t.d.slice(0,7)))].sort();{const g=o.wg&&typeof o.wg=='object'?o.wg:{};let it;if(Array.isArray(g.items))it=wgNI(g.items);else{it=wgNI(null);if(g.v=='l'){it[0].on=false;it[3].on=true;[it[0],it[3]]=[it[3],it[0]]}if(g.bt===false)it[1].on=false;if(g.td===false)it[2].on=false}const per={};if(g.per&&typeof g.per=='object')Object.entries(g.per).forEach(([k,c])=>{if(c&&typeof c=='object')per[k]={items:wgNI(c.items),bg:wgNB(c.bg),va:'c',yo:wgNY(c.yo)}});o.wg={items:it,bg:wgNB(g.bg),va:'c',yo:wgNY(g.yo),per}}o.reml=!!o.reml;o.cm=!!o.cm;const CV=c=>typeof c=='string'&&/^[A-Z]{3}$/.test(c);o.cur=CV(o.cur)?o.cur:'EUR';o.cfav=Array.isArray(o.cfav)?o.cfav.filter(CV).slice(0,12):[];o.fxm=o.fxm&&typeof o.fxm=='object'&&!Array.isArray(o.fxm)?o.fxm:{};o.tx.forEach(t=>{if(!CV(t.cu)||t.cu==o.cur||!(t.oa>0)){delete t.cu;delete t.oa;delete t.bm;delete t.rp}});o.fx=o.fx.filter(ok);o.yr=(Array.isArray(o.yr)?o.yr:[]).filter(y=>ok(y)&&y.m>=1&&y.m<=12);o.sp=(Array.isArray(o.sp)?o.sp:[]).filter(p=>ok(p)&&(p.fr=='m'||(p.fr=='w'&&p.d>=0&&p.d<=6)||(p.fr=='y'&&p.m>=1&&p.m<=12)));o.fx.push(...o.wk.map(w=>({...w,fr:'w'})),...o.yr.map(y=>({...y,fr:'y'})));o.wk=[];o.yr=[];[...o.inc,...o.fx,...o.sp].forEach(x=>{x.h=Array.isArray(x.h)?x.h.filter(c=>c&&typeof c.f=='string'&&/^\d{4}-\d\d$/.test(c.f)&&isFinite(c.a)&&c.a>=0).map(c=>({f:c.f,a:+c.a})):[];const DR=/^\d{4}-\d\d-\d\d$/;if(!(typeof x.cu=='string'&&/^[A-Z]{3}$/.test(x.cu))||x.cu==o.cur)delete x.cu;x.iv=Math.floor(+x.iv);if(!(x.iv>1&&x.iv<=99))delete x.iv;if(x.fr!='w'||!DR.test(x.fd||'')||x.fd.slice(0,7)!=x.f)delete x.fd;if(x.fr!='w'||!DR.test(x.ld||'')||!x.u||mkey(x.ld.slice(0,7),1)!=x.u)delete x.ld;tidy(x)});return o};
 function tidy(x){let H=(x.h||[]).slice().sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);H.forEach(c=>{if(c.f<=x.f)x.a=c.a});H=H.filter(c=>c.f>x.f&&(!x.u||c.f<x.u));const M=[];H.forEach(c=>{if(M.length&&M[M.length-1].f==c.f)M[M.length-1]=c;else M.push(c)});let q=x.a;const O=[];M.forEach(c=>{if(c.a!==q){O.push({f:c.f,a:c.a});q=c.a}});if(O.length)x.h=O;else delete x.h}
 S=norm(S);
 const NP=()=>window.Capacitor&&window.Capacitor.getPlatform?window.Capacitor.getPlatform():'web',pc={},plug=n=>{if(pc[n])return pc[n];try{const C=window.Capacitor;return pc[n]=C&&(C.Plugins&&C.Plugins[n]||(C.registerPlugin&&C.registerPlugin(n)))||null}catch(e){return null}};
@@ -913,8 +934,8 @@ function wgVals(){const t=cur(),d=new Date(),td=ymd(d),s=st(t),me=eom(t),wd=(d.g
  bub:{v1:fc(s.i),v2:fc(s.e),v3:fc(s.z+lm),n1:s.i,n2:s.e,n3:s.z+lm,z:fc(0),u:me},
  addE:{l:'+ Ausgabe'},addI:{l:'+ Einnahme'},addL:{l:'+ Verleihen'},addS:{l:'+ Sparen'}}}
 const wgOut=(C,V)=>C.items.filter(x=>x.on).map(x=>{const E=WGE[x.k];return{k:x.k,sz:x.sz,al:x.al,gl:!!x.gl,ba:x.ba||'v',b:!!E.b,bt:E.b||'',x:!!E.x,...V[x.k]}});
-function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{const V=wgVals(),per={};Object.entries(S.wg.per).forEach(([id,C])=>per[id]={items:JSON.stringify(wgOut(C,V)),bg:C.bg,va:C.va||'c'});
- Promise.resolve(W.set({items:JSON.stringify(wgOut(S.wg,V)),bg:S.wg.bg,va:S.wg.va||'c',per:JSON.stringify(per)})).catch(()=>{})}catch(e){}}
+function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{const V=wgVals(),per={};Object.entries(S.wg.per).forEach(([id,C])=>per[id]={items:JSON.stringify(wgOut(C,V)),bg:C.bg,va:'c',yo:C.yo||0});
+ Promise.resolve(W.set({items:JSON.stringify(wgOut(S.wg,V)),bg:S.wg.bg,va:'c',yo:S.wg.yo||0,per:JSON.stringify(per)})).catch(()=>{})}catch(e){}}
 const wgCard=()=>wgOk()?`<div class="card"><button class="cr wgr" data-a="wgo"><span class="ic">▦</span><b>Widget</b><span class="mu">Anpassen ›</span></button></div>`:'';
 
 /* Blasen: gleiche Geometrie wie bubBmp() in GeldWidget.java */
@@ -936,11 +957,12 @@ function wgElH(it,V,hz,aw){const E=WGE[it.k],v=V[it.k],z=WSZ[it.sz]||0;
  return`<span class="wpi ${it.sz} al-${it.al||'l'}" data-k="${it.k}"><small>${v.l}</small><b>${v.v}</b></span>`}
 
 let wgS=[2,1],wgReal=null,wgSel='new',wgD=null,wpD=null,wgEx=null,wgK=1;
-const wgCopy=C=>({items:C.items.map(x=>({...x})),bg:C.bg,va:C.va||'c'});
+const wgCopy=C=>({items:C.items.map(x=>({...x})),bg:C.bg,va:'c',yo:C.yo||0});
 const wgNew=()=>wgSel=='new'||!wgReal||!wgReal.length;
 const wgRs=()=>wgNew()?null:wgReal.find(r=>String(r.id)==String(wgSel));
 const wgC=()=>{const R=wgRs();return R&&S.wg.per[R.id]?S.wg.per[R.id]:S.wg};
-const wgDim=()=>{const R=wgRs();return R?[R.w,R.h]:[cdp(wgS[0]),cdp(wgS[1])]};
+const wgFull=()=>{const R=wgRs();return R?[R.w,R.h]:[cdp(wgS[0]),cdp(wgS[1])]},wgDim=wgFull,
+wgOffY=(C,y)=>{const[w,h]=wgFull();let o=Math.max(-30,Math.min(30,-6+y));const n0=wgFit(C.items,w,h).out.length;while(o!=0&&wgFit(C.items,w,h-Math.abs(o)).out.length<n0)o+=o<0?1:-1;return o},wgOff=()=>wgOffY(wgC(),wgC().yo||0);
 const wgSzT=()=>{const R=wgRs();return R?cells(R.w)+'×'+cells(R.h):wgS[0]+'×'+wgS[1]};
 async function wgSizes(){if(!wgOk())return null;try{const r=await plug('WidgetData').sizes();return(r&&r.list)||[]}catch(e){return null}}
 function wgAdopt(L){if(!L)return;const old=(wgReal||[]).map(r=>String(r.id)),ids=L.map(r=>String(r.id));wgReal=L;
@@ -953,8 +975,8 @@ function wgCanSz(it,z){const C=wgC(),[w,h]=wgDim(),b=wgFit(C.items,w,h).out.map(
 function wgMinSz(t){const[w]=wgDim(),c0=cells(w),L=[...WSIZES.filter(([c])=>c>=c0),...WSIZES.filter(([c])=>c<c0)];for(const[c,r]of L)if(wgFit([t],cdp(c),cdp(r)).out.length)return c+'×'+r;return''}
 function wgWhy(it){const[w,h]=wgDim();if(wgFit([{...it,on:true}],w,h).out.length)return`Auf dem Widget ist kein Platz mehr frei. Entferne ein Element oder stell eines kleiner${wgNew()?' – oder wähle eine größere Größe':' – oder zieh das Widget auf dem Startbildschirm größer'}.`;
  {const m=wgMinSz({...it,on:true});if(m)return`Braucht ein Widget ab ${m}.`}return'Passt in kein Widget.'}
-function wgPrevH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h),V=wgVals();wgK=Math.min(1,290/w,230/h);
- return`<div class="wst"><div class="wpv wb-${C.bg} va-${C.va||'c'}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*h/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
+function wgPrevH(){const C=wgC(),[w,hf]=wgFull(),o=wgOff(),h=hf-Math.abs(o),F=wgFit(C.items,w,h),V=wgVals();wgK=Math.min(1,290/w,230/hf);
+ return`<div class="wst"><div class="wcell" style="width:${w}px;height:${hf}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*hf/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px"><div class="wpv wb-${C.bg}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;margin-top:${Math.max(0,o)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
 const SZN={s:'Klein',m:'Mittel',l:'Groß',x:'Sehr groß'},BAN=[['v','Versetzt'],['t','Oben'],['c','Mittig'],['b','Unten'],['p','Dreieck']],ALI={l:'<path d="M4 6h16M4 12h10M4 18h13"/>',c:'<path d="M4 6h16M7 12h10M5.5 18h13"/>',r:'<path d="M4 6h16M10 12h10M7 18h13"/>'};
 function wgOptH(it){const E=WGE[it.k];if(E.b)return'';
  const sz=`<div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div>`;
@@ -971,7 +993,7 @@ function wgH(){const L=wgReal||[],C=wgC(),N=wgNew(),i=N?-1:L.findIndex(r=>String
 ${N?`<div class="wgss wsz">${WSIZES.map(([c,r])=>`<button class="chip ${wgS[0]==c&&wgS[1]==r?'on':''}" data-a="wgs" data-v="${c},${r}">${c}×${r}</button>`).join('')}</div>`:''}
 <div id="wpv">${wgPrevH()}</div>
 <div class="wgtop"><h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${C.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
-<h5 class="eh">Inhalt ausrichten</h5><div class="wgss">${[['t','Oben'],['c','Mitte'],['b','Unten']].map(([k,l])=>`<button class="chip ${(C.va||'c')==k?'on':''}" data-a="wgv" data-v="${k}">${l}</button>`).join('')}</div></div>
+<h5 class="eh">Position auf dem Startbildschirm</h5><div class="wyr"><span>höher</span><div class="wyt"><input type="range" id="wyo" min="-20" max="20" step="1" value="${C.yo||0}" aria-label="Position"><i></i></div><span>tiefer</span></div></div>
 <h5 class="eh">Auf dem Widget</h5><div id="wgl" class="wgl">${wgListH()}</div>
 <h5 class="eh">Hinzufügen</h5><div id="wgk">${wgCatH()}</div>
 
@@ -982,7 +1004,7 @@ function wgTxt(){requestAnimationFrame(()=>document.querySelectorAll('.wpi b,.wp
 function wgUpd(){const sp=$('#sh .sp');if(!sp||!wgOn())return;const y=sp.scrollTop;sp.innerHTML=wgH();sp.scrollTop=y;wgTxt()}
 function wgPart(){const a=$('#wgl'),b=$('#wpv'),c=$('#wgk');if(a)a.innerHTML=wgListH();if(b)b.innerHTML=wgPrevH();if(c)c.innerHTML=wgCatH();wgTxt()}
 // Bestehende Widgets: Änderung gilt auch als Vorlage für neue
-function wgSave(){const R=wgRs();if(R&&S.wg.per[R.id]){const c=wgCopy(S.wg.per[R.id]);S.wg.items=c.items;S.wg.bg=c.bg;S.wg.va=c.va}save()}
+function wgSave(){const R=wgRs();if(R&&S.wg.per[R.id]){const c=wgCopy(S.wg.per[R.id]);S.wg.items=c.items;S.wg.bg=c.bg;S.wg.yo=c.yo}save()}
 // Sanfte Tausch-Animation: alte Positionen merken, neu zeichnen, von dort an die neue Stelle gleiten
 function flip(sel,fn,sc){const R=new Map([...document.querySelectorAll(sel)].map(e=>[e.dataset.k,e.getBoundingClientRect()]));fn();
  document.querySelectorAll(sel).forEach(e=>{const o=R.get(e.dataset.k);if(!o||e.classList.contains('drag'))return;const n=e.getBoundingClientRect(),dx=(o.left-n.left)/(sc||1),dy=(o.top-n.top)/(sc||1);if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
@@ -1142,10 +1164,13 @@ function cRows(q){q=q.trim().toLowerCase();const F=favs(),row=c=>`<div class="cx
 if(q){const L=CL.filter(c=>c.toLowerCase().includes(q)||cNm(c).toLowerCase().includes(q));return L.length?L.map(row).join(''):'<p class="mu" style="margin:8px 4px">Keine Währung gefunden.</p>'}
 return`<h5 class="eh">Favoriten</h5>${F.map(row).join('')}<h5 class="eh">Alle Währungen</h5>${CL.filter(c=>!F.includes(c)).map(row).join('')}`}
 function cqUpd(v){const l=$('#cls');if(l)l.innerHTML=cRows(v)}
+const cubCur=tg=>tg=='e'?ecu:tg=='tx'?(et&&et.cu)||S.cur:tg=='rec'?(recX()&&recX().cu||S.cur):tg&&tg.startsWith('g:')?GC[tg.slice(2)]||S.cur:S.cur;
+function cubGh(){const F=favs();document.querySelectorAll('.cub').forEach(b=>{let c;try{c=cubCur(b.dataset.v)}catch(e){return}const key=F.length>1?c+'|'+F.join(','):'';if(b.dataset.gh===key)return;b.dataset.gh=key;b.querySelectorAll('.cgh').forEach(x=>x.remove());if(!key)return;const i=Math.max(0,F.indexOf(c)),n=F.length;b.insertAdjacentHTML('beforeend',`<i class="cgh cu" aria-hidden="true">${sym(F[(i-1+n)%n])}</i><i class="cgh cd" aria-hidden="true">${sym(F[(i+1)%n])}</i>`)})}
+new MutationObserver(()=>{if(document.querySelector('.cub'))cubGh()}).observe(document.body,{childList:true,subtree:true});
 function curApply(tg,c,quiet){if(tg=='e'){ecu=c;try{localStorage.setItem('geldecu',c)}catch(e){}const b=$('#cub span');if(b)b.textContent=sym(c);curUi();if(c!=S.cur&&!rate1(c))fetchRates(1).then(curUi)}
 else if(tg.startsWith('g:')){const g=tg.slice(2);GC[g]=c;const b=$('[data-a=cu][data-v="'+tg+'"] span');if(b)b.textContent=sym(c)}
 else if(tg=='tx'){et.cu=c;const b=$('#ecub span');if(b)b.textContent=sym(c);ebUpd()}
-else if(tg=='rec'){const x=recX();if(!x)return;if(c==S.cur)delete x.cu;else x.cu=c;save();render();if(!quiet)toast('Beträge bleiben gleich – sie gelten jetzt in '+c)}}
+else if(tg=='rec'){const x=recX();if(!x)return;if(c==S.cur)delete x.cu;else x.cu=c;save();render();if(!quiet)toast('Beträge bleiben gleich – sie gelten jetzt in '+c)}cubGh()}
 function curPick(c){const tg=CS.tg;if(tg=='fav')return;if(tg=='base'){if(c==S.cur){closeSheet();return}return baseSheet(c)}curApply(tg,c);vib();
 if(tg=='tx'){txSheet(et.id,1);return}if(tg=='rec'){recOpts();$('#sh .sp').innerHTML=recH();return}closeSheet()}
 function curFav(c){const F=(S.cfav||[]).filter(z=>z!=S.cur),i=F.indexOf(c);if(i>=0)F.splice(i,1);else F.push(c);S.cfav=F;save();vib();cqUpd(($('#cq')||{}).value||'');const v=$('.cfv');if(v)v.textContent=favs().length>1?favs().map(sym).join('  '):'Keine'}
@@ -1163,7 +1188,7 @@ S.tx.forEach(t=>{const k=K(t.d.slice(0,7));if(t.cu==c){t.a=t.oa;['cu','oa','bm',
 ['inc','fx','sp'].forEach(g=>S[g].forEach(x=>{if(x.cu==c)delete x.cu;else if(!x.cu)x.cu=o}));S.cur=c;S.cfav=[o,...(S.cfav||[])].filter((z,i,a)=>z!=c&&a.indexOf(z)==i);ecu=c;try{localStorage.setItem('geldecu',c)}catch(e){}snapM();save();closeSheet();render();toast('Alles in '+c+' umgerechnet',()=>baseUndo(bak))}
 /* Wischen am Währungszeichen: hoch = nächste Favoriten-Währung, runter = vorherige */
 (()=>{let d=null;document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.cub');if(!b||e.button)return;const F=favs(),tg=b.dataset.v,c0=tg=='e'?ecu:tg=='tx'?et.cu:tg=='rec'?(recX()&&recX().cu||S.cur):GC[tg.slice(2)]||S.cur;d={b,tg,F,i0:Math.max(0,F.indexOf(c0)),y0:e.clientY,k:0,id:e.pointerId,mv:0}},true);
-document.addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;const dy=e.clientY-d.y0;if(!d.mv&&Math.abs(dy)>8){d.mv=1;try{d.b.setPointerCapture(d.id)}catch(_){}}if(!d.mv)return;e.preventDefault();const k=Math.trunc(-dy/30);const sp=d.b.querySelector('span');if(sp)sp.style.transform=`translateY(${(dy+k*30)*.5}px)`;if(k!=d.k){const dir=k>d.k?1:-1;d.k=k;const n=d.F.length,c=d.F[((d.i0+k)%n+n)%n];curApply(d.tg,c,1);vib();if(sp&&sp.animate)sp.animate([{opacity:0,translate:`0 ${dir*55}%`},{opacity:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'})}},{passive:false});
+document.addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;const dy=e.clientY-d.y0;if(!d.mv&&Math.abs(dy)>8){d.mv=1;try{d.b.setPointerCapture(d.id)}catch(_){}}if(!d.mv)return;e.preventDefault();const k=Math.trunc(-dy/56);const sp=d.b.querySelector('span');if(sp)sp.style.transform=`translateY(${(dy+k*56)*.4}px)`;if(k!=d.k){const dir=k>d.k?1:-1;d.k=k;const n=d.F.length,c=d.F[((d.i0+k)%n+n)%n];curApply(d.tg,c,1);vib();if(sp&&sp.animate)sp.animate([{opacity:0,translate:`0 ${dir*55}%`},{opacity:1,translate:'0 0'}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'})}},{passive:false});
 const end=e=>{if(!d||e.pointerId!=d.id)return;const{b,mv,tg}=d;d=null;const sp=b.querySelector('span');if(sp){sp.style.transition='transform .3s cubic-bezier(.3,1.5,.5,1)';sp.style.transform='';setTimeout(()=>sp.style.transition='',320)}if(mv){b.dataset.sw=1;setTimeout(()=>delete b.dataset.sw,60);if(tg=='rec'){recOpts();$('#sh .sp').innerHTML=recH()}}};document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
 const curCard=()=>`<div class="card" id="curcard"><h4>Währung${infB('cur')}</h4>${infP('cur','Alle Summen werden in der Hauptwährung angezeigt. Favoriten wechselst du auf dem Startbildschirm, indem du auf dem Währungszeichen hoch oder runter wischst. Buchungen in anderen Währungen werden mit dem Kurs ihres Tages umgerechnet und danach nicht mehr verändert.<br><span class="rts">'+rtsH()+'</span>')}
 <div class="mpr"><span>Hauptwährung</span><button class="mpb" data-a="cu" data-v="base"><span>${sym(S.cur)} · ${esc(cNm(S.cur))}</span></button></div>
@@ -1509,9 +1534,10 @@ const stop=()=>{clearTimeout(tm);if(el){el.classList.remove('hold');if(fired)set
 document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
 document.addEventListener('pointermove',e=>{if(el&&Math.hypot(e.clientX-x0,e.clientY-y0)>14)stop()})})();
 const setDt=v=>{const t=ymd(new Date());dt=!v||v>=t?null:v;const l=$('#dtl');if(l){l.textContent=dtLab();l.closest('.dtp').classList.toggle('on',!!dt)}};
+document.addEventListener('change',e=>{if(e.target.id=='wyo'){wgSave();vib()}});
 document.addEventListener('change',async e=>{if(e.target.id!='imp')return;const fl=e.target.files&&e.target.files[0];e.target.value='';if(!fl)return;try{const j=JSON.parse(await fl.text()),d=j&&j.data&&typeof j.data=='object'?j.data:j;if(!d||!Array.isArray(d.tx))throw 0;if(!confirm('Alle aktuellen Daten durch die Datei ersetzen? ('+d.tx.length+' Einträge)'))return;try{localStorage.setItem(K+'_backup',JSON.stringify(S))}catch(x){}S=norm(d);save();render();toast('Daten importiert')}catch(x){toast('Datei konnte nicht gelesen werden')}});
 document.addEventListener('change',e=>{if(e.target.id=='rn'){const x=recX();if(x){x.n=e.target.value.trim();save();render()}}});
-document.addEventListener('input',e=>{const i=e.target.id;if(i=='q'){vq=e.target.value;vUpd();return}if(i=='fmin'||i=='fmax'){if(i=='fmin')vmin=e.target.value;else vmax=e.target.value;vUpd();return}if(i=='ea'){ebUpd();return}if(i=='cq'){cqUpd(e.target.value);return}if(i=='note'){note=e.target.value;nsugUpd()}else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value.trim()){const g=(()=>{try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(e.target.value.trim())].pop().segment}catch(_){return Array.from(e.target.value.trim()).pop()}})();e.target.value=g;ed.e=g;$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='wyo'){let y=+e.target.value;if(Math.abs(y)<=3)y=0;const C=wgC(),oe=wgOffY(C,y);if(oe!=Math.max(-30,Math.min(30,-6+y)))y=oe+6;if(String(y)!=e.target.value)e.target.value=y;if((C.yo||0)!=y){if(!y)vib();C.yo=y;const b=$('#wpv');if(b)b.innerHTML=wgPrevH();wgTxt()}return}if(i=='q'){vq=e.target.value;vUpd();return}if(i=='fmin'||i=='fmax'){if(i=='fmin')vmin=e.target.value;else vmax=e.target.value;vUpd();return}if(i=='ea'){ebUpd();return}if(i=='cq'){cqUpd(e.target.value);return}if(i=='note'){note=e.target.value;nsugUpd()}else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value.trim()){const g=(()=>{try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(e.target.value.trim())].pop().segment}catch(_){return Array.from(e.target.value.trim()).pop()}})();e.target.value=g;ed.e=g;$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
 addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'){e.target.blur();return}if(/^(note|ea|en|rn|rv)$/.test(e.target.id)&&(e.key=='Enter'||e.keyCode==13)){e.preventDefault();e.target.blur();return}if(tab||e.target.tagName=='INPUT')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==','||e.key=='.')key(',');else if(e.key=='Backspace')key('b');else if(e.key=='Enter')add()});
 document.addEventListener('focusout',()=>setTimeout(()=>scrollTo(0,0),60));
 /* Schieberegler (Navigationsleisten) mit Feder-Physik */
@@ -1546,7 +1572,7 @@ function drop(b,e){const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clie
 add=(c,d,kf,o)=>{const q=document.createElement('span');q.className=c;q.style.cssText=`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px`;b.appendChild(q);q.animate(kf,o).onfinish=()=>q.remove();setTimeout(()=>q.remove(),1600)};
 add('dr',54,[{transform:'scale(.15)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.22},{transform:'scale(.95)',opacity:1,offset:.4},{transform:'scale(1.9)',opacity:0}],{duration:760,easing:'cubic-bezier(.2,.8,.3,1)'});
 [0,130].forEach(dl=>add('rg',m,[{transform:'scale(.05)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:800,delay:dl,easing:'cubic-bezier(.15,.6,.3,1)',fill:'backwards'}))}
-const RB='.wgz button,.wgx,.key,.go,.chip,.btn,.cb,.x,.sw,.bb,.dtp,.qd button,.cn,.ct,.cmo,.qx,#top,.mpb,.mpm button,.mpy button,.mpn,.rmo button,.rtg',rbs=new Set();let raf=0,lt=0;
+const RB='.nbt,.fbt,.inf,.cst,.ynb,.upx,.wgz button,.wgx,.key,.go,.chip,.btn,.cb,.x,.sw,.bb,.dtp,.qd button,.cn,.ct,.cmo,.qx,#top,.mpb,.mpm button,.mpy button,.mpn,.rmo button,.rtg',rbs=new Set();let raf=0,lt=0;
 function tick(t){const dt=Math.min((t-lt)/1000||.016,.032);lt=t;
 rbs.forEach(o=>{const dn=o.dn,tg={x:dn?o.tx:0,y:dn?o.ty:0,s:dn?(o.k?1.13:1.07):1};
 for(const k of['x','y','s']){o.v[k]+=((tg[k]-o[k])*320-o.v[k]*(dn?26:9))*dt;o[k]+=o.v[k]*dt}

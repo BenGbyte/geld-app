@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 9;
+  static final int NAT = 10;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -378,6 +378,7 @@ public class WidgetDataPlugin extends Plugin {
         .putString("bg", call.getString("bg", "g"))
         .putString("per", call.getString("per", "{}"))
         .putString("va", call.getString("va", "c"))
+        .putInt("yo", call.getInt("yo", 0))
         .apply();
     GeldWidget.updateAll(getContext());
     call.resolve(new JSObject());
@@ -605,6 +606,22 @@ public class GeldWidget extends AppWidgetProvider {
     return bm;
   }
 
+  static int fitCount(JSONArray a, int w, int h) {
+    boolean hz = h < 120;
+    int gap = hz ? 6 : 4, aw = w - 20, ah = h - 20, used = 0, cnt = 0;
+    for (int i = 0; i < a.length(); i++) {
+      JSONObject it = a.optJSONObject(i);
+      if (it == null) continue;
+      int[] nd = need(it, hz);
+      if (hz && nd[1] > ah) continue;
+      int add = nd[0] + (cnt > 0 ? gap : 0);
+      if (used + add > (hz ? aw : ah)) continue;
+      used += add;
+      cnt++;
+    }
+    return cnt;
+  }
+
   static int grav(String al) {
     int h = "c".equals(al) ? Gravity.CENTER_HORIZONTAL : "r".equals(al) ? Gravity.END : Gravity.START;
     return h | Gravity.CENTER_VERTICAL;
@@ -616,14 +633,31 @@ public class GeldWidget extends AppWidgetProvider {
     int[] d = dims(m, id, opts);
     int w = d[0], h = d[1];
     String td = new SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(new Date());
-    String items = p.getString("items", "[]"), bg = p.getString("bg", "g"), va = p.getString("va", "c");
+    String items = p.getString("items", "[]"), bg = p.getString("bg", "g"), va = "c";
+    int yo = p.getInt("yo", 0);
     try {
       JSONObject c = new JSONObject(p.getString("per", "{}")).optJSONObject(String.valueOf(id));
-      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); va = c.optString("va", va); }
+      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); yo = c.optInt("yo", yo); }
     } catch (Exception ignored) {}
+    JSONArray a;
+    try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
+    // Sichtbarer Kasten: standardmäßig 6 dp höher als die Fläche des Startbildschirms, per Schieberegler ±20 dp.
+    // Nur so weit, wie dabei kein Element verloren geht.
+    int off = Build.VERSION.SDK_INT < 31 ? 0 : Math.max(-30, Math.min(30, -6 + yo));
+    if (off != 0) {
+      int n0 = fitCount(a, w, h);
+      while (off != 0 && fitCount(a, w, h - Math.abs(off)) < n0) off += off < 0 ? 1 : -1;
+    }
 
     RemoteViews v = new RemoteViews(pkg, R.layout.widget_geld);
-    v.setInt(android.R.id.background, "setBackgroundResource",
+    if (off != 0) {
+      try {
+        v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_TOP, Math.max(0, off), TypedValue.COMPLEX_UNIT_DIP);
+        v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_BOTTOM, Math.max(0, -off), TypedValue.COMPLEX_UNIT_DIP);
+        h -= Math.abs(off);
+      } catch (Throwable ignored) {}
+    }
+    v.setInt(R.id.w_box, "setBackgroundResource",
         "c".equals(bg) ? R.drawable.widget_bg_clear : "s".equals(bg) ? R.drawable.widget_bg_solid : R.drawable.widget_bg);
     // Android wendet Updates auf die vorhandene Ansicht an: vorher leeren, sonst werden Elemente doppelt angehängt
     v.removeAllViews(R.id.w_h);
@@ -638,8 +672,6 @@ public class GeldWidget extends AppWidgetProvider {
     v.setInt(R.id.w_v, "setGravity", vg);
     v.setInt(R.id.w_h, "setGravity", vg);
 
-    JSONArray a;
-    try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
     for (int i = 0; i < a.length(); i++) {
       JSONObject it = a.optJSONObject(i);
       if (it == null) continue;
@@ -755,35 +787,41 @@ cat > "$R/layout/widget_geld.xml" <<'XML'
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
-    android:padding="10dp">
+    android:layout_height="match_parent">
 
-    <LinearLayout
-        android:id="@+id/w_v"
+    <FrameLayout
+        android:id="@+id/w_box"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center_vertical"
-        android:orientation="vertical" />
+        android:background="@drawable/widget_bg"
+        android:padding="10dp">
 
-    <LinearLayout
-        android:id="@+id/w_h"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/w_v"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="vertical" />
 
-    <TextView
-        android:id="@+id/w_empty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:text="Geld öffnen, um das Widget einzurichten"
-        android:textColor="@color/widget_sub"
-        android:textSize="12sp"
-        android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/w_h"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/w_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="Geld öffnen, um das Widget einzurichten"
+            android:textColor="@color/widget_sub"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </FrameLayout>
 </FrameLayout>
 XML
 
