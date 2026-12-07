@@ -570,26 +570,53 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .wgz{display:flex;gap:4px}
 .wgz button{border:0;border-radius:10px;padding:4px 9px;font:inherit;font-size:12px;font-weight:600;background:rgba(127,127,127,.15);color:inherit}
 .wgz button.on{background:var(--blue,#4a7dff);color:#fff}
+.wpx{display:flex;justify-content:space-around;align-items:center;gap:4px;min-width:0}
+.wpv.hz .wpx{flex:2}
+.wpx>span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.wpx i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;padding:0 3px;box-sizing:border-box}
+.wpx i.g{background:#2fb45a}.wpx i.r{background:#ff5b5b}.wpx i.p{background:#9b6bff}
+.wpx small{font-size:10px;opacity:.75;line-height:14px}
+.wpi.al-c{text-align:center}.wpi.al-r{text-align:right}
+.wgc2{display:flex;gap:6px;flex-wrap:wrap}
+.wgz button svg{width:15px;height:15px;display:block}
+.wgw{margin:4px 0 10px}
+.ydet{display:block!important;margin-top:14px;padding-top:12px;border-top:1px solid rgba(127,127,127,.15)}
+.ydh{font-weight:800;font-size:15px;margin-bottom:8px}
+.yds{display:flex;flex-direction:column;gap:6px}
+.yds>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--fill);min-width:0}
+.yds span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;opacity:.75;white-space:nowrap}
+.yds span::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.yds .ye span::before{background:#ff6b6b}.yds .yi span::before{background:#34c759}.yds .yz span::before{background:#5ac8fa}
+.yds span{font-size:14px!important;opacity:.85!important}
+.yds b{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yrs{gap:14px!important;margin-top:14px}
+.yrb+.yrb{padding-top:14px;border-top:1px solid rgba(127,127,127,.15)}
+.lbar.card{margin:12px 0 0;padding:13px 16px}
+.row>b{overflow:hidden}
+.row>b,.row>b>small{white-space:nowrap;text-overflow:ellipsis}
+.row>em{flex:none}
 </style></head><body>
 <div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="rwW" class="rvw" aria-hidden="true"><button class="rvx" data-a="rvx" aria-label="Schließen">✕</button><div class="rwS" id="rwS"></div><div class="rwD" id="rwD"></div><button class="rwN" id="rwN" data-a="rwn">Weiter</button></div>
 <script>
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=32,NATV=5;
+const APPV=33,NATV=6;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DC=[[0,'🛒','Essen'],[1,'🚗','Mobil'],[2,'🏠','Wohnen'],[3,'🎉','Freizeit'],[4,'🛍️','Shopping'],[5,'💊','Gesundheit'],[6,'📦','Sonstiges']];
 const EGS=[["Essen & Trinken", ["🛒", "🍔", "🍕", "🍝", "🍣", "🥗", "🥖", "🥐", "🍰", "🍫", "🍦", "🍿", "☕", "🧃", "🍺", "🍷", "🍸", "🥤", "🍎", "🥦"]], ["Wohnen & Haushalt", ["🏠", "🏡", "🛋️", "🛏️", "🧹", "🧺", "🧼", "🧽", "💡", "🔌", "🔥", "💧", "🪴", "🔧", "🔨", "🧰", "🔑", "🗑️"]], ["Mobilität & Reisen", ["🚗", "⛽", "🔋", "🚌", "🚆", "🚇", "🚲", "🛴", "🛵", "🏍️", "🚕", "✈️", "🧳", "🏨", "🏖️", "⛺", "🗺️", "🅿️"]], ["Unterhaltung & Freizeit", ["🎉", "🎬", "🎮", "🕹️", "🎵", "🎧", "🎤", "🎸", "📺", "🎟️", "🎭", "🎨", "📷", "🎲", "🧩", "🎳", "🎯", "🍻"]], ["Shopping & Kosmetik", ["🛍️", "👕", "👖", "👗", "👟", "👠", "👜", "🕶️", "💍", "⌚", "💄", "💅", "💇", "🧴", "🪒", "🪥", "🧖", "💎"]], ["Gesundheit & Sport", ["💊", "🏥", "🩺", "🦷", "👓", "🩹", "🧘", "🏋️", "⚽", "🏀", "🎾", "🏊", "🚴", "🏃", "⛷️", "🥊"]], ["Technik & Abos", ["📱", "💻", "🖥️", "⌨️", "🖨️", "📡", "🌐", "☁️", "🔁", "📶", "🎮", "🔒"]], ["Arbeit & Bildung", ["💼", "📚", "📖", "✏️", "🎓", "🏫", "🖊️", "📎", "📊", "🏢"]], ["Finanzen", ["💰", "💶", "💳", "🏦", "📈", "📉", "🧾", "💸", "🪙", "🐷", "📄", "⚖️"]], ["Familie & Tiere", ["👶", "🧸", "🍼", "🎒", "👪", "💕", "🎁", "🎂", "🐶", "🐱", "🐾", "🐟", "🐴", "🌳"]], ["Sonstiges", ["📦", "⭐", "❤️", "✨", "🔔", "📌", "🏷️", "❓", "♻️", "🚬", "🍀", "🙏"]]],EM=[...new Set(EGS.flatMap(g=>g[1]))];
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-const WGD=[['mon',1,'m'],['addE',1,'s'],['today',1,'s'],['left',0,'m'],['week',0,'s'],['inc',0,'s'],['sav',0,'s'],['lent',0,'s'],['addI',0,'s']],WGK=WGD.map(x=>x[0]);
+const WGD=[['mon',1,'m'],['addE',1,'s'],['today',1,'s'],['left',0,'m'],['week',0,'s'],['inc',0,'s'],['sav',0,'s'],['lent',0,'s'],['bub',0,'s'],['addI',0,'s']],WGK=WGD.map(x=>x[0]),
+wgNI=A=>{const it=Array.isArray(A)?A.filter((x,i,B)=>x&&WGK.includes(x.k)&&B.findIndex(y=>y&&y.k==x.k)==i):WGD.map(([k,on,sz])=>({k,on:!!on,sz}));WGD.forEach(([k,on,sz])=>{if(!it.some(x=>x.k==k))it.push({k,on:false,sz})});return it.map(x=>({k:x.k,on:!!x.on,sz:['s','m','l'].includes(x.sz)?x.sz:'s',al:['l','c','r'].includes(x.al)?x.al:'l'}))},
+wgNB=b=>['g','c','s'].includes(b)?b:'g';
 const norm=o=>{o=o&&typeof o=='object'&&!Array.isArray(o)?o:{};const ok=x=>x&&typeof x=='object'&&typeof x.f=='string'&&isFinite(x.a);
 o.tx=(Array.isArray(o.tx)?o.tx:[]).filter(t=>t&&typeof t.d=='string'&&isFinite(t.a));o.bud=o.bud&&typeof o.bud=='object'?o.bud:{};o.glass=!!o.glass;
 o.cats=Array.isArray(o.cats)&&o.cats.length&&o.cats.every(c=>c&&c.n!=null&&c.e!=null)?o.cats:DC.map(([id,e,n])=>({id,e,n}));
 o.nid=+o.nid||100;o.fix=o.fix&&typeof o.fix=='object'?o.fix:{};o.wk=(Array.isArray(o.wk)?o.wk:[]).filter(w=>ok(w)&&w.d>=0&&w.d<=6);
 if(!Array.isArray(o.fx)){const fx=[],k=Object.keys(o.fix).sort();k.forEach((m,i)=>{const v=+o.fix[m];if(v>0)fx.push({id:o.nid++,n:'Bisherige Summe',a:v,f:m,u:k[i+1]})});o.fx=fx;o.fix={}}
 if(!Array.isArray(o.inc)){const k=Object.keys(o.bud).sort(),inc=[];k.forEach((m,i)=>{const v=+o.bud[m];if(v>0)inc.push({id:o.nid++,n:'Bisherige Summe',a:v,f:m,u:k[i+1]})});o.inc=inc;o.bud={}}
-o.inc=o.inc.filter(ok);o.pin=(Array.isArray(o.pin)?o.pin:[]).filter(p=>p&&typeof p.n=='string'&&p.n.trim()).slice(0,20);o.rem=!!o.rem;o.act=Array.isArray(o.act)?o.act.filter(k=>/^\d{4}-\d\d$/.test(k)):[...new Set(o.tx.map(t=>t.d.slice(0,7)))].sort();{const g=o.wg&&typeof o.wg=='object'?o.wg:{};let it=Array.isArray(g.items)?g.items.filter((x,i,A)=>x&&WGK.includes(x.k)&&A.findIndex(y=>y&&y.k==x.k)==i):null;if(!it){it=WGD.map(([k,on,sz])=>({k,on:!!on,sz}));if(g.v=='l'){it[0].on=false;it[3].on=true;[it[0],it[3]]=[it[3],it[0]]}if(g.bt===false)it[1].on=false;if(g.td===false)it[2].on=false}WGD.forEach(([k,on,sz])=>{if(!it.some(x=>x.k==k))it.push({k,on:false,sz})});it.forEach(x=>{x.on=!!x.on;x.sz=['s','m','l'].includes(x.sz)?x.sz:'s'});o.wg={items:it,bg:['g','c','s'].includes(g.bg)?g.bg:'g'}}o.reml=!!o.reml;o.cm=!!o.cm;const CV=c=>typeof c=='string'&&/^[A-Z]{3}$/.test(c);o.cur=CV(o.cur)?o.cur:'EUR';o.cfav=Array.isArray(o.cfav)?o.cfav.filter(CV).slice(0,12):[];o.fxm=o.fxm&&typeof o.fxm=='object'&&!Array.isArray(o.fxm)?o.fxm:{};o.tx.forEach(t=>{if(!CV(t.cu)||t.cu==o.cur||!(t.oa>0)){delete t.cu;delete t.oa;delete t.bm;delete t.rp}});o.fx=o.fx.filter(ok);o.yr=(Array.isArray(o.yr)?o.yr:[]).filter(y=>ok(y)&&y.m>=1&&y.m<=12);o.sp=(Array.isArray(o.sp)?o.sp:[]).filter(p=>ok(p)&&(p.fr=='m'||(p.fr=='w'&&p.d>=0&&p.d<=6)||(p.fr=='y'&&p.m>=1&&p.m<=12)));o.fx.push(...o.wk.map(w=>({...w,fr:'w'})),...o.yr.map(y=>({...y,fr:'y'})));o.wk=[];o.yr=[];[...o.inc,...o.fx,...o.sp].forEach(x=>{x.h=Array.isArray(x.h)?x.h.filter(c=>c&&typeof c.f=='string'&&/^\d{4}-\d\d$/.test(c.f)&&isFinite(c.a)&&c.a>=0).map(c=>({f:c.f,a:+c.a})):[];const DR=/^\d{4}-\d\d-\d\d$/;if(!(typeof x.cu=='string'&&/^[A-Z]{3}$/.test(x.cu))||x.cu==o.cur)delete x.cu;x.iv=Math.floor(+x.iv);if(!(x.iv>1&&x.iv<=99))delete x.iv;if(x.fr!='w'||!DR.test(x.fd||'')||x.fd.slice(0,7)!=x.f)delete x.fd;if(x.fr!='w'||!DR.test(x.ld||'')||!x.u||mkey(x.ld.slice(0,7),1)!=x.u)delete x.ld;tidy(x)});return o};
+o.inc=o.inc.filter(ok);o.pin=(Array.isArray(o.pin)?o.pin:[]).filter(p=>p&&typeof p.n=='string'&&p.n.trim()).slice(0,20);o.rem=!!o.rem;o.act=Array.isArray(o.act)?o.act.filter(k=>/^\d{4}-\d\d$/.test(k)):[...new Set(o.tx.map(t=>t.d.slice(0,7)))].sort();{const g=o.wg&&typeof o.wg=='object'?o.wg:{};let it;if(Array.isArray(g.items))it=wgNI(g.items);else{it=wgNI(null);if(g.v=='l'){it[0].on=false;it[3].on=true;[it[0],it[3]]=[it[3],it[0]]}if(g.bt===false)it[1].on=false;if(g.td===false)it[2].on=false}const per={};if(g.per&&typeof g.per=='object')Object.entries(g.per).forEach(([k,c])=>{if(c&&typeof c=='object')per[k]={items:wgNI(c.items),bg:wgNB(c.bg)}});o.wg={items:it,bg:wgNB(g.bg),per}}o.reml=!!o.reml;o.cm=!!o.cm;const CV=c=>typeof c=='string'&&/^[A-Z]{3}$/.test(c);o.cur=CV(o.cur)?o.cur:'EUR';o.cfav=Array.isArray(o.cfav)?o.cfav.filter(CV).slice(0,12):[];o.fxm=o.fxm&&typeof o.fxm=='object'&&!Array.isArray(o.fxm)?o.fxm:{};o.tx.forEach(t=>{if(!CV(t.cu)||t.cu==o.cur||!(t.oa>0)){delete t.cu;delete t.oa;delete t.bm;delete t.rp}});o.fx=o.fx.filter(ok);o.yr=(Array.isArray(o.yr)?o.yr:[]).filter(y=>ok(y)&&y.m>=1&&y.m<=12);o.sp=(Array.isArray(o.sp)?o.sp:[]).filter(p=>ok(p)&&(p.fr=='m'||(p.fr=='w'&&p.d>=0&&p.d<=6)||(p.fr=='y'&&p.m>=1&&p.m<=12)));o.fx.push(...o.wk.map(w=>({...w,fr:'w'})),...o.yr.map(y=>({...y,fr:'y'})));o.wk=[];o.yr=[];[...o.inc,...o.fx,...o.sp].forEach(x=>{x.h=Array.isArray(x.h)?x.h.filter(c=>c&&typeof c.f=='string'&&/^\d{4}-\d\d$/.test(c.f)&&isFinite(c.a)&&c.a>=0).map(c=>({f:c.f,a:+c.a})):[];const DR=/^\d{4}-\d\d-\d\d$/;if(!(typeof x.cu=='string'&&/^[A-Z]{3}$/.test(x.cu))||x.cu==o.cur)delete x.cu;x.iv=Math.floor(+x.iv);if(!(x.iv>1&&x.iv<=99))delete x.iv;if(x.fr!='w'||!DR.test(x.fd||'')||x.fd.slice(0,7)!=x.f)delete x.fd;if(x.fr!='w'||!DR.test(x.ld||'')||!x.u||mkey(x.ld.slice(0,7),1)!=x.u)delete x.ld;tidy(x)});return o};
 function tidy(x){let H=(x.h||[]).slice().sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);H.forEach(c=>{if(c.f<=x.f)x.a=c.a});H=H.filter(c=>c.f>x.f&&(!x.u||c.f<x.u));const M=[];H.forEach(c=>{if(M.length&&M[M.length-1].f==c.f)M[M.length-1]=c;else M.push(c)});let q=x.a;const O=[];M.forEach(c=>{if(c.a!==q){O.push({f:c.f,a:c.a});q=c.a}});if(O.length)x.h=O;else delete x.h}
 S=norm(S);
 const NP=()=>window.Capacitor&&window.Capacitor.getPlatform?window.Capacitor.getPlatform():'web',pc={},plug=n=>{if(pc[n])return pc[n];try{const C=window.Capacitor;return pc[n]=C&&(C.Plugins&&C.Plugins[n]||(C.registerPlugin&&C.registerPlugin(n)))||null}catch(e){return null}};
@@ -673,7 +700,7 @@ VFT=[['e','Ausgaben'],['i','Einnahmen'],['l','Verliehen'],['s','Sparen']];
 function fbtH(){const n=vfN();return`<button class="fbt${vfo?' open':''}${n?' on':''}" data-a="vfo" aria-label="Filter" aria-expanded="${vfo}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>${n?`<i>${n}</i>`:''}</button>`}
 function vcfH(){return`<div class="vcf"><div class="vfl">Art</div><div class="vfr">${VFT.map(([k,l])=>`<button class="chip ${vft.includes(k)?'on':''}" data-a="vft" data-v="${k}">${l}</button>`).join('')}</div><div class="vfl">Kategorie</div><div class="vfr">${S.cats.map(c=>`<button class="chip ${vcf.includes(c.id)?'on':''}" data-a="vcf" data-v="${c.id}">${c.e} ${esc(c.n)}</button>`).join('')}</div></div>`}
 const vfxH=()=>`<div class="vfxw">${vfN()?'<button class="chip" data-a="vcfx">✕ Alle Filter aus</button>':''}</div>`;
-function vList(){if(!CAL.vl)calSet('vl',null);return`<h2>Verlauf</h2><div class="vl"><div class="vside"><div class="srchrow"><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="Suchen" value="${esc(vq)}"><button class="qx ${vq?'':'hid'}" data-a="qx">✕</button></div>${fbtH()}</div><div class="vfp${vfo?' on':''}"><div class="vfw">${vcfH()}<div class="vfl">Betrag</div><div class="vfa"><input id="fmin" inputmode="decimal" autocomplete="off" placeholder="von" value="${esc(vmin)}"><span>–</span><input id="fmax" inputmode="decimal" autocomplete="off" placeholder="bis" value="${esc(vmax)}"></div>${vfxH()}</div></div>${lentBar()}<div class="card calc">${calH('vl')}</div></div><div class="vlist" id="vlist">${listH()}</div></div>`}
+function vList(){if(!CAL.vl)calSet('vl',null);return`<h2>Verlauf</h2><div class="vl"><div class="vside"><div class="srchrow"><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="Suchen" value="${esc(vq)}"><button class="qx ${vq?'':'hid'}" data-a="qx">✕</button></div>${fbtH()}</div><div class="vfp${vfo?' on':''}"><div class="vfw">${vcfH()}<div class="vfl">Betrag</div><div class="vfa"><input id="fmin" inputmode="decimal" autocomplete="off" placeholder="von" value="${esc(vmin)}"><span>–</span><input id="fmax" inputmode="decimal" autocomplete="off" placeholder="bis" value="${esc(vmax)}"></div>${vfxH()}</div></div><div class="card calc">${calH('vl')}</div>${lentBar()}</div><div class="vlist" id="vlist">${listH()}</div></div>`}
 function vUpd(){const l=$('#vlist');if(l)l.innerHTML=listH();calR('vl');const cf=$('.vcf');if(cf)cf.outerHTML=vcfH();const fx=$('.vfxw');if(fx)fx.outerHTML=vfxH();const fb=$('.fbt');if(fb)fb.outerHTML=fbtH();const x=$('.qx');if(x)x.classList.toggle('hid',!vq)}
 
 /* v30: Jahresübersicht + alle Jahre */
@@ -691,7 +718,8 @@ D.forEach((d,j)=>{const cx=j*gw+gw/2;if(j==sel)g+=`<rect class="ycol sel" x="${(
  if(click)g+=`<rect class="ycol" data-a="ysel" data-v="${j}" x="${(j*gw).toFixed(1)}" y="0" width="${gw.toFixed(1)}" height="${H-bot+6}"/>`});
 return`<svg class="ysv" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramm"><line class="yzero" x1="0" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}"/>${g}</svg>`}
 const YLG=`<div class="ylg"><span><i class="e"></i>Ausgaben</span><span><i class="i"></i>Einnahmen</span><span><i class="z"></i>Zurückgelegt</span></div>`;
-function ydetH(R){const x=R[ysi!=null&&ysi<R.length?ysi:R.length-1];if(!x)return'';return`<b>${MNL[+x.k.slice(5)-1]}</b><span class="e">Ausgaben ${f(x.e)}</span><span class="i">Einnahmen ${f(x.i)}</span><span class="z">Zurückgelegt ${f(x.z)}</span>`}
+const yTiles=(e,i,z)=>`<div class="yds"><div class="ye"><span>Ausgaben</span><b>${f(e)}</b></div><div class="yi"><span>Einnahmen</span><b>${f(i)}</b></div><div class="yz"><span>Zurückgelegt</span><b>${f(z)}</b></div></div>`;
+function ydetH(R){const x=R[ysi!=null&&ysi<R.length?ysi:R.length-1];if(!x)return'';return`<div class="ydh">${MNL[+x.k.slice(5)-1]}</div>${yTiles(x.e,x.i,x.z)}`}
 function yvSec(){const y=yvYr(),yr=+cur().slice(0,4),fy=+months()[0].slice(0,4),R=yvKs(y).map(yzv),E=R.reduce((a,x)=>a+x.e,0),I=R.reduce((a,x)=>a+x.i,0),Z=R.reduce((a,x)=>a+x.z,0),pe=yvKs(y-1).slice(0,R.length).reduce((a,k)=>a+st(k).e,0);
 const tc={};S.tx.forEach(t=>{if(t.t=='e'&&t.d.slice(0,4)==String(y))tc[t.c]=(tc[t.c]||0)+t.a});const top=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,3),tm=top.length?top[0][1]:1;
 if(ysi==null||ysi>=R.length)ysi=R.length-1;
@@ -702,7 +730,7 @@ ${top.length?`<div class="card"><div class="dh"><h4>Top-Kategorien</h4></div>${t
 ${pe>0?`<div class="card"><div class="dh"><h4>Vorjahr</h4></div><p class="mu">Ausgaben im selben Zeitraum ${y-1}: ${f(pe)} (${E>pe?'+':''}${Math.round((E-pe)/pe*100)} %)</p></div>`:''}`}
 function yrsSec(){const cy=+cur().slice(0,4),fm=+months()[0].slice(0,4),Y=[];for(let y=fm;y<=cy;y++)Y.push(y);
 const D=Y.map(y=>{const R=yvKs(y).map(yzv);return{l:String(y),y,e:R.reduce((a,x)=>a+x.e,0),i:R.reduce((a,x)=>a+x.i,0),z:R.reduce((a,x)=>a+x.z,0)}});
-return`<div class="card ychart"><div class="dh"><h4>Alle Jahre</h4></div>${D.length>1?yChart(D,-1,false)+YLG:''}<div class="yrs"><div class="yrs-row yrh"><span></span><span>Ausgaben</span><span>Einnahmen</span><span>Zurückgelegt</span></div>${D.slice().reverse().map(d=>`<div class="yrs-row"><b>${d.y}</b><span class="e">${f(d.e)}</span><span class="i">${f(d.i)}</span><span class="z">${f(d.z)}</span></div>`).join('')}</div></div>`}
+return`<div class="card ychart"><div class="dh"><h4>Alle Jahre</h4></div>${D.length>1?yChart(D,-1,false)+YLG:''}<div class="yrs">${D.slice().reverse().map(d=>`<div class="yrb"><div class="ydh">${d.y}</div>${yTiles(d.e,d.i,d.z)}</div>`).join('')}</div></div>`}
 
 /* v30: Nutzung pro Monat (Grundlage für Rückblicke) */
 function actMark(){S.act=S.act||[];if(!S.act.includes(cur())){S.act.push(cur());S.act.sort();save()}}
@@ -775,7 +803,7 @@ const remOk=()=>NAV('LocalNotifications'),wgOk=()=>NAV('WidgetData');
 const lentO=()=>S.tx.filter(t=>t.t=='l'&&!t.r),lsum=L=>L.reduce((a,t)=>a+t.a,0),
 lnames=L=>[...new Set(L.map(t=>(t.n||'').trim()).filter(Boolean))];
 function lentCard(){const O=lentO();if(!O.length)return'';const nm=lnames(O);return`<button class="card lcd" data-a="lent"><span class="ic">🤝</span><span class="lct"><small>Verliehen · noch offen</small><b>${f(lsum(O))}</b><span class="mu">${O.length} ${O.length==1?'Betrag':'Beträge'}${nm.length?' · '+esc(nm.slice(0,3).join(', '))+(nm.length>3?' …':''):''}</span></span><span class="lar">›</span></button>`}
-function lentBar(){const O=lentO();if(!O.length)return'';return`<button class="lbar" data-a="lent"><span>🤝 <b>${O.length} offen</b> · ${f(lsum(O))}</span><span class="mu">Begleichen ›</span></button>`}
+function lentBar(){const O=lentO();if(!O.length)return'';return`<button class="card lbar" data-a="lent"><span>🤝 <b>${O.length} offen</b> · ${f(lsum(O))}</span><span class="mu">Begleichen ›</span></button>`}
 function lentH(){const O=lentO(),G={};O.forEach(t=>{const k=(t.n||'').trim()||'Ohne Namen';(G[k]=G[k]||[]).push(t)});
 const R=S.tx.filter(t=>t.t=='l'&&t.r&&Date.now()-new Date(t.r+'T12:00')<30*864e5).sort((a,b)=>a.r<b.r?1:a.r>b.r?-1:b.id-a.id).slice(0,6);
 return`<div class="shh"><div class="gr"></div><h4>🤝 Verliehen</h4></div><span class="mu esub">${O.length?`${O.length} ${O.length==1?'Betrag':'Beträge'} noch offen`:'Alles beglichen'}</span><div class="gsum">${f(lsum(O))}</div>
@@ -800,45 +828,65 @@ async function remSched(){const LN=remOk()?plug('LocalNotifications'):null;if(!L
  try{if(N.length)await LN.schedule({notifications:N})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)remSched()});
 
-/* v32: Widget – Elemente, Größe, Reihenfolge; Platzberechnung identisch mit GeldWidget.java */
-const WGE={mon:{n:'Ausgaben im Monat'},left:{n:'Übrig im Monat'},today:{n:'Heute ausgegeben'},week:{n:'Diese Woche ausgegeben'},inc:{n:'Einnahmen im Monat'},sav:{n:'Zurückgelegt (gesamt)'},lent:{n:'Verliehen (offen)'},addE:{n:'Knopf „+ Ausgabe“',b:1},addI:{n:'Knopf „+ Einnahme“',b:1}};
+/* v33: Widget – pro Widget eigene Einstellungen; Platzberechnung identisch mit GeldWidget.java */
+const WGE={mon:{n:'Ausgaben im Monat'},left:{n:'Übrig im Monat'},today:{n:'Heute ausgegeben'},week:{n:'Diese Woche ausgegeben'},inc:{n:'Einnahmen im Monat'},sav:{n:'Zurückgelegt (gesamt)'},lent:{n:'Verliehen (offen)'},bub:{n:'Blasen: Einnahmen · Ausgaben · Zurückgelegt',x:1},addE:{n:'Knopf „+ Ausgabe“',b:1},addI:{n:'Knopf „+ Einnahme“',b:1}};
 const WSZ={s:0,m:1,l:2},WVH=[34,42,54],WHW=[56,72,96],WSIZES=[[1,1],[2,1],[1,2],[3,1],[2,2],[4,1],[1,3],[3,2],[4,2],[2,3],[4,3]],
 cdp=n=>n*90-10,cells=dp=>Math.max(1,Math.min(4,Math.round((dp+10)/90)));
+const wNeed=(it,hz)=>{const E=WGE[it.k],z=WSZ[it.sz]||0;if(E.b)return hz?[56,32]:[36,0];if(E.x)return hz?[150,58]:[58,0];return hz?[WHW[z],WVH[z]]:[WVH[z],0]};
 function wgFit(items,w,h){const ah=h-20,aw=w-20,hz=h<120,gap=hz?6:4;let used=0;const out=[];
- items.forEach(it=>{if(!it.on)return;const b=!!WGE[it.k].b,z=WSZ[it.sz]||0,need=hz?(b?56:WHW[z]):(b?36:WVH[z]),hN=hz?(b?32:WVH[z]):0;if(hz&&hN>ah)return;const add=need+(out.length?gap:0);if(used+add<=(hz?aw:ah)){out.push(it);used+=add}});return{hz,out}}
+ items.forEach(it=>{if(!it.on)return;const[need,hN]=wNeed(it,hz);if(hz&&hN>ah)return;const add=need+(out.length?gap:0);if(used+add<=(hz?aw:ah)){out.push(it);used+=add}});return{hz,out}}
+const fc=x=>{try{return new Intl.NumberFormat('de-DE',{style:'currency',currency:S.cur,maximumFractionDigits:0}).format(Math.round(x))}catch(e){return Math.round(x)+' '+sym(S.cur)}};
 function wgVals(){const t=cur(),d=new Date(),td=ymd(d),s=st(t),me=eom(t),wd=(d.getDay()+6)%7,mo=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-wd)),su=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-wd+6)),
- E=fn=>S.tx.filter(x=>x.t=='e'&&fn(x.d)).reduce((q,x)=>q+x.a,0),z0='−'+f(0);
+ E=fn=>S.tx.filter(x=>x.t=='e'&&fn(x.d)).reduce((q,x)=>q+x.a,0),z0='−'+f(0),lm=S.tx.filter(x=>x.t=='l'&&x.d.slice(0,7)==t).reduce((q,x)=>q+x.a,0);
  return{mon:{l:'Ausgaben im Monat',v:'−'+f(s.e),z:z0,u:me},left:{l:'Übrig im Monat',v:f(s.l),z:'–',u:me},today:{l:'Heute',v:'−'+f(E(x=>x==td)),z:z0,u:td},week:{l:'Diese Woche',v:'−'+f(E(x=>x>=mo&&x<=td)),z:z0,u:su},
- inc:{l:'Einnahmen im Monat',v:'+'+f(s.i),z:'+'+f(0),u:me},sav:{l:'Zurückgelegt',v:f(savTot()),z:'',u:''},lent:{l:'Verliehen offen',v:f(outst()),z:'',u:''},addE:{l:'+ Ausgabe'},addI:{l:'+ Einnahme'}}}
-function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{const V=wgVals(),I=S.wg.items.filter(x=>x.on).map(x=>({k:x.k,sz:x.sz,b:WGE[x.k].b?true:false,...V[x.k]}));Promise.resolve(W.set({items:JSON.stringify(I),bg:S.wg.bg})).catch(()=>{})}catch(e){}}
+ inc:{l:'Einnahmen im Monat',v:'+'+f(s.i),z:'+'+f(0),u:me},sav:{l:'Zurückgelegt',v:f(savTot()),z:'',u:''},lent:{l:'Verliehen offen',v:f(outst()),z:'',u:''},
+ bub:{v1:fc(s.i),v2:fc(s.e),v3:fc(s.z+lm),z:fc(0),u:me},addE:{l:'+ Ausgabe'},addI:{l:'+ Einnahme'}}}
+const wgOut=(C,V)=>C.items.filter(x=>x.on).map(x=>({k:x.k,sz:x.sz,al:x.al,b:!!WGE[x.k].b,x:!!WGE[x.k].x,...V[x.k]}));
+function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{const V=wgVals(),per={};Object.entries(S.wg.per).forEach(([id,C])=>per[id]={items:JSON.stringify(wgOut(C,V)),bg:C.bg});
+ Promise.resolve(W.set({items:JSON.stringify(wgOut(S.wg,V)),bg:S.wg.bg,per:JSON.stringify(per)})).catch(()=>{})}catch(e){}}
 const wgCard=()=>wgOk()?`<div class="card"><button class="cr wgr" data-a="wgo"><span class="ic">▦</span><b>Widget</b><span class="mu">Anpassen ›</span></button></div>`:'';
-let wgS=[2,1],wgReal=null,wgD=null;
+let wgS=[2,1],wgReal=null,wgSel=null,wgD=null;
+const wgCopy=C=>({items:C.items.map(x=>({...x})),bg:C.bg});
+const wgC=()=>wgSel!=null&&S.wg.per[wgSel]?S.wg.per[wgSel]:S.wg;
+const wgRs=()=>wgSel!=null&&wgReal?wgReal.find(r=>r.id==wgSel):null;
+const wgDim=()=>{const R=wgRs();return R?[R.w,R.h]:[cdp(wgS[0]),cdp(wgS[1])]};
+const wgSzT=()=>{const R=wgRs();return R?cells(R.w)+'×'+cells(R.h):wgS[0]+'×'+wgS[1]};
 async function wgSizes(){if(!wgOk())return null;try{const r=await plug('WidgetData').sizes();return(r&&r.list)||[]}catch(e){return null}}
-const wgR=()=>wgReal&&wgReal[0],wgDim=()=>{const R=wgR();if(R&&wgS[0]==cells(R.w)&&wgS[1]==cells(R.h))return[R.w,R.h];return[cdp(wgS[0]),cdp(wgS[1])]};
-function wgMin(it){for(const[c,r]of WSIZES)if(wgFit(S.wg.items,cdp(c),cdp(r)).out.includes(it))return c+'×'+r;return''}
-function wgPrevH(){const[w,h]=wgDim(),F=wgFit(S.wg.items,w,h),V=wgVals(),k=Math.min(1,280/w,220/h);
- return`<div class="wst"><div class="wpv wb-${S.wg.bg}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;transform:scale(${k.toFixed(3)});margin:${((k-1)*h/2).toFixed(1)}px ${((k-1)*w/2).toFixed(1)}px">${F.out.length?F.out.map(it=>WGE[it.k].b?`<span class="wpb${it.k=='addI'?' i':''}">${V[it.k].l}</span>`:`<span class="wpi ${it.sz}"><small>${V[it.k].l}</small><b>${V[it.k].v}</b></span>`).join(''):'<span class="wpe">Keine Elemente</span>'}</div></div>`}
-function wgSzH(){const R=wgR(),rc=R?cells(R.w)+'×'+cells(R.h):'';return WSIZES.map(([c,r])=>`<button class="chip ${wgS[0]==c&&wgS[1]==r?'on':''}" data-a="wgs" data-v="${c},${r}">${c}×${r}${rc==c+'×'+r?' ●':''}</button>`).join('')}
-function wgListH(){const[w,h]=wgDim(),F=wgFit(S.wg.items,w,h);return S.wg.items.map(it=>{const E=WGE[it.k],nf=it.on&&!F.out.includes(it),mn=nf?wgMin(it):'';
- return`<div class="wgi${it.on?'':' off'}${nf?' nf':''}" data-k="${it.k}"><span class="wgh" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8h12M6 12h12M6 16h12"/></svg></span><div class="wgn"><b>${E.n}</b>${nf?`<small>${mn?'Passt erst ab '+mn:'Passt nicht – andere Elemente kleiner machen oder ausblenden'}</small>`:''}${E.b?'':`<div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${{s:'Klein',m:'Mittel',l:'Groß'}[z]}</button>`).join('')}</div>`}</div><div class="sw ${it.on?'on':''}" data-a="wgt" data-v="${it.k}"><i></i></div></div>`}).join('')}
-function wgH(){const R=wgR(),n=wgReal?wgReal.length:0;return`<div class="shh"><div class="gr"></div><h4>Widget</h4></div>
-<span class="mu esub">${n?`Dein Widget auf dem Startbildschirm: ${cells(R.w)}×${cells(R.h)}${n>1?` (und ${n-1} weitere)`:''}`:'Noch kein Widget auf dem Startbildschirm'}</span>
+function wgAdopt(L){if(!L)return;wgReal=L;const ids=L.map(r=>String(r.id));Object.keys(S.wg.per).forEach(k=>{if(!ids.includes(k))delete S.wg.per[k]});ids.forEach(k=>{if(!S.wg.per[k])S.wg.per[k]=wgCopy(S.wg)});if(wgSel==null||!ids.includes(String(wgSel)))wgSel=ids.length?ids[0]:null;save()}
+// Warum ein Element fehlt: grundsätzlich zu klein, oder nur kein Platz mehr frei
+function wgWhy(it,w,h){if(wgFit([{...it,on:true}],w,h).out.length)return'Kein Platz mehr – blende ein anderes Element aus, stell eines kleiner oder zieh das Widget größer';for(const[c,r]of WSIZES)if(wgFit([{...it,on:true}],cdp(c),cdp(r)).out.length)return'Braucht ein Widget ab '+c+'×'+r;return'Passt in kein Widget'}
+function wgPrevH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h),V=wgVals(),k=Math.min(1,280/w,220/h);
+ return`<div class="wst"><div class="wpv wb-${C.bg}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;transform:scale(${k.toFixed(3)});margin:${((k-1)*h/2).toFixed(1)}px ${((k-1)*w/2).toFixed(1)}px">${F.out.length?F.out.map(it=>{const E=WGE[it.k],v=V[it.k];
+  if(E.b)return`<span class="wpb${it.k=='addI'?' i':''}">${v.l}</span>`;
+  if(E.x)return`<span class="wpx">${[['g',v.v1,'Einnahmen'],['r',v.v2,'Ausgaben'],['p',v.v3,'Zurückgelegt']].map(([c,x,l])=>`<span><i class="${c}">${x}</i><small>${l}</small></span>`).join('')}</span>`;
+  return`<span class="wpi ${it.sz} al-${it.al}"><small>${v.l}</small><b>${v.v}</b></span>`}).join(''):'<span class="wpe">Keine Elemente</span>'}</div></div>`}
+function wgSzH(){return WSIZES.map(([c,r])=>`<button class="chip ${wgS[0]==c&&wgS[1]==r?'on':''}" data-a="wgs" data-v="${c},${r}">${c}×${r}</button>`).join('')}
+const ALI={l:'<path d="M4 6h16M4 12h10M4 18h13"/>',c:'<path d="M4 6h16M7 12h10M5.5 18h13"/>',r:'<path d="M4 6h16M10 12h10M7 18h13"/>'};
+function wgListH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h);return C.items.map(it=>{const E=WGE[it.k],nf=it.on&&!F.out.includes(it);
+ return`<div class="wgi${it.on?'':' off'}${nf?' nf':''}" data-k="${it.k}"><span class="wgh" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8h12M6 12h12M6 16h12"/></svg></span><div class="wgn"><b>${E.n}</b>${nf?`<small>${wgWhy(it,w,h)}</small>`:''}${E.b||E.x?'':`<div class="wgc2"><div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${{s:'Klein',m:'Mittel',l:'Groß'}[z]}</button>`).join('')}</div><div class="wgz">${['l','c','r'].map(a=>`<button class="${(it.al||'l')==a?'on':''}" data-a="wga" data-v="${it.k}:${a}" aria-label="${{l:'Links',c:'Mitte',r:'Rechts'}[a]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${ALI[a]}</svg></button>`).join('')}</div></div>`}</div><div class="sw ${it.on?'on':''}" data-a="wgt" data-v="${it.k}"><i></i></div></div>`}).join('')}
+function wgH(){const L=wgReal||[],C=wgC();
+ const sub=L.length==1?`Dein Widget auf dem Startbildschirm: ${cells(L[0].w)}×${cells(L[0].h)}`:L.length>1?`${L.length} Widgets auf dem Startbildschirm`:'Noch kein Widget auf dem Startbildschirm – so sieht ein neues aus:';
+ return`<div class="shh"><div class="gr"></div><h4>Widget</h4></div><span class="mu esub">${sub}</span>
+${L.length>1?`<div class="wgss wgw">${L.map((r,i)=>`<button class="chip ${String(wgSel)==String(r.id)?'on':''}" data-a="wgw" data-v="${r.id}">Widget ${i+1} · ${cells(r.w)}×${cells(r.h)}</button>`).join('')}</div>`:''}
 <div id="wpv">${wgPrevH()}</div>
-<h5 class="eh">Größe der Vorschau${infB('wgs')}</h5>${infP('wgs','● markiert die Größe deines Widgets auf dem Startbildschirm. Die Größe selbst änderst du dort durch langes Drücken und Ziehen.')}<div class="wgss" id="wgss">${wgSzH()}</div>
-<h5 class="eh">Inhalt${infB('wgi')}</h5>${infP('wgi','Ziehe an den drei Strichen, um die Reihenfolge zu ändern. Was bei der gewählten Größe keinen Platz hat, wird ausgegraut und erscheint von selbst wieder, sobald das Widget groß genug ist.')}<div id="wgl" class="wgl">${wgListH()}</div>
-<h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${S.wg.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
-<button class="go" data-a="wgp" style="margin-top:18px">Widget zum Startbildschirm hinzufügen</button>`}
-async function wgOpen(){wgReal=await wgSizes();const R=wgR();wgS=R?[cells(R.w),cells(R.h)]:[2,1];openSheet(wgH());wgTxt()}
+${L.length?'':`<h5 class="eh">Größe</h5><div class="wgss" id="wgss">${wgSzH()}</div>`}
+<h5 class="eh">Inhalt</h5><div id="wgl" class="wgl">${wgListH()}</div>
+<h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${C.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
+<button class="go" data-a="wgp" style="margin-top:18px">Neues Widget zum Startbildschirm hinzufügen</button>`}
+async function wgOpen(){wgAdopt(await wgSizes());openSheet(wgH());wgTxt()}
 const wgOn=()=>!!$('#sh.open #wgl');
-function wgUpd(){const sp=$('#sh .sp');if(!sp||!wgOn())return;const y=sp.scrollTop,o=[...sp.querySelectorAll('.infp.on')].map(e=>e.id);sp.innerHTML=wgH();o.forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('on')});sp.scrollTop=y;wgTxt()}
-function wgTxt(){requestAnimationFrame(()=>document.querySelectorAll('.wpi b,.wpb').forEach(b=>{let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth+1&&fs>9){fs-=1;b.style.fontSize=fs+'px'}}))}
+function wgTxt(){requestAnimationFrame(()=>document.querySelectorAll('.wpi b,.wpb,.wpx i').forEach(b=>{let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth+1&&fs>7){fs-=1;b.style.fontSize=fs+'px'}}))}
+function wgUpd(){const sp=$('#sh .sp');if(!sp||!wgOn())return;const y=sp.scrollTop;sp.innerHTML=wgH();sp.scrollTop=y;wgTxt()}
 function wgPart(){const a=$('#wgl'),b=$('#wpv');if(a)a.innerHTML=wgListH();if(b)b.innerHTML=wgPrevH();wgTxt()}
+// Nach jeder Änderung: neue Widgets übernehmen die zuletzt bearbeiteten Einstellungen
+function wgSave(){if(wgSel!=null&&S.wg.per[wgSel]){const c=wgCopy(S.wg.per[wgSel]);S.wg.items=c.items;S.wg.bg=c.bg}save()}
+const wgFits=it=>{const[w,h]=wgDim();return wgFit(wgC().items,w,h).out.includes(it)};
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.wgh');if(!h)return;const r=h.closest('.wgi');e.preventDefault();wgD={k:r.dataset.k,y0:e.clientY,id:e.pointerId,hg:r.offsetHeight+8};r.classList.add('drag')},true);
-document.addEventListener('pointermove',e=>{if(!wgD||e.pointerId!=wgD.id)return;e.preventDefault();const L=S.wg.items,i=L.findIndex(x=>x.k==wgD.k);let dy=e.clientY-wgD.y0;
+document.addEventListener('pointermove',e=>{if(!wgD||e.pointerId!=wgD.id)return;e.preventDefault();const L=wgC().items,i=L.findIndex(x=>x.k==wgD.k);let dy=e.clientY-wgD.y0;
  if(dy>wgD.hg/2&&i<L.length-1){[L[i],L[i+1]]=[L[i+1],L[i]];wgD.y0+=wgD.hg;dy-=wgD.hg;wgPart();vib()}else if(dy<-wgD.hg/2&&i>0){[L[i],L[i-1]]=[L[i-1],L[i]];wgD.y0-=wgD.hg;dy+=wgD.hg;wgPart();vib()}
  const r=document.querySelector(`.wgi[data-k="${wgD.k}"]`);if(r){r.classList.add('drag');r.style.transform=`translateY(${dy}px)`}},{passive:false});
-const wgEnd=e=>{if(!wgD||e.pointerId!=wgD.id)return;wgD=null;save();wgPart()};document.addEventListener('pointerup',wgEnd);document.addEventListener('pointercancel',wgEnd);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wgOn())wgSizes().then(r=>{if(r){const R=r[0],o=wgR();wgReal=r;if(R&&(!o||o.w!=R.w||o.h!=R.h))wgS=[cells(R.w),cells(R.h)];wgUpd()}})});
+const wgEnd=e=>{if(!wgD||e.pointerId!=wgD.id)return;wgD=null;wgSave();wgPart()};document.addEventListener('pointerup',wgEnd);document.addEventListener('pointercancel',wgEnd);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wgOn())wgSizes().then(r=>{if(r){wgAdopt(r);wgUpd()}})});
 
 /* v32: Widget-Knöpfe (geld://add?t=…) und Tipp auf Benachrichtigungen */
 function goAdd(t){if(hRv)rvHide();if(hSh)closeSheet();typ=['e','i','l','s'].includes(t)?t:'e';if(tab)setTab(0);else render();vib()}
@@ -869,9 +917,9 @@ return(vq.trim()||vfN()?`<p class="mu vhit">${l.length} Treffer</p>`:'')+G.map(g
 let vq='',vcf=[];
 function vSet(){return`<h2>Einstellungen</h2>${rcard("inc")}${rcard("fx")}${rcard("sp")}
 <div class="card"><h4>Kategorien</h4>${S.cats.map(c=>`<div class="crw"><button class="cr" data-a="ce" data-v="${c.id}"><span class="ic">${c.e}</span><b>${esc(c.n)}</b><span class="mu">Bearbeiten</span></button><span class="hd" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8h12M6 12h12M6 16h12"/></svg></span></div>`).join('')}<button class="cb" data-a="cn">＋ Neue Kategorie</button></div>
-${LK.ok?`<div class="card"><div class="lkr"><b>🔒 App-Sperre${infB('lk')}</b><div class="sw ${LK.on?'on':''}" data-a="lk"><i></i></div></div>${infP('lk','Beim Öffnen fragt die App nach '+lkName()+'.')}${LK.on?`<p class="mu" style="margin:12px 0 8px;font-size:13px;font-weight:600">Sperren nach</p><div class="rmo">${[[0,'Sofort'],[60,'Nach 1 Min.'],[300,'Nach 5 Min.']].map(([k,n])=>`<button class="${LK.t==k?'on':''}" data-a="lkt" data-v="${k}">${n}</button>`).join('')}</div>`:''}</div>`:''}<div class="card row" style="padding:16px 18px"><b>Liquid Glass</b><div class="sw ${S.glass?'on':''}" data-a="gl"><i></i></div></div>
-<div class="card"><div class="lkr"><b>Cent-Eingabe${infB('cm')}</b><div class="sw ${S.cm?'on':''}" data-a="cm"><i></i></div></div>${infP('cm','Jede Ziffer ist ein Cent: Tippst du 1, steht da 0,01 '+sym(S.cur)+'. Weitere Ziffern rücken nach links, ein Komma brauchst du nicht.')}</div>
-${curCard()}${upCard()}${wgCard()}${notCard()}<div class="card"><h4>Daten</h4><div style="display:flex;gap:10px"><button class="cb" data-a="ex" style="flex:1;width:auto;margin:0">Exportieren</button><button class="cb" data-a="im" style="flex:1;width:auto;margin:0">Importieren</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div>
+${curCard()}<div class="card"><div class="lkr"><b>Cent-Eingabe${infB('cm')}</b><div class="sw ${S.cm?'on':''}" data-a="cm"><i></i></div></div>${infP('cm','Jede Ziffer ist ein Cent: Tippst du 1, steht da 0,01 '+sym(S.cur)+'. Weitere Ziffern rücken nach links, ein Komma brauchst du nicht.')}</div>
+<div class="card row" style="padding:16px 18px"><b>Liquid Glass</b><div class="sw ${S.glass?'on':''}" data-a="gl"><i></i></div></div>
+${LK.ok?`<div class="card"><div class="lkr"><b>🔒 App-Sperre${infB('lk')}</b><div class="sw ${LK.on?'on':''}" data-a="lk"><i></i></div></div>${infP('lk','Beim Öffnen fragt die App nach '+lkName()+'.')}${LK.on?`<p class="mu" style="margin:12px 0 8px;font-size:13px;font-weight:600">Sperren nach</p><div class="rmo">${[[0,'Sofort'],[60,'Nach 1 Min.'],[300,'Nach 5 Min.']].map(([k,n])=>`<button class="${LK.t==k?'on':''}" data-a="lkt" data-v="${k}">${n}</button>`).join('')}</div>`:''}</div>`:''}${wgCard()}${notCard()}${upCard()}<div class="card"><h4>Daten</h4><div style="display:flex;gap:10px"><button class="cb" data-a="ex" style="flex:1;width:auto;margin:0">Exportieren</button><button class="cb" data-a="im" style="flex:1;width:auto;margin:0">Importieren</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div>
 <button class="btn" data-a="rs">${arm?'Wirklich alles löschen?':'Alle Einträge löschen'}</button>`}
 const RF={inc:'m',fx:'m',sp:'m'},WM={inc:+cur().slice(5),fx:+cur().slice(5),sp:+cur().slice(5)},
 RG={inc:{t:'Einnahmen',L:incAct,ic:'💰',d:'Einnahme',c:'i',s:bud,k:'gn'},fx:{t:'Ausgaben',L:fxAct,ic:'🔁',d:'Ausgabe',c:'',s:fix,k:'rd'},sp:{t:'Sparpläne · Zurücklegen',L:spAct,ic:'🏦',d:'Sparplan',c:'s',s:spSum,k:'pu',p:'Geld, das automatisch beiseitegelegt wird und nicht mehr zu deinem Monatsgeld zählt.'}},
@@ -910,7 +958,7 @@ b0=S.tx.filter(t=>t.t=='e'&&t.d.slice(0,7)==m).sort((a,b)=>b.a-a.a)[0],pm=mkey(m
 K=(l,v,c,u)=>`<div class="card"><span class="mu">${l}</span><div class="big ${c||''}">${v}</div>${u?`<span class="mu">${u}</span>`:''}</div>`;
 const neg=s.l<0,out=isC?outst():0,rest=dim-now.getDate()+1,pct=neg?100:s.i>0?Math.min(100,s.e/s.i*100):0,ML=new Date(y,mo-1,1).toLocaleDateString('de-DE',{month:'long',year:'numeric'}),
 hero=`<div class="card hero ${neg?'neg':''}"><small>${neg?(isC?'Du bist im Minus':'Im Minus geendet'):isC?'Noch übrig in diesem Monat':'Übrig geblieben'}</small><h1>${f(s.l)}</h1>${out>0?`<div class="gh">${f(s.l+out)} mit Rückzahlung · ${f(out)} verliehen</div>`:''}${s.z>0?`<div class="gh">🏦 ${f(s.z)} zurückgelegt${s.w>0?' · '+f(s.w)+' entnommen':''}</div>`:s.w>0?`<div class="gh">🔓 ${f(s.w)} entnommen</div>`:''}<div class="pb"><i style="width:${pct}%"></i></div><p>${f(s.e)} von ${f(s.i)} ausgegeben</p>${isC&&s.l>0?`<span class="pill">≈ ${f(s.l/rest)} pro Tag · noch ${rest} Tage</span>`:''}</div>`;
-return`<div class="sec"><span>📅 ${ML}</span>${isC?'<em>Aktueller Monat</em>':''}</div><div id="ovm">`+hero+bub(s.i,s.e,s.z+lm,m)+`<div class="g2">${K('Sparquote',s.i>0?Math.round((s.i-s.e)/s.i*100)+' %':'–','','vom Einkommen übrig')}${K('Ø pro Tag',f(s.e/dd),'','Ausgaben')}</div><div class="g2">${K('Größte Ausgabe',b0?f(b0.a):'–','',b0?esc(cg(b0.c).n):'')}${K('Zum Vormonat',df==null?'–':(df>0?'+':'')+df+' %',df>0?'m':df<0?'p':'','Ausgaben')}</div>`+dlyH(m)+brk(m)+regH(m)+'</div>'};
+return`<div class="sec"><span>📅 ${ML}</span>${isC?'<em>Aktueller Monat</em>':''}</div><div id="ovm">`+hero+bub(s.i,s.e,s.z+lm,m)+`<div class="g2">${K('Sparquote',s.i>0?Math.round((s.i-s.e)/s.i*100)+' %':'–','','vom Einkommen übrig')}${K('Ø pro Tag',f(Math.max(0,s.e-fix(m))/dd),'',fix(m)>0?'ohne Fixkosten · mit: '+f(s.e/dd):'Ausgaben')}</div><div class="g2">${K('Größte Ausgabe',b0?f(b0.a):'–','',b0?esc(cg(b0.c).n):'')}${K('Zum Vormonat',df==null?'–':(df>0?'+':'')+df+' %',df>0?'m':df<0?'p':'','Ausgaben')}</div>`+dlyH(m)+brk(m)+regH(m)+'</div>'};
 /* Wählrad mit Schwung */
 (()=>{let w=null,x0,s0,lx,lt,v=0,id,raf=0;
 const snap=t=>{const W=t.clientWidth/3,to=Math.round(t.scrollLeft/W)*W,fr=t.scrollLeft,t0=performance.now(),a=n=>{const q=Math.min(1,(n-t0)/280);t.scrollLeft=fr+(to-fr)*(1-Math.pow(1-q,3));if(q<1)raf=requestAnimationFrame(a)};raf=requestAnimationFrame(a)};
@@ -1070,7 +1118,7 @@ document.addEventListener('visibilitychange',()=>{if(!LK.ok||!LK.on||LK.auth)ret
 addEventListener('popstate',()=>{if(hIgn){hIgn--;if(!hIgn&&hQ.length)hQ.splice(0).forEach(g=>{try{history.pushState({g},'')}catch(e){}});return}
 if(hRv){rvHide(1);return}if(hSh){hSh=0;shHide();return}if(hTab){hTab=0;if(tab)tabTo(0)}});
 function setWd(i,el){wkd=WD[i];document.querySelectorAll('.seg[data-k=wd]').forEach(s=>{if(s==el)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i))})}
-function setType(v){typ=v;const i=TI[v];document.body.classList.toggle('inc',v=='i');document.body.classList.toggle('lnd',v=='l');document.body.classList.toggle('sav',v=='s');const s=$('.seg');if(tab||!s)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i));$('.chips').innerHTML=chipsH();$('.go').textContent=goT();$('#note').placeholder=phT()}
+function setType(v){typ=v;const i=TI[v];document.body.classList.toggle('inc',v=='i');document.body.classList.toggle('lnd',v=='l');document.body.classList.toggle('sav',v=='s');const s=$('.seg');if(tab||!s)return;s.style.setProperty('--p',i);s.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i));$('.chips').innerHTML=chipsH();$('.go').textContent=goT();$('#note').placeholder=phT();if(nsO)nsugUpd()}
 function key(k){if(er)endErase();const a0=amt;if(k=='b')amt=amt.slice(0,-1);else if(S.cm){if(k!=','){const d=String(k);if(!(amt==''&&/^0+$/.test(d))&&(amt+d).length<=9)amt+=d}}else if(k==','){if(!amt.includes(','))amt=(amt||'0')+','}else{if(amt=='0')amt='';const[a,b]=(amt+k).split(',');if(a.length<=7&&(b===undefined||b.length<=2))amt+=k}const ch=amt!==a0,m=k=='b'?(ch?'d':'p'):ch?'a':(a0==''||a0=='0'||(S.cm&&k==','))?'p':'x';upd(m,Math.abs(amt.length-a0.length));if(m=='x')navigator.vibrate&&navigator.vibrate([10,35,10]);else vib()}
 function add(){if(er)endErase();const a0=amtVal();if(!a0){vib();return}const fc=ecu!=S.cur?ecu:null,cx=fc?toBase(a0,fc,dt||ymd(new Date())):null;if(fc&&!cx){vib();toast('Kein Kurs für '+fc+' – bitte einmal mit Internet öffnen.');fetchRates(1);return}const a=cx?cx.a:a0;if(typ=='s'&&sm&&a>savTot()+.004){vib();toast('Nur '+f(Math.max(0,savTot()))+' zurückgelegt');return}const t={id:Date.now(),t:typ,a,c:typ=='i'?7:typ=='l'?8:typ=='s'?(sm?10:9):cat,d:dt||ymd(new Date()),n:note.trim()};if(typ=='s'&&sm)t.w=1;if(cx){t.cu=fc;t.oa=a0;if(cx.rp){t.rp=1;setTimeout(()=>fixPend().then(()=>{save();render()}),50)}}S.tx.push(t);save();amt='';note='';cat=dc();vib();toast((typ=='s'?(sm?'Entnahme':'Zurückgelegt'):LB[TI[typ]])+' '+f(a)+(dt?' für '+dtLab().slice(3):'')+' gespeichert',()=>{S.tx=S.tx.filter(x=>x.id!=t.id);save();render()});render()}
 /* Regelmäßige Beträge: Verlauf, Änderungen ab Monat / Zeitraum / Einzelmonat */
@@ -1250,9 +1298,11 @@ else if(a=='lrt'||a=='lra'){const ids=v.split(','),L=S.tx.filter(t=>ids.includes
 else if(a=='lru'){const t=S.tx.find(x=>x.id==v);if(t){delete t.r;save();lentUpd();vib()}}
 else if(a=='wgo')wgOpen()
 else if(a=='wgs'){wgS=v.split(',').map(Number);wgUpd();vib()}
-else if(a=='wgt'){const it=S.wg.items.find(x=>x.k==v);if(!it)return;it.on=!it.on;save();if(it.on){const[w,h]=wgDim();if(!wgFit(S.wg.items,w,h).out.includes(it)){const mn=wgMin(it);toast(mn?`Passt bei ${wgS[0]}×${wgS[1]} nicht – erst ab ${mn}`:'Dafür ist im Widget kein Platz mehr')}}wgUpd();vib()}
-else if(a=='wgz'){const[k,z]=v.split(':'),it=S.wg.items.find(x=>x.k==k);if(it){it.sz=z;save();wgUpd();vib()}}
-else if(a=='wgb'){S.wg.bg=v;save();wgUpd();vib()}
+else if(a=='wgw'){wgSel=v;wgUpd();vib()}
+else if(a=='wgt'){const it=wgC().items.find(x=>x.k==v);if(!it)return;if(!it.on){it.on=true;if(!wgFits(it)){it.on=false;const[w,h]=wgDim();toast(wgWhy(it,w,h));vib();return}}else it.on=false;wgSave();wgUpd();vib()}
+else if(a=='wgz'){const[k,z]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(!it||it.sz==z)return;const o=it.sz;it.sz=z;if(it.on&&!wgFits(it)){it.sz=o;toast(`„${{s:'Klein',m:'Mittel',l:'Groß'}[z]}“ hat bei ${wgSzT()} keinen Platz mehr`);vib();return}wgSave();wgUpd();vib()}
+else if(a=='wga'){const[k,al]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it){it.al=al;wgSave();wgUpd();vib()}}
+else if(a=='wgb'){wgC().bg=v;wgSave();wgUpd();vib()}
 else if(a=='wgp'){(async()=>{let ok=false;try{ok=!!(await plug('WidgetData').pin()).ok}catch(e){}if(ok)toast('Bitte im Android-Fenster auf „Hinzufügen“ tippen');else toast('Startbildschirm lange drücken → Widgets → Geld')})()}
 else if(a=='del'){const t=S.tx.find(x=>x.id==v);if(!t)return;if(b.closest('#sh'))closeSheet();S.tx=S.tx.filter(x=>x!=t);save();render();toast('Eintrag gelöscht',()=>{S.tx.push(t);save();render()})}
 else if(a=='rt'){const t=S.tx.find(x=>x.id==v);if(t){t.r=ymd(new Date());save();render();toast('Als zurückerhalten markiert',()=>{delete t.r;save();render()})}}

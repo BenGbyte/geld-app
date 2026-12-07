@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 5;
+  static final int NAT = 6;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -376,6 +376,7 @@ public class WidgetDataPlugin extends Plugin {
     p.edit()
         .putString("items", call.getString("items", "[]"))
         .putString("bg", call.getString("bg", "g"))
+        .putString("per", call.getString("per", "{}"))
         .apply();
     GeldWidget.updateAll(getContext());
     call.resolve(new JSObject());
@@ -391,6 +392,7 @@ public class WidgetDataPlugin extends Plugin {
       for (int id : ids) {
         int[] d = GeldWidget.dims(m, id, null);
         JSONObject x = new JSONObject();
+        x.put("id", id);
         x.put("w", d[0]);
         x.put("h", d[1]);
         a.put(x);
@@ -430,6 +432,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.text.SimpleDateFormat;
@@ -474,16 +477,37 @@ public class GeldWidget extends AppWidgetProvider {
 
   static int sz(String s) { return "l".equals(s) ? 2 : "m".equals(s) ? 1 : 0; }
 
+  // Platzbedarf {Hauptrichtung, Höhe bei nebeneinander} – identisch mit wNeed() in der index.html
+  static int[] need(JSONObject it, boolean hz) {
+    if (it.optBoolean("b", false)) return hz ? new int[] {56, 32} : new int[] {36, 0};
+    if (it.optBoolean("x", false)) return hz ? new int[] {150, 58} : new int[] {58, 0};
+    int z = sz(it.optString("sz", "s"));
+    return hz ? new int[] {HW[z], VH[z]} : new int[] {VH[z], 0};
+  }
+
+  static int grav(String al) {
+    int h = "c".equals(al) ? Gravity.CENTER_HORIZONTAL : "r".equals(al) ? Gravity.END : Gravity.START;
+    return h | Gravity.CENTER_VERTICAL;
+  }
+
   static void render(Context ctx, AppWidgetManager m, int id, Bundle opts) {
     SharedPreferences p = ctx.getSharedPreferences("geldwidget", Context.MODE_PRIVATE);
     String pkg = ctx.getPackageName();
     int[] d = dims(m, id, opts);
     int w = d[0], h = d[1];
     String td = new SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(new Date());
+    String items = p.getString("items", "[]"), bg = p.getString("bg", "g");
+    try {
+      JSONObject c = new JSONObject(p.getString("per", "{}")).optJSONObject(String.valueOf(id));
+      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); }
+    } catch (Exception ignored) {}
+
     RemoteViews v = new RemoteViews(pkg, R.layout.widget_geld);
-    String bg = p.getString("bg", "g");
     v.setInt(android.R.id.background, "setBackgroundResource",
         "c".equals(bg) ? R.drawable.widget_bg_clear : "s".equals(bg) ? R.drawable.widget_bg_solid : R.drawable.widget_bg);
+    // Android wendet Updates auf die vorhandene Ansicht an: vorher leeren, sonst werden Elemente doppelt angehängt
+    v.removeAllViews(R.id.w_h);
+    v.removeAllViews(R.id.w_v);
 
     boolean hz = h < 120;
     int gap = hz ? 6 : 4, aw = w - 20, ah = h - 20, used = 0, cnt = 0;
@@ -492,20 +516,19 @@ public class GeldWidget extends AppWidgetProvider {
     v.setViewVisibility(R.id.w_v, hz ? View.GONE : View.VISIBLE);
 
     JSONArray a;
-    try { a = new JSONArray(p.getString("items", "[]")); } catch (Exception e) { a = new JSONArray(); }
+    try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
     for (int i = 0; i < a.length(); i++) {
       JSONObject it = a.optJSONObject(i);
       if (it == null) continue;
-      boolean btn = it.optBoolean("b", false);
-      int z = sz(it.optString("sz", "s"));
-      int need = hz ? (btn ? 56 : HW[z]) : (btn ? 36 : VH[z]);
-      int hNeed = hz ? (btn ? 32 : VH[z]) : 0;
-      if (hz && hNeed > ah) continue;
-      int add = need + (cnt > 0 ? gap : 0);
+      int[] nd = need(it, hz);
+      if (hz && nd[1] > ah) continue;
+      int add = nd[0] + (cnt > 0 ? gap : 0);
       if (used + add > (hz ? aw : ah)) continue;
       used += add;
       cnt++;
-      if (btn) {
+      String u = it.optString("u", "");
+      boolean stale = u.length() > 0 && td.compareTo(u) > 0;
+      if (it.optBoolean("b", false)) {
         boolean inc = "addI".equals(it.optString("k", ""));
         RemoteViews b = new RemoteViews(pkg, hz ? R.layout.widget_bt_h : R.layout.widget_bt_v);
         b.setTextViewText(R.id.wb, it.optString("l", "+"));
@@ -517,10 +540,18 @@ public class GeldWidget extends AppWidgetProvider {
         b.setOnClickPendingIntent(R.id.wb, PendingIntent.getActivity(ctx, id * 10 + (inc ? 2 : 1), ai,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         v.addView(cont, b);
+      } else if (it.optBoolean("x", false)) {
+        RemoteViews b = new RemoteViews(pkg, hz ? R.layout.widget_bub_h : R.layout.widget_bub_v);
+        String z = it.optString("z", "");
+        b.setTextViewText(R.id.bv1, stale ? z : it.optString("v1", ""));
+        b.setTextViewText(R.id.bv2, stale ? z : it.optString("v2", ""));
+        b.setTextViewText(R.id.bv3, stale ? z : it.optString("v3", ""));
+        v.addView(cont, b);
       } else {
-        RemoteViews t = new RemoteViews(pkg, IT[hz ? 1 : 0][z]);
-        String u = it.optString("u", "");
-        boolean stale = u.length() > 0 && td.compareTo(u) > 0;
+        RemoteViews t = new RemoteViews(pkg, IT[hz ? 1 : 0][sz(it.optString("sz", "s"))]);
+        int g = grav(it.optString("al", "l"));
+        t.setInt(R.id.wl, "setGravity", g);
+        t.setInt(R.id.wv, "setGravity", g);
         t.setTextViewText(R.id.wl, it.optString("l", ""));
         t.setTextViewText(R.id.wv, stale ? it.optString("z", "") : it.optString("v", ""));
         v.addView(cont, t);
@@ -667,6 +698,34 @@ for o in v h; do
     android:textColor="#FFFFFFFF"
     android:textSize="14sp"
     android:textStyle="bold" />
+XML
+done
+
+# Blasen (Einnahmen, Ausgaben, Zurückgelegt) wie in der Übersicht
+for o in v h; do
+  if [ "$o" = v ]; then WL='android:layout_width="match_parent"'; else WL='android:layout_width="0dp" android:layout_weight="2"'; fi
+  {
+    echo '<?xml version="1.0" encoding="utf-8"?>'
+    echo '<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"'
+    echo "    $WL"
+    echo '    android:layout_height="wrap_content" android:gravity="center" android:orientation="horizontal" android:paddingTop="2dp" android:paddingBottom="2dp">'
+    for x in 1:g:Einnahmen 2:r:Ausgaben 3:p:Zurückgelegt; do
+      IFS=: read -r n c lb <<< "$x"
+      echo '    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">'
+      echo "        <TextView android:id=\"@+id/bv$n\" android:layout_width=\"40dp\" android:layout_height=\"40dp\" android:background=\"@drawable/widget_bub_$c\" android:gravity=\"center\" android:maxLines=\"1\" android:padding=\"3dp\" android:textColor=\"#FFFFFFFF\" android:textSize=\"12sp\" android:textStyle=\"bold\" android:autoSizeTextType=\"uniform\" android:autoSizeMinTextSize=\"7sp\" android:autoSizeMaxTextSize=\"12sp\" android:autoSizeStepGranularity=\"1sp\" />"
+      echo "        <TextView android:layout_width=\"match_parent\" android:layout_height=\"14dp\" android:ellipsize=\"end\" android:gravity=\"center\" android:includeFontPadding=\"false\" android:maxLines=\"1\" android:text=\"$lb\" android:textColor=\"@color/widget_sub\" android:textSize=\"10sp\" />"
+      echo '    </LinearLayout>'
+    done
+    echo '</LinearLayout>'
+  } > "$R/layout/widget_bub_${o}.xml"
+done
+for x in g:FF2FB45A r:FFFF5B5B p:FF9B6BFF; do
+  IFS=: read -r c col <<< "$x"
+  cat > "$R/drawable/widget_bub_${c}.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#${col}" />
+</shape>
 XML
 done
 

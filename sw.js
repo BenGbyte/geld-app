@@ -1,5 +1,5 @@
 // Geld-App: Seite immer zuerst aus dem Netz laden (Updates sofort), ohne Netz aus dem Speicher.
-const C='geld-v10',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','apple-touch-icon.png'];
+const C='geld-v11',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','apple-touch-icon.png'];
 // Jede Datei einzeln: fehlt eine (z. B. ein Symbol), bleibt die App trotzdem offline nutzbar
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
