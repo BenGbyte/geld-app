@@ -634,7 +634,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .upp .upi{font-size:44px;margin:4px 0 8px}
 .upp b{display:block;font-size:20px;margin-bottom:6px}
 .upp p{margin:0 0 18px;line-height:1.4}
-.upp .cb{margin-top:10px}
+.upp .cb{margin-top:12px!important}
 .wgtop .eh:first-child{margin-top:12px}
 .wgz button.on{background:var(--acc,#ff5b5b)}
 .glass :is(.wgi,.wgo2,.lgp){background:var(--gf,var(--fill));box-shadow:var(--rim)}
@@ -674,7 +674,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .glass #sh .sp>.shh{background:var(--shbg)}
 .upx{z-index:9}
 .upp .go,.upp .cb{display:block;width:100%;box-sizing:border-box;margin:0}
-.upp .cb{margin-top:10px}
+.upp .cb{margin-top:12px!important}
 .wyh{font-size:13px;margin:2px 2px 0}
 .wyt,#wyo{touch-action:none}
 #wpv .wpv{transition:none}
@@ -683,7 +683,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 <div id="rwW" class="rvw" aria-hidden="true"><button class="rvx" data-a="rvx" aria-label="Schließen">✕</button><div class="rwS" id="rwS"></div><div class="rwD" id="rwD"></div><button class="rwN" id="rwN" data-a="rwn">Weiter</button></div>
 <script>
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=39,NATV=12;
+const APPV=40,NATV=12;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1224,7 +1224,7 @@ if(UP.st=='new'){if(!man&&UP.auto){UP.armed=1}else toast('Version '+UP.v+' ist d
 async function upApply(){if(UP.st!='new')return;toast('Wird aktualisiert …');if(APK()){try{await UPP().install({html:UP.html,v:UP.v})}catch(e){toast('Update fehlgeschlagen');UP.st='';upUi()}return}
 try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}setTimeout(()=>location.reload(),300)}
 function upPop(){const l=$('#lock');if(hSh||hRv||(l&&l.classList.contains('on')))return false;const a=UP.st=='apk';
- openSheet(`<div class="shh"><div class="gr"></div><h4>Update verfügbar</h4></div><button class="upx" data-a="sx" aria-label="Schließen">✕</button><div class="upp"><div class="upi">✨</div><b>Version ${UP.v} ist da</b><p class="mu">${a?'Dafür wird die App einmal neu installiert. Deine Daten bleiben erhalten.':'Die App lädt kurz neu. Deine Daten bleiben erhalten.'}</p><button class="go" data-a="upn">Jetzt aktualisieren</button><button class="cb" data-a="sx">Später</button></div>`);return true}
+ openSheet(`<div class="shh"><div class="gr"></div><h4>Update verfügbar</h4></div><div class="upp"><div class="upi">✨</div><b>Version ${UP.v} ist da</b><p class="mu">${a?'Dafür wird die App einmal neu installiert. Deine Daten bleiben erhalten.':'Die App lädt kurz neu. Deine Daten bleiben erhalten.'}</p><button class="go" data-a="upn">Jetzt aktualisieren</button><button class="cb" data-a="sx">Später</button></div>`);return true}
 function upApkOld(){const P=UPP();if(P&&P.open)P.open({url:APKU}).catch(()=>location.href=APKU);else location.href=APKU}
 let upL=0;
 async function upApk(){const P=UPP();if(!(P&&UP.my>=4)){upApkOld();return}if(UP.dl!=null)return;
