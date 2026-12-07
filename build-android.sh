@@ -114,7 +114,11 @@ package de.geld.app;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -130,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 2;
+  static final int NAT = 4;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -139,6 +143,7 @@ public class LiveUpdatePlugin extends Plugin {
 
   @Override
   public void load() {
+    try { del(new File(getContext().getCacheDir(), "upd")); } catch (Exception ignored) {}
     if (up().getBoolean("pending", false)) {
       up().edit().putBoolean("pending", false).putInt("v", 0).commit();
       cap().edit().putString(com.getcapacitor.plugin.WebView.CAP_SERVER_PATH, "").commit();
@@ -224,6 +229,79 @@ public class LiveUpdatePlugin extends Plugin {
     getBridge().executeOnMainThread(() -> getBridge().setServerAssetPath("public"));
   }
 
+  // ---- APK-Update direkt in der App: laden, prüfen, Android-Installationsdialog öffnen ----
+  private File apkFile() { return new File(new File(getContext().getCacheDir(), "upd"), "geld-app.apk"); }
+
+  private static long vcode(PackageInfo p) {
+    return Build.VERSION.SDK_INT >= 28 ? p.getLongVersionCode() : p.versionCode;
+  }
+
+  @PluginMethod
+  public void apk(PluginCall call) {
+    final String url = call.getString("url");
+    new Thread(() -> {
+      try {
+        File f = apkFile();
+        f.getParentFile().mkdirs();
+        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        h.setInstanceFollowRedirects(true);
+        h.setConnectTimeout(15000);
+        h.setReadTimeout(60000);
+        h.setUseCaches(false);
+        int code = h.getResponseCode();
+        if (code != 200) { call.reject("HTTP " + code); return; }
+        long len = h.getContentLength();
+        InputStream in = h.getInputStream();
+        FileOutputStream out = new FileOutputStream(f);
+        byte[] buf = new byte[65536];
+        long done = 0; int n, last = -1;
+        while ((n = in.read(buf)) > 0) {
+          out.write(buf, 0, n);
+          done += n;
+          if (len > 0) {
+            int p = (int) (done * 100 / len);
+            if (p != last) { last = p; JSObject e = new JSObject(); e.put("p", p); notifyListeners("apkProgress", e); }
+          }
+        }
+        out.close(); in.close();
+        PackageManager pm = getContext().getPackageManager();
+        PackageInfo neu = pm.getPackageArchiveInfo(f.getAbsolutePath(), 0);
+        PackageInfo alt = pm.getPackageInfo(getContext().getPackageName(), 0);
+        if (neu == null || !getContext().getPackageName().equals(neu.packageName)) { f.delete(); call.reject("invalid"); return; }
+        if (vcode(neu) <= vcode(alt)) { f.delete(); call.reject("notnewer"); return; }
+        startInstall(call);
+      } catch (Exception e) {
+        call.reject(String.valueOf(e.getMessage()));
+      }
+    }).start();
+  }
+
+  @PluginMethod
+  public void apkInstall(PluginCall call) {
+    if (!apkFile().exists()) { call.reject("nofile"); return; }
+    startInstall(call);
+  }
+
+  private void startInstall(PluginCall call) {
+    Context ctx = getContext();
+    JSObject o = new JSObject();
+    if (Build.VERSION.SDK_INT >= 26 && !ctx.getPackageManager().canRequestPackageInstalls()) {
+      Intent s = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + ctx.getPackageName()));
+      s.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      ctx.startActivity(s);
+      o.put("state", "perm");
+      call.resolve(o);
+      return;
+    }
+    Uri u = ApkProvider.getUriForFile(ctx, ctx.getPackageName() + ".geldapk", apkFile());
+    Intent i = new Intent(Intent.ACTION_VIEW);
+    i.setDataAndType(u, "application/vnd.android.package-archive");
+    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+    ctx.startActivity(i);
+    o.put("state", "started");
+    call.resolve(o);
+  }
+
   @PluginMethod
   public void open(PluginCall call) {
     try {
@@ -260,6 +338,20 @@ fi
 
 # Widget (Android): Größe frei veränderbar, zeigt Monatssumme, Knopf öffnet die Eingabe (geld://add).
 # Die Daten schreibt die App über das Plugin WidgetData in SharedPreferences.
+# Eigener FileProvider nur für die heruntergeladene Update-APK (keine Kollision mit Capacitors Provider)
+cat > android/app/src/main/java/de/geld/app/ApkProvider.java <<'JAVA'
+package de.geld.app;
+
+public class ApkProvider extends androidx.core.content.FileProvider {}
+JAVA
+mkdir -p android/app/src/main/res/xml
+cat > android/app/src/main/res/xml/geld_apk_paths.xml <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="upd" path="upd/" />
+</paths>
+XML
+
 cat > android/app/src/main/java/de/geld/app/WidgetDataPlugin.java <<'JAVA'
 package de.geld.app;
 
@@ -277,9 +369,15 @@ public class WidgetDataPlugin extends Plugin {
   public void set(PluginCall call) {
     SharedPreferences p = getContext().getSharedPreferences("geldwidget", Context.MODE_PRIVATE);
     p.edit()
-        .putString("month", call.getString("month", ""))
+        .putString("kind", call.getString("kind", "Ausgaben"))
         .putString("total", call.getString("total", ""))
+        .putString("zero", call.getString("zero", ""))
         .putString("today", call.getString("today", ""))
+        .putString("today0", call.getString("today0", ""))
+        .putString("mkey", call.getString("mkey", ""))
+        .putString("tdate", call.getString("tdate", ""))
+        .putBoolean("showToday", Boolean.TRUE.equals(call.getBoolean("showToday", true)))
+        .putBoolean("showBtn", Boolean.TRUE.equals(call.getBoolean("showBtn", true)))
         .apply();
     GeldWidget.updateAll(getContext());
     call.resolve(new JSObject());
@@ -325,12 +423,24 @@ public class GeldWidget extends AppWidgetProvider {
     SharedPreferences p = ctx.getSharedPreferences("geldwidget", Context.MODE_PRIVATE);
     int w = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
     int h = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
+    java.util.Date now = new java.util.Date();
+    java.util.Locale de = java.util.Locale.GERMANY;
+    String mk = new java.text.SimpleDateFormat("yyyy-MM", de).format(now);
+    String td = new java.text.SimpleDateFormat("yyyy-MM-dd", de).format(now);
+    String month = new java.text.SimpleDateFormat("LLLL", de).format(now);
+    boolean monthOk = mk.equals(p.getString("mkey", ""));
+    boolean dayOk = td.equals(p.getString("tdate", ""));
+    boolean showToday = p.getBoolean("showToday", true);
+    boolean showBtn = p.getBoolean("showBtn", true);
+
     RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_geld);
-    v.setTextViewText(R.id.w_month, p.getString("month", "Geld"));
-    v.setTextViewText(R.id.w_total, p.getString("total", "-"));
-    v.setTextViewText(R.id.w_today, p.getString("today", ""));
-    v.setTextViewTextSize(R.id.w_total, TypedValue.COMPLEX_UNIT_SP, w >= 180 ? 30 : 20);
-    v.setViewVisibility(R.id.w_today, h >= 120 ? View.VISIBLE : View.GONE);
+    v.setTextViewText(R.id.w_month, month + " \u00b7 " + p.getString("kind", "Ausgaben"));
+    v.setTextViewText(R.id.w_total, monthOk ? p.getString("total", "-") : p.getString("zero", "-"));
+    v.setTextViewText(R.id.w_today, dayOk ? p.getString("today", "") : p.getString("today0", ""));
+    v.setTextViewTextSize(R.id.w_total, TypedValue.COMPLEX_UNIT_SP, w >= 250 ? 34 : w >= 180 ? 28 : 22);
+    v.setViewVisibility(R.id.w_month, h >= 90 || !showBtn ? View.VISIBLE : View.GONE);
+    v.setViewVisibility(R.id.w_today, showToday && (h >= 120 || (!showBtn && h >= 90)) ? View.VISIBLE : View.GONE);
+    v.setViewVisibility(R.id.w_add, showBtn ? View.VISIBLE : View.GONE);
 
     Intent add = new Intent(ctx, MainActivity.class);
     add.setAction(Intent.ACTION_VIEW);
@@ -341,7 +451,7 @@ public class GeldWidget extends AppWidgetProvider {
 
     Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
     if (open != null) {
-      v.setOnClickPendingIntent(R.id.w_root,
+      v.setOnClickPendingIntent(android.R.id.background,
           PendingIntent.getActivity(ctx, -id - 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     }
     m.updateAppWidget(id, v);
@@ -354,7 +464,7 @@ mkdir -p "$R/layout" "$R/xml" "$R/drawable" "$R/values" "$R/values-night"
 cat > "$R/layout/widget_geld.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/w_root"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
@@ -444,6 +554,13 @@ cat > "$R/values-night/widget_colors.xml" <<'XML'
 </resources>
 XML
 
+cat > "$R/values/widget_strings.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_desc">Monatsstand und Knopf f\u00fcr eine neue Ausgabe</string>
+</resources>
+XML
+
 cat > "$R/xml/widget_info.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
@@ -455,7 +572,9 @@ cat > "$R/xml/widget_info.xml" <<'XML'
     android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical"
-    android:updatePeriodMillis="0"
+    android:updatePeriodMillis="3600000"
+    android:previewLayout="@layout/widget_geld"
+    android:description="@string/widget_desc"
     android:widgetCategory="home_screen" />
 XML
 
@@ -463,7 +582,7 @@ XML
 python3 - <<'PY'
 p='android/app/src/main/AndroidManifest.xml'
 s=open(p,encoding='utf-8').read()
-rcv='        <receiver android:name=".GeldWidget" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />\n        </receiver>\n    </application>'
+rcv='        <receiver android:name=".GeldWidget" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />\n        </receiver>\n        <provider android:name=".ApkProvider" android:authorities="${applicationId}.geldapk" android:exported="false" android:grantUriPermissions="true">\n            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/geld_apk_paths" />\n        </provider>\n    </application>'
 if 'GeldWidget' not in s:
     assert s.count('</application>')==1
     s=s.replace('</application>', rcv)
@@ -472,7 +591,7 @@ print('Widget im Manifest angemeldet')
 PY
 
 # Vibration erlauben
-sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
 
 # Fester Signaturschlüssel: Nur so kann eine neue APK die installierte App aktualisieren (ohne Löschen).
 # Der Schlüssel kommt aus dem GitHub-Secret GELD_KEYSTORE (Base64-Text).
