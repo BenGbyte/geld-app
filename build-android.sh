@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 10;
+  static final int NAT = 11;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -643,18 +643,22 @@ public class GeldWidget extends AppWidgetProvider {
     try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
     // Sichtbarer Kasten: standardmäßig 6 dp höher als die Fläche des Startbildschirms, per Schieberegler ±20 dp.
     // Nur so weit, wie dabei kein Element verloren geht.
-    int off = Build.VERSION.SDK_INT < 31 ? 0 : Math.max(-30, Math.min(30, -6 + yo));
-    if (off != 0) {
-      int n0 = fitCount(a, w, h);
-      while (off != 0 && fitCount(a, w, h - Math.abs(off)) < n0) off += off < 0 ? 1 : -1;
+    // Schieberegler yo: Abstand zum Standard (6 dp höher) in dp, begrenzt auf den Bereich, in dem alle Elemente sichtbar bleiben – gleich wie wgOffY() in der index.html
+    float off = 0;
+    if (Build.VERSION.SDK_INT >= 31) {
+      int n0 = fitCount(a, w, h), lo = 0, hi = 0;
+      for (int o = -24; o < 0; o++) if (fitCount(a, w, h + o) >= n0) { lo = o; break; }
+      for (int o = 24; o > 0; o--) if (fitCount(a, w, h - o) >= n0) { hi = o; break; }
+      int df = Math.max(lo, Math.min(hi, -6));
+      off = Math.max(lo, Math.min(hi, df + Math.max(-24, Math.min(24, yo))));
     }
 
     RemoteViews v = new RemoteViews(pkg, R.layout.widget_geld);
     if (off != 0) {
       try {
-        v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_TOP, Math.max(0, off), TypedValue.COMPLEX_UNIT_DIP);
-        v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_BOTTOM, Math.max(0, -off), TypedValue.COMPLEX_UNIT_DIP);
-        h -= Math.abs(off);
+        v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_TOP, Math.max(0f, off), TypedValue.COMPLEX_UNIT_DIP);
+        v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_BOTTOM, Math.max(0f, -off), TypedValue.COMPLEX_UNIT_DIP);
+        h -= (int) Math.ceil(Math.abs(off));
       } catch (Throwable ignored) {}
     }
     v.setInt(R.id.w_box, "setBackgroundResource",

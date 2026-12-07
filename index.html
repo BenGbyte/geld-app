@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Geld"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f2f3f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d0e12" media="(prefers-color-scheme: dark)"><title>Geld</title>
 <style>
-:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));--bg:#f2f3f7;--card:#fff;--tx:#14161c;--mu:#7b8190;--fill:#eceef3;--red:#ff5a5f;--grn:#1fbf8a;--blue:#4f7cff;--pur:#8b5cf6;--acc:var(--red);--sal:max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px));--sar:max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px));
+:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));--bg:#f2f3f7;--card:#fff;--shbg:rgb(248,249,252);--tx:#14161c;--mu:#7b8190;--fill:#eceef3;--red:#ff5a5f;--grn:#1fbf8a;--blue:#4f7cff;--pur:#8b5cf6;--acc:var(--red);--sal:max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px));--sar:max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px));
 /* Glas-Werte (hell): Tönung, Lichtkante, Glanz, Schatten */
 --gbg:#eef0f5;--gb1:rgba(79,124,255,.26);--gb2:rgba(31,191,138,.2);--gb3:rgba(255,90,95,.15);--gb4:rgba(130,100,255,.2);
 --gl:rgba(255,255,255,.52);--gk:rgba(255,255,255,.46);--gf:rgba(118,128,160,.14);--gbar:rgba(255,255,255,.58);--gsheet:rgba(248,249,252,.8);
@@ -12,7 +12,7 @@
 --gsp:rgba(255,255,255,.55);--gsa:rgba(255,255,255,.32);--gbh:rgba(255,255,255,.55);--gd1:rgba(255,255,255,.85);--gd2:rgba(255,255,255,.35);
 --gds:0 1px 2px rgba(30,40,90,.05),0 6px 20px rgba(30,40,90,.07);--gin:inset 0 1px 2px rgba(20,30,70,.07);
 --rim:inset 0 1px 0 var(--gr1),inset 0 -1px 0 var(--gr3),inset 0 0 0 1px var(--gr2);--rima:inset 0 1px 0 var(--ga1),inset 0 -1px 0 var(--ga3),inset 0 0 0 1px var(--ga2)}
-@media(prefers-color-scheme:dark){:root{--pur:#a78bfa;--bg:#0d0e12;--card:#1b1d25;--tx:#f4f5f8;--mu:#8b91a0;--fill:#272a34;
+@media(prefers-color-scheme:dark){:root{--pur:#a78bfa;--bg:#0d0e12;--card:#1b1d25;--shbg:rgb(32,35,45);--tx:#f4f5f8;--mu:#8b91a0;--fill:#272a34;
 /* Glas-Werte (dunkel): hellerer Grund, gedämpfte Reflexionen – keine weißen Kanten */
 --gbg:#181b23;--gb1:rgba(79,124,255,.22);--gb2:rgba(31,191,138,.14);--gb3:rgba(255,90,95,.12);--gb4:rgba(130,100,255,.2);
 --gl:rgba(255,255,255,.055);--gk:rgba(255,255,255,.075);--gf:rgba(255,255,255,.06);--gbar:rgba(40,43,54,.55);--gsheet:rgba(32,35,45,.82);
@@ -651,7 +651,7 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .wcell .wpv{box-sizing:border-box}
 .wyr{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--mu)}
 .wyt{position:relative;flex:1;height:36px;display:flex;align-items:center}
-.wyt i{position:absolute;left:50%;top:9px;width:2px;height:18px;margin-left:-1px;border-radius:1px;background:color-mix(in srgb,var(--tx) 30%,transparent);pointer-events:none}
+.wyt i{position:absolute;top:9px;width:2px;height:18px;margin-left:-1px;border-radius:1px;background:color-mix(in srgb,var(--tx) 30%,transparent);pointer-events:none}
 #wyo{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:color-mix(in srgb,var(--tx) 14%,transparent);outline:0;margin:0}
 #wyo::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(0,0,0,.06);position:relative;z-index:1}
 #wyo::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -668,12 +668,20 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .glass .inf{background:color-mix(in srgb,var(--gk) 70%,transparent);box-shadow:var(--rim);position:relative;isolation:isolate;overflow:hidden}
 .glass .inf.on{background:color-mix(in srgb,var(--acc) 80%,transparent);box-shadow:var(--rima)}
 .glass .cxr.on{background:var(--gf,var(--fill));box-shadow:var(--rim)}
+#sh .sp>.shh{position:sticky;top:-14px;z-index:8;background:var(--card);border-radius:32px 32px 0 0;padding-bottom:10px;margin-bottom:-6px}
+.glass #sh .sp>.shh{background:var(--shbg)}
+.upx{z-index:9}
+.upp .go,.upp .cb{display:block;width:100%;box-sizing:border-box;margin:0}
+.upp .cb{margin-top:10px}
+.wyh{font-size:13px;margin:2px 2px 0}
+#wyo{touch-action:pan-y}
+#wpv .wpv{transition:none}
 </style></head><body>
 <div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="rwW" class="rvw" aria-hidden="true"><button class="rvx" data-a="rvx" aria-label="Schließen">✕</button><div class="rwS" id="rwS"></div><div class="rwD" id="rwD"></div><button class="rwN" id="rwN" data-a="rwn">Weiter</button></div>
 <script>
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=37,NATV=10;
+const APPV=38,NATV=11;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -682,7 +690,7 @@ const EGS=[["Essen & Trinken", ["🛒", "🍔", "🍕", "🍝", "🍣", "🥗", 
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 const WGD=[['mon',1,'m'],['addE',1,'s'],['today',1,'s'],['left',0,'m'],['week',0,'s'],['inc',0,'s'],['sav',0,'s'],['lent',0,'s'],['bub',0,'m'],['addI',0,'s'],['pday',0,'s'],['sq',0,'s'],['addL',0,'s'],['addS',0,'s']],WGK=WGD.map(x=>x[0]),
 wgNI=A=>{const it=Array.isArray(A)?A.filter((x,i,B)=>x&&WGK.includes(x.k)&&B.findIndex(y=>y&&y.k==x.k)==i):WGD.map(([k,on,sz])=>({k,on:!!on,sz}));WGD.forEach(([k,on,sz])=>{if(!it.some(x=>x.k==k))it.push({k,on:false,sz})});return it.map(x=>({k:x.k,on:!!x.on,sz:(x.k=='bub'?['s','m','l','x']:['s','m','l']).includes(x.sz)?x.sz:'s',al:['l','c','r'].includes(x.al)?x.al:'l',gl:!!x.gl,ba:['v','t','c','b','p'].includes(x.ba)?x.ba:'v'}))},
-wgNB=b=>['g','c','s'].includes(b)?b:'g',wgNY=y=>Math.max(-20,Math.min(20,Math.round(+y||0)));
+wgNB=b=>['g','c','s'].includes(b)?b:'g',wgNY=y=>Math.max(-24,Math.min(24,Math.round(+y||0)));
 const norm=o=>{o=o&&typeof o=='object'&&!Array.isArray(o)?o:{};const ok=x=>x&&typeof x=='object'&&typeof x.f=='string'&&isFinite(x.a);
 o.tx=(Array.isArray(o.tx)?o.tx:[]).filter(t=>t&&typeof t.d=='string'&&isFinite(t.a));o.bud=o.bud&&typeof o.bud=='object'?o.bud:{};o.glass=!!o.glass;
 o.cats=Array.isArray(o.cats)&&o.cats.length&&o.cats.every(c=>c&&c.n!=null&&c.e!=null)?o.cats:DC.map(([id,e,n])=>({id,e,n}));
@@ -962,7 +970,8 @@ const wgNew=()=>wgSel=='new'||!wgReal||!wgReal.length;
 const wgRs=()=>wgNew()?null:wgReal.find(r=>String(r.id)==String(wgSel));
 const wgC=()=>{const R=wgRs();return R&&S.wg.per[R.id]?S.wg.per[R.id]:S.wg};
 const wgFull=()=>{const R=wgRs();return R?[R.w,R.h]:[cdp(wgS[0]),cdp(wgS[1])]},wgDim=wgFull,
-wgOffY=(C,y)=>{const[w,h]=wgFull();let o=Math.max(-30,Math.min(30,-6+y));const n0=wgFit(C.items,w,h).out.length;while(o!=0&&wgFit(C.items,w,h-Math.abs(o)).out.length<n0)o+=o<0?1:-1;return o},wgOff=()=>wgOffY(wgC(),wgC().yo||0);
+wgRng=C=>{const[w,h]=wgFull(),n0=wgFit(C.items,w,h).out.length,ok=o=>wgFit(C.items,w,h-Math.abs(o)).out.length>=n0;let lo=0,hi=0;for(let o=-24;o<0;o++)if(ok(o)){lo=o;break}for(let o=24;o>0;o--)if(ok(o)){hi=o;break}return{lo,hi,df:Math.max(lo,Math.min(hi,-6))}},
+wgOffY=(C,v)=>{const{lo,hi,df}=wgRng(C);return Math.max(lo,Math.min(hi,df+Math.max(-24,Math.min(24,+v||0))))},wgOff=()=>wgOffY(wgC(),wgC().yo||0);
 const wgSzT=()=>{const R=wgRs();return R?cells(R.w)+'×'+cells(R.h):wgS[0]+'×'+wgS[1]};
 async function wgSizes(){if(!wgOk())return null;try{const r=await plug('WidgetData').sizes();return(r&&r.list)||[]}catch(e){return null}}
 function wgAdopt(L){if(!L)return;const old=(wgReal||[]).map(r=>String(r.id)),ids=L.map(r=>String(r.id));wgReal=L;
@@ -975,8 +984,8 @@ function wgCanSz(it,z){const C=wgC(),[w,h]=wgDim(),b=wgFit(C.items,w,h).out.map(
 function wgMinSz(t){const[w]=wgDim(),c0=cells(w),L=[...WSIZES.filter(([c])=>c>=c0),...WSIZES.filter(([c])=>c<c0)];for(const[c,r]of L)if(wgFit([t],cdp(c),cdp(r)).out.length)return c+'×'+r;return''}
 function wgWhy(it){const[w,h]=wgDim();if(wgFit([{...it,on:true}],w,h).out.length)return`Auf dem Widget ist kein Platz mehr frei. Entferne ein Element oder stell eines kleiner${wgNew()?' – oder wähle eine größere Größe':' – oder zieh das Widget auf dem Startbildschirm größer'}.`;
  {const m=wgMinSz({...it,on:true});if(m)return`Braucht ein Widget ab ${m}.`}return'Passt in kein Widget.'}
-function wgPrevH(){const C=wgC(),[w,hf]=wgFull(),o=wgOff(),h=hf-Math.abs(o),F=wgFit(C.items,w,h),V=wgVals();wgK=Math.min(1,290/w,230/hf);
- return`<div class="wst"><div class="wcell" style="width:${w}px;height:${hf}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*hf/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px"><div class="wpv wb-${C.bg}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;margin-top:${Math.max(0,o)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
+function wgPrevH(){const C=wgC(),[w,hf]=wgFull(),o=wgOff(),h=hf-Math.ceil(Math.abs(o)),F=wgFit(C.items,w,h),V=wgVals();wgK=Math.min(1,290/w,230/hf);
+ return`<div class="wst"><div class="wcell" style="width:${w}px;height:${hf}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*hf/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px"><div class="wpv wb-${C.bg}${F.hz?' hz':''}" style="width:${w}px;height:${hf-Math.abs(o)}px;margin-top:${Math.max(0,o)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
 const SZN={s:'Klein',m:'Mittel',l:'Groß',x:'Sehr groß'},BAN=[['v','Versetzt'],['t','Oben'],['c','Mittig'],['b','Unten'],['p','Dreieck']],ALI={l:'<path d="M4 6h16M4 12h10M4 18h13"/>',c:'<path d="M4 6h16M7 12h10M5.5 18h13"/>',r:'<path d="M4 6h16M10 12h10M7 18h13"/>'};
 function wgOptH(it){const E=WGE[it.k];if(E.b)return'';
  const sz=`<div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div>`;
@@ -993,7 +1002,7 @@ function wgH(){const L=wgReal||[],C=wgC(),N=wgNew(),i=N?-1:L.findIndex(r=>String
 ${N?`<div class="wgss wsz">${WSIZES.map(([c,r])=>`<button class="chip ${wgS[0]==c&&wgS[1]==r?'on':''}" data-a="wgs" data-v="${c},${r}">${c}×${r}</button>`).join('')}</div>`:''}
 <div id="wpv">${wgPrevH()}</div>
 <div class="wgtop"><h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${C.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
-<h5 class="eh">Position auf dem Startbildschirm</h5><div class="wyr"><span>höher</span><div class="wyt"><input type="range" id="wyo" min="-20" max="20" step="1" value="${C.yo||0}" aria-label="Position"><i></i></div><span>tiefer</span></div></div>
+<h5 class="eh">Position auf dem Startbildschirm</h5>${(r=>r.lo<r.hi?`<div class="wyr"><span>höher</span><div class="wyt"><input type="range" id="wyo" min="${r.lo}" max="${r.hi}" step="1" value="${wgOffY(C,C.yo||0)}" data-df="${r.df}" aria-label="Position"><i style="left:calc(13px + (100% - 26px) * ${((r.df-r.lo)/(r.hi-r.lo)).toFixed(3)})"></i></div><span>tiefer</span></div>`:'<p class="mu wyh">Kein Spielraum – das Widget ist voll. Stell ein Element kleiner, dann lässt es sich verschieben.</p>')(wgRng(C))}</div>
 <h5 class="eh">Auf dem Widget</h5><div id="wgl" class="wgl">${wgListH()}</div>
 <h5 class="eh">Hinzufügen</h5><div id="wgk">${wgCatH()}</div>
 
@@ -1165,8 +1174,8 @@ if(q){const L=CL.filter(c=>c.toLowerCase().includes(q)||cNm(c).toLowerCase().inc
 return`<h5 class="eh">Favoriten</h5>${F.map(row).join('')}<h5 class="eh">Alle Währungen</h5>${CL.filter(c=>!F.includes(c)).map(row).join('')}`}
 function cqUpd(v){const l=$('#cls');if(l)l.innerHTML=cRows(v)}
 const cubCur=tg=>tg=='e'?ecu:tg=='tx'?(et&&et.cu)||S.cur:tg=='rec'?(recX()&&recX().cu||S.cur):tg&&tg.startsWith('g:')?GC[tg.slice(2)]||S.cur:S.cur;
-function cubGh(){const F=favs();document.querySelectorAll('.cub').forEach(b=>{let c;try{c=cubCur(b.dataset.v)}catch(e){return}const key=F.length>1?c+'|'+F.join(','):'';if(b.dataset.gh===key)return;b.dataset.gh=key;b.querySelectorAll('.cgh').forEach(x=>x.remove());if(!key)return;const i=Math.max(0,F.indexOf(c)),n=F.length;b.insertAdjacentHTML('beforeend',`<i class="cgh cu" aria-hidden="true">${sym(F[(i-1+n)%n])}</i><i class="cgh cd" aria-hidden="true">${sym(F[(i+1)%n])}</i>`)})}
-new MutationObserver(()=>{if(document.querySelector('.cub'))cubGh()}).observe(document.body,{childList:true,subtree:true});
+function cubGh(){const F=favs();document.querySelectorAll('#cub').forEach(b=>{let c;try{c=cubCur(b.dataset.v)}catch(e){return}const key=F.length>1?c+'|'+F.join(','):'';if(b.dataset.gh===key)return;b.dataset.gh=key;b.querySelectorAll('.cgh').forEach(x=>x.remove());if(!key)return;const i=Math.max(0,F.indexOf(c)),n=F.length;b.insertAdjacentHTML('beforeend',`<i class="cgh cu" aria-hidden="true">${sym(F[(i-1+n)%n])}</i><i class="cgh cd" aria-hidden="true">${sym(F[(i+1)%n])}</i>`)})}
+new MutationObserver(()=>{if(document.querySelector('#cub'))cubGh()}).observe(document.body,{childList:true,subtree:true});
 function curApply(tg,c,quiet){if(tg=='e'){ecu=c;try{localStorage.setItem('geldecu',c)}catch(e){}const b=$('#cub span');if(b)b.textContent=sym(c);curUi();if(c!=S.cur&&!rate1(c))fetchRates(1).then(curUi)}
 else if(tg.startsWith('g:')){const g=tg.slice(2);GC[g]=c;const b=$('[data-a=cu][data-v="'+tg+'"] span');if(b)b.textContent=sym(c)}
 else if(tg=='tx'){et.cu=c;const b=$('#ecub span');if(b)b.textContent=sym(c);ebUpd()}
@@ -1537,7 +1546,7 @@ const setDt=v=>{const t=ymd(new Date());dt=!v||v>=t?null:v;const l=$('#dtl');if(
 document.addEventListener('change',e=>{if(e.target.id=='wyo'){wgSave();vib()}});
 document.addEventListener('change',async e=>{if(e.target.id!='imp')return;const fl=e.target.files&&e.target.files[0];e.target.value='';if(!fl)return;try{const j=JSON.parse(await fl.text()),d=j&&j.data&&typeof j.data=='object'?j.data:j;if(!d||!Array.isArray(d.tx))throw 0;if(!confirm('Alle aktuellen Daten durch die Datei ersetzen? ('+d.tx.length+' Einträge)'))return;try{localStorage.setItem(K+'_backup',JSON.stringify(S))}catch(x){}S=norm(d);save();render();toast('Daten importiert')}catch(x){toast('Datei konnte nicht gelesen werden')}});
 document.addEventListener('change',e=>{if(e.target.id=='rn'){const x=recX();if(x){x.n=e.target.value.trim();save();render()}}});
-document.addEventListener('input',e=>{const i=e.target.id;if(i=='wyo'){let y=+e.target.value;if(Math.abs(y)<=3)y=0;const C=wgC(),oe=wgOffY(C,y);if(oe!=Math.max(-30,Math.min(30,-6+y)))y=oe+6;if(String(y)!=e.target.value)e.target.value=y;if((C.yo||0)!=y){if(!y)vib();C.yo=y;const b=$('#wpv');if(b)b.innerHTML=wgPrevH();wgTxt()}return}if(i=='q'){vq=e.target.value;vUpd();return}if(i=='fmin'||i=='fmax'){if(i=='fmin')vmin=e.target.value;else vmax=e.target.value;vUpd();return}if(i=='ea'){ebUpd();return}if(i=='cq'){cqUpd(e.target.value);return}if(i=='note'){note=e.target.value;nsugUpd()}else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value.trim()){const g=(()=>{try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(e.target.value.trim())].pop().segment}catch(_){return Array.from(e.target.value.trim()).pop()}})();e.target.value=g;ed.e=g;$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i=='wyo'){const df=+e.target.dataset.df;let y=+e.target.value;if(Math.abs(y-df)<=1){if(y!=df)e.target.value=df;if((wgC().yo||0)!=0)vib();y=df}const C=wgC();C.yo=y-df;const o=wgOffY(C,C.yo),p=$('#wpv .wpv'),[,hf]=wgFull();if(p){p.style.height=(hf-Math.abs(o))+'px';p.style.marginTop=Math.max(0,o)+'px'}return}if(i=='q'){vq=e.target.value;vUpd();return}if(i=='fmin'||i=='fmax'){if(i=='fmin')vmin=e.target.value;else vmax=e.target.value;vUpd();return}if(i=='ea'){ebUpd();return}if(i=='cq'){cqUpd(e.target.value);return}if(i=='note'){note=e.target.value;nsugUpd()}else if(i=='sn'&&ed)ed.n=e.target.value;else if(i=='se'&&ed&&e.target.value.trim()){const g=(()=>{try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(e.target.value.trim())].pop().segment}catch(_){return Array.from(e.target.value.trim()).pop()}})();e.target.value=g;ed.e=g;$('#pe').textContent=ed.e;document.querySelectorAll('.em').forEach(x=>x.classList.toggle('on',x.dataset.v==ed.e))}});
 addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'){e.target.blur();return}if(/^(note|ea|en|rn|rv)$/.test(e.target.id)&&(e.key=='Enter'||e.keyCode==13)){e.preventDefault();e.target.blur();return}if(tab||e.target.tagName=='INPUT')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==','||e.key=='.')key(',');else if(e.key=='Backspace')key('b');else if(e.key=='Enter')add()});
 document.addEventListener('focusout',()=>setTimeout(()=>scrollTo(0,0),60));
 /* Schieberegler (Navigationsleisten) mit Feder-Physik */
