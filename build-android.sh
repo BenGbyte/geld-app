@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 8;
+  static final int NAT = 9;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -462,12 +462,15 @@ public class GeldWidget extends AppWidgetProvider {
       {R.layout.widget_it_v_s, R.layout.widget_it_v_m, R.layout.widget_it_v_l},
       {R.layout.widget_it_h_s, R.layout.widget_it_h_m, R.layout.widget_it_h_l}};
   // Blasen: Höhe untereinander / Breite und Höhe nebeneinander (dp)
-  static final int[] BVH = {70, 100, 140};
-  static final int[] BHW = {150, 190, 240};
-  static final int[] BHN = {58, 90, 130};
+  static final int[] BVH = {70, 100, 140, 200};
+  static final int[] BHW = {150, 190, 240, 300};
+  static final int[] BHN = {58, 90, 130, 180};
   static final int[][] BL = {
-      {R.layout.widget_bub_v_s, R.layout.widget_bub_v_m, R.layout.widget_bub_v_l},
-      {R.layout.widget_bub_h_s, R.layout.widget_bub_h_m, R.layout.widget_bub_h_l}};
+      {R.layout.widget_bub_v_s, R.layout.widget_bub_v_m, R.layout.widget_bub_v_l, R.layout.widget_bub_v_x},
+      {R.layout.widget_bub_h_s, R.layout.widget_bub_h_m, R.layout.widget_bub_h_l, R.layout.widget_bub_h_x}};
+  static final int[][] BP = {
+      {R.layout.widget_bubp_v_s, R.layout.widget_bubp_v_m, R.layout.widget_bubp_v_l, R.layout.widget_bubp_v_x},
+      {R.layout.widget_bubp_h_s, R.layout.widget_bubp_h_m, R.layout.widget_bubp_h_l, R.layout.widget_bubp_h_x}};
 
   static void updateAll(Context ctx) {
     AppWidgetManager m = AppWidgetManager.getInstance(ctx);
@@ -495,19 +498,22 @@ public class GeldWidget extends AppWidgetProvider {
     return new int[] {w, h};
   }
 
-  static int sz(String s) { return "l".equals(s) ? 2 : "m".equals(s) ? 1 : 0; }
+  static int sz(String s) { return "x".equals(s) ? 3 : "l".equals(s) ? 2 : "m".equals(s) ? 1 : 0; }
 
   // Platzbedarf {Hauptrichtung, Höhe bei nebeneinander} – identisch mit wNeed() in der index.html
   static int[] need(JSONObject it, boolean hz) {
     if (it.optBoolean("b", false)) return hz ? new int[] {56, 32} : new int[] {36, 0};
     int z = sz(it.optString("sz", "s"));
     if (it.optBoolean("x", false)) return hz ? new int[] {BHW[z], BHN[z]} : new int[] {BVH[z], 0};
+    z = Math.min(z, 2);
     return hz ? new int[] {HW[z], VH[z]} : new int[] {VH[z], 0};
   }
 
   // Größte Blase in der Mitte, die anderen zwei links/rechts eng daneben und etwas höher; dann auf die Fläche skaliert.
   // Ergebnis: {cx, cy, r} je Blase (Index 0 Einnahmen, 1 Ausgaben, 2 Zurückgelegt) und ord = {links, Mitte, rechts}
-  static float[][] bubLay(int wdp, int hdp, double[] n, int[] ord) {
+  // Anordnung md: v = versetzt (Mitte tiefer), t/c/b = in einer Reihe oben/mittig/unten, p = Dreieck (größte unten, zwei darüber)
+  // Größte Blase in der Mitte (bzw. unten), die anderen eng daneben; dann auf die Fläche skaliert. Gleich wie bubGeo() in der index.html.
+  static float[][] bubLay(int wdp, int hdp, double[] n, int[] ord, String md) {
     double mx = Math.max(Math.max(n[0], n[1]), Math.max(n[2], 0));
     if (mx <= 0) mx = 1;
     float[] u = new float[3];
@@ -520,7 +526,16 @@ public class GeldWidget extends AppWidgetProvider {
     float g = 0.06f;
     for (int k = 0; k < 2; k++) {
       int i = k == 0 ? l : r;
-      float d = u[c] + u[i] + g, dy = -Math.max((u[c] - u[i]) * 0.6f, 0.35f * u[i]);
+      float d = u[c] + u[i] + g, dy;
+      if ("p".equals(md)) {
+        x[i] = (k == 0 ? -1 : 1) * (u[i] + g / 2);
+        y[i] = -(float) Math.sqrt(Math.max(0, d * d - x[i] * x[i]));
+        continue;
+      }
+      if ("t".equals(md)) dy = u[i] - u[c];
+      else if ("b".equals(md)) dy = u[c] - u[i];
+      else if ("c".equals(md)) dy = 0;
+      else dy = -Math.max((u[c] - u[i]) * 0.6f, 0.35f * u[i]);
       x[i] = (k == 0 ? -1 : 1) * (float) Math.sqrt(Math.max(0, d * d - dy * dy));
       y[i] = dy;
     }
@@ -533,19 +548,19 @@ public class GeldWidget extends AppWidgetProvider {
     float[][] o = new float[3][3];
     for (int i = 0; i < 3; i++) {
       o[i][0] = wdp / 2f + (x[i] - (x0 + x1) / 2) * sc;
-      o[i][1] = hdp / 2f + (y[i] - (y0 + y1) / 2) * sc;
+      o[i][1] = "t".equals(md) ? 2 + (y[i] - y0) * sc : "b".equals(md) ? hdp - 2 - (y1 - y[i]) * sc : hdp / 2f + (y[i] - (y0 + y1) / 2) * sc;
       o[i][2] = u[i] * sc;
     }
     return o;
   }
 
-  static Bitmap bubBmp(Context ctx, int wdp, int hdp, double[] n, String[] t, boolean glass) {
+  static Bitmap bubBmp(Context ctx, int wdp, int hdp, double[] n, String[] t, boolean glass, String md) {
     float d = Math.min(ctx.getResources().getDisplayMetrics().density, 2.5f);
     int W = Math.max(1, Math.round(wdp * d)), H = Math.max(1, Math.round(hdp * d));
     Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
     Canvas c = new Canvas(bm);
     int[] ord = new int[3];
-    float[][] L = bubLay(wdp, hdp, n, ord);
+    float[][] L = bubLay(wdp, hdp, n, ord, md);
     int[] col = {0xFF2FB45A, 0xFFFF5B5B, 0xFF9B6BFF};
     String[] lab = {"Einnahmen", "Ausgaben", "Zur\u00fcckgelegt"};
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -652,23 +667,34 @@ public class GeldWidget extends AppWidgetProvider {
         v.addView(cont, b);
       } else if (it.optBoolean("x", false)) {
         int z = sz(it.optString("sz", "s"));
-        RemoteViews b = new RemoteViews(pkg, BL[hz ? 1 : 0][z]);
+        String md = it.optString("ba", "v");
+        boolean pyr = "p".equals(md);
+        RemoteViews b = new RemoteViews(pkg, (pyr ? BP : BL)[hz ? 1 : 0][z]);
         double[] n = stale ? new double[] {0, 0, 0} : new double[] {it.optDouble("n1", 0), it.optDouble("n2", 0), it.optDouble("n3", 0)};
         String zz = it.optString("z", "");
         String[] tx = {stale ? zz : it.optString("v1", ""), stale ? zz : it.optString("v2", ""), stale ? zz : it.optString("v3", "")};
-        b.setImageViewBitmap(R.id.bimg, bubBmp(ctx, hz ? BHW[z] : aw, hz ? BHN[z] : BVH[z], n, tx, it.optBoolean("gl", false)));
+        int bw = hz ? BHW[z] : aw, bh = hz ? BHN[z] : BVH[z];
+        b.setImageViewBitmap(R.id.bimg, bubBmp(ctx, bw, bh, n, tx, it.optBoolean("gl", false), md));
         String[] g = {"inc", "fx", "sp"};
         int[] zid = {R.id.bz1, R.id.bz2, R.id.bz3};
-        int bw = hz ? BHW[z] : aw, bh = hz ? BHN[z] : BVH[z];
         int[] ord = new int[3];
-        float[][] L = bubLay(bw, bh, n, ord);
+        float[][] L = bubLay(bw, bh, n, ord, md);
         if (!hz && Build.VERSION.SDK_INT >= 31) {
           try {
-            float s1 = (L[ord[0]][0] + L[ord[0]][2] + L[ord[1]][0] - L[ord[1]][2]) / 2;
-            float s2 = (L[ord[1]][0] + L[ord[1]][2] + L[ord[2]][0] - L[ord[2]][2]) / 2;
-            b.setViewLayoutWidth(R.id.bz1, s1, TypedValue.COMPLEX_UNIT_DIP);
-            b.setViewLayoutWidth(R.id.bz2, s2 - s1, TypedValue.COMPLEX_UNIT_DIP);
-            b.setViewLayoutWidth(R.id.bz3, bw - s2, TypedValue.COMPLEX_UNIT_DIP);
+            if (pyr) {
+              float sy = L[ord[1]][1] - L[ord[1]][2] * 0.35f;
+              float sx = (L[ord[0]][0] + L[ord[0]][2] + L[ord[2]][0] - L[ord[2]][2]) / 2;
+              b.setViewLayoutHeight(R.id.bzt, sy, TypedValue.COMPLEX_UNIT_DIP);
+              b.setViewLayoutHeight(R.id.bz2, bh - sy, TypedValue.COMPLEX_UNIT_DIP);
+              b.setViewLayoutWidth(R.id.bz1, sx, TypedValue.COMPLEX_UNIT_DIP);
+              b.setViewLayoutWidth(R.id.bz3, bw - sx, TypedValue.COMPLEX_UNIT_DIP);
+            } else {
+              float s1 = (L[ord[0]][0] + L[ord[0]][2] + L[ord[1]][0] - L[ord[1]][2]) / 2;
+              float s2 = (L[ord[1]][0] + L[ord[1]][2] + L[ord[2]][0] - L[ord[2]][2]) / 2;
+              b.setViewLayoutWidth(R.id.bz1, s1, TypedValue.COMPLEX_UNIT_DIP);
+              b.setViewLayoutWidth(R.id.bz2, s2 - s1, TypedValue.COMPLEX_UNIT_DIP);
+              b.setViewLayoutWidth(R.id.bz3, bw - s2, TypedValue.COMPLEX_UNIT_DIP);
+            }
           } catch (Throwable ignored) {}
         }
         for (int k = 0; k < 3; k++) {
@@ -681,7 +707,14 @@ public class GeldWidget extends AppWidgetProvider {
         }
         v.addView(cont, b);
       } else {
-        RemoteViews t = new RemoteViews(pkg, IT[hz ? 1 : 0][sz(it.optString("sz", "s"))]);
+        RemoteViews t = new RemoteViews(pkg, IT[hz ? 1 : 0][Math.min(2, sz(it.optString("sz", "s")))]);
+        boolean ln = "lent".equals(it.optString("k", ""));
+        Intent ti = new Intent(ctx, MainActivity.class);
+        ti.setAction(Intent.ACTION_VIEW);
+        ti.setData(Uri.parse(ln ? "geld://lent" : "geld://add?t=e"));
+        ti.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        t.setOnClickPendingIntent(R.id.wi, PendingIntent.getActivity(ctx, id * 20 + (ln ? 9 : 8), ti,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         int g = grav(it.optString("al", "l"));
         t.setInt(R.id.wl, "setGravity", g);
         t.setInt(R.id.wv, "setGravity", g);
@@ -692,11 +725,12 @@ public class GeldWidget extends AppWidgetProvider {
     }
     v.setViewVisibility(R.id.w_empty, cnt == 0 ? View.VISIBLE : View.GONE);
 
-    Intent open = ctx.getPackageManager().getLaunchIntentForPackage(pkg);
-    if (open != null) {
-      v.setOnClickPendingIntent(android.R.id.background,
-          PendingIntent.getActivity(ctx, id * 20, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-    }
+    Intent open = new Intent(ctx, MainActivity.class);
+    open.setAction(Intent.ACTION_VIEW);
+    open.setData(Uri.parse("geld://add?t=e"));
+    open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    v.setOnClickPendingIntent(android.R.id.background,
+        PendingIntent.getActivity(ctx, id * 20, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     m.updateAppWidget(id, v);
   }
 }
@@ -790,6 +824,7 @@ for o in v h; do
     cat > "$R/layout/widget_it_${o}_${n}.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wi"
     $WL
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -848,7 +883,7 @@ done
 
 # Blasen: Bild (vom Widget gezeichnet) mit drei Tippflächen darüber
 for o in v h; do
-  for z in s:70:150:58:2.7 m:100:190:90:3.4 l:140:240:130:4.3; do
+  for z in s:70:150:58:2.7 m:100:190:90:3.4 l:140:240:130:4.3 x:200:300:180:5.4; do
     IFS=: read -r n vh hw hh wt <<< "$z"
     if [ "$o" = v ]; then WL="android:layout_width=\"match_parent\" android:layout_height=\"${vh}dp\""; else WL="android:layout_width=\"0dp\" android:layout_weight=\"$wt\" android:layout_height=\"${hh}dp\""; fi
     cat > "$R/layout/widget_bub_${o}_${n}.xml" <<XML
@@ -867,6 +902,27 @@ for o in v h; do
         <FrameLayout android:id="@+id/bz1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
         <FrameLayout android:id="@+id/bz2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
         <FrameLayout android:id="@+id/bz3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>
+XML
+    cat > "$R/layout/widget_bubp_${o}_${n}.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    $WL>
+    <ImageView
+        android:id="@+id/bimg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout android:id="@+id/bzt" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+            <FrameLayout android:id="@+id/bz1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <FrameLayout android:id="@+id/bz3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        </LinearLayout>
+        <FrameLayout android:id="@+id/bz2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
     </LinearLayout>
 </FrameLayout>
 XML

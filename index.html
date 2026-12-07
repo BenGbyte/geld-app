@@ -633,12 +633,26 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .upp b{display:block;font-size:20px;margin-bottom:6px}
 .upp p{margin:0 0 18px;line-height:1.4}
 .upp .cb{margin-top:10px}
+.wgtop .eh:first-child{margin-top:12px}
+.wgz button.on{background:var(--acc,#ff5b5b)}
+.glass :is(.wgi,.wgo2,.lgp){background:var(--gf,var(--fill));box-shadow:var(--rim)}
+.glass .wgi.drag{background:var(--gsheet,var(--gf,var(--fill)))}
+.glass :is(.wgz button:not(.on),.wgx,.wgpl,.ynb){background:var(--gk);box-shadow:var(--rim)}
+.glass :is(.wgz button.on,.wgo2.ex .wgpl){background:color-mix(in srgb,var(--acc) 86%,transparent);box-shadow:var(--rima),0 6px 18px color-mix(in srgb,var(--acc) 26%,transparent);color:#fff}
+.glass .wst,.glass .wgdemo{box-shadow:var(--rim)}
+.glass .wgoh:active{background:rgba(255,255,255,.06)}
+.wgz button,.wgx{position:relative}
+.wgz,.wgst,.wgc2{flex-wrap:wrap}
+.wgst{align-items:flex-start}
+.wgst>span{padding-top:5px}
+.wgn{overflow:hidden}
+#sh .sp:has(#wgl){overflow-x:hidden}
 </style></head><body>
 <div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="rwW" class="rvw" aria-hidden="true"><button class="rvx" data-a="rvx" aria-label="Schließen">✕</button><div class="rwS" id="rwS"></div><div class="rwD" id="rwD"></div><button class="rwN" id="rwN" data-a="rwn">Weiter</button></div>
 <script>
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=35,NATV=8;
+const APPV=36,NATV=9;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -646,7 +660,7 @@ const DC=[[0,'🛒','Essen'],[1,'🚗','Mobil'],[2,'🏠','Wohnen'],[3,'🎉','F
 const EGS=[["Essen & Trinken", ["🛒", "🍔", "🍕", "🍝", "🍣", "🥗", "🥖", "🥐", "🍰", "🍫", "🍦", "🍿", "☕", "🧃", "🍺", "🍷", "🍸", "🥤", "🍎", "🥦"]], ["Wohnen & Haushalt", ["🏠", "🏡", "🛋️", "🛏️", "🧹", "🧺", "🧼", "🧽", "💡", "🔌", "🔥", "💧", "🪴", "🔧", "🔨", "🧰", "🔑", "🗑️"]], ["Mobilität & Reisen", ["🚗", "⛽", "🔋", "🚌", "🚆", "🚇", "🚲", "🛴", "🛵", "🏍️", "🚕", "✈️", "🧳", "🏨", "🏖️", "⛺", "🗺️", "🅿️"]], ["Unterhaltung & Freizeit", ["🎉", "🎬", "🎮", "🕹️", "🎵", "🎧", "🎤", "🎸", "📺", "🎟️", "🎭", "🎨", "📷", "🎲", "🧩", "🎳", "🎯", "🍻"]], ["Shopping & Kosmetik", ["🛍️", "👕", "👖", "👗", "👟", "👠", "👜", "🕶️", "💍", "⌚", "💄", "💅", "💇", "🧴", "🪒", "🪥", "🧖", "💎"]], ["Gesundheit & Sport", ["💊", "🏥", "🩺", "🦷", "👓", "🩹", "🧘", "🏋️", "⚽", "🏀", "🎾", "🏊", "🚴", "🏃", "⛷️", "🥊"]], ["Technik & Abos", ["📱", "💻", "🖥️", "⌨️", "🖨️", "📡", "🌐", "☁️", "🔁", "📶", "🎮", "🔒"]], ["Arbeit & Bildung", ["💼", "📚", "📖", "✏️", "🎓", "🏫", "🖊️", "📎", "📊", "🏢"]], ["Finanzen", ["💰", "💶", "💳", "🏦", "📈", "📉", "🧾", "💸", "🪙", "🐷", "📄", "⚖️"]], ["Familie & Tiere", ["👶", "🧸", "🍼", "🎒", "👪", "💕", "🎁", "🎂", "🐶", "🐱", "🐾", "🐟", "🐴", "🌳"]], ["Sonstiges", ["📦", "⭐", "❤️", "✨", "🔔", "📌", "🏷️", "❓", "♻️", "🚬", "🍀", "🙏"]]],EM=[...new Set(EGS.flatMap(g=>g[1]))];
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 const WGD=[['mon',1,'m'],['addE',1,'s'],['today',1,'s'],['left',0,'m'],['week',0,'s'],['inc',0,'s'],['sav',0,'s'],['lent',0,'s'],['bub',0,'m'],['addI',0,'s'],['pday',0,'s'],['sq',0,'s'],['addL',0,'s'],['addS',0,'s']],WGK=WGD.map(x=>x[0]),
-wgNI=A=>{const it=Array.isArray(A)?A.filter((x,i,B)=>x&&WGK.includes(x.k)&&B.findIndex(y=>y&&y.k==x.k)==i):WGD.map(([k,on,sz])=>({k,on:!!on,sz}));WGD.forEach(([k,on,sz])=>{if(!it.some(x=>x.k==k))it.push({k,on:false,sz})});return it.map(x=>({k:x.k,on:!!x.on,sz:['s','m','l'].includes(x.sz)?x.sz:'s',al:['l','c','r'].includes(x.al)?x.al:'l',gl:!!x.gl}))},
+wgNI=A=>{const it=Array.isArray(A)?A.filter((x,i,B)=>x&&WGK.includes(x.k)&&B.findIndex(y=>y&&y.k==x.k)==i):WGD.map(([k,on,sz])=>({k,on:!!on,sz}));WGD.forEach(([k,on,sz])=>{if(!it.some(x=>x.k==k))it.push({k,on:false,sz})});return it.map(x=>({k:x.k,on:!!x.on,sz:(x.k=='bub'?['s','m','l','x']:['s','m','l']).includes(x.sz)?x.sz:'s',al:['l','c','r'].includes(x.al)?x.al:'l',gl:!!x.gl,ba:['v','t','c','b','p'].includes(x.ba)?x.ba:'v'}))},
 wgNB=b=>['g','c','s'].includes(b)?b:'g';
 const norm=o=>{o=o&&typeof o=='object'&&!Array.isArray(o)?o:{};const ok=x=>x&&typeof x=='object'&&typeof x.f=='string'&&isFinite(x.a);
 o.tx=(Array.isArray(o.tx)?o.tx:[]).filter(t=>t&&typeof t.d=='string'&&isFinite(t.a));o.bud=o.bud&&typeof o.bud=='object'?o.bud:{};o.glass=!!o.glass;
@@ -883,9 +897,9 @@ const WGE={
  addL:{n:'+ Verleihen',c:'b',b:'l',d:'Öffnet direkt die Eingabe für verliehenes Geld'},
  addS:{n:'+ Sparen',c:'b',b:'s',d:'Öffnet direkt die Eingabe zum Zurücklegen'}};
 const WGC=[['m','Dieser Monat'],['t','Heute & Woche'],['g','Gesamt'],['d','Diagramm'],['b','Schnellknöpfe']];
-const WSZ={s:0,m:1,l:2},WVH=[34,42,54],WHW=[56,72,96],BVH=[70,100,140],BHW=[150,190,240],BHN=[58,90,130],
+const WSZ={s:0,m:1,l:2,x:3},WVH=[34,42,54],WHW=[56,72,96],BVH=[70,100,140,200],BHW=[150,190,240,300],BHN=[58,90,130,180],
 WSIZES=[[1,1],[2,1],[1,2],[3,1],[2,2],[4,1],[1,3],[3,2],[4,2],[2,3],[4,3]],cdp=n=>n*90-10,cells=dp=>Math.max(1,Math.min(4,Math.round((dp+10)/90)));
-const wNeed=(it,hz)=>{const E=WGE[it.k],z=WSZ[it.sz]||0;if(E.b)return hz?[56,32]:[36,0];if(E.x)return hz?[BHW[z],BHN[z]]:[BVH[z],0];return hz?[WHW[z],WVH[z]]:[WVH[z],0]};
+const wNeed=(it,hz)=>{const E=WGE[it.k],z=WSZ[it.sz]||0;if(E.b)return hz?[56,32]:[36,0];if(E.x)return hz?[BHW[z],BHN[z]]:[BVH[z],0];const y=Math.min(z,2);return hz?[WHW[y],WVH[y]]:[WVH[y],0]};
 function wgFit(items,w,h){const ah=h-20,aw=w-20,hz=h<120,gap=hz?6:4;let used=0;const out=[];
  items.forEach(it=>{if(!it.on)return;const[need,hN]=wNeed(it,hz);if(hz&&hN>ah)return;const add=need+(out.length?gap:0);if(used+add<=(hz?aw:ah)){out.push(it);used+=add}});return{hz,out}}
 const fc=x=>{try{return new Intl.NumberFormat('de-DE',{style:'currency',currency:S.cur,maximumFractionDigits:0}).format(Math.round(x))}catch(e){return Math.round(x)+' '+sym(S.cur)}};
@@ -898,18 +912,19 @@ function wgVals(){const t=cur(),d=new Date(),td=ymd(d),s=st(t),me=eom(t),wd=(d.g
  sav:{l:'Zurückgelegt',v:f(savTot()),z:'',u:''},lent:{l:'Verliehen offen',v:f(outst()),z:'',u:''},
  bub:{v1:fc(s.i),v2:fc(s.e),v3:fc(s.z+lm),n1:s.i,n2:s.e,n3:s.z+lm,z:fc(0),u:me},
  addE:{l:'+ Ausgabe'},addI:{l:'+ Einnahme'},addL:{l:'+ Verleihen'},addS:{l:'+ Sparen'}}}
-const wgOut=(C,V)=>C.items.filter(x=>x.on).map(x=>{const E=WGE[x.k];return{k:x.k,sz:x.sz,al:x.al,gl:!!x.gl,b:!!E.b,bt:E.b||'',x:!!E.x,...V[x.k]}});
+const wgOut=(C,V)=>C.items.filter(x=>x.on).map(x=>{const E=WGE[x.k];return{k:x.k,sz:x.sz,al:x.al,gl:!!x.gl,ba:x.ba||'v',b:!!E.b,bt:E.b||'',x:!!E.x,...V[x.k]}});
 function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{const V=wgVals(),per={};Object.entries(S.wg.per).forEach(([id,C])=>per[id]={items:JSON.stringify(wgOut(C,V)),bg:C.bg,va:C.va||'c'});
  Promise.resolve(W.set({items:JSON.stringify(wgOut(S.wg,V)),bg:S.wg.bg,va:S.wg.va||'c',per:JSON.stringify(per)})).catch(()=>{})}catch(e){}}
 const wgCard=()=>wgOk()?`<div class="card"><button class="cr wgr" data-a="wgo"><span class="ic">▦</span><b>Widget</b><span class="mu">Anpassen ›</span></button></div>`:'';
 
 /* Blasen: gleiche Geometrie wie bubBmp() in GeldWidget.java */
-function bubGeo(W,H,n){const mx=Math.max(n[0],n[1],n[2],0)||1,u=n.map(v=>Math.max(.55,Math.sqrt(Math.max(0,v)/mx)));let c=0;for(let i=1;i<3;i++)if(u[i]>u[c])c=i;const l=c==0?1:0,r=c==2?1:2,x=[0,0,0],y=[0,0,0],g=.06;
- [l,r].forEach((i,k)=>{const d=u[c]+u[i]+g,dy=-Math.max((u[c]-u[i])*.6,.35*u[i]);x[i]=(k?1:-1)*Math.sqrt(Math.max(0,d*d-dy*dy));y[i]=dy});
+function bubGeo(W,H,n,md){md=md||'v';const mx=Math.max(n[0],n[1],n[2],0)||1,u=n.map(v=>Math.max(.55,Math.sqrt(Math.max(0,v)/mx)));let c=0;for(let i=1;i<3;i++)if(u[i]>u[c])c=i;const l=c==0?1:0,r=c==2?1:2,x=[0,0,0],y=[0,0,0],g=.06;
+ [l,r].forEach((i,k)=>{const d=u[c]+u[i]+g,sg=k?1:-1;if(md=='p'){x[i]=sg*(u[i]+g/2);y[i]=-Math.sqrt(Math.max(0,d*d-x[i]*x[i]));return}
+  const dy=md=='t'?u[i]-u[c]:md=='b'?u[c]-u[i]:md=='c'?0:-Math.max((u[c]-u[i])*.6,.35*u[i]);x[i]=sg*Math.sqrt(Math.max(0,d*d-dy*dy));y[i]=dy});
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<3;i++){x0=Math.min(x0,x[i]-u[i]);x1=Math.max(x1,x[i]+u[i]);y0=Math.min(y0,y[i]-u[i]);y1=Math.max(y1,y[i]+u[i])}
- const sc=Math.min((W-4)/(x1-x0),(H-4)/(y1-y0)),o=[0,1,2].map(i=>({cx:W/2+(x[i]-(x0+x1)/2)*sc,cy:H/2+(y[i]-(y0+y1)/2)*sc,r:u[i]*sc}));o.ord=[l,c,r];return o}
+ const sc=Math.min((W-4)/(x1-x0),(H-4)/(y1-y0)),o=[0,1,2].map(i=>({cx:W/2+(x[i]-(x0+x1)/2)*sc,cy:md=='t'?2+(y[i]-y0)*sc:md=='b'?H-2-(y1-y[i])*sc:H/2+(y[i]-(y0+y1)/2)*sc,r:u[i]*sc}));o.ord=[l,c,r];return o}
 let bubN=0;
-function bubSvg(W,H,v,gl){const g=bubGeo(W,H,[v.n1,v.n2,v.n3]),C=['#2fb45a','#ff5b5b','#9b6bff'],L=['Einnahmen','Ausgaben','Zurückgelegt'],T=[v.v1,v.v2,v.v3],id='bg'+(++bubN);
+function bubSvg(W,H,v,gl,md){const g=bubGeo(W,H,[v.n1,v.n2,v.n3],md),C=['#2fb45a','#ff5b5b','#9b6bff'],L=['Einnahmen','Ausgaben','Zurückgelegt'],T=[v.v1,v.v2,v.v3],id='bg'+(++bubN);
  const tw=(t,fs,bold)=>t.length*fs*(bold?.62:.56);
  return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" data-ord="${g.ord.join('')}"><defs><radialGradient id="${id}" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${[g.ord[0],g.ord[2],g.ord[1]].map(i=>{const{cx,cy,r}=g[i];let fv=r*.42;if(tw(T[i],fv,1)>r*1.7)fv=fv*r*1.7/tw(T[i],fv,1);let fl=r*.22;if(tw(L[i],fl)>r*1.6)fl=fl*r*1.6/tw(L[i],fl);
  return`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${C[i]}"${gl?' fill-opacity=".55"':''}/>${gl?`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${id})"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r-.6).toFixed(1)}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>`:''}${r>=22?`<text x="${cx.toFixed(1)}" y="${(cy-fv*.45).toFixed(1)}" font-size="${fl.toFixed(1)}" text-anchor="middle" fill="#fff" fill-opacity=".85">${L[i]}</text><text x="${cx.toFixed(1)}" y="${(cy+fv*.55).toFixed(1)}" font-size="${fv.toFixed(1)}" font-weight="800" text-anchor="middle" fill="#fff">${T[i]}</text>`:`<text x="${cx.toFixed(1)}" y="${(cy+fv*.35).toFixed(1)}" font-size="${fv.toFixed(1)}" font-weight="800" text-anchor="middle" fill="#fff">${T[i]}</text>`}`}).join('')}</svg>`}
@@ -917,7 +932,7 @@ function bubSvg(W,H,v,gl){const g=bubGeo(W,H,[v.n1,v.n2,v.n3]),C=['#2fb45a','#ff
 /* Ein Element so, wie es auf dem Widget erscheint (Vorschau und Beispiele) */
 function wgElH(it,V,hz,aw){const E=WGE[it.k],v=V[it.k],z=WSZ[it.sz]||0;
  if(E.b)return`<span class="wpb t-${E.b}" data-k="${it.k}">${v.l}</span>`;
- if(E.x){const W=hz?BHW[z]:aw,H=hz?BHN[z]:BVH[z];return`<span class="wpbub" data-k="${it.k}" style="height:${H}px;${hz?`flex:${[2.7,3.4,4.3][z]} 1 0`:''}">${bubSvg(W,H,v,it.gl)}</span>`}
+ if(E.x){const W=hz?BHW[z]:aw,H=hz?BHN[z]:BVH[z];return`<span class="wpbub" data-k="${it.k}" style="height:${H}px;${hz?`flex:${[2.7,3.4,4.3,5.4][z]} 1 0`:''}">${bubSvg(W,H,v,it.gl,it.ba)}</span>`}
  return`<span class="wpi ${it.sz} al-${it.al||'l'}" data-k="${it.k}"><small>${v.l}</small><b>${v.v}</b></span>`}
 
 let wgS=[2,1],wgReal=null,wgSel='new',wgD=null,wpD=null,wgEx=null,wgK=1;
@@ -935,14 +950,15 @@ function wgAdopt(L){if(!L)return;const old=(wgReal||[]).map(r=>String(r.id)),ids
 const wgOnArr=(C,it)=>[...C.items.filter(x=>x.on&&x!==it),{...it,on:true},...C.items.filter(x=>!x.on&&x!==it)];
 function wgCanAdd(it){const C=wgC(),[w,h]=wgDim(),b=wgFit(C.items,w,h).out.map(x=>x.k),a=wgFit(wgOnArr(C,it),w,h).out.map(x=>x.k);return a.includes(it.k)&&b.every(k=>a.includes(k))}
 function wgCanSz(it,z){const C=wgC(),[w,h]=wgDim(),b=wgFit(C.items,w,h).out.map(x=>x.k),a=wgFit(C.items.map(x=>x===it?{...x,sz:z}:x),w,h).out.map(x=>x.k);return b.every(k=>a.includes(k))}
+function wgMinSz(t){const[w]=wgDim(),c0=cells(w),L=[...WSIZES.filter(([c])=>c>=c0),...WSIZES.filter(([c])=>c<c0)];for(const[c,r]of L)if(wgFit([t],cdp(c),cdp(r)).out.length)return c+'×'+r;return''}
 function wgWhy(it){const[w,h]=wgDim();if(wgFit([{...it,on:true}],w,h).out.length)return`Auf dem Widget ist kein Platz mehr frei. Entferne ein Element oder stell eines kleiner${wgNew()?' – oder wähle eine größere Größe':' – oder zieh das Widget auf dem Startbildschirm größer'}.`;
- for(const[c,r]of WSIZES)if(wgFit([{...it,on:true}],cdp(c),cdp(r)).out.length)return`Braucht ein Widget ab ${c}×${r}.`;return'Passt in kein Widget.'}
+ {const m=wgMinSz({...it,on:true});if(m)return`Braucht ein Widget ab ${m}.`}return'Passt in kein Widget.'}
 function wgPrevH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h),V=wgVals();wgK=Math.min(1,290/w,230/h);
  return`<div class="wst"><div class="wpv wb-${C.bg} va-${C.va||'c'}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*h/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
-const SZN={s:'Klein',m:'Mittel',l:'Groß'},ALI={l:'<path d="M4 6h16M4 12h10M4 18h13"/>',c:'<path d="M4 6h16M7 12h10M5.5 18h13"/>',r:'<path d="M4 6h16M10 12h10M7 18h13"/>'};
+const SZN={s:'Klein',m:'Mittel',l:'Groß',x:'Sehr groß'},BAN=[['v','Versetzt'],['t','Oben'],['c','Mittig'],['b','Unten'],['p','Dreieck']],ALI={l:'<path d="M4 6h16M4 12h10M4 18h13"/>',c:'<path d="M4 6h16M7 12h10M5.5 18h13"/>',r:'<path d="M4 6h16M10 12h10M7 18h13"/>'};
 function wgOptH(it){const E=WGE[it.k];if(E.b)return'';
  const sz=`<div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div>`;
- if(E.x)return`<div class="wgc2">${sz}</div><div class="wgst"><span>Stil</span><div class="wgz"><button class="${it.gl?'':'on'}" data-a="wgg" data-v="${it.k}:0">Farbig</button><button class="${it.gl?'on':''}" data-a="wgg" data-v="${it.k}:1">Liquid Glass</button></div></div>`;
+ if(E.x)return`<div class="wgc2"><div class="wgz">${['s','m','l','x'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div></div><div class="wgst"><span>Anordnung</span><div class="wgz">${BAN.map(([k,l])=>`<button class="${(it.ba||'v')==k?'on':''}" data-a="wgba" data-v="${it.k}:${k}">${l}</button>`).join('')}</div></div><div class="wgst"><span>Stil</span><div class="wgz"><button class="${it.gl?'':'on'}" data-a="wgg" data-v="${it.k}:0">Farbig</button><button class="${it.gl?'on':''}" data-a="wgg" data-v="${it.k}:1">Liquid Glass</button></div></div>`;
  return`<div class="wgc2">${sz}<div class="wgz">${['l','c','r'].map(a=>`<button class="${(it.al||'l')==a?'on':''}" data-a="wga" data-v="${it.k}:${a}" aria-label="${{l:'Links',c:'Mitte',r:'Rechts'}[a]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${ALI[a]}</svg></button>`).join('')}</div></div>`}
 function wgListH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h),L=C.items.filter(x=>x.on);
  if(!L.length)return'<p class="mu wge0">Noch nichts auf dem Widget – füge unten etwas hinzu.</p>';
@@ -954,10 +970,11 @@ function wgH(){const L=wgReal||[],C=wgC(),N=wgNew(),i=N?-1:L.findIndex(r=>String
 <div class="wgss wgw">${L.map((r,j)=>`<button class="chip ${j==i?'on':''}" data-a="wgw" data-v="${r.id}">Widget ${j+1} · ${cells(r.w)}×${cells(r.h)}</button>`).join('')}<button class="chip wnew ${N?'on':''}" data-a="wgw" data-v="new">＋ Neu</button></div>
 ${N?`<div class="wgss wsz">${WSIZES.map(([c,r])=>`<button class="chip ${wgS[0]==c&&wgS[1]==r?'on':''}" data-a="wgs" data-v="${c},${r}">${c}×${r}</button>`).join('')}</div>`:''}
 <div id="wpv">${wgPrevH()}</div>
+<div class="wgtop"><h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${C.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
+<h5 class="eh">Inhalt ausrichten</h5><div class="wgss">${[['t','Oben'],['c','Mitte'],['b','Unten']].map(([k,l])=>`<button class="chip ${(C.va||'c')==k?'on':''}" data-a="wgv" data-v="${k}">${l}</button>`).join('')}</div></div>
 <h5 class="eh">Auf dem Widget</h5><div id="wgl" class="wgl">${wgListH()}</div>
 <h5 class="eh">Hinzufügen</h5><div id="wgk">${wgCatH()}</div>
-<h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${C.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
-<h5 class="eh">Inhalt ausrichten</h5><div class="wgss">${[['t','Oben'],['c','Mitte'],['b','Unten']].map(([k,l])=>`<button class="chip ${(C.va||'c')==k?'on':''}" data-a="wgv" data-v="${k}">${l}</button>`).join('')}</div>
+
 ${N?`<button class="go" data-a="wgp" style="margin-top:18px">Widget hinzufügen (${wgS[0]}×${wgS[1]})</button>`:''}`}
 async function wgOpen(){wgAdopt(await wgSizes());if(!wgReal||!wgReal.length)wgSel='new';else if(wgSel=='new')wgSel=String(wgReal[0].id);wgEx=null;openSheet(wgH());wgTxt()}
 const wgOn=()=>!!$('#sh.open #wgl');
@@ -993,7 +1010,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wgOn())wg
 
 /* v32: Widget-Knöpfe (geld://add?t=…) und Tipp auf Benachrichtigungen */
 function goAdd(t){if(hRv)rvHide();if(hSh)closeSheet();typ=['e','i','l','s'].includes(t)?t:'e';if(tab)setTab(0);else render();vib()}
-async function lnkChk(u){if(typeof u!='string')return;if(u.startsWith('geld://add')){const m=u.match(/[?&]t=([eils])/);goAdd(m?m[1]:'e')}else if(u.startsWith('geld://grp')){const m=u.match(/[?&]g=(inc|fx|sp)/);if(!m)return;if(hRv)rvHide();if(hSh)closeSheet();om=cur();if(tab!=1)setTab(1);setTimeout(()=>{const b=document.querySelector(`.bb[data-v^="${m[1]}:"]`);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('bbj');void b.offsetWidth;b.classList.add('bbj')}setTimeout(()=>grpSheet(m[1]+':'+cur()),b?620:0)},380)}}
+async function lnkChk(u){if(typeof u!='string')return;if(u.startsWith('geld://lent')){if(hRv)rvHide();if(hSh)closeSheet();if(tab!=1)setTab(1);setTimeout(lentSheet,380);return}if(u.startsWith('geld://add')){const m=u.match(/[?&]t=([eils])/);goAdd(m?m[1]:'e')}else if(u.startsWith('geld://grp')){const m=u.match(/[?&]g=(inc|fx|sp)/);if(!m)return;if(hRv)rvHide();if(hSh)closeSheet();om=cur();if(tab!=1)setTab(1);setTimeout(()=>{const b=document.querySelector(`.bb[data-v^="${m[1]}:"]`);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('bbj');void b.offsetWidth;b.classList.add('bbj')}setTimeout(()=>grpSheet(m[1]+':'+cur()),b?620:0)},380)}}
 function lnkInit(){if(!APK())return;try{const AP=plug('App');if(AP){AP.getLaunchUrl().then(r=>lnkChk(r&&r.url)).catch(()=>{});AP.addListener('appUrlOpen',e=>lnkChk(e&&e.url))}}catch(e){}
  try{if(remOk())plug('LocalNotifications').addListener('localNotificationActionPerformed',e=>{const g=e&&e.notification&&e.notification.extra&&e.notification.extra.go;if(g=='lent'){if(hRv)rvHide();if(tab!=1)setTab(1);setTimeout(lentSheet,380)}else goAdd('e')})}catch(e){}}
 
@@ -1408,11 +1425,12 @@ else if(a=='wgw'){wgSel=v;wgEx=null;wgUpd();vib()}
 else if(a=='wgx'){const it=wgC().items.find(x=>x.k==v);if(it){it.on=false;wgSave();wgPart();vib()}}
 else if(a=='wgex'){wgEx=wgEx==v?null:v;const c=$('#wgk');if(c)c.innerHTML=wgCatH();vib()}
 else if(a=='wgadd'){const C=wgC(),it=C.items.find(x=>x.k==v);if(!it)return;if(!wgCanAdd(it)){toast(wgWhy(it));return}C.items=[...C.items.filter(x=>x.on&&x!==it),it,...C.items.filter(x=>!x.on&&x!==it)];it.on=true;wgEx=null;wgSave();wgPart();vib()}
-else if(a=='wgz'){const[k,z]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(!it||it.sz==z)return;if(it.on&&!wgCanSz(it,z)){toast(`„${SZN[z]}“ hat bei ${wgSzT()} keinen Platz – sonst würde ein anderes Element verschwinden`);vib();return}it.sz=z;wgSave();wgPart();vib()}
+else if(a=='wgz'){const[k,z]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(!it||it.sz==z)return;if(it.on&&!wgCanSz(it,z)){const[w,h]=wgDim(),t={...it,sz:z,on:true};let m='';if(!wgFit([t],w,h).out.length)m=wgMinSz(t);toast(m?`„${SZN[z]}“ braucht ein Widget ab ${m}`:`„${SZN[z]}“ hat bei ${wgSzT()} keinen Platz – sonst würde ein anderes Element verschwinden`);vib();return}it.sz=z;wgSave();wgPart();vib()}
 else if(a=='wga'){const[k,al]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it){it.al=al;wgSave();wgPart();vib()}}
 else if(a=='wgg'){const[k,o]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it&&it.gl!=(o=='1')){it.gl=o=='1';wgSave();wgPart();vib()}}
 else if(a=='wgb'){wgC().bg=v;wgSave();wgUpd();vib()}
 else if(a=='upn'){closeSheet();setTimeout(()=>{if(UP.st=='apk')upApk();else upApply()},300)}
+else if(a=='wgba'){const[k,b2]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it&&it.ba!=b2){it.ba=b2;wgSave();wgPart();vib()}}
 else if(a=='wgv'){wgC().va=v;wgSave();wgUpd();vib()}
 else if(a=='wgp'){(async()=>{save();let ok=false;try{ok=!!(await plug('WidgetData').pin({c:wgS[0],r:wgS[1]})).ok}catch(e){}if(ok)toast('Bitte im Android-Fenster auf „Hinzufügen“ tippen');else toast('Startbildschirm lange drücken → Widgets → Geld')})()}
 else if(a=='del'){const t=S.tx.find(x=>x.id==v);if(!t)return;if(b.closest('#sh'))closeSheet();S.tx=S.tx.filter(x=>x!=t);save();render();toast('Eintrag gelöscht',()=>{S.tx.push(t);save();render()})}
@@ -1528,7 +1546,7 @@ function drop(b,e){const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clie
 add=(c,d,kf,o)=>{const q=document.createElement('span');q.className=c;q.style.cssText=`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px`;b.appendChild(q);q.animate(kf,o).onfinish=()=>q.remove();setTimeout(()=>q.remove(),1600)};
 add('dr',54,[{transform:'scale(.15)',opacity:0},{transform:'scale(1.15)',opacity:1,offset:.22},{transform:'scale(.95)',opacity:1,offset:.4},{transform:'scale(1.9)',opacity:0}],{duration:760,easing:'cubic-bezier(.2,.8,.3,1)'});
 [0,130].forEach(dl=>add('rg',m,[{transform:'scale(.05)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:800,delay:dl,easing:'cubic-bezier(.15,.6,.3,1)',fill:'backwards'}))}
-const RB='.key,.go,.chip,.btn,.cb,.x,.sw,.bb,.dtp,.qd button,.cn,.ct,.cmo,.qx,#top,.mpb,.mpm button,.mpy button,.mpn,.rmo button,.rtg',rbs=new Set();let raf=0,lt=0;
+const RB='.wgz button,.wgx,.key,.go,.chip,.btn,.cb,.x,.sw,.bb,.dtp,.qd button,.cn,.ct,.cmo,.qx,#top,.mpb,.mpm button,.mpy button,.mpn,.rmo button,.rtg',rbs=new Set();let raf=0,lt=0;
 function tick(t){const dt=Math.min((t-lt)/1000||.016,.032);lt=t;
 rbs.forEach(o=>{const dn=o.dn,tg={x:dn?o.tx:0,y:dn?o.ty:0,s:dn?(o.k?1.13:1.07):1};
 for(const k of['x','y','s']){o.v[k]+=((tg[k]-o[k])*320-o.v[k]*(dn?26:9))*dt;o[k]+=o.v[k]*dt}
