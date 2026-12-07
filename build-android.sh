@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 4;
+  static final int NAT = 5;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -336,8 +336,6 @@ XML
   cp "$R/mipmap-anydpi-v26/ic_launcher.xml" "$R/mipmap-anydpi-v26/ic_launcher_round.xml"
 fi
 
-# Widget (Android): Größe frei veränderbar, zeigt Monatssumme, Knopf öffnet die Eingabe (geld://add).
-# Die Daten schreibt die App über das Plugin WidgetData in SharedPreferences.
 # Eigener FileProvider nur für die heruntergeladene Update-APK (keine Kollision mit Capacitors Provider)
 cat > android/app/src/main/java/de/geld/app/ApkProvider.java <<'JAVA'
 package de.geld.app;
@@ -352,16 +350,23 @@ cat > android/app/src/main/res/xml/geld_apk_paths.xml <<'XML'
 </paths>
 XML
 
+# Widget (Android): frei skalierbar ab 1x1. Inhalt/Reihenfolge/Größe kommen aus der App (WidgetData.set).
+# Nur von Android erlaubte Widget-Bausteine verwenden (FrameLayout, LinearLayout, TextView) – sonst "Widget kann nicht hinzugefügt werden".
 cat > android/app/src/main/java/de/geld/app/WidgetDataPlugin.java <<'JAVA'
 package de.geld.app;
 
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 @CapacitorPlugin(name = "WidgetData")
 public class WidgetDataPlugin extends Plugin {
@@ -369,18 +374,46 @@ public class WidgetDataPlugin extends Plugin {
   public void set(PluginCall call) {
     SharedPreferences p = getContext().getSharedPreferences("geldwidget", Context.MODE_PRIVATE);
     p.edit()
-        .putString("kind", call.getString("kind", "Ausgaben"))
-        .putString("total", call.getString("total", ""))
-        .putString("zero", call.getString("zero", ""))
-        .putString("today", call.getString("today", ""))
-        .putString("today0", call.getString("today0", ""))
-        .putString("mkey", call.getString("mkey", ""))
-        .putString("tdate", call.getString("tdate", ""))
-        .putBoolean("showToday", Boolean.TRUE.equals(call.getBoolean("showToday", true)))
-        .putBoolean("showBtn", Boolean.TRUE.equals(call.getBoolean("showBtn", true)))
+        .putString("items", call.getString("items", "[]"))
+        .putString("bg", call.getString("bg", "g"))
         .apply();
     GeldWidget.updateAll(getContext());
     call.resolve(new JSObject());
+  }
+
+  @PluginMethod
+  public void sizes(PluginCall call) {
+    JSObject o = new JSObject();
+    try {
+      AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+      int[] ids = m.getAppWidgetIds(new ComponentName(getContext(), GeldWidget.class));
+      JSONArray a = new JSONArray();
+      for (int id : ids) {
+        int[] d = GeldWidget.dims(m, id, null);
+        JSONObject x = new JSONObject();
+        x.put("w", d[0]);
+        x.put("h", d[1]);
+        a.put(x);
+      }
+      o.put("list", a);
+    } catch (Exception e) {
+      o.put("list", new JSONArray());
+    }
+    call.resolve(o);
+  }
+
+  @PluginMethod
+  public void pin(PluginCall call) {
+    JSObject o = new JSObject();
+    boolean ok = false;
+    try {
+      AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+      if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported()) {
+        ok = m.requestPinAppWidget(new ComponentName(getContext(), GeldWidget.class), null, null);
+      }
+    } catch (Exception ignored) {}
+    o.put("ok", ok);
+    call.resolve(o);
   }
 }
 JAVA
@@ -397,21 +430,31 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class GeldWidget extends AppWidgetProvider {
+  // Platzbedarf in dp – identisch mit wgFit() in der index.html
+  static final int[] VH = {34, 42, 54};
+  static final int[] HW = {56, 72, 96};
+  static final int[][] IT = {
+      {R.layout.widget_it_v_s, R.layout.widget_it_v_m, R.layout.widget_it_v_l},
+      {R.layout.widget_it_h_s, R.layout.widget_it_h_m, R.layout.widget_it_h_l}};
 
   static void updateAll(Context ctx) {
     AppWidgetManager m = AppWidgetManager.getInstance(ctx);
     int[] ids = m.getAppWidgetIds(new ComponentName(ctx, GeldWidget.class));
-    for (int id : ids) render(ctx, m, id, m.getAppWidgetOptions(id));
+    for (int id : ids) render(ctx, m, id, null);
   }
 
   @Override
   public void onUpdate(Context ctx, AppWidgetManager m, int[] ids) {
-    for (int id : ids) render(ctx, m, id, m.getAppWidgetOptions(id));
+    for (int id : ids) render(ctx, m, id, null);
   }
 
   @Override
@@ -419,40 +462,76 @@ public class GeldWidget extends AppWidgetProvider {
     render(ctx, m, id, opts);
   }
 
+  // Hochformat: Breite = MIN_WIDTH, Höhe = MAX_HEIGHT (so meldet Android die echte Größe)
+  static int[] dims(AppWidgetManager m, int id, Bundle opts) {
+    if (opts == null) opts = m.getAppWidgetOptions(id);
+    int w = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
+    int h = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
+    if (w <= 0) w = 170;
+    if (h <= 0) h = 80;
+    return new int[] {w, h};
+  }
+
+  static int sz(String s) { return "l".equals(s) ? 2 : "m".equals(s) ? 1 : 0; }
+
   static void render(Context ctx, AppWidgetManager m, int id, Bundle opts) {
     SharedPreferences p = ctx.getSharedPreferences("geldwidget", Context.MODE_PRIVATE);
-    int w = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
-    int h = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
-    java.util.Date now = new java.util.Date();
-    java.util.Locale de = java.util.Locale.GERMANY;
-    String mk = new java.text.SimpleDateFormat("yyyy-MM", de).format(now);
-    String td = new java.text.SimpleDateFormat("yyyy-MM-dd", de).format(now);
-    String month = new java.text.SimpleDateFormat("LLLL", de).format(now);
-    boolean monthOk = mk.equals(p.getString("mkey", ""));
-    boolean dayOk = td.equals(p.getString("tdate", ""));
-    boolean showToday = p.getBoolean("showToday", true);
-    boolean showBtn = p.getBoolean("showBtn", true);
+    String pkg = ctx.getPackageName();
+    int[] d = dims(m, id, opts);
+    int w = d[0], h = d[1];
+    String td = new SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(new Date());
+    RemoteViews v = new RemoteViews(pkg, R.layout.widget_geld);
+    String bg = p.getString("bg", "g");
+    v.setInt(android.R.id.background, "setBackgroundResource",
+        "c".equals(bg) ? R.drawable.widget_bg_clear : "s".equals(bg) ? R.drawable.widget_bg_solid : R.drawable.widget_bg);
 
-    RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_geld);
-    v.setTextViewText(R.id.w_month, month + " \u00b7 " + p.getString("kind", "Ausgaben"));
-    v.setTextViewText(R.id.w_total, monthOk ? p.getString("total", "-") : p.getString("zero", "-"));
-    v.setTextViewText(R.id.w_today, dayOk ? p.getString("today", "") : p.getString("today0", ""));
-    v.setTextViewTextSize(R.id.w_total, TypedValue.COMPLEX_UNIT_SP, w >= 250 ? 34 : w >= 180 ? 28 : 22);
-    v.setViewVisibility(R.id.w_month, h >= 90 || !showBtn ? View.VISIBLE : View.GONE);
-    v.setViewVisibility(R.id.w_today, showToday && (h >= 120 || (!showBtn && h >= 90)) ? View.VISIBLE : View.GONE);
-    v.setViewVisibility(R.id.w_add, showBtn ? View.VISIBLE : View.GONE);
+    boolean hz = h < 120;
+    int gap = hz ? 6 : 4, aw = w - 20, ah = h - 20, used = 0, cnt = 0;
+    int cont = hz ? R.id.w_h : R.id.w_v;
+    v.setViewVisibility(R.id.w_h, hz ? View.VISIBLE : View.GONE);
+    v.setViewVisibility(R.id.w_v, hz ? View.GONE : View.VISIBLE);
 
-    Intent add = new Intent(ctx, MainActivity.class);
-    add.setAction(Intent.ACTION_VIEW);
-    add.setData(Uri.parse("geld://add"));
-    add.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-    v.setOnClickPendingIntent(R.id.w_add,
-        PendingIntent.getActivity(ctx, id, add, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+    JSONArray a;
+    try { a = new JSONArray(p.getString("items", "[]")); } catch (Exception e) { a = new JSONArray(); }
+    for (int i = 0; i < a.length(); i++) {
+      JSONObject it = a.optJSONObject(i);
+      if (it == null) continue;
+      boolean btn = it.optBoolean("b", false);
+      int z = sz(it.optString("sz", "s"));
+      int need = hz ? (btn ? 56 : HW[z]) : (btn ? 36 : VH[z]);
+      int hNeed = hz ? (btn ? 32 : VH[z]) : 0;
+      if (hz && hNeed > ah) continue;
+      int add = need + (cnt > 0 ? gap : 0);
+      if (used + add > (hz ? aw : ah)) continue;
+      used += add;
+      cnt++;
+      if (btn) {
+        boolean inc = "addI".equals(it.optString("k", ""));
+        RemoteViews b = new RemoteViews(pkg, hz ? R.layout.widget_bt_h : R.layout.widget_bt_v);
+        b.setTextViewText(R.id.wb, it.optString("l", "+"));
+        b.setInt(R.id.wb, "setBackgroundResource", inc ? R.drawable.widget_btn_i : R.drawable.widget_btn);
+        Intent ai = new Intent(ctx, MainActivity.class);
+        ai.setAction(Intent.ACTION_VIEW);
+        ai.setData(Uri.parse(inc ? "geld://add?t=i" : "geld://add?t=e"));
+        ai.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        b.setOnClickPendingIntent(R.id.wb, PendingIntent.getActivity(ctx, id * 10 + (inc ? 2 : 1), ai,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        v.addView(cont, b);
+      } else {
+        RemoteViews t = new RemoteViews(pkg, IT[hz ? 1 : 0][z]);
+        String u = it.optString("u", "");
+        boolean stale = u.length() > 0 && td.compareTo(u) > 0;
+        t.setTextViewText(R.id.wl, it.optString("l", ""));
+        t.setTextViewText(R.id.wv, stale ? it.optString("z", "") : it.optString("v", ""));
+        v.addView(cont, t);
+      }
+    }
+    v.setViewVisibility(R.id.w_empty, cnt == 0 ? View.VISIBLE : View.GONE);
 
-    Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+    Intent open = ctx.getPackageManager().getLaunchIntentForPackage(pkg);
     if (open != null) {
       v.setOnClickPendingIntent(android.R.id.background,
-          PendingIntent.getActivity(ctx, -id - 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+          PendingIntent.getActivity(ctx, id * 10, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     }
     m.updateAppWidget(id, v);
   }
@@ -463,118 +542,208 @@ R=android/app/src/main/res
 mkdir -p "$R/layout" "$R/xml" "$R/drawable" "$R/values" "$R/values-night"
 cat > "$R/layout/widget_geld.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
-    android:orientation="vertical"
-    android:padding="14dp">
+    android:padding="10dp">
+
+    <LinearLayout
+        android:id="@+id/w_v"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:id="@+id/w_h"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone" />
 
     <TextView
-        android:id="@+id/w_month"
+        android:id="@+id/w_empty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:maxLines="1"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:text="Geld öffnen, um das Widget einzurichten"
         android:textColor="@color/widget_sub"
-        android:textSize="13sp" />
+        android:textSize="12sp"
+        android:visibility="gone" />
+</FrameLayout>
+XML
 
-    <TextView
-        android:id="@+id/w_total"
-        android:layout_width="match_parent"
+cat > "$R/layout/widget_preview.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+    <LinearLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="@color/widget_text"
-        android:textSize="20sp"
-        android:textStyle="bold" />
-
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ausgaben im Monat" android:textColor="@color/widget_sub" android:textSize="11sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="316,40 €" android:textColor="@color/widget_text" android:textSize="20sp" android:textStyle="bold" />
+    </LinearLayout>
     <TextView
-        android:id="@+id/w_today"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="@color/widget_sub"
-        android:textSize="13sp" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <TextView
-        android:id="@+id/w_add"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="32dp"
+        android:layout_weight="1"
         android:background="@drawable/widget_btn"
         android:gravity="center"
-        android:paddingTop="9dp"
-        android:paddingBottom="9dp"
         android:text="+ Ausgabe"
         android:textColor="#FFFFFFFF"
-        android:textSize="14sp"
         android:textStyle="bold" />
 </LinearLayout>
 XML
 
+# Bausteine: Wert-Elemente in 3 Größen, je hochkant (v) und nebeneinander (h)
+for o in v h; do
+  for z in s:20:16 m:28:22 l:40:32; do
+    IFS=: read -r n vh mx <<< "$z"
+    if [ "$o" = v ]; then WL='android:layout_width="match_parent"'; else WL='android:layout_width="0dp" android:layout_weight="1"'; fi
+    cat > "$R/layout/widget_it_${o}_${n}.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    $WL
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="3dp"
+    android:paddingRight="3dp"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
+    <TextView
+        android:id="@+id/wl"
+        android:layout_width="match_parent"
+        android:layout_height="14dp"
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/widget_sub"
+        android:textSize="11sp" />
+    <TextView
+        android:id="@+id/wv"
+        android:layout_width="match_parent"
+        android:layout_height="${vh}dp"
+        android:autoSizeMaxTextSize="${mx}sp"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center_vertical"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/widget_text"
+        android:textSize="${mx}sp"
+        android:textStyle="bold" />
+</LinearLayout>
+XML
+  done
+done
+for o in v h; do
+  if [ "$o" = v ]; then WL='android:layout_width="match_parent" android:layout_height="34dp" android:layout_marginTop="1dp" android:layout_marginBottom="1dp"'; else WL='android:layout_width="0dp" android:layout_weight="1" android:layout_height="32dp" android:layout_marginLeft="3dp" android:layout_marginRight="3dp"'; fi
+  cat > "$R/layout/widget_bt_${o}.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wb"
+    $WL
+    android:autoSizeMaxTextSize="14sp"
+    android:autoSizeMinTextSize="9sp"
+    android:autoSizeStepGranularity="1sp"
+    android:autoSizeTextType="uniform"
+    android:background="@drawable/widget_btn"
+    android:gravity="center"
+    android:maxLines="1"
+    android:paddingLeft="6dp"
+    android:paddingRight="6dp"
+    android:textColor="#FFFFFFFF"
+    android:textSize="14sp"
+    android:textStyle="bold" />
+XML
+done
+
 cat > "$R/drawable/widget_bg.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#40FFFFFF" />
+    <solid android:color="@color/widget_glass" />
     <corners android:radius="24dp" />
     <stroke android:width="1dp" android:color="#59FFFFFF" />
 </shape>
 XML
-
+cat > "$R/drawable/widget_bg_clear.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#00000000" />
+    <corners android:radius="24dp" />
+</shape>
+XML
+cat > "$R/drawable/widget_bg_solid.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_solid" />
+    <corners android:radius="24dp" />
+</shape>
+XML
 cat > "$R/drawable/widget_btn.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/widget_accent" />
+    <solid android:color="#FFFF5B5B" />
     <corners android:radius="16dp" />
 </shape>
 XML
-
+cat > "$R/drawable/widget_btn_i.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FF2FB45A" />
+    <corners android:radius="16dp" />
+</shape>
+XML
 cat > "$R/values/widget_colors.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_text">#FF1C1C1E</color>
     <color name="widget_sub">#B31C1C1E</color>
-    <color name="widget_accent">#FFFF5B5B</color>
+    <color name="widget_glass">#40FFFFFF</color>
+    <color name="widget_solid">#FFF2F2F7</color>
 </resources>
 XML
-
 cat > "$R/values-night/widget_colors.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="widget_text">#FFFFFFFF</color>
     <color name="widget_sub">#B3FFFFFF</color>
-    <color name="widget_accent">#FFFF5B5B</color>
+    <color name="widget_glass">#33FFFFFF</color>
+    <color name="widget_solid">#FF1C1C1E</color>
 </resources>
 XML
-
 cat > "$R/values/widget_strings.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="widget_desc">Monatsstand und Knopf f\u00fcr eine neue Ausgabe</string>
+    <string name="widget_desc">Monatsstand und Knopf für eine neue Ausgabe</string>
 </resources>
 XML
-
 cat > "$R/xml/widget_info.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:initialLayout="@layout/widget_geld"
-    android:minWidth="110dp"
-    android:minHeight="110dp"
-    android:minResizeWidth="110dp"
-    android:minResizeHeight="110dp"
-    android:targetCellWidth="2"
-    android:targetCellHeight="2"
-    android:resizeMode="horizontal|vertical"
-    android:updatePeriodMillis="3600000"
-    android:previewLayout="@layout/widget_geld"
     android:description="@string/widget_desc"
+    android:initialLayout="@layout/widget_geld"
+    android:minHeight="40dp"
+    android:minResizeHeight="40dp"
+    android:minResizeWidth="40dp"
+    android:minWidth="110dp"
+    android:previewLayout="@layout/widget_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="1"
+    android:targetCellWidth="2"
+    android:updatePeriodMillis="3600000"
     android:widgetCategory="home_screen" />
 XML
 
