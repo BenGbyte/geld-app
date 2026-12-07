@@ -22,6 +22,7 @@ public class MainActivity extends BridgeActivity {
   public void onCreate(Bundle savedInstanceState) {
     registerPlugin(AppLockPlugin.class);
     registerPlugin(LiveUpdatePlugin.class);
+    registerPlugin(WidgetDataPlugin.class);
     super.onCreate(savedInstanceState);
     if (Build.VERSION.SDK_INT >= 28) {
       getWindow().getAttributes().layoutInDisplayCutoutMode =
@@ -256,6 +257,219 @@ if [ -f icon-fg.png ] && [ -f icon-bg.png ] && [ -f icon-legacy.png ]; then
 XML
   cp "$R/mipmap-anydpi-v26/ic_launcher.xml" "$R/mipmap-anydpi-v26/ic_launcher_round.xml"
 fi
+
+# Widget (Android): Größe frei veränderbar, zeigt Monatssumme, Knopf öffnet die Eingabe (geld://add).
+# Die Daten schreibt die App über das Plugin WidgetData in SharedPreferences.
+cat > android/app/src/main/java/de/geld/app/WidgetDataPlugin.java <<'JAVA'
+package de.geld.app;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+
+@CapacitorPlugin(name = "WidgetData")
+public class WidgetDataPlugin extends Plugin {
+  @PluginMethod
+  public void set(PluginCall call) {
+    SharedPreferences p = getContext().getSharedPreferences("geldwidget", Context.MODE_PRIVATE);
+    p.edit()
+        .putString("month", call.getString("month", ""))
+        .putString("total", call.getString("total", ""))
+        .putString("today", call.getString("today", ""))
+        .apply();
+    GeldWidget.updateAll(getContext());
+    call.resolve(new JSObject());
+  }
+}
+JAVA
+
+cat > android/app/src/main/java/de/geld/app/GeldWidget.java <<'JAVA'
+package de.geld.app;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.RemoteViews;
+
+public class GeldWidget extends AppWidgetProvider {
+
+  static void updateAll(Context ctx) {
+    AppWidgetManager m = AppWidgetManager.getInstance(ctx);
+    int[] ids = m.getAppWidgetIds(new ComponentName(ctx, GeldWidget.class));
+    for (int id : ids) render(ctx, m, id, m.getAppWidgetOptions(id));
+  }
+
+  @Override
+  public void onUpdate(Context ctx, AppWidgetManager m, int[] ids) {
+    for (int id : ids) render(ctx, m, id, m.getAppWidgetOptions(id));
+  }
+
+  @Override
+  public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager m, int id, Bundle opts) {
+    render(ctx, m, id, opts);
+  }
+
+  static void render(Context ctx, AppWidgetManager m, int id, Bundle opts) {
+    SharedPreferences p = ctx.getSharedPreferences("geldwidget", Context.MODE_PRIVATE);
+    int w = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
+    int h = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
+    RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_geld);
+    v.setTextViewText(R.id.w_month, p.getString("month", "Geld"));
+    v.setTextViewText(R.id.w_total, p.getString("total", "-"));
+    v.setTextViewText(R.id.w_today, p.getString("today", ""));
+    v.setTextViewTextSize(R.id.w_total, TypedValue.COMPLEX_UNIT_SP, w >= 180 ? 30 : 20);
+    v.setViewVisibility(R.id.w_today, h >= 120 ? View.VISIBLE : View.GONE);
+
+    Intent add = new Intent(ctx, MainActivity.class);
+    add.setAction(Intent.ACTION_VIEW);
+    add.setData(Uri.parse("geld://add"));
+    add.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    v.setOnClickPendingIntent(R.id.w_add,
+        PendingIntent.getActivity(ctx, id, add, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+
+    Intent open = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
+    if (open != null) {
+      v.setOnClickPendingIntent(R.id.w_root,
+          PendingIntent.getActivity(ctx, -id - 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+    }
+    m.updateAppWidget(id, v);
+  }
+}
+JAVA
+
+R=android/app/src/main/res
+mkdir -p "$R/layout" "$R/xml" "$R/drawable" "$R/values" "$R/values-night"
+cat > "$R/layout/widget_geld.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/w_month"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/widget_sub"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/w_total"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/widget_text"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/w_today"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/widget_sub"
+        android:textSize="13sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/w_add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_btn"
+        android:gravity="center"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp"
+        android:text="+ Ausgabe"
+        android:textColor="#FFFFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+</LinearLayout>
+XML
+
+cat > "$R/drawable/widget_bg.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#40FFFFFF" />
+    <corners android:radius="24dp" />
+    <stroke android:width="1dp" android:color="#59FFFFFF" />
+</shape>
+XML
+
+cat > "$R/drawable/widget_btn.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_accent" />
+    <corners android:radius="16dp" />
+</shape>
+XML
+
+cat > "$R/values/widget_colors.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_text">#FF1C1C1E</color>
+    <color name="widget_sub">#B31C1C1E</color>
+    <color name="widget_accent">#FFFF5B5B</color>
+</resources>
+XML
+
+cat > "$R/values-night/widget_colors.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_text">#FFFFFFFF</color>
+    <color name="widget_sub">#B3FFFFFF</color>
+    <color name="widget_accent">#FFFF5B5B</color>
+</resources>
+XML
+
+cat > "$R/xml/widget_info.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialLayout="@layout/widget_geld"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />
+XML
+
+# Widget im Manifest anmelden
+python3 - <<'PY'
+p='android/app/src/main/AndroidManifest.xml'
+s=open(p,encoding='utf-8').read()
+rcv='        <receiver android:name=".GeldWidget" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />\n        </receiver>\n    </application>'
+if 'GeldWidget' not in s:
+    assert s.count('</application>')==1
+    s=s.replace('</application>', rcv)
+open(p,'w',encoding='utf-8').write(s)
+print('Widget im Manifest angemeldet')
+PY
 
 # Vibration erlauben
 sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
