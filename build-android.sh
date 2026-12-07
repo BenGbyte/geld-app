@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 6;
+  static final int NAT = 7;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -387,9 +387,8 @@ public class WidgetDataPlugin extends Plugin {
     JSObject o = new JSObject();
     try {
       AppWidgetManager m = AppWidgetManager.getInstance(getContext());
-      int[] ids = m.getAppWidgetIds(new ComponentName(getContext(), GeldWidget.class));
       JSONArray a = new JSONArray();
-      for (int id : ids) {
+      for (Class<?> k : GeldWidgets.ALL) for (int id : m.getAppWidgetIds(new ComponentName(getContext(), k))) {
         int[] d = GeldWidget.dims(m, id, null);
         JSONObject x = new JSONObject();
         x.put("id", id);
@@ -410,8 +409,13 @@ public class WidgetDataPlugin extends Plugin {
     boolean ok = false;
     try {
       AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+      Class<?> k = GeldWidget.class;
+      Integer c = call.getInt("c", 0), r = call.getInt("r", 0);
+      if (c != null && r != null && c > 0 && r > 0) {
+        try { k = Class.forName("de.geld.app.GW" + c + r); } catch (Exception ignored) {}
+      }
       if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported()) {
-        ok = m.requestPinAppWidget(new ComponentName(getContext(), GeldWidget.class), null, null);
+        ok = m.requestPinAppWidget(new ComponentName(getContext(), k), null, null);
       }
     } catch (Exception ignored) {}
     o.put("ok", ok);
@@ -431,6 +435,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -448,11 +458,18 @@ public class GeldWidget extends AppWidgetProvider {
   static final int[][] IT = {
       {R.layout.widget_it_v_s, R.layout.widget_it_v_m, R.layout.widget_it_v_l},
       {R.layout.widget_it_h_s, R.layout.widget_it_h_m, R.layout.widget_it_h_l}};
+  // Blasen: Höhe untereinander / Breite und Höhe nebeneinander (dp)
+  static final int[] BVH = {70, 100, 140};
+  static final int[] BHW = {150, 190, 240};
+  static final int[] BHN = {58, 90, 130};
+  static final int[][] BL = {
+      {R.layout.widget_bub_v_s, R.layout.widget_bub_v_m, R.layout.widget_bub_v_l},
+      {R.layout.widget_bub_h_s, R.layout.widget_bub_h_m, R.layout.widget_bub_h_l}};
 
   static void updateAll(Context ctx) {
     AppWidgetManager m = AppWidgetManager.getInstance(ctx);
-    int[] ids = m.getAppWidgetIds(new ComponentName(ctx, GeldWidget.class));
-    for (int id : ids) render(ctx, m, id, null);
+    for (Class<?> k : GeldWidgets.ALL)
+      for (int id : m.getAppWidgetIds(new ComponentName(ctx, k))) render(ctx, m, id, null);
   }
 
   @Override
@@ -480,9 +497,70 @@ public class GeldWidget extends AppWidgetProvider {
   // Platzbedarf {Hauptrichtung, Höhe bei nebeneinander} – identisch mit wNeed() in der index.html
   static int[] need(JSONObject it, boolean hz) {
     if (it.optBoolean("b", false)) return hz ? new int[] {56, 32} : new int[] {36, 0};
-    if (it.optBoolean("x", false)) return hz ? new int[] {150, 58} : new int[] {58, 0};
     int z = sz(it.optString("sz", "s"));
+    if (it.optBoolean("x", false)) return hz ? new int[] {BHW[z], BHN[z]} : new int[] {BVH[z], 0};
     return hz ? new int[] {HW[z], VH[z]} : new int[] {VH[z], 0};
+  }
+
+  static Bitmap bubBmp(Context ctx, int wdp, int hdp, double[] n, String[] t, boolean glass) {
+    float d = Math.min(ctx.getResources().getDisplayMetrics().density, 2.5f);
+    int W = Math.max(1, Math.round(wdp * d)), H = Math.max(1, Math.round(hdp * d));
+    Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
+    Canvas c = new Canvas(bm);
+    double mx = Math.max(Math.max(n[0], n[1]), Math.max(n[2], 0));
+    if (mx <= 0) mx = 1;
+    float rm = Math.min(wdp * 0.2f, hdp * 0.44f);
+    float[][] P = {{0.2f, 0.4f}, {0.5f, 0.62f}, {0.8f, 0.4f}};
+    float[] cx = new float[3], cy = new float[3], r = new float[3];
+    for (int i = 0; i < 3; i++) {
+      r[i] = rm * (float) Math.max(0.55, Math.sqrt(Math.max(0, n[i]) / mx));
+      cx[i] = Math.min(wdp - r[i] - 1, Math.max(r[i] + 1, wdp * P[i][0]));
+      cy[i] = Math.min(hdp - r[i] - 1, Math.max(r[i] + 1, hdp * P[i][1]));
+    }
+    Integer[] ord = {0, 1, 2};
+    final float[] rr = r;
+    java.util.Arrays.sort(ord, (a, b) -> Float.compare(rr[b], rr[a]));
+    int[] col = {0xFF2FB45A, 0xFFFF5B5B, 0xFF9B6BFF};
+    String[] lab = {"Einnahmen", "Ausgaben", "Zur\u00fcckgelegt"};
+    Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+    Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
+    for (int i : ord) {
+      float X = cx[i] * d, Y = cy[i] * d, R0 = r[i] * d;
+      p.setShader(null);
+      p.setStyle(Paint.Style.FILL);
+      p.setColor(glass ? ((col[i] & 0x00FFFFFF) | 0x8C000000) : col[i]);
+      c.drawCircle(X, Y, R0, p);
+      if (glass) {
+        p.setShader(new RadialGradient(X - R0 * 0.4f, Y - R0 * 0.5f, R0 * 1.1f, 0x8CFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        c.drawCircle(X, Y, R0, p);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.2f * d);
+        p.setColor(0x8CFFFFFF);
+        c.drawCircle(X, Y, R0 - 0.6f * d, p);
+        p.setStyle(Paint.Style.FILL);
+      }
+      p.setColor(0xFFFFFFFF);
+      p.setTextAlign(Paint.Align.CENTER);
+      p.setTypeface(Typeface.DEFAULT_BOLD);
+      float fv = R0 * 0.42f;
+      p.setTextSize(fv);
+      float tw = p.measureText(t[i]);
+      if (tw > R0 * 1.7f) { fv = fv * R0 * 1.7f / tw; p.setTextSize(fv); }
+      if (r[i] >= 22) {
+        q.setColor(0xD9FFFFFF);
+        q.setTextAlign(Paint.Align.CENTER);
+        float fl = R0 * 0.22f;
+        q.setTextSize(fl);
+        float lw = q.measureText(lab[i]);
+        if (lw > R0 * 1.6f) { fl = fl * R0 * 1.6f / lw; q.setTextSize(fl); }
+        c.drawText(lab[i], X, Y - fv * 0.45f, q);
+        c.drawText(t[i], X, Y + fv * 0.55f, p);
+      } else {
+        c.drawText(t[i], X, Y + fv * 0.35f, p);
+      }
+    }
+    return bm;
   }
 
   static int grav(String al) {
@@ -529,23 +607,36 @@ public class GeldWidget extends AppWidgetProvider {
       String u = it.optString("u", "");
       boolean stale = u.length() > 0 && td.compareTo(u) > 0;
       if (it.optBoolean("b", false)) {
-        boolean inc = "addI".equals(it.optString("k", ""));
+        String bt = it.optString("bt", "e");
+        int dr = "i".equals(bt) ? R.drawable.widget_btn_i : "l".equals(bt) ? R.drawable.widget_btn_l : "s".equals(bt) ? R.drawable.widget_btn_s : R.drawable.widget_btn;
+        int rc = "i".equals(bt) ? 2 : "l".equals(bt) ? 3 : "s".equals(bt) ? 4 : 1;
         RemoteViews b = new RemoteViews(pkg, hz ? R.layout.widget_bt_h : R.layout.widget_bt_v);
         b.setTextViewText(R.id.wb, it.optString("l", "+"));
-        b.setInt(R.id.wb, "setBackgroundResource", inc ? R.drawable.widget_btn_i : R.drawable.widget_btn);
+        b.setInt(R.id.wb, "setBackgroundResource", dr);
         Intent ai = new Intent(ctx, MainActivity.class);
         ai.setAction(Intent.ACTION_VIEW);
-        ai.setData(Uri.parse(inc ? "geld://add?t=i" : "geld://add?t=e"));
+        ai.setData(Uri.parse("geld://add?t=" + bt));
         ai.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        b.setOnClickPendingIntent(R.id.wb, PendingIntent.getActivity(ctx, id * 10 + (inc ? 2 : 1), ai,
+        b.setOnClickPendingIntent(R.id.wb, PendingIntent.getActivity(ctx, id * 20 + rc, ai,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         v.addView(cont, b);
       } else if (it.optBoolean("x", false)) {
-        RemoteViews b = new RemoteViews(pkg, hz ? R.layout.widget_bub_h : R.layout.widget_bub_v);
-        String z = it.optString("z", "");
-        b.setTextViewText(R.id.bv1, stale ? z : it.optString("v1", ""));
-        b.setTextViewText(R.id.bv2, stale ? z : it.optString("v2", ""));
-        b.setTextViewText(R.id.bv3, stale ? z : it.optString("v3", ""));
+        int z = sz(it.optString("sz", "s"));
+        RemoteViews b = new RemoteViews(pkg, BL[hz ? 1 : 0][z]);
+        double[] n = stale ? new double[] {0, 0, 0} : new double[] {it.optDouble("n1", 0), it.optDouble("n2", 0), it.optDouble("n3", 0)};
+        String zz = it.optString("z", "");
+        String[] tx = {stale ? zz : it.optString("v1", ""), stale ? zz : it.optString("v2", ""), stale ? zz : it.optString("v3", "")};
+        b.setImageViewBitmap(R.id.bimg, bubBmp(ctx, hz ? BHW[z] : aw, hz ? BHN[z] : BVH[z], n, tx, it.optBoolean("gl", false)));
+        String[] g = {"inc", "fx", "sp"};
+        int[] zid = {R.id.bz1, R.id.bz2, R.id.bz3};
+        for (int k = 0; k < 3; k++) {
+          Intent gi = new Intent(ctx, MainActivity.class);
+          gi.setAction(Intent.ACTION_VIEW);
+          gi.setData(Uri.parse("geld://grp?g=" + g[k]));
+          gi.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+          b.setOnClickPendingIntent(zid[k], PendingIntent.getActivity(ctx, id * 20 + 5 + k, gi,
+              PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        }
         v.addView(cont, b);
       } else {
         RemoteViews t = new RemoteViews(pkg, IT[hz ? 1 : 0][sz(it.optString("sz", "s"))]);
@@ -562,12 +653,24 @@ public class GeldWidget extends AppWidgetProvider {
     Intent open = ctx.getPackageManager().getLaunchIntentForPackage(pkg);
     if (open != null) {
       v.setOnClickPendingIntent(android.R.id.background,
-          PendingIntent.getActivity(ctx, id * 10, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+          PendingIntent.getActivity(ctx, id * 20, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     }
     m.updateAppWidget(id, v);
   }
 }
 JAVA
+
+# Je Größe ein eigener Widget-Typ (in der Widget-Auswahl ausgeblendet), damit die App ein Widget direkt in der gewählten Größe hinzufügen kann
+GW_SIZES="11 21 12 31 22 41 13 32 42 23 43"
+for sz in $GW_SIZES; do echo "package de.geld.app; public class GW$sz extends GeldWidget {}" > "android/app/src/main/java/de/geld/app/GW$sz.java"; done
+{
+  echo 'package de.geld.app;'
+  echo 'final class GeldWidgets {'
+  printf '  static final Class<?>[] ALL = {GeldWidget.class'
+  for sz in $GW_SIZES; do printf ', GW%s.class' "$sz"; done
+  echo '};'
+  echo '}'
+} > android/app/src/main/java/de/geld/app/GeldWidgets.java
 
 R=android/app/src/main/res
 mkdir -p "$R/layout" "$R/xml" "$R/drawable" "$R/values" "$R/values-night"
@@ -701,31 +804,60 @@ for o in v h; do
 XML
 done
 
-# Blasen (Einnahmen, Ausgaben, Zurückgelegt) wie in der Übersicht
+# Blasen: Bild (vom Widget gezeichnet) mit drei Tippflächen darüber
 for o in v h; do
-  if [ "$o" = v ]; then WL='android:layout_width="match_parent"'; else WL='android:layout_width="0dp" android:layout_weight="2"'; fi
-  {
-    echo '<?xml version="1.0" encoding="utf-8"?>'
-    echo '<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"'
-    echo "    $WL"
-    echo '    android:layout_height="wrap_content" android:gravity="center" android:orientation="horizontal" android:paddingTop="2dp" android:paddingBottom="2dp">'
-    for x in 1:g:Einnahmen 2:r:Ausgaben 3:p:Zurückgelegt; do
-      IFS=: read -r n c lb <<< "$x"
-      echo '    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical">'
-      echo "        <TextView android:id=\"@+id/bv$n\" android:layout_width=\"40dp\" android:layout_height=\"40dp\" android:background=\"@drawable/widget_bub_$c\" android:gravity=\"center\" android:maxLines=\"1\" android:padding=\"3dp\" android:textColor=\"#FFFFFFFF\" android:textSize=\"12sp\" android:textStyle=\"bold\" android:autoSizeTextType=\"uniform\" android:autoSizeMinTextSize=\"7sp\" android:autoSizeMaxTextSize=\"12sp\" android:autoSizeStepGranularity=\"1sp\" />"
-      echo "        <TextView android:layout_width=\"match_parent\" android:layout_height=\"14dp\" android:ellipsize=\"end\" android:gravity=\"center\" android:includeFontPadding=\"false\" android:maxLines=\"1\" android:text=\"$lb\" android:textColor=\"@color/widget_sub\" android:textSize=\"10sp\" />"
-      echo '    </LinearLayout>'
-    done
-    echo '</LinearLayout>'
-  } > "$R/layout/widget_bub_${o}.xml"
-done
-for x in g:FF2FB45A r:FFFF5B5B p:FF9B6BFF; do
-  IFS=: read -r c col <<< "$x"
-  cat > "$R/drawable/widget_bub_${c}.xml" <<XML
+  for z in s:70:150:58:2.7 m:100:190:90:3.4 l:140:240:130:4.3; do
+    IFS=: read -r n vh hw hh wt <<< "$z"
+    if [ "$o" = v ]; then WL="android:layout_width=\"match_parent\" android:layout_height=\"${vh}dp\""; else WL="android:layout_width=\"0dp\" android:layout_weight=\"$wt\" android:layout_height=\"${hh}dp\""; fi
+    cat > "$R/layout/widget_bub_${o}_${n}.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    $WL>
+    <ImageView
+        android:id="@+id/bimg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+        <FrameLayout android:id="@+id/bz1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        <FrameLayout android:id="@+id/bz2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+        <FrameLayout android:id="@+id/bz3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>
+XML
+  done
+done
+for x in l:FF4A7DFF s:FF9B6BFF; do
+  IFS=: read -r c col <<< "$x"
+  cat > "$R/drawable/widget_btn_${c}.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="#${col}" />
+    <corners android:radius="16dp" />
 </shape>
+XML
+done
+for sz in $GW_SIZES; do
+  c=${sz:0:1}; r=${sz:1:1}
+  cat > "$R/xml/widget_info_${sz}.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_desc"
+    android:initialLayout="@layout/widget_geld"
+    android:minHeight="$((70*r-30))dp"
+    android:minResizeHeight="40dp"
+    android:minResizeWidth="40dp"
+    android:minWidth="$((70*c-30))dp"
+    android:previewLayout="@layout/widget_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="$r"
+    android:targetCellWidth="$c"
+    android:updatePeriodMillis="3600000"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="hide_from_picker" />
 XML
 done
 
@@ -810,7 +942,7 @@ XML
 python3 - <<'PY'
 p='android/app/src/main/AndroidManifest.xml'
 s=open(p,encoding='utf-8').read()
-rcv='        <receiver android:name=".GeldWidget" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />\n        </receiver>\n        <provider android:name=".ApkProvider" android:authorities="${applicationId}.geldapk" android:exported="false" android:grantUriPermissions="true">\n            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/geld_apk_paths" />\n        </provider>\n    </application>'
+rcv='        <receiver android:name=".GeldWidget" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />\n        </receiver>\n        <receiver android:name=".GW11" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_11" />\n        </receiver>\n        <receiver android:name=".GW21" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_21" />\n        </receiver>\n        <receiver android:name=".GW12" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_12" />\n        </receiver>\n        <receiver android:name=".GW31" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_31" />\n        </receiver>\n        <receiver android:name=".GW22" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_22" />\n        </receiver>\n        <receiver android:name=".GW41" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_41" />\n        </receiver>\n        <receiver android:name=".GW13" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_13" />\n        </receiver>\n        <receiver android:name=".GW32" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_32" />\n        </receiver>\n        <receiver android:name=".GW42" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_42" />\n        </receiver>\n        <receiver android:name=".GW23" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_23" />\n        </receiver>\n        <receiver android:name=".GW43" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_43" />\n        </receiver>\n        <provider android:name=".ApkProvider" android:authorities="${applicationId}.geldapk" android:exported="false" android:grantUriPermissions="true">\n            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/geld_apk_paths" />\n        </provider>\n    </application>'
 if 'GeldWidget' not in s:
     assert s.count('</application>')==1
     s=s.replace('</application>', rcv)
