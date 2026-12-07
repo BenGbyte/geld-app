@@ -620,12 +620,25 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .wgdemo .wpv{width:240px;height:auto;min-height:0}
 .wgno{font-size:13px;color:#ff8a65;margin:0}
 .wgo2.ex .wgpl{background:var(--blue,#4a7dff);color:#fff}
+.wpv.va-t:not(.hz){justify-content:flex-start}.wpv.va-b:not(.hz){justify-content:flex-end}
+.wpv.hz.va-t{align-items:flex-start}.wpv.hz.va-b{align-items:flex-end}
+.wpi b{text-overflow:clip!important}
+.wgst{display:flex;align-items:center;gap:8px;margin-top:6px}
+.wgst>span{font-size:12px;font-weight:700;opacity:.6}
+.bbj{animation:bbj .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bbj{0%{transform:scale(1)}25%{transform:scale(1.16,.9)}50%{transform:scale(.93,1.08)}75%{transform:scale(1.04,.97)}100%{transform:scale(1)}}
+.upx{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(127,127,127,.18);color:inherit;font-size:14px}
+.upp{text-align:center;padding:4px 4px 8px}
+.upp .upi{font-size:44px;margin:4px 0 8px}
+.upp b{display:block;font-size:20px;margin-bottom:6px}
+.upp p{margin:0 0 18px;line-height:1.4}
+.upp .cb{margin-top:10px}
 </style></head><body>
 <div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="rwW" class="rvw" aria-hidden="true"><button class="rvx" data-a="rvx" aria-label="Schließen">✕</button><div class="rwS" id="rwS"></div><div class="rwD" id="rwD"></div><button class="rwN" id="rwN" data-a="rwn">Weiter</button></div>
 <script>
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=34,NATV=7;
+const APPV=35,NATV=8;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -641,7 +654,7 @@ o.cats=Array.isArray(o.cats)&&o.cats.length&&o.cats.every(c=>c&&c.n!=null&&c.e!=
 o.nid=+o.nid||100;o.fix=o.fix&&typeof o.fix=='object'?o.fix:{};o.wk=(Array.isArray(o.wk)?o.wk:[]).filter(w=>ok(w)&&w.d>=0&&w.d<=6);
 if(!Array.isArray(o.fx)){const fx=[],k=Object.keys(o.fix).sort();k.forEach((m,i)=>{const v=+o.fix[m];if(v>0)fx.push({id:o.nid++,n:'Bisherige Summe',a:v,f:m,u:k[i+1]})});o.fx=fx;o.fix={}}
 if(!Array.isArray(o.inc)){const k=Object.keys(o.bud).sort(),inc=[];k.forEach((m,i)=>{const v=+o.bud[m];if(v>0)inc.push({id:o.nid++,n:'Bisherige Summe',a:v,f:m,u:k[i+1]})});o.inc=inc;o.bud={}}
-o.inc=o.inc.filter(ok);o.pin=(Array.isArray(o.pin)?o.pin:[]).filter(p=>p&&typeof p.n=='string'&&p.n.trim()).slice(0,20);o.rem=!!o.rem;o.act=Array.isArray(o.act)?o.act.filter(k=>/^\d{4}-\d\d$/.test(k)):[...new Set(o.tx.map(t=>t.d.slice(0,7)))].sort();{const g=o.wg&&typeof o.wg=='object'?o.wg:{};let it;if(Array.isArray(g.items))it=wgNI(g.items);else{it=wgNI(null);if(g.v=='l'){it[0].on=false;it[3].on=true;[it[0],it[3]]=[it[3],it[0]]}if(g.bt===false)it[1].on=false;if(g.td===false)it[2].on=false}const per={};if(g.per&&typeof g.per=='object')Object.entries(g.per).forEach(([k,c])=>{if(c&&typeof c=='object')per[k]={items:wgNI(c.items),bg:wgNB(c.bg)}});o.wg={items:it,bg:wgNB(g.bg),per}}o.reml=!!o.reml;o.cm=!!o.cm;const CV=c=>typeof c=='string'&&/^[A-Z]{3}$/.test(c);o.cur=CV(o.cur)?o.cur:'EUR';o.cfav=Array.isArray(o.cfav)?o.cfav.filter(CV).slice(0,12):[];o.fxm=o.fxm&&typeof o.fxm=='object'&&!Array.isArray(o.fxm)?o.fxm:{};o.tx.forEach(t=>{if(!CV(t.cu)||t.cu==o.cur||!(t.oa>0)){delete t.cu;delete t.oa;delete t.bm;delete t.rp}});o.fx=o.fx.filter(ok);o.yr=(Array.isArray(o.yr)?o.yr:[]).filter(y=>ok(y)&&y.m>=1&&y.m<=12);o.sp=(Array.isArray(o.sp)?o.sp:[]).filter(p=>ok(p)&&(p.fr=='m'||(p.fr=='w'&&p.d>=0&&p.d<=6)||(p.fr=='y'&&p.m>=1&&p.m<=12)));o.fx.push(...o.wk.map(w=>({...w,fr:'w'})),...o.yr.map(y=>({...y,fr:'y'})));o.wk=[];o.yr=[];[...o.inc,...o.fx,...o.sp].forEach(x=>{x.h=Array.isArray(x.h)?x.h.filter(c=>c&&typeof c.f=='string'&&/^\d{4}-\d\d$/.test(c.f)&&isFinite(c.a)&&c.a>=0).map(c=>({f:c.f,a:+c.a})):[];const DR=/^\d{4}-\d\d-\d\d$/;if(!(typeof x.cu=='string'&&/^[A-Z]{3}$/.test(x.cu))||x.cu==o.cur)delete x.cu;x.iv=Math.floor(+x.iv);if(!(x.iv>1&&x.iv<=99))delete x.iv;if(x.fr!='w'||!DR.test(x.fd||'')||x.fd.slice(0,7)!=x.f)delete x.fd;if(x.fr!='w'||!DR.test(x.ld||'')||!x.u||mkey(x.ld.slice(0,7),1)!=x.u)delete x.ld;tidy(x)});return o};
+o.inc=o.inc.filter(ok);o.pin=(Array.isArray(o.pin)?o.pin:[]).filter(p=>p&&typeof p.n=='string'&&p.n.trim()).slice(0,20);o.rem=!!o.rem;o.act=Array.isArray(o.act)?o.act.filter(k=>/^\d{4}-\d\d$/.test(k)):[...new Set(o.tx.map(t=>t.d.slice(0,7)))].sort();{const g=o.wg&&typeof o.wg=='object'?o.wg:{};let it;if(Array.isArray(g.items))it=wgNI(g.items);else{it=wgNI(null);if(g.v=='l'){it[0].on=false;it[3].on=true;[it[0],it[3]]=[it[3],it[0]]}if(g.bt===false)it[1].on=false;if(g.td===false)it[2].on=false}const per={};if(g.per&&typeof g.per=='object')Object.entries(g.per).forEach(([k,c])=>{if(c&&typeof c=='object')per[k]={items:wgNI(c.items),bg:wgNB(c.bg),va:['t','c','b'].includes(c.va)?c.va:'c'}});o.wg={items:it,bg:wgNB(g.bg),va:['t','c','b'].includes(g.va)?g.va:'c',per}}o.reml=!!o.reml;o.cm=!!o.cm;const CV=c=>typeof c=='string'&&/^[A-Z]{3}$/.test(c);o.cur=CV(o.cur)?o.cur:'EUR';o.cfav=Array.isArray(o.cfav)?o.cfav.filter(CV).slice(0,12):[];o.fxm=o.fxm&&typeof o.fxm=='object'&&!Array.isArray(o.fxm)?o.fxm:{};o.tx.forEach(t=>{if(!CV(t.cu)||t.cu==o.cur||!(t.oa>0)){delete t.cu;delete t.oa;delete t.bm;delete t.rp}});o.fx=o.fx.filter(ok);o.yr=(Array.isArray(o.yr)?o.yr:[]).filter(y=>ok(y)&&y.m>=1&&y.m<=12);o.sp=(Array.isArray(o.sp)?o.sp:[]).filter(p=>ok(p)&&(p.fr=='m'||(p.fr=='w'&&p.d>=0&&p.d<=6)||(p.fr=='y'&&p.m>=1&&p.m<=12)));o.fx.push(...o.wk.map(w=>({...w,fr:'w'})),...o.yr.map(y=>({...y,fr:'y'})));o.wk=[];o.yr=[];[...o.inc,...o.fx,...o.sp].forEach(x=>{x.h=Array.isArray(x.h)?x.h.filter(c=>c&&typeof c.f=='string'&&/^\d{4}-\d\d$/.test(c.f)&&isFinite(c.a)&&c.a>=0).map(c=>({f:c.f,a:+c.a})):[];const DR=/^\d{4}-\d\d-\d\d$/;if(!(typeof x.cu=='string'&&/^[A-Z]{3}$/.test(x.cu))||x.cu==o.cur)delete x.cu;x.iv=Math.floor(+x.iv);if(!(x.iv>1&&x.iv<=99))delete x.iv;if(x.fr!='w'||!DR.test(x.fd||'')||x.fd.slice(0,7)!=x.f)delete x.fd;if(x.fr!='w'||!DR.test(x.ld||'')||!x.u||mkey(x.ld.slice(0,7),1)!=x.u)delete x.ld;tidy(x)});return o};
 function tidy(x){let H=(x.h||[]).slice().sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);H.forEach(c=>{if(c.f<=x.f)x.a=c.a});H=H.filter(c=>c.f>x.f&&(!x.u||c.f<x.u));const M=[];H.forEach(c=>{if(M.length&&M[M.length-1].f==c.f)M[M.length-1]=c;else M.push(c)});let q=x.a;const O=[];M.forEach(c=>{if(c.a!==q){O.push({f:c.f,a:c.a});q=c.a}});if(O.length)x.h=O;else delete x.h}
 S=norm(S);
 const NP=()=>window.Capacitor&&window.Capacitor.getPlatform?window.Capacitor.getPlatform():'web',pc={},plug=n=>{if(pc[n])return pc[n];try{const C=window.Capacitor;return pc[n]=C&&(C.Plugins&&C.Plugins[n]||(C.registerPlugin&&C.registerPlugin(n)))||null}catch(e){return null}};
@@ -848,8 +861,8 @@ async function remSet(k,on){const LN=remOk()?plug('LocalNotifications'):null;if(
  S[k]=!!on;save();await remSched();toast((k=='rem'?'Tägliche Erinnerung':'Erinnerung an verliehenes Geld')+(on?' ist an':' ist aus'));render()}
 async function remSched(){const LN=remOk()?plug('LocalNotifications'):null;if(!LN)return;try{await LN.cancel({notifications:[...RID,...LID]})}catch(e){}
  const now=new Date(),td=ymd(now),N=[],D=(i,h)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,h,0,0);
- if(S.rem){const done=S.tx.some(x=>x.d==td);for(let i=0;i<14;i++){const t=D(i,18);if(i==0&&(now>=t||done))continue;N.push({id:1801+i,title:'Geld',body:'Heute schon etwas ausgegeben? Jetzt kurz eintragen.',schedule:{at:t,allowWhileIdle:true},extra:{go:'add'}})}}
- if(S.reml){const O=lentO();if(O.length){const nm=lnames(O).slice(0,3).join(', '),body=`${O.length} ${O.length==1?'Betrag ist':'Beträge sind'} noch offen: ${f(lsum(O))}${nm?' ('+nm+')':''}`;for(let i=0,c=0;c<4&&i<35;i++){const t=D(i,11);if(t.getDay()!=0||t<=now)continue;N.push({id:1901+c,title:'Geld · Verliehen',body,schedule:{at:t,allowWhileIdle:true},extra:{go:'lent'}});c++}}}
+ if(S.rem){const done=S.tx.some(x=>x.d==td);for(let i=0;i<14;i++){const t=D(i,18);if(i==0&&(now>=t||done))continue;N.push({id:1801+i,title:'Geld',body:'Heute schon etwas ausgegeben? Jetzt kurz eintragen.',schedule:{at:t,allowWhileIdle:true},extra:{go:'add'},smallIcon:'ic_stat_geld',iconColor:'#FF5B5B'})}}
+ if(S.reml){const O=lentO();if(O.length){const nm=lnames(O).slice(0,3).join(', '),body=`${O.length} ${O.length==1?'Betrag ist':'Beträge sind'} noch offen: ${f(lsum(O))}${nm?' ('+nm+')':''}`;for(let i=0,c=0;c<4&&i<35;i++){const t=D(i,11);if(t.getDay()!=0||t<=now)continue;N.push({id:1901+c,title:'Geld · Verliehen',body,schedule:{at:t,allowWhileIdle:true},extra:{go:'lent'},smallIcon:'ic_stat_geld',iconColor:'#9B6BFF'});c++}}}
  try{if(N.length)await LN.schedule({notifications:N})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)remSched()});
 
@@ -886,17 +899,19 @@ function wgVals(){const t=cur(),d=new Date(),td=ymd(d),s=st(t),me=eom(t),wd=(d.g
  bub:{v1:fc(s.i),v2:fc(s.e),v3:fc(s.z+lm),n1:s.i,n2:s.e,n3:s.z+lm,z:fc(0),u:me},
  addE:{l:'+ Ausgabe'},addI:{l:'+ Einnahme'},addL:{l:'+ Verleihen'},addS:{l:'+ Sparen'}}}
 const wgOut=(C,V)=>C.items.filter(x=>x.on).map(x=>{const E=WGE[x.k];return{k:x.k,sz:x.sz,al:x.al,gl:!!x.gl,b:!!E.b,bt:E.b||'',x:!!E.x,...V[x.k]}});
-function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{const V=wgVals(),per={};Object.entries(S.wg.per).forEach(([id,C])=>per[id]={items:JSON.stringify(wgOut(C,V)),bg:C.bg});
- Promise.resolve(W.set({items:JSON.stringify(wgOut(S.wg,V)),bg:S.wg.bg,per:JSON.stringify(per)})).catch(()=>{})}catch(e){}}
+function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{const V=wgVals(),per={};Object.entries(S.wg.per).forEach(([id,C])=>per[id]={items:JSON.stringify(wgOut(C,V)),bg:C.bg,va:C.va||'c'});
+ Promise.resolve(W.set({items:JSON.stringify(wgOut(S.wg,V)),bg:S.wg.bg,va:S.wg.va||'c',per:JSON.stringify(per)})).catch(()=>{})}catch(e){}}
 const wgCard=()=>wgOk()?`<div class="card"><button class="cr wgr" data-a="wgo"><span class="ic">▦</span><b>Widget</b><span class="mu">Anpassen ›</span></button></div>`:'';
 
 /* Blasen: gleiche Geometrie wie bubBmp() in GeldWidget.java */
-function bubGeo(W,H,n){const mx=Math.max(n[0],n[1],n[2],0)||1,rm=Math.min(W*.2,H*.44),P=[[.2,.4],[.5,.62],[.8,.4]];
- return n.map((v,i)=>{const r=rm*Math.max(.55,Math.sqrt(Math.max(0,v)/mx));return{r,cx:Math.min(W-r-1,Math.max(r+1,W*P[i][0])),cy:Math.min(H-r-1,Math.max(r+1,H*P[i][1]))}})}
+function bubGeo(W,H,n){const mx=Math.max(n[0],n[1],n[2],0)||1,u=n.map(v=>Math.max(.55,Math.sqrt(Math.max(0,v)/mx)));let c=0;for(let i=1;i<3;i++)if(u[i]>u[c])c=i;const l=c==0?1:0,r=c==2?1:2,x=[0,0,0],y=[0,0,0],g=.06;
+ [l,r].forEach((i,k)=>{const d=u[c]+u[i]+g,dy=-Math.max((u[c]-u[i])*.6,.35*u[i]);x[i]=(k?1:-1)*Math.sqrt(Math.max(0,d*d-dy*dy));y[i]=dy});
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<3;i++){x0=Math.min(x0,x[i]-u[i]);x1=Math.max(x1,x[i]+u[i]);y0=Math.min(y0,y[i]-u[i]);y1=Math.max(y1,y[i]+u[i])}
+ const sc=Math.min((W-4)/(x1-x0),(H-4)/(y1-y0)),o=[0,1,2].map(i=>({cx:W/2+(x[i]-(x0+x1)/2)*sc,cy:H/2+(y[i]-(y0+y1)/2)*sc,r:u[i]*sc}));o.ord=[l,c,r];return o}
 let bubN=0;
 function bubSvg(W,H,v,gl){const g=bubGeo(W,H,[v.n1,v.n2,v.n3]),C=['#2fb45a','#ff5b5b','#9b6bff'],L=['Einnahmen','Ausgaben','Zurückgelegt'],T=[v.v1,v.v2,v.v3],id='bg'+(++bubN);
  const tw=(t,fs,bold)=>t.length*fs*(bold?.62:.56);
- return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="${id}" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${[0,1,2].sort((a,b)=>g[b].r-g[a].r).map(i=>{const{cx,cy,r}=g[i];let fv=r*.42;if(tw(T[i],fv,1)>r*1.7)fv=fv*r*1.7/tw(T[i],fv,1);let fl=r*.22;if(tw(L[i],fl)>r*1.6)fl=fl*r*1.6/tw(L[i],fl);
+ return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" data-ord="${g.ord.join('')}"><defs><radialGradient id="${id}" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${[g.ord[0],g.ord[2],g.ord[1]].map(i=>{const{cx,cy,r}=g[i];let fv=r*.42;if(tw(T[i],fv,1)>r*1.7)fv=fv*r*1.7/tw(T[i],fv,1);let fl=r*.22;if(tw(L[i],fl)>r*1.6)fl=fl*r*1.6/tw(L[i],fl);
  return`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${C[i]}"${gl?' fill-opacity=".55"':''}/>${gl?`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${id})"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r-.6).toFixed(1)}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>`:''}${r>=22?`<text x="${cx.toFixed(1)}" y="${(cy-fv*.45).toFixed(1)}" font-size="${fl.toFixed(1)}" text-anchor="middle" fill="#fff" fill-opacity=".85">${L[i]}</text><text x="${cx.toFixed(1)}" y="${(cy+fv*.55).toFixed(1)}" font-size="${fv.toFixed(1)}" font-weight="800" text-anchor="middle" fill="#fff">${T[i]}</text>`:`<text x="${cx.toFixed(1)}" y="${(cy+fv*.35).toFixed(1)}" font-size="${fv.toFixed(1)}" font-weight="800" text-anchor="middle" fill="#fff">${T[i]}</text>`}`}).join('')}</svg>`}
 
 /* Ein Element so, wie es auf dem Widget erscheint (Vorschau und Beispiele) */
@@ -906,7 +921,7 @@ function wgElH(it,V,hz,aw){const E=WGE[it.k],v=V[it.k],z=WSZ[it.sz]||0;
  return`<span class="wpi ${it.sz} al-${it.al||'l'}" data-k="${it.k}"><small>${v.l}</small><b>${v.v}</b></span>`}
 
 let wgS=[2,1],wgReal=null,wgSel='new',wgD=null,wpD=null,wgEx=null,wgK=1;
-const wgCopy=C=>({items:C.items.map(x=>({...x})),bg:C.bg});
+const wgCopy=C=>({items:C.items.map(x=>({...x})),bg:C.bg,va:C.va||'c'});
 const wgNew=()=>wgSel=='new'||!wgReal||!wgReal.length;
 const wgRs=()=>wgNew()?null:wgReal.find(r=>String(r.id)==String(wgSel));
 const wgC=()=>{const R=wgRs();return R&&S.wg.per[R.id]?S.wg.per[R.id]:S.wg};
@@ -923,11 +938,11 @@ function wgCanSz(it,z){const C=wgC(),[w,h]=wgDim(),b=wgFit(C.items,w,h).out.map(
 function wgWhy(it){const[w,h]=wgDim();if(wgFit([{...it,on:true}],w,h).out.length)return`Auf dem Widget ist kein Platz mehr frei. Entferne ein Element oder stell eines kleiner${wgNew()?' – oder wähle eine größere Größe':' – oder zieh das Widget auf dem Startbildschirm größer'}.`;
  for(const[c,r]of WSIZES)if(wgFit([{...it,on:true}],cdp(c),cdp(r)).out.length)return`Braucht ein Widget ab ${c}×${r}.`;return'Passt in kein Widget.'}
 function wgPrevH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h),V=wgVals();wgK=Math.min(1,290/w,230/h);
- return`<div class="wst"><div class="wpv wb-${C.bg}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*h/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
+ return`<div class="wst"><div class="wpv wb-${C.bg} va-${C.va||'c'}${F.hz?' hz':''}" style="width:${w}px;height:${h}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*h/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
 const SZN={s:'Klein',m:'Mittel',l:'Groß'},ALI={l:'<path d="M4 6h16M4 12h10M4 18h13"/>',c:'<path d="M4 6h16M7 12h10M5.5 18h13"/>',r:'<path d="M4 6h16M10 12h10M7 18h13"/>'};
 function wgOptH(it){const E=WGE[it.k];if(E.b)return'';
  const sz=`<div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div>`;
- if(E.x)return`<div class="wgc2">${sz}<div class="wgz"><button class="${it.gl?'on':''}" data-a="wgg" data-v="${it.k}">Glas</button></div></div>`;
+ if(E.x)return`<div class="wgc2">${sz}</div><div class="wgst"><span>Stil</span><div class="wgz"><button class="${it.gl?'':'on'}" data-a="wgg" data-v="${it.k}:0">Farbig</button><button class="${it.gl?'on':''}" data-a="wgg" data-v="${it.k}:1">Liquid Glass</button></div></div>`;
  return`<div class="wgc2">${sz}<div class="wgz">${['l','c','r'].map(a=>`<button class="${(it.al||'l')==a?'on':''}" data-a="wga" data-v="${it.k}:${a}" aria-label="${{l:'Links',c:'Mitte',r:'Rechts'}[a]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${ALI[a]}</svg></button>`).join('')}</div></div>`}
 function wgListH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h),L=C.items.filter(x=>x.on);
  if(!L.length)return'<p class="mu wge0">Noch nichts auf dem Widget – füge unten etwas hinzu.</p>';
@@ -942,14 +957,15 @@ ${N?`<div class="wgss wsz">${WSIZES.map(([c,r])=>`<button class="chip ${wgS[0]==
 <h5 class="eh">Auf dem Widget</h5><div id="wgl" class="wgl">${wgListH()}</div>
 <h5 class="eh">Hinzufügen</h5><div id="wgk">${wgCatH()}</div>
 <h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${C.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
+<h5 class="eh">Inhalt ausrichten</h5><div class="wgss">${[['t','Oben'],['c','Mitte'],['b','Unten']].map(([k,l])=>`<button class="chip ${(C.va||'c')==k?'on':''}" data-a="wgv" data-v="${k}">${l}</button>`).join('')}</div>
 ${N?`<button class="go" data-a="wgp" style="margin-top:18px">Widget hinzufügen (${wgS[0]}×${wgS[1]})</button>`:''}`}
 async function wgOpen(){wgAdopt(await wgSizes());if(!wgReal||!wgReal.length)wgSel='new';else if(wgSel=='new')wgSel=String(wgReal[0].id);wgEx=null;openSheet(wgH());wgTxt()}
 const wgOn=()=>!!$('#sh.open #wgl');
-function wgTxt(){requestAnimationFrame(()=>document.querySelectorAll('.wpi b,.wpb').forEach(b=>{b.style.fontSize='';let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth+1&&fs>8){fs-=1;b.style.fontSize=fs+'px'}}))}
+function wgTxt(){requestAnimationFrame(()=>document.querySelectorAll('.wpi b,.wpb').forEach(b=>{b.style.fontSize='';let fs=parseFloat(getComputedStyle(b).fontSize);const sc=(b.getBoundingClientRect().width/b.offsetWidth)||1,tw=()=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width/sc};while(tw()>b.clientWidth-2&&fs>8){fs-=1;b.style.fontSize=fs+'px'}}))}
 function wgUpd(){const sp=$('#sh .sp');if(!sp||!wgOn())return;const y=sp.scrollTop;sp.innerHTML=wgH();sp.scrollTop=y;wgTxt()}
 function wgPart(){const a=$('#wgl'),b=$('#wpv'),c=$('#wgk');if(a)a.innerHTML=wgListH();if(b)b.innerHTML=wgPrevH();if(c)c.innerHTML=wgCatH();wgTxt()}
 // Bestehende Widgets: Änderung gilt auch als Vorlage für neue
-function wgSave(){const R=wgRs();if(R&&S.wg.per[R.id]){const c=wgCopy(S.wg.per[R.id]);S.wg.items=c.items;S.wg.bg=c.bg}save()}
+function wgSave(){const R=wgRs();if(R&&S.wg.per[R.id]){const c=wgCopy(S.wg.per[R.id]);S.wg.items=c.items;S.wg.bg=c.bg;S.wg.va=c.va}save()}
 // Sanfte Tausch-Animation: alte Positionen merken, neu zeichnen, von dort an die neue Stelle gleiten
 function flip(sel,fn,sc){const R=new Map([...document.querySelectorAll(sel)].map(e=>[e.dataset.k,e.getBoundingClientRect()]));fn();
  document.querySelectorAll(sel).forEach(e=>{const o=R.get(e.dataset.k);if(!o||e.classList.contains('drag'))return;const n=e.getBoundingClientRect(),dx=(o.left-n.left)/(sc||1),dy=(o.top-n.top)/(sc||1);if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
@@ -977,7 +993,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wgOn())wg
 
 /* v32: Widget-Knöpfe (geld://add?t=…) und Tipp auf Benachrichtigungen */
 function goAdd(t){if(hRv)rvHide();if(hSh)closeSheet();typ=['e','i','l','s'].includes(t)?t:'e';if(tab)setTab(0);else render();vib()}
-async function lnkChk(u){if(typeof u!='string')return;if(u.startsWith('geld://add')){const m=u.match(/[?&]t=([eils])/);goAdd(m?m[1]:'e')}else if(u.startsWith('geld://grp')){const m=u.match(/[?&]g=(inc|fx|sp)/);if(!m)return;if(hRv)rvHide();if(hSh)closeSheet();om=cur();if(tab!=1)setTab(1);setTimeout(()=>grpSheet(m[1]+':'+cur()),380)}}
+async function lnkChk(u){if(typeof u!='string')return;if(u.startsWith('geld://add')){const m=u.match(/[?&]t=([eils])/);goAdd(m?m[1]:'e')}else if(u.startsWith('geld://grp')){const m=u.match(/[?&]g=(inc|fx|sp)/);if(!m)return;if(hRv)rvHide();if(hSh)closeSheet();om=cur();if(tab!=1)setTab(1);setTimeout(()=>{const b=document.querySelector(`.bb[data-v^="${m[1]}:"]`);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('bbj');void b.offsetWidth;b.classList.add('bbj')}setTimeout(()=>grpSheet(m[1]+':'+cur()),b?620:0)},380)}}
 function lnkInit(){if(!APK())return;try{const AP=plug('App');if(AP){AP.getLaunchUrl().then(r=>lnkChk(r&&r.url)).catch(()=>{});AP.addListener('appUrlOpen',e=>lnkChk(e&&e.url))}}catch(e){}
  try{if(remOk())plug('LocalNotifications').addListener('localNotificationActionPerformed',e=>{const g=e&&e.notification&&e.notification.extra&&e.notification.extra.go;if(g=='lent'){if(hRv)rvHide();if(tab!=1)setTab(1);setTimeout(lentSheet,380)}else goAdd('e')})}catch(e){}}
 
@@ -1139,16 +1155,19 @@ const infB=k=>`<button class="inf" data-a="inf" data-v="${k}" aria-label="Erklä
 /* ===== Updates: neue Version von GitHub Pages holen ===== */
 const UPB='https://bengbyte.github.io/geld-app/',UPR='https://raw.githubusercontent.com/BenGbyte/geld-app/main/',APKU='https://github.com/BenGbyte/geld-app/releases/download/latest/geld-app.apk',
 APK=()=>!!(window.Capacitor&&NP()=='android'),UPP=()=>APK()?plug('LiveUpdate'):null;
-const UP={st:'',v:0,nat:0,html:null,busy:0,last:0,auto:true,my:0,armed:0,dl:null,perm:0};try{UP.auto=JSON.parse(localStorage.getItem('geldupd')||'{}').auto!==false}catch(e){}
+const UP={st:'',v:0,nat:0,html:null,busy:0,last:0,auto:true,my:0,armed:0,dl:null,perm:0,cold:1};try{UP.auto=JSON.parse(localStorage.getItem('geldupd')||'{}').auto!==false}catch(e){}
 /* APK: erst über den Android-Teil laden, sonst direkt (GitHub Pages erlaubt das). Fehlertext wird für die Meldung gemerkt. */
 async function upFetch(u){let r;try{r=await fetch(u,{cache:'no-store'})}catch(e){throw new Error('Netzwerkfehler')}if(!r.ok)throw new Error(r.status==404?'Update-Seite nicht gefunden (404)':'HTTP '+r.status);return r.text()}
 async function upGet(){const q='index.html?u='+Date.now();if(APK()){const P=UPP(),one=async u=>{if(UP.my){try{const d=(await P.get({url:u})).data;if(/const APPV=\d+/.test(d))return d}catch(e){}}const d=await upFetch(u);if(/const APPV=\d+/.test(d))return d;throw new Error('Unerwartete Antwort')};const R=await Promise.allSettled([one(UPB+q),one(UPR+q)]),ok=R.filter(r=>r.status=='fulfilled').map(r=>r.value);if(!ok.length)throw R[0].reason||new Error('Netzwerkfehler');const vv=h=>+((h.match(/const APPV=(\d+)/)||[])[1]||0);return ok.sort((x,y)=>vv(y)-vv(x))[0]}return upFetch(new URL('index.html',location.href).href.split('?')[0].replace(/index\.html$/,'')+q)}
 async function upCheck(man){if(UP.busy)return;if(!APK()&&location.protocol=='file:'){if(man)toast('Updates gibt es nur in der installierten App.');return}UP.busy=1;UP.st='chk';upUi();
 try{if(APK()&&!UP.my){try{UP.my=(await UPP().info()).nat||0}catch(e){UP.my=0}}const h=await upGet(),v=+((h.match(/const APPV=(\d+)/)||[])[1]||0),n=+((h.match(/NATV=(\d+)/)||[])[1]||1);UP.last=Date.now();
 if(!/const APPV=\d+/.test(h))throw new Error('Unerwartete Antwort');if(v>APPV&&h.length>50000&&h.includes('</html>')){UP.v=v;UP.nat=n;UP.html=h;UP.st=APK()&&n>UP.my?'apk':'new'}else UP.st='ok'}catch(e){UP.st='off';UP.err=e&&e.message||''}UP.busy=0;upUi();
+if(UP.cold&&!man){UP.cold=0;if((UP.st=='new'||UP.st=='apk')&&upPop())return}
 if(UP.st=='new'){if(!man&&UP.auto){UP.armed=1}else toast('Version '+UP.v+' ist da',()=>upApply(),'Aktualisieren')}else if(UP.st=='apk'){if(man||!UP.told){UP.told=1;toast('Neue App-Version (APK) nötig',()=>upApk(),'Laden')}}else if(man)toast(UP.st=='ok'?'Du hast die neueste Version.':'Update-Suche fehlgeschlagen'+(UP.err?': '+UP.err:'')+'.')}
 async function upApply(){if(UP.st!='new')return;toast('Wird aktualisiert …');if(APK()){try{await UPP().install({html:UP.html,v:UP.v})}catch(e){toast('Update fehlgeschlagen');UP.st='';upUi()}return}
 try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}setTimeout(()=>location.reload(),300)}
+function upPop(){const l=$('#lock');if(hSh||hRv||(l&&l.classList.contains('on')))return false;const a=UP.st=='apk';
+ openSheet(`<div class="shh"><div class="gr"></div><h4>Update verfügbar</h4></div><button class="upx" data-a="sx" aria-label="Schließen">✕</button><div class="upp"><div class="upi">✨</div><b>Version ${UP.v} ist da</b><p class="mu">${a?'Dafür wird die App einmal neu installiert. Deine Daten bleiben erhalten.':'Die App lädt kurz neu. Deine Daten bleiben erhalten.'}</p><button class="go" data-a="upn">Jetzt aktualisieren</button><button class="cb" data-a="sx">Später</button></div>`);return true}
 function upApkOld(){const P=UPP();if(P&&P.open)P.open({url:APKU}).catch(()=>location.href=APKU);else location.href=APKU}
 let upL=0;
 async function upApk(){const P=UPP();if(!(P&&UP.my>=4)){upApkOld();return}if(UP.dl!=null)return;
@@ -1391,8 +1410,10 @@ else if(a=='wgex'){wgEx=wgEx==v?null:v;const c=$('#wgk');if(c)c.innerHTML=wgCatH
 else if(a=='wgadd'){const C=wgC(),it=C.items.find(x=>x.k==v);if(!it)return;if(!wgCanAdd(it)){toast(wgWhy(it));return}C.items=[...C.items.filter(x=>x.on&&x!==it),it,...C.items.filter(x=>!x.on&&x!==it)];it.on=true;wgEx=null;wgSave();wgPart();vib()}
 else if(a=='wgz'){const[k,z]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(!it||it.sz==z)return;if(it.on&&!wgCanSz(it,z)){toast(`„${SZN[z]}“ hat bei ${wgSzT()} keinen Platz – sonst würde ein anderes Element verschwinden`);vib();return}it.sz=z;wgSave();wgPart();vib()}
 else if(a=='wga'){const[k,al]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it){it.al=al;wgSave();wgPart();vib()}}
-else if(a=='wgg'){const it=wgC().items.find(x=>x.k==v);if(it){it.gl=!it.gl;wgSave();wgPart();vib()}}
+else if(a=='wgg'){const[k,o]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it&&it.gl!=(o=='1')){it.gl=o=='1';wgSave();wgPart();vib()}}
 else if(a=='wgb'){wgC().bg=v;wgSave();wgUpd();vib()}
+else if(a=='upn'){closeSheet();setTimeout(()=>{if(UP.st=='apk')upApk();else upApply()},300)}
+else if(a=='wgv'){wgC().va=v;wgSave();wgUpd();vib()}
 else if(a=='wgp'){(async()=>{save();let ok=false;try{ok=!!(await plug('WidgetData').pin({c:wgS[0],r:wgS[1]})).ok}catch(e){}if(ok)toast('Bitte im Android-Fenster auf „Hinzufügen“ tippen');else toast('Startbildschirm lange drücken → Widgets → Geld')})()}
 else if(a=='del'){const t=S.tx.find(x=>x.id==v);if(!t)return;if(b.closest('#sh'))closeSheet();S.tx=S.tx.filter(x=>x!=t);save();render();toast('Eintrag gelöscht',()=>{S.tx.push(t);save();render()})}
 else if(a=='rt'){const t=S.tx.find(x=>x.id==v);if(t){t.r=ymd(new Date());save();render();toast('Als zurückerhalten markiert',()=>{delete t.r;save();render()})}}

@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 7;
+  static final int NAT = 8;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -377,6 +377,7 @@ public class WidgetDataPlugin extends Plugin {
         .putString("items", call.getString("items", "[]"))
         .putString("bg", call.getString("bg", "g"))
         .putString("per", call.getString("per", "{}"))
+        .putString("va", call.getString("va", "c"))
         .apply();
     GeldWidget.updateAll(getContext());
     call.resolve(new JSObject());
@@ -441,7 +442,9 @@ import android.graphics.Paint;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -502,30 +505,54 @@ public class GeldWidget extends AppWidgetProvider {
     return hz ? new int[] {HW[z], VH[z]} : new int[] {VH[z], 0};
   }
 
+  // Größte Blase in der Mitte, die anderen zwei links/rechts eng daneben und etwas höher; dann auf die Fläche skaliert.
+  // Ergebnis: {cx, cy, r} je Blase (Index 0 Einnahmen, 1 Ausgaben, 2 Zurückgelegt) und ord = {links, Mitte, rechts}
+  static float[][] bubLay(int wdp, int hdp, double[] n, int[] ord) {
+    double mx = Math.max(Math.max(n[0], n[1]), Math.max(n[2], 0));
+    if (mx <= 0) mx = 1;
+    float[] u = new float[3];
+    for (int i = 0; i < 3; i++) u[i] = (float) Math.max(0.55, Math.sqrt(Math.max(0, n[i]) / mx));
+    int c = 0;
+    for (int i = 1; i < 3; i++) if (u[i] > u[c]) c = i;
+    int l = c == 0 ? 1 : 0, r = c == 2 ? 1 : 2;
+    ord[0] = l; ord[1] = c; ord[2] = r;
+    float[] x = new float[3], y = new float[3];
+    float g = 0.06f;
+    for (int k = 0; k < 2; k++) {
+      int i = k == 0 ? l : r;
+      float d = u[c] + u[i] + g, dy = -Math.max((u[c] - u[i]) * 0.6f, 0.35f * u[i]);
+      x[i] = (k == 0 ? -1 : 1) * (float) Math.sqrt(Math.max(0, d * d - dy * dy));
+      y[i] = dy;
+    }
+    float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f;
+    for (int i = 0; i < 3; i++) {
+      x0 = Math.min(x0, x[i] - u[i]); x1 = Math.max(x1, x[i] + u[i]);
+      y0 = Math.min(y0, y[i] - u[i]); y1 = Math.max(y1, y[i] + u[i]);
+    }
+    float sc = Math.min((wdp - 4) / (x1 - x0), (hdp - 4) / (y1 - y0));
+    float[][] o = new float[3][3];
+    for (int i = 0; i < 3; i++) {
+      o[i][0] = wdp / 2f + (x[i] - (x0 + x1) / 2) * sc;
+      o[i][1] = hdp / 2f + (y[i] - (y0 + y1) / 2) * sc;
+      o[i][2] = u[i] * sc;
+    }
+    return o;
+  }
+
   static Bitmap bubBmp(Context ctx, int wdp, int hdp, double[] n, String[] t, boolean glass) {
     float d = Math.min(ctx.getResources().getDisplayMetrics().density, 2.5f);
     int W = Math.max(1, Math.round(wdp * d)), H = Math.max(1, Math.round(hdp * d));
     Bitmap bm = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
     Canvas c = new Canvas(bm);
-    double mx = Math.max(Math.max(n[0], n[1]), Math.max(n[2], 0));
-    if (mx <= 0) mx = 1;
-    float rm = Math.min(wdp * 0.2f, hdp * 0.44f);
-    float[][] P = {{0.2f, 0.4f}, {0.5f, 0.62f}, {0.8f, 0.4f}};
-    float[] cx = new float[3], cy = new float[3], r = new float[3];
-    for (int i = 0; i < 3; i++) {
-      r[i] = rm * (float) Math.max(0.55, Math.sqrt(Math.max(0, n[i]) / mx));
-      cx[i] = Math.min(wdp - r[i] - 1, Math.max(r[i] + 1, wdp * P[i][0]));
-      cy[i] = Math.min(hdp - r[i] - 1, Math.max(r[i] + 1, hdp * P[i][1]));
-    }
-    Integer[] ord = {0, 1, 2};
-    final float[] rr = r;
-    java.util.Arrays.sort(ord, (a, b) -> Float.compare(rr[b], rr[a]));
+    int[] ord = new int[3];
+    float[][] L = bubLay(wdp, hdp, n, ord);
     int[] col = {0xFF2FB45A, 0xFFFF5B5B, 0xFF9B6BFF};
     String[] lab = {"Einnahmen", "Ausgaben", "Zur\u00fcckgelegt"};
     Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     Paint q = new Paint(Paint.ANTI_ALIAS_FLAG);
-    for (int i : ord) {
-      float X = cx[i] * d, Y = cy[i] * d, R0 = r[i] * d;
+    int[] draw = {ord[0], ord[2], ord[1]};
+    for (int i : draw) {
+      float X = L[i][0] * d, Y = L[i][1] * d, R0 = L[i][2] * d;
       p.setShader(null);
       p.setStyle(Paint.Style.FILL);
       p.setColor(glass ? ((col[i] & 0x00FFFFFF) | 0x8C000000) : col[i]);
@@ -547,7 +574,7 @@ public class GeldWidget extends AppWidgetProvider {
       p.setTextSize(fv);
       float tw = p.measureText(t[i]);
       if (tw > R0 * 1.7f) { fv = fv * R0 * 1.7f / tw; p.setTextSize(fv); }
-      if (r[i] >= 22) {
+      if (L[i][2] >= 22) {
         q.setColor(0xD9FFFFFF);
         q.setTextAlign(Paint.Align.CENTER);
         float fl = R0 * 0.22f;
@@ -574,10 +601,10 @@ public class GeldWidget extends AppWidgetProvider {
     int[] d = dims(m, id, opts);
     int w = d[0], h = d[1];
     String td = new SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(new Date());
-    String items = p.getString("items", "[]"), bg = p.getString("bg", "g");
+    String items = p.getString("items", "[]"), bg = p.getString("bg", "g"), va = p.getString("va", "c");
     try {
       JSONObject c = new JSONObject(p.getString("per", "{}")).optJSONObject(String.valueOf(id));
-      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); }
+      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); va = c.optString("va", va); }
     } catch (Exception ignored) {}
 
     RemoteViews v = new RemoteViews(pkg, R.layout.widget_geld);
@@ -592,6 +619,9 @@ public class GeldWidget extends AppWidgetProvider {
     int cont = hz ? R.id.w_h : R.id.w_v;
     v.setViewVisibility(R.id.w_h, hz ? View.VISIBLE : View.GONE);
     v.setViewVisibility(R.id.w_v, hz ? View.GONE : View.VISIBLE);
+    int vg = "t".equals(va) ? Gravity.TOP : "b".equals(va) ? Gravity.BOTTOM : Gravity.CENTER_VERTICAL;
+    v.setInt(R.id.w_v, "setGravity", vg);
+    v.setInt(R.id.w_h, "setGravity", vg);
 
     JSONArray a;
     try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
@@ -629,10 +659,22 @@ public class GeldWidget extends AppWidgetProvider {
         b.setImageViewBitmap(R.id.bimg, bubBmp(ctx, hz ? BHW[z] : aw, hz ? BHN[z] : BVH[z], n, tx, it.optBoolean("gl", false)));
         String[] g = {"inc", "fx", "sp"};
         int[] zid = {R.id.bz1, R.id.bz2, R.id.bz3};
+        int bw = hz ? BHW[z] : aw, bh = hz ? BHN[z] : BVH[z];
+        int[] ord = new int[3];
+        float[][] L = bubLay(bw, bh, n, ord);
+        if (!hz && Build.VERSION.SDK_INT >= 31) {
+          try {
+            float s1 = (L[ord[0]][0] + L[ord[0]][2] + L[ord[1]][0] - L[ord[1]][2]) / 2;
+            float s2 = (L[ord[1]][0] + L[ord[1]][2] + L[ord[2]][0] - L[ord[2]][2]) / 2;
+            b.setViewLayoutWidth(R.id.bz1, s1, TypedValue.COMPLEX_UNIT_DIP);
+            b.setViewLayoutWidth(R.id.bz2, s2 - s1, TypedValue.COMPLEX_UNIT_DIP);
+            b.setViewLayoutWidth(R.id.bz3, bw - s2, TypedValue.COMPLEX_UNIT_DIP);
+          } catch (Throwable ignored) {}
+        }
         for (int k = 0; k < 3; k++) {
           Intent gi = new Intent(ctx, MainActivity.class);
           gi.setAction(Intent.ACTION_VIEW);
-          gi.setData(Uri.parse("geld://grp?g=" + g[k]));
+          gi.setData(Uri.parse("geld://grp?g=" + g[ord[k]]));
           gi.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
           b.setOnClickPendingIntent(zid[k], PendingIntent.getActivity(ctx, id * 20 + 5 + k, gi,
               PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
@@ -860,6 +902,15 @@ for sz in $GW_SIZES; do
     android:widgetFeatures="hide_from_picker" />
 XML
 done
+
+cat > "$R/drawable/ic_stat_geld.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M5,5h12a2,2 0,0 1,2 2v1h-4.5a3.5,3.5 0,0 0,0 7H19v1a2,2 0,0 1,-2 2H5a3,3 0,0 1,-3 -3V8a3,3 0,0 1,3 -3z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M14.5,10H21a1,1 0,0 1,1 1v1a1,1 0,0 1,-1 1h-6.5a1.5,1.5 0,0 1,0 -3z" />
+</vector>
+XML
 
 cat > "$R/drawable/widget_bg.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
