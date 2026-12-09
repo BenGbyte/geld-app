@@ -706,6 +706,24 @@ h2{font-size:24px;margin:2px 4px 10px}h3{margin:10px 6px 6px}
 .amt{position:relative}.amt>div:first-child{position:relative;z-index:2}
 .bph0{position:absolute;right:4%;bottom:22px;z-index:3;width:64px;height:64px;display:grid;place-items:center;padding:0;background:none;animation:bpIn .6s cubic-bezier(.2,1.4,.4,1) backwards;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bph0.bk{z-index:1}.bphW{display:block;font-style:normal;line-height:0;transition:transform .16s}.bph0.rt .bphW{transform:scaleX(-1)}
+/* nur das Tierchen selbst ist antippbar – nichts darunter wird verdeckt */
+.bph0:not(.gone){pointer-events:none;transform-origin:50% 100%}.bph0:not(.gone) .crt *{pointer-events:visiblePainted}.bph0:not(.gone) .crt .zs{pointer-events:none}
+.bphA{display:block;font-style:normal;line-height:0;transform-origin:50% 80%}
+.bphA.salto{animation:hpSalto 1.05s cubic-bezier(.3,.5,.35,1)}
+.bphA.twirl{animation:hpTwirl 1.1s cubic-bezier(.4,.1,.3,1)}
+.bphA.dance{animation:hpDance 1.7s ease-in-out}
+.bphA.strch{animation:hpStr 1.5s ease-in-out}
+.bphA.shell{animation:hpShell 1.8s ease-in-out}
+.bphA.nap{animation:hpNap 4.2s ease-in-out}.bphA.nap .zy{opacity:0}.bphA.nap .zyh{opacity:1;transform:scaleY(-1);transform-box:fill-box;transform-origin:center}
+.hpz{position:absolute;right:-6px;top:-10px;font-size:16px;font-style:normal;pointer-events:none;animation:hpZ 1.4s ease-out 3}
+@keyframes hpSalto{0%{transform:perspective(260px) translateY(0) rotateX(0)}14%{transform:perspective(260px) translateY(4px) scale(1.1,.86) rotateX(0)}30%{transform:perspective(260px) translateY(-46px) scale(.96,1.05) rotateX(-90deg)}50%{transform:perspective(260px) translateY(-70px) rotateX(-200deg)}72%{transform:perspective(260px) translateY(-34px) rotateX(-330deg)}86%{transform:perspective(260px) translateY(3px) scale(1.1,.88) rotateX(-360deg)}100%{transform:perspective(260px) translateY(0) rotateX(-360deg)}}
+@keyframes hpTwirl{0%{transform:perspective(300px) rotateY(0)}20%{transform:perspective(300px) translateY(-14px) rotateY(160deg)}60%{transform:perspective(300px) translateY(-22px) rotateY(560deg)}85%{transform:perspective(300px) translateY(2px) scale(1.08,.9) rotateY(720deg)}100%{transform:perspective(300px) rotateY(720deg)}}
+@keyframes hpDance{0%,100%{transform:none}12%,37%,62%{transform:rotate(-13deg) translateY(-4px)}25%,50%,75%{transform:rotate(13deg) translateY(-4px)}88%{transform:scale(1.1,.9)}}
+@keyframes hpStr{0%,100%{transform:none}35%{transform:scale(.92,1.14)}60%{transform:scale(1.1,.9)}}
+@keyframes hpShell{0%,100%{transform:none}20%,70%{transform:scale(.8,.62) translateY(6px)}80%{transform:scale(1.06,.96)}}
+@keyframes hpNap{0%,100%{transform:none}10%,90%{transform:scale(1.05,.9) translateY(2px)}50%{transform:scale(1.08,.88) translateY(3px)}}
+@keyframes hpZ{from{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:1}to{opacity:0;transform:translate(10px,-18px) scale(1.1)}}
+@media (orientation:landscape) and (min-width:560px){@keyframes hpSalto{0%{transform:perspective(260px) rotateX(0)}15%{transform:perspective(260px) translateY(3px) scale(1.1,.86)}50%{transform:perspective(260px) translateY(-40px) rotateX(-200deg)}86%{transform:perspective(260px) translateY(2px) scale(1.08,.9) rotateX(-360deg)}100%{transform:perspective(260px) rotateX(-360deg)}}}
 .bph0.gone{flex-direction:column;opacity:.5;font-size:22px;line-height:1}.bph0.gone small{font-size:10px;font-weight:700;color:var(--mu)}
 @keyframes bpIn{from{opacity:0;transform:translateY(16px) scale(.6)}}
 .bpev0{position:absolute;left:4%;bottom:26px;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;background:var(--card);box-shadow:0 4px 14px color-mix(in srgb,var(--ec) 30%,transparent),inset 0 0 0 2px color-mix(in srgb,var(--ec) 45%,transparent);animation:bpIn .6s .2s cubic-bezier(.2,1.4,.4,1) backwards}
@@ -969,12 +987,13 @@ body[data-ks]:not([data-ks=""]) .key{transition:filter .15s}body[data-ks]:not([d
 /* Versteckspiel */
 .bpHr{position:relative}.bpHi{isolation:isolate}
 x-pk.bpkp{display:block;position:absolute;font-style:normal;pointer-events:none;line-height:0}
-x-pk.bpkp x-pi>svg{width:100%!important;height:100%!important;opacity:1!important;transform:none!important;max-width:none!important;flex:none!important}
+x-pk.bpkp svg.crt{width:100%!important;height:100%!important;opacity:1!important;transform:none!important;max-width:none!important;flex:none!important}
+x-pk.bpkp x-pr{display:block;width:100%;height:100%;line-height:0}
 x-pk.bpkp x-pi{display:block;position:absolute;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bpkT{z-index:4;overflow:hidden}
 .bpkT x-pi{left:0;top:2px;animation:pkB 5.5s ease-in-out infinite}.bpkT.big x-pi{animation:pkB2 1.4s ease-in-out infinite}
-@keyframes pkB{0%,35%,100%{transform:translateY(0)}42%,58%{transform:translateY(var(--dy))}66%{transform:translateY(-1px)}72%{transform:translateY(0)}}
-@keyframes pkB2{50%{transform:translateY(-3px)}}
+@keyframes pkB{0%,35%,100%{transform:translate(0,0)}42%,58%{transform:translate(var(--dx,0px),var(--dy,0px))}66%{transform:translate(calc(var(--dx,0px)*-.03),calc(var(--dy,0px)*-.03))}72%{transform:translate(0,0)}}
+@keyframes pkB2{50%{transform:translate(calc(var(--dx,0px)*-.12),calc(var(--dy,0px)*-.12))}}
 .bpkI{left:0;top:0;width:100%;height:100%;z-index:-1;overflow:hidden;border-radius:inherit;place-self:stretch}.bpkI.fd{overflow:visible}
 .bpkI x-pi{animation:pkI 6s ease-in-out infinite}.bpkI.big x-pi{animation:pkI2 1.6s ease-in-out infinite}
 .bpkI.fd x-pi{-webkit-mask-image:linear-gradient(to bottom,#000 var(--mk,50%),transparent calc(var(--mk,50%) + 26%));mask-image:linear-gradient(to bottom,#000 var(--mk,50%),transparent calc(var(--mk,50%) + 26%))}
@@ -1025,6 +1044,167 @@ x-pk.bpkp x-pi{display:block;position:absolute;pointer-events:auto;cursor:pointe
 .dvlog div{display:flex;gap:6px;padding:3px 0;border-bottom:1px solid color-mix(in srgb,var(--tx) 6%,transparent)}.dvlog time{flex:none;color:var(--mu)}.dvlog b{flex:none;width:40px;font-weight:700;color:var(--blue)}.dvlog b.k-err{color:var(--red)}.dvlog b.k-tap{color:var(--mu)}.dvlog span{min-width:0;overflow-wrap:anywhere}
 body.devm::after{content:'DEV';position:fixed;top:calc(var(--sat) + 4px);left:8px;z-index:500;font:800 10px system-ui;color:#fff;background:#e5484d;padding:2px 6px;border-radius:6px;pointer-events:none}
 @media (prefers-reduced-motion:reduce){x-pk.bpkp x-pi,.bpkO x-pi,.bpco,.bpev0>span,.bpdr.a .bpdrF,#bxc{animation:none!important}}
+/* ===== Gegenstände, Geschenke, Snacks, Fressen ===== */
+.bphW{position:relative}
+.hpit{position:absolute;right:-4%;bottom:12%;font-size:42%;font-style:normal;line-height:1;pointer-events:none;transform-origin:20% 90%;transform:rotate(14deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.bph0 .hpit{font-size:22px}.bpstA .hpit.st{position:absolute;font-size:44px;left:calc(50% + 34px);right:auto;bottom:22px}
+.hpit.use{animation:itSw .8s cubic-bezier(.3,1.4,.5,1)}.hpit.away{opacity:0;animation:none}
+.hpit.it-ball,.hpit.it-jongl{transform:none}
+@keyframes itSw{0%{transform:rotate(14deg)}30%{transform:rotate(-55deg) translateY(-4px)}65%{transform:rotate(40deg)}100%{transform:rotate(14deg)}}
+.crt.arm1 .zar1{animation:crArm .55s ease-in-out}.crt.arm0 .zar0{animation:crArm0 .55s ease-in-out}
+@keyframes crArm{40%{transform:rotate(-70deg) translateY(-3px)}}@keyframes crArm0{40%{transform:rotate(70deg) translateY(-3px)}}
+.bpfly1{position:fixed;left:0;top:0;z-index:460;font-style:normal;line-height:1;pointer-events:none;will-change:transform}
+.bprain{position:fixed;inset:0;z-index:455;pointer-events:none;overflow:hidden}
+.bprain i{position:absolute;top:-40px;font-style:normal;line-height:1;animation:bpRn linear both}
+@keyframes bpRn{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),calc(100vh + 60px)) rotate(200deg)}}
+.bpstA.chomp,.bpstA.chomp>*{animation:bpChomp .22s ease-in-out}
+@keyframes bpChomp{50%{transform:translateX(-3px) scale(1.04,.95)}}
+.bpfo button.sn{background:color-mix(in srgb,var(--ec,#d64545) 14%,var(--fill));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#ff9f1a 55%,transparent)}
+.bpdrsn{font-size:22px;line-height:1}
+/* Posen auf der Bühne (Snacks) */
+.bpstA.twirl>svg{animation:hpTwirl 1.1s cubic-bezier(.4,.1,.3,1)}.bpstA.salto>svg{animation:hpSalto 1.05s cubic-bezier(.3,.5,.35,1)}.bpstA.dance>svg{animation:hpDance 1.7s ease-in-out}
+.bpstA.shiver>svg{animation:bpShv .09s linear 16}.bpstA.wobble>svg{animation:bpWob 1.6s ease-in-out}.bpstA.float>svg{animation:bpFlt 1.8s ease-in-out}
+.bpstA.blush>svg{animation:hpStr 1.4s ease-in-out;filter:drop-shadow(0 0 10px #ff7aa8)}.bpstA.warm>svg{animation:hpNap 1.8s ease-in-out;filter:drop-shadow(0 0 14px #ffb347)}.bpstA.spook>svg{animation:crPh 1.8s linear;filter:drop-shadow(0 0 12px #8f5bff)}
+@keyframes bpShv{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes bpWob{0%,100%{transform:none}15%{transform:scale(1.25,.75)}30%{transform:scale(.8,1.2)}45%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.08)}75%{transform:scale(1.04,.96)}}
+@keyframes bpFlt{0%,100%{transform:none}50%{transform:translateY(-34px) rotate(-6deg)}}
+/* Geschenk in der Hand und beim Öffnen */
+.hpgf{position:absolute;right:-8%;bottom:6%;width:22px;height:22px;pointer-events:none;animation:gfBob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.hpgf .gfb,.bpgfx .gfb{position:absolute;left:8%;right:8%;bottom:0;height:68%;border-radius:3px;background:linear-gradient(90deg,transparent 42%,#ffd54a 42% 58%,transparent 58%),var(--gc,#d64545);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.hpgf .gfl,.bpgfx .gfl{position:absolute;left:0;right:0;top:14%;height:26%;border-radius:3px;background:linear-gradient(90deg,transparent 42%,#ffd54a 42% 58%,transparent 58%),color-mix(in srgb,var(--gc,#d64545) 82%,#fff);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.hpgf .gfl::before,.bpgfx .gfl::before{content:'';position:absolute;left:50%;top:-55%;width:46%;height:70%;transform:translateX(-50%);border:3px solid #ffd54a;border-bottom:0;border-radius:50% 50% 0 0}
+@keyframes gfBob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-2px)}}
+.bpgfx{position:fixed;z-index:470;pointer-events:none;animation:gfIn .7s cubic-bezier(.2,1.5,.4,1) both,gfShk .12s .45s linear 2}
+.bpgfx .gfl::before{border-width:5px}
+.bpgfx .gfp{position:absolute;bottom:0;width:50%;height:68%;background:var(--gc,#d64545);opacity:0}
+.bpgfx .p0{left:0;transform-origin:0 100%}.bpgfx .p1{right:0;transform-origin:100% 100%}.bpgfx .p2{left:8%;width:30%;height:40%}.bpgfx .p3{right:8%;width:30%;height:40%}
+.bpgfx .gfc{position:absolute;left:50%;top:40%;font-size:56%;font-style:normal;line-height:1;transform:translate(-50%,-50%) scale(0);opacity:0}
+.bpgfx .gfr{position:absolute;left:50%;top:40%;width:260%;height:260%;transform:translate(-50%,-50%) scale(0);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,220,90,.55) 0 8deg,transparent 8deg 22deg);opacity:0;z-index:-1}
+.bpgfx.op .gfl{animation:gfLid 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+.bpgfx.op .gfb{animation:gfDrop .25s ease-in forwards}
+.bpgfx.op .gfp{opacity:1;animation:gfFall 1.3s cubic-bezier(.5,0,.9,.6) forwards}.bpgfx.op .p1{animation-name:gfFall2}.bpgfx.op .p2{animation-delay:.05s}.bpgfx.op .p3{animation-name:gfFall2;animation-delay:.08s}
+.bpgfx.op .gfc{animation:gfShoot 1.5s .1s cubic-bezier(.2,1.6,.4,1) forwards}
+.bpgfx.op .gfr{animation:gfRay 1.8s .1s ease-out forwards}
+@keyframes gfIn{from{transform:scale(.2) translateY(60px);opacity:0}}
+@keyframes gfShk{50%{transform:rotate(-8deg)}}
+@keyframes gfLid{to{transform:translate(30%,-260%) rotate(220deg);opacity:0}}
+@keyframes gfDrop{to{opacity:0}}
+@keyframes gfFall{0%{transform:none}100%{transform:translate(-60%,240%) rotate(-80deg);opacity:0}}
+@keyframes gfFall2{0%{transform:none}100%{transform:translate(60%,240%) rotate(80deg);opacity:0}}
+@keyframes gfShoot{0%{transform:translate(-50%,-50%) scale(0);opacity:0}25%{opacity:1}55%{transform:translate(-50%,-190%) scale(2.6) rotate(-12deg);opacity:1}80%{transform:translate(-50%,-170%) scale(2.2) rotate(8deg);opacity:1}100%{transform:translate(-50%,-170%) scale(2.3);opacity:0}}
+@keyframes gfRay{0%{transform:translate(-50%,-120%) scale(0) rotate(0);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-120%) scale(1.2) rotate(120deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hpgf,.bpgfx,.bpgfx *{animation:none!important}}
+/* ===== Krank & Medikit ===== */
+.bph0.sick .crt{filter:saturate(.55) brightness(.96)}.bph0.sick .bphA{animation:skWob 3.2s ease-in-out infinite}
+@keyframes skWob{0%,100%{transform:none}50%{transform:rotate(-3deg) translateY(1px)}}
+.hpsk{position:absolute;left:8%;top:6%;font-size:18px;font-style:normal;line-height:1;pointer-events:none;transform:rotate(-14deg)}
+.hpnd{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:2px;padding:3px 7px;border-radius:12px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.16);font-size:13px;font-style:normal;line-height:1.1;white-space:nowrap;pointer-events:none;animation:ndBob 2s ease-in-out infinite}
+.hpnd::after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--card)}
+@keyframes ndBob{50%{transform:translate(-50%,-3px)}}
+.glass .hpnd{background:var(--gk);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bpstA .stnd{position:absolute;left:50%;top:-16px;z-index:2;transform:translateX(-50%);padding:4px 10px;border-radius:14px;background:var(--fill);font-size:18px;font-style:normal;line-height:1.1;animation:ndBob 2s ease-in-out infinite}
+.bpstA .stsk{position:absolute;left:calc(50% - 74px);top:26px;font-size:30px;font-style:normal;transform:rotate(-14deg)}
+.bpdebt.sk{background:color-mix(in srgb,#ff9f1a 16%,transparent);color:#c76a00}
+.bpmk{padding:0;overflow:hidden}
+.bpmk .mkh{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;background:none;text-align:left;color:var(--tx)}
+.bpmk .mkh b{font-size:15px}.bpmk .mkh small{flex:1;color:var(--mu);font-size:12.5px;text-align:right}.bpmk .mkh em{font-style:normal;color:var(--mu)}
+.mkbx{position:relative;width:30px;height:24px;flex:none;perspective:120px}
+.mkbx::before{content:'';position:absolute;inset:6px 0 0;border-radius:5px;background:#e9483f;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.mkbx::after{content:'+';position:absolute;inset:6px 0 0;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;line-height:1}
+.mkbx i{position:absolute;left:0;right:0;top:0;height:9px;border-radius:5px 5px 2px 2px;background:#ff6a5f;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);z-index:1}
+.bpmk.open .mkbx i{transform:rotateX(-150deg)}
+.bpmk .mkb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.bpmk.open .mkb{grid-template-rows:1fr}.bpmk .mkb>*{min-height:0;overflow:hidden}
+.bpmk .mkb{padding:0 14px}.bpmk.open .mkb{padding:0 14px 14px}
+.mkin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mks{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;background:var(--fill);color:var(--tx);min-height:86px;justify-content:center}
+.mks span{font-size:26px;line-height:1}.mks b{font-size:12.5px}.mks small{font-size:10.5px;color:var(--mu);text-align:center;line-height:1.25}
+.mks.need{box-shadow:inset 0 0 0 2px #2fbf71;animation:mkN 1.6s ease-in-out infinite}@keyframes mkN{50%{box-shadow:inset 0 0 0 2px #2fbf71,0 0 12px rgba(47,191,113,.45)}}
+.mks.em{opacity:.5}.mks.em span{color:var(--mu)}
+.mkt{margin:10px 2px 8px;font-size:12.5px;line-height:1.4}.mkshop{display:flex;flex-direction:column;gap:6px}.mkshop .cb{margin:0}.mkshop .cb:disabled{opacity:.45}
+.glass .bpmk .mks{background:var(--gk);box-shadow:var(--rim)}
+@media (prefers-reduced-motion:reduce){.bph0.sick .bphA,.hpnd,.mks.need,.stnd{animation:none}}
+/* Aufgaben: Begleiter oben, überreicht Belohnungen mit Sprechblase */
+.bptks{display:flex;align-items:center;gap:6px;padding:12px 14px;margin-bottom:6px;background:radial-gradient(120% 90% at 20% 60%,color-mix(in srgb,var(--blue) 12%,transparent),transparent 70%),var(--card)}
+.bptks.hid{padding:14px 16px}.bptkh{font-size:28px;opacity:.6}
+.bptkA{position:relative;flex:none;width:104px;height:104px;cursor:pointer;-webkit-tap-highlight-color:transparent}.bptkA svg{display:block}
+.bptkA .hpit.st{position:absolute;font-size:30px;left:auto;right:-4px;bottom:16px}
+.bptkA .stnd{position:absolute;left:50%;top:-10px;transform:translateX(-50%);padding:3px 8px;border-radius:12px;background:var(--fill);font-size:14px;font-style:normal}
+.bptkb{position:relative;flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--fill);min-width:0}
+.bptkb::before{content:'';position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--fill);border-left:0}
+.bptkb b{font-size:14px;line-height:1.35}.bptkb .bpk{margin:2px 0 0}.bptkb small{font-size:12px}
+.bptkb.q{background:none;padding:6px 4px}.bptkb.q::before{display:none}.bptkb.q small{color:var(--mu);font-size:13px;line-height:1.4}
+.bptks.gv .bptkb{animation:tkIn .5s cubic-bezier(.2,1.4,.4,1) both}.bptks.gv .bptkA{animation:tkHop 2.6s ease-in-out infinite}
+@keyframes tkIn{from{transform:scale(.6) translateX(-20px);opacity:0}}@keyframes tkHop{0%,70%,100%{transform:none}78%{transform:translateY(-8px)}86%{transform:none}}
+.glass .bptkb{background:var(--gk);box-shadow:var(--rim)}.glass .bptkb::before{border-right-color:var(--gk)}.glass .bptkb.q{background:none;box-shadow:none}
+.bpk.gv{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.bpk.gv svg{flex:none}
+.bph .bpn.bump{animation:bpNb .5s cubic-bezier(.3,1.6,.5,1)}@keyframes bpNb{40%{transform:scale(1.18)}}
+@media (orientation:landscape) and (min-width:560px){.bptkA{width:84px;height:84px}.bptkA svg{width:84px;height:84px}}
+@media (prefers-reduced-motion:reduce){.bptks.gv .bptkA,.bptks.gv .bptkb{animation:none}}
+/* Truhe: Deckel zeigt erst kurz die Innenseite, klappt dann ganz nach hinten */
+#bxc.open .bxCl{transition:none;animation:bxLid 1.15s cubic-bezier(.35,.1,.3,1) forwards}
+@keyframes bxLid{0%{transform:rotateX(0)}10%{transform:translateY(-.35em) rotateX(-7deg)}20%{transform:rotateX(0)}46%{transform:rotateX(104deg)}66%{transform:rotateX(112deg)}100%{transform:rotateX(178deg)}}
+@media (prefers-reduced-motion:reduce){#bxc.open .bxCl{animation:none;transform:rotateX(178deg)}}
+.bxrpn{display:block;font-size:10.5px;margin-top:4px;text-align:center}
+/* Seltenheits-Schriftzüge */
+.bxbn{position:absolute;left:0;right:0;top:18%;margin:0;text-align:center;font-weight:900;letter-spacing:.04em;pointer-events:none;z-index:5;line-height:1}
+.bxbn span{display:inline-block;opacity:0;animation:bnIn .5s cubic-bezier(.2,1.7,.4,1) forwards}
+.bxbn.b1{font-size:30px;color:#3b9bff;text-shadow:0 0 18px rgba(59,155,255,.7)}
+.bxbn.b2{font-size:40px;color:#d9a6ff;text-shadow:0 0 14px #b065ff,0 0 34px #7a2fd6}.bxbn.b2 span{animation:bnIn .5s cubic-bezier(.2,1.7,.4,1) forwards,bnWav 1s ease-in-out infinite}
+.bxbn.b3{font-size:48px;filter:drop-shadow(0 0 12px #ffb300) drop-shadow(0 4px 0 #7a4a00)}.bxbn.b3 span{background:linear-gradient(180deg,#fff7c4,#ffd23f 45%,#ff9800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bxbn.b3 span{animation:bnBig .7s cubic-bezier(.2,1.8,.4,1) forwards,bnWav .8s ease-in-out infinite}
+.bxbn.b4{font-size:46px;filter:drop-shadow(0 0 14px #ff4fa3)}.bxbn.b4 span{background:linear-gradient(90deg,#ff4fa3,#ffd54a,#7ae7ff,#b065ff,#ff4fa3);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.bxbn.b4 span{animation:bnBig .7s cubic-bezier(.2,1.8,.4,1) forwards,bnGl .35s steps(2) infinite,bxRb 1.6s linear infinite}
+.bxbn.out{transition:opacity .3s,transform .3s;opacity:0;transform:scale(1.4)}
+@keyframes bnIn{from{opacity:0;transform:translateY(-40px) scale(.3) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes bnBig{0%{opacity:0;transform:translateY(-80px) scale(3) rotate(25deg)}to{opacity:1;transform:none}}
+@keyframes bnWav{50%{transform:translateY(-6px)}}
+@keyframes bnGl{50%{transform:translate(1px,-2px) skewX(-6deg)}}
+.bxw.shk{animation:bxShk .11s linear infinite}@keyframes bxShk{25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px)}}
+.bxw.glt{filter:hue-rotate(0);animation:bxShk .09s linear infinite,bxHue 1.2s linear infinite}@keyframes bxHue{to{filter:hue-rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bxw.shk,.bxw.glt,.bxbn span{animation:none!important;opacity:1}}
+/* Nordlichter (Welt Polarlicht) */
+.fly-geister{font-size:18px;color:#c8fff0;text-shadow:0 0 8px #5de8c4,0 0 18px #9b7bff}
+.fly-geister::after{content:'';position:absolute;left:100%;top:50%;width:120px;height:10px;margin-top:-5px;border-radius:10px;background:linear-gradient(to right,rgba(93,232,196,.55),rgba(155,123,255,.3),transparent);filter:blur(3px)}
+@media(prefers-color-scheme:light){.fly-geister{color:#5a3fc4;text-shadow:0 0 8px rgba(93,232,196,.8)}}
+/* Besondere Welten: lebendiger Hintergrund, leuchtende Tasten, Tastendruck-Effekte */
+body[data-wx] #thbg::after{content:'';position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(40% 30% at 30% 20%,color-mix(in srgb,var(--wxc) 22%,transparent),transparent 70%),radial-gradient(35% 28% at 75% 35%,color-mix(in srgb,var(--wxc) 16%,transparent),transparent 70%);animation:wxDrift 14s ease-in-out infinite alternate;mix-blend-mode:screen}
+@media(prefers-color-scheme:light){body[data-wx] #thbg::after{mix-blend-mode:multiply;opacity:.5}}
+body[data-wx=geist] #thbg::after{background:linear-gradient(115deg,transparent 20%,rgba(93,232,196,.22) 35%,rgba(155,123,255,.2) 50%,rgba(255,111,200,.14) 62%,transparent 78%);background-size:200% 100%;animation:wxAur 9s ease-in-out infinite alternate}
+@keyframes wxDrift{to{transform:translate(6%,4%) scale(1.08)}}@keyframes wxAur{from{background-position:0 0;transform:skewY(-4deg)}to{background-position:100% 0;transform:skewY(4deg)}}
+body[data-wx] .pad .key:active{box-shadow:0 0 0 2px var(--wxc),0 0 22px color-mix(in srgb,var(--wxc) 70%,transparent)!important;transform:scale(.94)}
+body[data-wx] .pad .key{transition:transform .12s,box-shadow .25s}
+.wxr{position:fixed;z-index:460;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;border:2px solid var(--wxc);animation:wxR .6s ease-out forwards}
+.wxr.wx-geist{border-color:#5de8c4;box-shadow:0 0 12px #9b7bff}.wxr.wx-kosmos{box-shadow:0 0 14px #d98bff}.wxr.wx-drache{border-color:#ff7a45;box-shadow:0 0 14px #ffb347}
+@keyframes wxR{to{transform:scale(7);opacity:0}}
+.wxp{color:var(--wxc);text-shadow:0 0 8px var(--wxc)}
+@media (prefers-reduced-motion:reduce){body[data-wx] #thbg::after{animation:none}}
+body[data-wx] #thbg{overflow:hidden}
+/* Sprechblasen des Begleiters */
+.bpz.sp{position:relative;padding:8px 14px 8px 8px;background:var(--card);color:var(--tx);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 0 0 2px #ffc52e;align-items:center}
+.bpz.sp{display:flex!important;flex-direction:row!important}.bpz.sp>.t{display:flex;align-items:center;gap:8px;flex:1;min-width:0;overflow:visible;white-space:normal}.bpz.sp span:not(.t){flex:1;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:13.5px;line-height:1.3}
+.bpz.sp.neg{box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 0 0 2px #ff8a5c}
+.glass .bpz.sp{background:var(--gbar);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.bpzA{flex:none;width:38px;height:38px;margin:-4px 0 -4px -2px;display:block;line-height:0}
+.bpz.talk .bpzA,#toast.talk .tsA,.upiA{animation:spBob .5s ease-in-out infinite}
+@keyframes spBob{50%{transform:translateY(-2px) rotate(-3deg)}}
+#toast.sp{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;text-align:left}
+#toast.sp .tsA{flex:none;width:30px;height:30px;line-height:0;display:block}#toast.sp .tsT{flex:1}#toast.sp button{flex:none}
+.upi.upiA{background:none!important;box-shadow:none!important;width:auto;height:auto;line-height:0}
+.upsb{position:relative;display:inline-block;margin-top:8px;padding:8px 14px;border-radius:16px;background:var(--fill)}
+.upsb::before{content:'';position:absolute;left:50%;bottom:100%;margin-left:-7px;border:7px solid transparent;border-bottom-color:var(--fill)}
+@media (prefers-reduced-motion:reduce){.bpz.talk .bpzA,#toast.talk .tsA,.upiA{animation:none}}
+.upiA .crt .zm{opacity:0}.upiA .crt .zmo{opacity:1;transform-box:fill-box;transform-origin:center;animation:crCh .24s ease-in-out 8}
+/* App-Symbol-Auswahl */
+.icsg{display:flex;gap:8px;margin:4px 0 12px}.icsg button{flex:1;padding:10px 0;border-radius:14px;background:var(--fill);font-weight:900;font-size:18px;color:var(--tx)}.icsg button.on{background:var(--blue);color:#fff}
+.icst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.icb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;background:none;color:var(--tx)}.icb small{font-size:11.5px;font-weight:700;color:var(--mu)}
+.icg{display:grid;place-items:center;width:56px;height:56px;border-radius:30%;font-style:normal;font-weight:900;font-size:30px;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .2s}
+.icb.on .icg{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--blue),0 3px 10px rgba(0,0,0,.2);transform:scale(1.04)}.icb.on small{color:var(--blue)}
+.ic-std{background:#FF5B5B;color:#fff;text-shadow:0 2px 3px rgba(120,0,0,.35)}
+.ic-neon{background:#140b28;color:#ff2bd6;text-shadow:-2px 1px 0 rgba(25,240,255,.9),0 0 10px #ff2bd6,0 0 16px #19f0ff}
+.ic-gold{background:#1b2233}.ic-gold b{background:linear-gradient(180deg,#fff6c4,#ffd23f 45%,#c98a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(255,200,60,.5))}
+.ic-mint{background:#c9f2df;color:#127a52}
+.glass .icsg button{background:var(--gk);box-shadow:var(--rim)}.glass .icsg button.on{background:var(--blue)}
 
 
 /* ===== Tierchen: Grundanimationen ===== */
@@ -1053,9 +1233,9 @@ body.devm::after{content:'DEV';position:fixed;top:calc(var(--sat) + 4px);left:8p
 .crt.walk .zf0{animation:crF0 .34s ease-in-out infinite}.crt.walk .zf1{animation:crF0 .34s .17s ease-in-out infinite}
 .crt.fl.walk .zh{animation:crFl 1.2s ease-in-out infinite}
 .crt.tk .zy,.crt.joy .zy{opacity:0}.crt.tk .zyh,.crt.joy .zyh{opacity:1}
-.crt.tk .zb{animation:crTk .55s ease-in-out 2}
+.crt.tk{transform-origin:50% 92%;animation:crTk .55s ease-in-out 2}
 .crt.eat .zm{opacity:0}.crt.eat .zmo{opacity:1;transform-box:fill-box;transform-origin:center;animation:crCh .32s ease-in-out infinite}
-.crt.joy .zh{animation:crJy .7s cubic-bezier(.3,1.5,.5,1) 2}
+.crt.joy{transform-origin:50% 92%;animation:crJy .7s cubic-bezier(.3,1.5,.5,1) 2}
 .crt.st *,.crt.st{animation:none!important}
 @keyframes crBr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
 @keyframes crBl{0%,92%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
@@ -1078,7 +1258,36 @@ body.devm::after{content:'DEV';position:fixed;top:calc(var(--sat) + 4px);left:8p
 @keyframes crTk{0%,100%{transform:none}20%{transform:scale(1.08,.9) rotate(-4deg)}40%{transform:scale(.94,1.06) rotate(5deg)}60%{transform:scale(1.06,.93) rotate(-5deg)}80%{transform:scale(.97,1.03) rotate(3deg)}}
 @keyframes crCh{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
 @keyframes crJy{0%,100%{transform:none}40%{transform:translateY(-16px) scale(.94,1.08)}70%{transform:scale(1.06,.94)}}
+/* Arten: fliegen, schwimmen, schweben, kriechen; Umschauen */
+.crt .zar{transform-box:fill-box;transform-origin:50% 15%}
+.crt.fly .zw{animation:crWgF .11s ease-in-out infinite alternate}.crt.fly .zh{animation:crFl .7s ease-in-out infinite}.crt.fly .zs{opacity:.05}
+.crt.swim .zb{animation:crSw .46s ease-in-out infinite}.crt.swim .zt{animation-duration:.22s}
+.crt.float{opacity:.62}.crt.float .zh{animation:crFl 1.1s ease-in-out infinite}
+.crt.crawl .zb{animation:crCr .8s ease-in-out infinite}
+.crt.look .zp{animation:crLk2 2.4s ease-in-out}
+.crt.tlk .zm{opacity:0}.crt.tlk .zmo{opacity:1;transform-box:fill-box;transform-origin:center;animation:crCh .22s ease-in-out infinite}
+@keyframes crWgF{from{transform:scaleX(1) rotate(0)}to{transform:scaleX(.55) rotate(-8deg)}}
+@keyframes crSw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes crCr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.12,.9)}}
+@keyframes crLk2{0%,100%{transform:translateX(0)}20%,40%{transform:translate(-3px,-.6px)}60%,80%{transform:translate(3px,-.6px)}}
 @media (prefers-reduced-motion:reduce){.crt *{animation-duration:0s!important;animation-iteration-count:1!important}}
+
+/* Daten: Export/Import einladend, Löschen bewusst unscheinbar */
+#datcard .dth{margin:-4px 2px 12px;font-size:13px;line-height:1.4}
+.dtb{display:flex;gap:10px}
+.cb.dx{flex:1;width:auto;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 62%,#8b5cf6));box-shadow:0 6px 18px color-mix(in srgb,var(--blue) 32%,transparent)}
+.cb.dx>.t{display:flex;align-items:center;gap:8px}.cb.dx svg{width:18px;height:18px;flex:none}
+#sh .cb.dx{width:100%;margin-top:4px}
+.rsb{display:block;margin:6px auto 0;background:none;color:var(--mu,#8e8e93);font-size:13px;font-weight:600;padding:10px 14px;text-decoration:underline;text-underline-offset:3px;opacity:.75}
+.rsb.arm{color:var(--red);opacity:1;font-weight:800;text-decoration:none}
+.rsp{margin:0 4px 14px;line-height:1.45}
+.rsy{width:100%;margin-top:12px;background:var(--red);color:#fff;border-radius:20px;padding:15px;font-weight:800;font-size:16px}
+body.glass .cb.dx{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 88%,transparent),color-mix(in srgb,#8b5cf6 80%,transparent));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* Entwickler: Fehler → Protokoll leuchtet rot */
+.dvl.dverr{border-radius:12px;padding:6px 12px}
+.dverr{position:relative;color:var(--red)!important;box-shadow:0 0 0 2px var(--red),0 0 18px color-mix(in srgb,var(--red) 60%,transparent)!important;animation:dvG 1.3s ease-in-out infinite}
+@keyframes dvG{50%{box-shadow:0 0 0 2px var(--red),0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}}
+@media (prefers-reduced-motion:reduce){.dverr{animation:none}}
 </style></head><body>
 <div id="toast"></div><main id="pg"></main><nav class="tabbar sl" id="nav" data-k="t" data-n="4" data-pad="6" data-gap="4"></nav><div id="sh"></div><div id="lock"><div class="lki"><div class="lkl">€</div><b>Geld ist gesperrt</b><button class="go" data-a="lku">Entsperren</button><button class="lkx" id="lkr" data-a="lkr" style="display:none">Klappt nicht? Sperre neu einrichten</button></div></div><button id="top" data-a="top" aria-label="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="bxW" class="bxw"></div>
@@ -1087,7 +1296,7 @@ body.devm::after{content:'DEV';position:fixed;top:calc(var(--sat) + 4px);left:8p
 /* Entwicklermodus: Zeitreise (wirkt nur, solange der Testnutzer aktiv ist) */
 (()=>{try{const o=+localStorage.getItem('geld_devt')||0;if(o&&localStorage.getItem('geld_devon')){const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}}catch(e){}})();
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=43,NATV=14;
+const APPV=44,NATV=15;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1109,7 +1318,7 @@ S=norm(S);
 const NP=()=>window.Capacitor&&window.Capacitor.getPlatform?window.Capacitor.getPlatform():'web',pc={},plug=n=>{if(pc[n])return pc[n];try{const C=window.Capacitor;return pc[n]=C&&(C.Plugins&&C.Plugins[n]||(C.registerPlugin&&C.registerPlugin(n)))||null}catch(e){return null}};
 const backupTxt=()=>JSON.stringify({app:'geld',version:1,exported:new Date().toISOString(),data:S},null,1);
 if('serviceWorker'in navigator&&window.isSecureContext&&location.protocol!='file:'&&!window.Capacitor)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const save=()=>{try{bpSync()}catch(e){}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}try{wdSync()}catch(e){}};
+const save=()=>{if(window.GDVX)return;try{bpSync()}catch(e){}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}try{wdSync()}catch(e){}};
 const ymd=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate()),cur=()=>ymd(new Date()).slice(0,7);
 const FC={},fcF=c=>FC[c]||(FC[c]=new Intl.NumberFormat('de-DE',{style:'currency',currency:c})),f=(n,c)=>fcF(c||(typeof S!='undefined'&&S.cur)||'EUR').format(Math.round(n*100)/100+0);
 /* Währungen: Kurse relativ zum Euro (EZB). Einzelbuchungen werden beim Buchen mit dem Kurs ihres Tages fest umgerechnet (t.a = Betrag in Hauptwährung,
@@ -1161,7 +1370,7 @@ const dtLab=()=>dLab(dt);const dLab=v=>{const t=new Date(),d=v||ymd(t);if(d==ymd
 const dlab=d=>d==ymd(new Date())?'Heute':d==ymd(new Date(Date.now()-864e5))?'Gestern':(x=>x.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',...(x.getFullYear()!=new Date().getFullYear()?{year:'numeric'}:{})}))(new Date(d+'T12:00'));
 const LQ=matchMedia('(orientation:landscape) and (min-width:560px)');
 const vib=()=>navigator.vibrate&&navigator.vibrate(8);
-function toast(m,u,lb){const e=$('#toast');e.innerHTML=m+(u?'<button>'+(lb||'Rückgängig')+'</button>':'');e.classList.add('show');if(u)e.querySelector('button').onclick=()=>{u();e.classList.remove('show')};clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3500)}
+function toast(m,u,lb){const e=$('#toast'),pa=typeof bpSpP=='function'&&bpSpP();e.classList.toggle('sp',!!pa);e.innerHTML=(pa?'<b class="tsA">'+crSvg(pa,{s:30})+'</b><span class="tsT">'+m+'</span>':m)+(u?'<button>'+(lb||'Rückgängig')+'</button>':'');e.classList.add('show');if(pa)bpTalk(e,2200);if(u)e.querySelector('button').onclick=()=>{u();e.classList.remove('show')};clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3500)}
 const goT=()=>typ=='s'?(sm?'Entnahme':'Zurücklegen')+' eintragen':LB[TI[typ]]+' eintragen',phT=()=>typ=='l'?'An wen? (optional)':typ=='s'?'Wofür? (optional)':'Kommentar (optional)',chipsH=()=>typ=='s'?['🏦 Zurücklegen','🔓 Entnehmen'].map((c,i)=>`<button class="chip ${i==sm?'on':''}" data-a="sm" data-v="${i}">${c}</button>`).join(''):typ=='e'?S.cats.map(c=>`<button class="chip ${c.id==cat?'on':''}" data-a="c" data-v="${c.id}">${c.e} ${esc(c.n)}</button>`).join(''):'';
 /* v30: Schnelleingabe – Kategorien nach (jüngerer) Häufigkeit, Verlauf-Knopf, Anpinnen direkt in der Liste */
 const catsU=()=>{const n={},now=Date.now();S.tx.forEach(t=>{if(t.t!='e')return;const age=Math.max(0,(now-new Date(t.d+'T12:00'))/864e5);n[t.c]=(n[t.c]||0)+1+3*Math.exp(-age/45)});return S.cats.map((c,i)=>({c,i,k:n[c.id]||0})).sort((a,b)=>b.k-a.k||a.i-b.i).map(x=>x.c)};
@@ -1313,7 +1522,7 @@ async function remSched(){const LN=remOk()?plug('LocalNotifications'):null;if(!L
  const now=new Date(),td=ymd(now),N=[],D=(i,h)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,h,0,0);
  if(S.rem){const done=S.tx.some(x=>x.d==td);for(let i=0;i<14;i++){const t=D(i,18);if(i==0&&(now>=t||done))continue;N.push({id:1801+i,title:'Geld',body:'Heute schon etwas ausgegeben? Jetzt kurz eintragen.',schedule:{at:t,allowWhileIdle:true},extra:{go:'add'},smallIcon:'ic_stat_geld',iconColor:'#FF5B5B'})}}
  if(S.reml){const O=lentO();if(O.length){const nm=lnames(O).slice(0,3).join(', '),body=`${O.length} ${O.length==1?'Betrag ist':'Beträge sind'} noch offen: ${f(lsum(O))}${nm?' ('+nm+')':''}`;for(let i=0,c=0;c<4&&i<35;i++){const t=D(i,11);if(t.getDay()!=0||t<=now)continue;N.push({id:1901+c,title:'Geld · Verliehen',body,schedule:{at:t,allowWhileIdle:true},extra:{go:'lent'},smallIcon:'ic_stat_geld',iconColor:'#9B6BFF'});c++}}}
- if(S.bp&&bpOn()&&S.bp.nt){bpPlan();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}S.bp.np.filter(x=>x>Date.now()).slice(0,4).forEach((x,i)=>N.push({id:2001+i,title:'Geld · Spar-Moment',body:'Lust, jetzt etwas zurückzulegen? Jeder Betrag zählt – auch 1 Cent. Dafür gibt es 1 Bonuspunkt.',schedule:{at:new Date(x),allowWhileIdle:true},extra:{go:'save'},smallIcon:'ic_stat_geld',iconColor:'#9B6BFF'}))}
+ if(S.bp&&bpOn()&&S.bp.nt){bpPlan();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}S.bp.np.filter(x=>x>Date.now()).slice(0,4).forEach((x,i)=>N.push({id:2001+i,title:'Geld · Spar-Moment',body:'Lust, jetzt etwas zurückzulegen? Jeder Betrag zählt – auch 1 Cent. Dafür gibt es 1 Bonuspunkt.',schedule:{at:new Date(x),allowWhileIdle:true},extra:{go:'save'},smallIcon:'ic_stat_geld',iconColor:'#9B6BFF',...(bpPet()?{largeIcon:'pet_'+bpPet().id}:{})}))}
  try{if(N.length)await LN.schedule({notifications:N})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)remSched()});
 
@@ -1482,8 +1691,8 @@ function vSet(){return`<h2>Einstellungen</h2>${rcard("inc")}${rcard("fx")}${rcar
 <div class="card" id="catcard"><h4>Kategorien</h4>${S.cats.map(c=>`<div class="crw"><button class="cr" data-a="ce" data-v="${c.id}"><span class="ic">${c.e}</span><b>${esc(c.n)}</b><span class="mu">Bearbeiten</span></button><span class="hd" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8h12M6 12h12M6 16h12"/></svg></span></div>`).join('')}<button class="cb" data-a="cn">＋ Neue Kategorie</button></div>
 ${curCard()}<div class="card"><div class="lkr"><b>Cent-Eingabe${infB('cm')}</b><div class="sw ${S.cm?'on':''}" data-a="cm"><i></i></div></div>${infP('cm','Jede Ziffer ist ein Cent: Tippst du 1, steht da 0,01 '+sym(S.cur)+'. Weitere Ziffern rücken nach links, ein Komma brauchst du nicht.')}</div>
 <div class="card row" style="padding:16px 18px"><b>Liquid Glass</b><div class="sw ${S.glass?'on':''}" data-a="gl"><i></i></div></div>
-${LK.ok?`<div class="card"><div class="lkr"><b>🔒 App-Sperre${infB('lk')}</b><div class="sw ${LK.on?'on':''}" data-a="lk"><i></i></div></div>${infP('lk','Beim Öffnen fragt die App nach '+lkName()+'.')}${LK.on?`<p class="mu" style="margin:12px 0 8px;font-size:13px;font-weight:600">Sperren nach</p><div class="rmo">${[[0,'Sofort'],[60,'Nach 1 Min.'],[300,'Nach 5 Min.']].map(([k,n])=>`<button class="${LK.t==k?'on':''}" data-a="lkt" data-v="${k}">${n}</button>`).join('')}</div>`:''}</div>`:''}${wgCard()}${bpCard()}${notCard()}${upCard()}<div class="card" id="datcard"><h4>Daten</h4><div style="display:flex;gap:10px"><button class="cb" data-a="ex" style="flex:1;width:auto;margin:0">Exportieren</button><button class="cb" data-a="im" style="flex:1;width:auto;margin:0">Importieren</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div>
-<button class="btn" data-a="rs">${arm?'Wirklich alles löschen?':'Alle Einträge löschen'}</button>${devLink()}`}
+${LK.ok?`<div class="card"><div class="lkr"><b>🔒 App-Sperre${infB('lk')}</b><div class="sw ${LK.on?'on':''}" data-a="lk"><i></i></div></div>${infP('lk','Beim Öffnen fragt die App nach '+lkName()+'.')}${LK.on?`<p class="mu" style="margin:12px 0 8px;font-size:13px;font-weight:600">Sperren nach</p><div class="rmo">${[[0,'Sofort'],[60,'Nach 1 Min.'],[300,'Nach 5 Min.']].map(([k,n])=>`<button class="${LK.t==k?'on':''}" data-a="lkt" data-v="${k}">${n}</button>`).join('')}</div>`:''}</div>`:''}${wgCard()}${typeof icoCard=='function'?icoCard():''}${bpCard()}${notCard()}${upCard()}<div class="card" id="datcard"><h4>Daten</h4><p class="mu dth">Sichere alle Einträge als Datei – z. B. vor einem Handywechsel – und hol sie jederzeit zurück.</p><div class="dtb"><button class="cb dx" data-a="ex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Exportieren</button><button class="cb dx" data-a="im"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>Importieren</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div>
+<button class="rsb${arm?' arm':''}" data-a="rs">${['Alle Einträge löschen','Wirklich alles löschen?','Ganz sicher? Noch einmal tippen'][arm]||'Alle Einträge löschen'}</button>${devLink()}`}
 const RF={inc:'m',fx:'m',sp:'m'},WM={inc:+cur().slice(5),fx:+cur().slice(5),sp:+cur().slice(5)},
 RG={inc:{t:'Einnahmen',L:incAct,ic:'💰',d:'Einnahme',c:'i',s:bud,k:'gn'},fx:{t:'Ausgaben',L:fxAct,ic:'🔁',d:'Ausgabe',c:'',s:fix,k:'rd'},sp:{t:'Sparpläne · Zurücklegen',L:spAct,ic:'🏦',d:'Sparplan',c:'s',s:spSum,k:'pu',p:'Geld, das automatisch beiseitegelegt wird und nicht mehr zu deinem Monatsgeld zählt.'}},
 rsub=x=>{const a=ra(x,cur()),n=x.iv>1,nx=nextPay(x);if(x.fr=='w'){const c=cntW(x,cur());return ivTxt(x)+' · '+c+'× = '+f(a*c,x.cu)}return ivTxt(x)+(n||x.fr=='y'?(nx?' · nächste: '+nx:''):'')},
@@ -1529,7 +1738,7 @@ document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(!w||e.pointerId!=id)return;const dx=e.clientX-x0;if(Math.abs(dx)>6&&!w.moved){w.moved=1;try{w.setPointerCapture(id)}catch(_){}}if(!w.moved)return;w.scrollLeft=s0-dx;const n=performance.now(),dt=n-lt||1;v=.7*v+.3*((lx-e.clientX)/dt);lx=e.clientX;lt=n});
 const end=e=>{if(!w||e.pointerId!=id)return;const t=w;w=null;if(!t.moved)return;let vv=performance.now()-lt>90?0:v*20;const mx=11*t.clientWidth/3,st=()=>{t.scrollLeft+=vv;vv*=.965;if(t.scrollLeft<0||t.scrollLeft>mx){t.scrollLeft=Math.max(0,Math.min(mx,t.scrollLeft));vv=0}if(Math.abs(vv)>.7)raf=requestAnimationFrame(st);else snap(t)};st()};
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
-function render(){try{bpApply()}catch(e){}document.body.classList.toggle('devm',!!localStorage.getItem('geld_devon'));document.body.classList.toggle('glass',!!S.glass);document.body.classList.toggle('inc',typ=='i');document.body.classList.toggle('lnd',typ=='l');document.body.classList.toggle('sav',typ=='s');document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',i==tab));$('#nav').style.setProperty('--p',tab);$('#pg').dataset.t=tab;topBtn();$('#pg').innerHTML=[vEntry,vOver,vList,vSet][tab]();lay();initWh();initMs();placeMth(false);placeAll();try{bpSeen();bpCoin(1);bpHome();bpWatchSoon();devTick()}catch(e){}}
+function render(){try{bpApply()}catch(e){}document.body.classList.toggle('devm',!!localStorage.getItem('geld_devon'));document.body.classList.toggle('glass',!!S.glass);document.body.classList.toggle('inc',typ=='i');document.body.classList.toggle('lnd',typ=='l');document.body.classList.toggle('sav',typ=='s');document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('on',i==tab));$('#nav').style.setProperty('--p',tab);$('#pg').dataset.t=tab;topBtn();$('#pg').innerHTML=[vEntry,vOver,vList,vSet][tab]();lay();initWh();initMs();placeMth(false);placeAll();try{bpSeen();bpIllCheck();bpCoin(1);bpHome();bpWatchSoon();devTick()}catch(e){try{devErr('Anzeige: '+(e&&e.message)+' '+String(e&&e.stack||'').split('\n')[1])}catch(x){}}}
 const fmtA=()=>{if(!S.cm)return amt||'0';const p=(amt||'0').padStart(3,'0');return p.slice(0,-2).replace(/^0+(?=\d)/,'')+','+p.slice(-2)},amtVal=()=>S.cm?(parseInt(amt||'0',10)||0)/100:parseFloat(amt.replace(',','.'));
 /* Betragsanzeige: jede Ziffer ist ein eigenes Element. Neue Ziffer springt federnd von unten herein, die Nachbarn wippen als Welle mit,
    gelöschte Ziffern fallen weg, der Rest gleitet weich nach (FLIP). Ohne Argument wird ohne Animation neu aufgebaut. */
@@ -1709,7 +1918,7 @@ function crSvg(c,o){o=o||{};if(c.sp&&CRSP[c.sp])return crWrap(c,o,CRSP[c.sp](c,'
  /* Füße/Arme */
  const sh=c.sh||'r';let feet='';if(sh!='g'&&!X.includes('octo')&&!X.includes('nofeet'))feet=`<g class="zf zf0"><ellipse cx="47" cy="105" rx="8.5" ry="4.6" fill="${c.fc||D}"/></g><g class="zf zf1"><ellipse cx="73" cy="105" rx="8.5" ry="4.6" fill="${c.fc||D}"/></g>`;
  if(X.includes('octo'))feet=[...Array(5)].map((_,i)=>`<path d="M${36+i*12},100q${i%2?4:-4},8 ${i%2?-2:2},12" fill="none" stroke="${B}" stroke-width="7" stroke-linecap="round"/>`).join('');
- const arms=X.includes('noarm')||W=='bird'||W=='flip'?'':`<ellipse cx="${60-S0.sx+2}" cy="${S0.by-2}" rx="4.6" ry="7" fill="${c.ac2||D}" transform="rotate(20 ${60-S0.sx+2} ${S0.by-2})"/><ellipse cx="${60+S0.sx-2}" cy="${S0.by-2}" rx="4.6" ry="7" fill="${c.ac2||D}" transform="rotate(-20 ${60+S0.sx-2} ${S0.by-2})"/>`;
+ const arms=X.includes('noarm')||W=='bird'||W=='flip'?'':`<g class="zar zar0"><ellipse cx="${60-S0.sx+2}" cy="${S0.by-2}" rx="4.6" ry="7" fill="${c.ac2||D}" transform="rotate(20 ${60-S0.sx+2} ${S0.by-2})"/></g><g class="zar zar1"><ellipse cx="${60+S0.sx-2}" cy="${S0.by-2}" rx="4.6" ry="7" fill="${c.ac2||D}" transform="rotate(-20 ${60+S0.sx-2} ${S0.by-2})"/></g>`;
  const belly=c.nb?'':`<ellipse cx="60" cy="${S0.by}" rx="${S0.bw}" ry="${S0.bh}" fill="${L}"/>`;
  const fill=c.gr?`url(#g${id})`:B,defs=c.gr?`<radialGradient id="g${id}" cx="40%" cy="35%" r="75%">${c.gr.map((x,i)=>`<stop offset="${Math.round(i/(c.gr.length-1)*100)}%" stop-color="${x}"/>`).join('')}</radialGradient>`:'';
  const body=`${defs}<clipPath id="${id}"><path d="${S0.p}"/></clipPath><path d="${S0.p}" fill="${fill}" stroke="${crSh(B,-.14)}" stroke-width="1.2" ${c.op?'opacity="'+c.op+'"':''}/><g clip-path="url(#${id})">${belly}${pat.join('')}${c.stars?crStars(c.stars):''}<path d="${S0.p}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" transform="translate(-2 -2)"/></g>`;
@@ -1806,7 +2015,7 @@ const BPC=[
 ['drache','Glutzahn',3,{b:'#ea5a4a',l:'#ffc98f',k:'#ffd45c',wc:'#b93a2e',f:{w:'drag',h:'horns',t:'dino',m:'tooth'}},['','pf:feuer','wl:drache']],
 ['adler','Sturmfeder',3,{b:'#7a5436',l:'#f2e7d8',a:'#ffc531',sh:'t',fc:'#ffc531',f:{m:'hook',w:'bird',x:'cap'},wc:'#5e3f26'},['','pf:federn','wl:sturm']],
 ['schwan','Silberschwan',3,{b:'#ffffff',l:'#f1f4fb',a:'#ff8a3d',sh:'t',fc:'#d9dde8',f:{m:'beak',w:'bird',h:'crown'},wc:'#e6eaf4'},['','pf:perlen','wl:mond']],
-['geist','Spuki',4,{b:'#f7f9ff',l:'#ffffff',sh:'g',op:.94,nb:1,aura:'#9fd8ff',an:'fl ph',f:{x:'noarm',m:'boo'}},['','pf:geister','wl:geist']],
+['geist','Aurora',4,{b:'#7ae7ff',gr:['#f2fffb','#7ae7ff','#9b7bff','#ff6fc8'],nb:1,aura:'#8ff5d2',orb:'spark',an:'fl gl',ac:'#ff9fe0',tc:'#9b7bff',tt:'#fff4a8',i:'#ffd1f2',f:{e:'fox',m:'cat',t:'rainbow',w:'drag',h:'crown'},wc:'#c7a6ff'},['','pf:geister','wl:geist']],
 ['kosmo','Kosmo',4,{b:'#5b2fb0',gr:['#d78bff','#6a35c4','#241459'],stars:10,nb:1,orb:'planet',an:'fl',tc:'#c06bff',tt:'#ffd36e',i:'#ff9ad5',f:{e:'cat',m:'cat',t:'thin'},nc:'#ffb3e6'},['','pf:kometen','wl:kosmos']],
 ['lumi','Lumi',4,{b:'#ffd75a',gr:['#fffef4','#ffe680','#ffb347'],nb:1,aura:'#ffe27a',orb:'spark',an:'fl gl',ac:'#ffbf3d',f:{w:'bee',h:'ant',m:'smile',x:'nofeet noarm'}},['','pf:lichter','wl:licht']],
 /* Besondere Figuren aus Events: ohne Level, einfach wie sie sind */
@@ -1859,8 +2068,8 @@ sturm:['Sturmhöhe',[dsR(18,16,62,22,'rgba(255,255,255,.1)'),dsR(78,30,58,20,'rg
  [dsR(18,16,62,22,'rgba(255,255,255,.95)'),dsR(78,30,58,20,'rgba(255,255,255,.85)'),dsR(40,60,80,24,'rgba(255,255,255,.7)'),dsL(180,'#dde9f6','#eef4fb')]],
 mondsee:['Mondsee',[[`radial-gradient(circle at 50% 14%,#eef2ff 0 15px,rgba(220,230,255,.2) 16px,transparent 68px)`,'100% 100%'],dsR(50,80,24,46,'rgba(210,225,255,.16)'),[`repeating-linear-gradient(0deg,rgba(220,230,255,.05) 0 1px,transparent 1px 10px)`,'100% 100%'],dsL(180,'#0b0f22','#0d1628')],
  [[`radial-gradient(circle at 50% 14%,rgba(255,255,255,.95) 0 15px,rgba(190,200,240,.25) 16px,transparent 72px)`,'100% 100%'],dsR(50,80,24,46,'rgba(170,180,230,.2)'),dsL(180,'#eceefb','#f2f5fb')]],
-spuk:['Spukschloss',[[`radial-gradient(circle at 78% 14%,#fff8e0 0 14px,rgba(255,230,180,.18) 15px,transparent 58px)`,'100% 100%'],dsR(20,100,90,30,'rgba(170,140,255,.2)'),dsR(80,95,80,28,'rgba(120,200,190,.14)'),dsL(180,'#0d0918','#120c1e')],
- [dsR(20,100,90,30,'rgba(170,140,255,.2)'),dsR(80,95,80,28,'rgba(120,200,190,.16)'),dsL(180,'#f5f1fc','#f1f0fa')]],
+spuk:['Polarlicht',[...dsS('#fff',10,37,160,1.4),dsR(30,18,90,26,'rgba(90,255,190,.30)'),dsR(70,26,80,24,'rgba(150,110,255,.30)'),dsR(50,34,110,20,'rgba(255,110,200,.20)'),dsL(180,'#04101c','#071526')],
+ [dsR(30,18,90,26,'rgba(60,220,170,.22)'),dsR(70,26,80,24,'rgba(150,110,255,.2)'),dsR(50,34,110,20,'rgba(255,120,200,.16)'),dsL(180,'#eefcf8','#f3f1ff')]],
 kosmos:['Kosmos',[...dsS('#fff',12,37,190,1.7),...dsS('rgba(255,210,255,.6)',10,41,120,1),dsR(60,38,70,40,'rgba(200,90,255,.26)'),dsR(35,55,60,35,'rgba(70,120,255,.22)'),dsR(70,70,50,30,'rgba(255,90,180,.16)'),dsL(180,'#07041a','#0a0620')],
  [...dsS('rgba(150,90,220,.4)',12,37,190,1.7),dsR(60,38,70,40,'rgba(210,150,255,.24)'),dsR(35,55,60,35,'rgba(130,160,255,.2)'),dsR(70,70,50,30,'rgba(255,150,210,.18)'),dsL(180,'#f6f0ff','#f8f4ff')]],
 lichter:['Lichterzauber',[...dsE('rgba(255,210,110,.16)',7,43,170,22,22),...dsE('rgba(255,240,180,.12)',6,47,120,10,10),dsR(50,40,90,50,'rgba(255,190,80,.14)'),dsL(180,'#120d05','#0e0a04')],
@@ -1880,7 +2089,7 @@ kuerbis:['Kürbisnacht',[[`radial-gradient(circle at 80% 13%,#ffe9b0 0 14px,rgba
 /* Akzentfarben [Name, hell, dunkel] */
 const BPAK={std:['Blau','#4f7cff','#5b86ff'],violett:['Violett','#7c4dff','#a98bff'],tuerkis:['Türkis','#0f9fb0','#3fd0dd'],gruen:['Grün','#169c63','#34c98a'],orange:['Orange','#e07a12','#ff9f45'],pink:['Pink','#e0408a','#ff7ab4'],
 gold:['Gold','#b88600','#f5c542'],graphit:['Graphit','#5f6678','#a3abbd'],rot:['Rot','#d9363e','#ff6b70'],koralle:['Koralle','#ef5d50','#ff8a7e'],smaragd:['Smaragd','#0f9b72','#2fd3a0'],
-glut:['Glut','#e4572e','#ff7a45'],himmel:['Himmelblau','#2f8de4','#62b4ff'],silber:['Silber','#7b84a3','#c3cae0'],geist:['Nebel','#7a64d6','#b6a6ff'],kosmos:['Kosmos','#a43ae0','#d98bff'],licht:['Lichtgold','#c99400','#ffd84d'],
+glut:['Glut','#e4572e','#ff7a45'],himmel:['Himmelblau','#2f8de4','#62b4ff'],silber:['Silber','#7b84a3','#c3cae0'],geist:['Polarlicht','#16a88a','#5de8c4'],kosmos:['Kosmos','#a43ae0','#d98bff'],licht:['Lichtgold','#c99400','#ffd84d'],
 frost:['Frost','#2b8bc7','#8fd3ff'],rosa:['Rosé','#e5487f','#ff8fb5']};
 /* Tasten [Name, hell {Hintergrund, Schrift, Rand, Muster}, dunkel {…}] – flach im Normalmodus, getöntes Glas nur bei Liquid Glass */
 const kp=(bg,fg,rg,im)=>({bg,fg,rg,im});
@@ -1898,7 +2107,7 @@ eis:['Eis',kp('#eef8ff','#2f86c2','rgba(47,134,194,.16)','radial-gradient(circle
 lava:['Lava',kp('#fff0e8','#c2410c','rgba(194,65,12,.16)'),kp('#26120d','#ff9a5a','rgba(255,154,90,.2)','radial-gradient(80% 60% at 50% 120%,rgba(255,90,20,.25),transparent 70%)')],
 wolke:['Wolke',kp('#f7fbff','#4b6b8f','rgba(75,107,143,.12)','radial-gradient(60% 40% at 30% 100%,rgba(200,220,240,.5),transparent 70%)'),kp('#1d2530','#d7e6f7','rgba(215,230,247,.12)')],
 perlmutt:['Perlmutt',kp('#faf7ff','#7a6aa8','rgba(122,106,168,.14)','linear-gradient(130deg,rgba(255,190,220,.25),rgba(180,220,255,.25) 50%,rgba(190,255,230,.22))'),kp('#231f2b','#e8dcff','rgba(232,220,255,.14)','linear-gradient(130deg,rgba(255,190,220,.08),rgba(180,220,255,.08) 50%,rgba(190,255,230,.07))')],
-geist:['Nebelschleier',kp('#f6f4fd','#6b5ca8','rgba(107,92,168,.12)','radial-gradient(70% 50% at 50% 110%,rgba(180,170,230,.3),transparent 70%)'),kp('#1a1726','#d9d0ff','rgba(217,208,255,.14)','radial-gradient(70% 50% at 50% 110%,rgba(170,150,255,.14),transparent 70%)')],
+geist:['Nordlicht',kp('#f2fdfa','#5a3fc4','rgba(90,63,196,.12)','linear-gradient(120deg,rgba(80,240,190,.28),rgba(160,120,255,.22) 50%,rgba(255,120,200,.2))'),kp('#0d1a24','#b9fff0','rgba(185,255,240,.14)','linear-gradient(120deg,rgba(60,230,170,.22),rgba(140,100,255,.2) 50%,rgba(255,100,190,.16))')],
 galaxie:['Galaxie',kp('#f3eefe','#6a3fd1','rgba(106,63,209,.14)','radial-gradient(1px 1px at 25% 35%,rgba(106,63,209,.5),transparent),radial-gradient(1px 1px at 70% 70%,rgba(106,63,209,.4),transparent)'),kp('#160f2e','#e5c8ff','rgba(229,200,255,.16)','radial-gradient(1px 1px at 25% 35%,#fff,transparent),radial-gradient(1.4px 1.4px at 70% 70%,rgba(255,200,255,.8),transparent),radial-gradient(90% 70% at 80% 0%,rgba(200,90,255,.18),transparent 70%)')],
 licht:['Laternenlicht',kp('#fffbea','#a87200','rgba(168,114,0,.16)'),kp('#241d0c','#ffe27a','rgba(255,226,122,.2)','radial-gradient(70% 60% at 50% 50%,rgba(255,210,90,.12),transparent 70%)')],
 herz:['Herzchen',kp('#fff0f4','#d6336c','rgba(214,51,108,.14)'),kp('#2a1219','#ff8fb0','rgba(255,143,176,.16)')],
@@ -1907,18 +2116,18 @@ sand:['Sand',kp('#fbf3e3','#9a6b2c','rgba(154,107,44,.14)','radial-gradient(1px 
 kuerbis:['Kürbis',kp('#fff2e6','#c2410c','rgba(194,65,12,.14)'),kp('#2a1608','#ffa94d','rgba(255,169,77,.16)')]};
 /* Bildschirm-Effekte: [Name, Symbol, Art, Zeichen] – Art: fall, rise, drift, fly (gelegentlich über dem Inhalt), twinkle */
 const BPFX={std:['Aus','·'],blaetter:['Blätterfall','🍂','fall','🍃🍂'],gluehw:['Glühwürmchen','✨','drift','•'],sterne:['Sternschnuppen','🌠','fly','★'],blasen:['Bläschen','🫧','rise','○'],
-schmetterlinge:['Schmetterlinge','🦋','fly','🦋'],funken:['Funkenflug','🔥','rise','•'],federn:['Federn','🪶','fall','🪶'],glanz:['Mondglanz','✧','twinkle','✧'],geister:['Geisterflug','👻','fly','👻'],
+schmetterlinge:['Schmetterlinge','🦋','fly','🦋'],funken:['Funkenflug','🔥','rise','•'],federn:['Federn','🪶','fall','🪶'],glanz:['Mondglanz','✧','twinkle','✧'],geister:['Nordlichter','🌌','fly','✦'],
 kometen:['Kometen','☄️','fly','☄️'],lichter:['Schwebelichter','💫','rise','●'],schnee:['Schneefall','❄️','fall','❄❅•'],feuerwerk:['Feuerwerk','🎆','burst','✦'],herzen:['Herzchen','💗','rise','♥'],
 blueten:['Blütenregen','🌸','fall','🌸'],moewen:['Möwen','🕊️','fly','🕊️'],fledermaus:['Fledermäuse','🦇','fly','🦇']};
 const BPPF={std:['Funkeln','✨'],herzen:['Herzen','💜'],sterne:['Sterne','⭐'],blaetter:['Blätter','🍃'],blueten:['Blüten','🌸'],blasen:['Blasen','🫧'],ballons:['Ballons','🎈'],konfetti:['Konfetti','🎊'],noten:['Noten','🎵'],
-muenzen:['Münzregen','🪙'],regenbogen:['Regenbogen','🌈'],knochen:['Knochen','🦴'],feuer:['Feuer','🔥'],federn:['Federn','🪶'],perlen:['Perlen','🤍'],geister:['Geister','👻'],kometen:['Kometen','☄️'],lichter:['Lichter','🌟'],
+muenzen:['Münzregen','🪙'],regenbogen:['Regenbogen','🌈'],knochen:['Knochen','🦴'],feuer:['Feuer','🔥'],federn:['Federn','🪶'],perlen:['Perlen','🤍'],geister:['Polarsterne','💠'],kometen:['Kometen','☄️'],lichter:['Lichter','🌟'],
 schnee:['Schneeflocken','❄️'],feuerwerk:['Feuerwerk','🎆'],herzklopfen:['Herzklopfen','💘'],eier:['Ostereier','🥚'],muscheln:['Muscheln','🐚'],kuerbis:['Kürbisse','🎃']};
 const BPFO={std:['Beere','🫐'],keks:['Keks','🍪'],kuchen:['Kuchen','🍰']};
 /* Welten: zusammengesetzt aus Teilen (b: als ganzes Paket von einem Tierchen oder Event) */
 const BPWL=[['ozean','Ozean','th:ozean ks:wasser ak:tuerkis fx:blasen'],['wald','Wald','th:wald ks:holz ak:gruen fx:blaetter'],['suess','Zuckerwatte','th:bluete ks:pastell ak:pink'],
 ['gold','Goldrausch','th:savanne ks:gold ak:gold'],['weltraum','Weltraum','th:weltraum ks:sterne ak:violett fx:sterne'],['neon','Neonstadt','th:nacht ks:neon ak:graphit'],['urzeit','Urzeit','th:urzeit ks:pixel ak:orange'],
 ['drache','Drachenhort','th:glut ks:lava ak:glut fx:funken',1],['sturm','Sturmhöhe','th:sturm ks:wolke ak:himmel fx:federn',1],['mond','Mondsee','th:mondsee ks:perlmutt ak:silber fx:glanz',1],
-['geist','Geisterstunde','th:spuk ks:geist ak:geist fx:geister',1],['kosmos','Kosmos','th:kosmos ks:galaxie ak:kosmos fx:kometen',1],['licht','Lichterzauber','th:lichter ks:licht ak:licht fx:lichter',1],
+['geist','Polarlicht','th:spuk ks:geist ak:geist fx:geister',1],['kosmos','Kosmos','th:kosmos ks:galaxie ak:kosmos fx:kometen',1],['licht','Lichterzauber','th:lichter ks:licht ak:licht fx:lichter',1],
 ['winter','Winterzauber','th:winter ks:eis ak:frost fx:schnee'],['silvester','Silvesternacht','th:silvester fx:feuerwerk'],['valentin','Herzklopfen','th:herz ks:herz ak:rosa fx:herzen'],
 ['ostern','Osterwiese','th:wiese ks:ei fx:blueten'],['sommer','Sommerstrand','th:strand ks:sand fx:moewen'],['halloween','Kürbisnacht','th:kuerbis ks:kuerbis fx:fledermaus']];
 const BPCAT={th:['Hintergrund',BPTH],ak:['Akzentfarbe',BPAK],ks:['Tasten',BPKS],fx:['Effekt',BPFX],pf:['Konfetti',BPPF],fo:['Futter',BPFO]};
@@ -1960,7 +2169,7 @@ function bpNorm(b,o){const P2=n=>String(n).padStart(2,'0'),dd=x=>x.getFullYear()
  b.on=b.on!==false;b.st=/^\d{4}-\d\d-\d\d$/.test(b.st||'')?b.st:td;b.pts=N(b.pts);b.debt=Math.min(30,N(b.debt));b.dr=b.debt?Math.min(.8,N(b.dr)):0;
  b.L=Array.isArray(b.L)?b.L.filter(x=>x&&isFinite(x.p)).slice(0,300):[];['K','f','ds','dp','wd','col','tk','pd','ev','fed','fav'].forEach(k=>b[k]=OB(b[k]));
  b.sk=Array.isArray(b.sk)?b.sk.filter(x=>x&&x.id):[];b.np=Array.isArray(b.np)?b.np.filter(x=>isFinite(x)):[];b.npw=Array.isArray(b.npw)?b.npw.slice(-6):[];b.bad=Array.isArray(b.bad)?b.bad.filter(x=>/^\d{4}-\d\d$/.test(x)):[];
- b.inv=Object.assign({b:0,s:0,g:0},OB(b.inv));['b','s','g'].forEach(k=>b.inv[k]=Math.max(0,Math.floor(+b.inv[k]||0)));b.u=Object.assign({th:'std',ak:'std',ks:'std',pf:'std',fx:'std',pet:''},OB(b.u));delete b.u.co;
+ b.inv=Object.assign({b:0,s:0,g:0},OB(b.inv));['b','s','g'].forEach(k=>b.inv[k]=Math.max(0,Math.floor(+b.inv[k]||0)));b.u=Object.assign({th:'std',ak:'std',ks:'std',pf:'std',fx:'std',it:'std',pet:''},OB(b.u));delete b.u.co;['sn','gf'].forEach(k=>b[k]=OB(b[k]));if(b.lk&&!(isFinite(b.lk.n)&&isFinite(b.lk.f)&&b.lk.f>=1&&b.lk.f<=3))delete b.lk;b.ill=OB(b.ill);b.ill.q=Array.isArray(b.ill.q)?b.ill.q.filter(k=>['pf','md','vt'].includes(k)).slice(0,3):[];b.ill.wd=OB(b.ill.wd);b.med=Array.isArray(b.med)?b.med.filter(m=>m&&['pf','md','vt'].includes(m.k)&&isFinite(m.x)).slice(0,3):[];Object.keys(b.sn).forEach(k=>{b.sn[k]=Math.min(9,Math.floor(N(b.sn[k])));if(!b.sn[k])delete b.sn[k]});
  b.evo=Array.isArray(b.evo)?b.evo.filter(x=>typeof x=='string'&&/^[a-z]{2}:[a-z0-9]+$/.test(x)):[];b.nf=Array.isArray(b.nf)?b.nf.filter(x=>typeof x=='string').slice(-200):null;
  b.pbx=b.pbx&&typeof b.pbx=='object'&&['b','s','g'].includes(b.pbx.k)&&Array.isArray(b.pbx.res)&&b.pbx.res.length?b.pbx:null;b.tut=Math.min(9,Math.floor(N(b.tut)));
  b.hide=OB(b.hide);delete b.coin;b.dn=Math.floor(N(b.dn));b.dm=Math.floor(N(b.dm));b.yc=Math.floor(N(b.yc));b.skU=N(b.skU);b.dry=Math.floor(N(b.dry));b.nt=!!b.nt;b.ob=!!b.ob;
@@ -1969,11 +2178,13 @@ function bpNorm(b,o){const P2=n=>String(n).padStart(2,'0'),dd=x=>x.getFullYear()
  /* v43: Rexi ist jetzt episch (mehr Teile pro Level), Funki heißt jetzt Kosmo; wer die Einführung schon hatte, bekommt die versprochene Silber-Kiste */
  if(!b.v43){const r=b.col.rex;if(r)b.col.rex=r>=3?7:r>=2?4:2;if(b.col.funki){b.col.kosmo=Math.max(N(b.col.kosmo),N(b.col.funki));delete b.col.funki}if(b.u.pet=='funki')b.u.pet='kosmo';
   if(!nw&&b.ob){b.inv.s++;b.f.s43=1}if(b.tk.u41b)b.tk.pet1=b.tk.u41b;b.v43=1}
+ /* v44: Spuki ist jetzt Aurora */
+ if(!b.v44){if(!nw&&N(b.col.geist)>0)b.f.a44=1;b.v44=1}
  Object.keys(b.col).forEach(k=>{b.col[k]=Math.floor(N(b.col[k]))});
  return b}
 /* Punkte: gutschreiben (bei Schuld tilgt die Bremse einen Teil), abziehen, zurückgeben */
 const bpLog=e=>{const B=S.bp;B.L.unshift(Object.assign({d:Date.now()},e));if(B.L.length>300)B.L.length=300;try{devLog('pt',(e.p>0?'+':'')+e.p+' '+e.t)}catch(x){}};
-function bpEarn(p,t,o){const B=S.bp;let pay=0;if(p>0&&B.debt>0){pay=bpR(Math.min(B.debt,p*B.dr));B.debt=bpR(B.debt-pay);if(B.debt<=.004){B.debt=0;B.dr=0}}
+function bpEarn(p,t,o){const B=S.bp;let pay=0;if(p>0&&typeof bpSickF=='function'){const f=bpSickF();if(f<1){p=bpR(p*f);t+=' (krank: '+Math.round((1-f)*100)+' % weniger)'}}if(p>0&&B.debt>0){pay=bpR(Math.min(B.debt,p*B.dr));B.debt=bpR(B.debt-pay);if(B.debt<=.004){B.debt=0;B.dr=0}}
  B.pts=bpR(B.pts+p-pay);bpLog(Object.assign({p,t},pay?{pay}:{},o||{}));return p-pay}
 function bpTake(p,t){const B=S.bp,a=Math.min(B.pts,p),rest=bpR(p-a);B.pts=bpR(B.pts-a);if(rest>0)B.debt=Math.min(30,bpR(B.debt+rest));bpLog({p:-p,t});return rest}
 function bpGive(p,t){const B=S.bp,a=Math.min(B.debt,p);B.debt=bpR(B.debt-a);if(B.debt<=.004){B.debt=0;B.dr=0}B.pts=bpR(B.pts+p-a);bpLog({p,t})}
@@ -1983,7 +2194,7 @@ function bpSpend(p,t){const B=S.bp;if(B.pts<p)return false;B.pts=bpR(B.pts-p);bp
 function bpStack(extra){const L=S.tx.filter(t=>t.t=='s').concat(extra||[]).sort((a,b)=>a.id-b.id),st=[];
  L.forEach(t=>{if(!t.w){st.push({id:t.id,a:t.a,r:t.a});return}let n=t.a;for(let i=st.length-1;i>=0&&n>.004;i--){const x=Math.min(n,st[i].r);st[i].r=bpR(st[i].r-x);n=bpR(n-x)}});return st}
 function bpNew(t){if(!S.bp)return;const B=S.bp;if(!bpOn())return;if(t.d&&t.d!=bpD()&&!t.w)B.f.dt=1;if(t.t!='s')return;const td=bpD();B.f.sv=1;
- if(t.w){const st=bpStack(),tot=st.reduce((a,d)=>a+(B.dp[d.id]?B.dp[d.id].p*d.r/d.a:0),0);let n=t.a,pts=0;
+ if(t.w){if(typeof bpInjure=='function')bpInjure(t);const st=bpStack(),tot=st.reduce((a,d)=>a+(B.dp[d.id]?B.dp[d.id].p*d.r/d.a:0),0);let n=t.a,pts=0;
   for(let i=st.length-1;i>=0&&n>.004;i--){const d=st[i],x=Math.min(n,d.r);if(B.dp[d.id])pts+=B.dp[d.id].p*x/d.a;n=bpR(n-x)}
   const pen=bpR(pts*1.5);if(pen>0){const rest=bpTake(pen,'Entnahme aus dem Zurückgelegten (×1,5)');if(rest>0)B.dr=Math.max(B.dr,Math.min(.8,Math.max(.25,tot?pts/tot:1)));B.wd[t.id]={pen};bpPop('−'+bpNum(pen)+' ⭐ für die Entnahme',{neg:1,go:'h'})}return}
  bpDay(td).s=1;const m=td.slice(0,7),now=Date.now();
@@ -1995,92 +2206,111 @@ function bpSync(){const B=S.bp;if(!B)return;const ids=new Set(S.tx.map(t=>t.id))
  Object.entries(B.dp).forEach(([id,d])=>{const ex=ids.has(+id);if(!ex&&!d.g){const st=bpStack([{id:+id,t:'s',a:d.a}]),x=st.find(s=>s.id==+id),fr=x?x.r/x.a:1;d.g=Math.max(.001,fr);if(d.p*fr>0)bpTake(bpR(d.p*fr),'Zurückgelegtes gelöscht')}
   else if(ex&&d.g){if(d.g>.001)bpGive(bpR(d.p*d.g),'Zurückgelegtes wiederhergestellt');delete d.g}});
  Object.entries(B.wd).forEach(([id,w])=>{const ex=ids.has(+id);if(!ex&&!w.g){w.g=1;bpGive(w.pen,'Entnahme gelöscht')}else if(ex&&w.g){delete w.g;bpTake(w.pen,'Entnahme wiederhergestellt')}});
- Object.entries(B.pd).forEach(([k,v])=>{if(v&&v.id&&!ids.has(v.id))delete B.pd[k]});
+ Object.entries(B.pd).forEach(([k,v])=>{if(v&&v.id&&!ids.has(v.id))delete B.pd[k]});if(B.ill&&B.ill.wd&&typeof bpUninjure=='function')Object.keys(B.ill.wd).forEach(id=>{if(!ids.has(+id))bpUninjure(id)});
  if(!bpOn())return;const td=bpD(),now=Date.now(),mon=bpMonD().getTime(),wk=()=>Object.entries(B.K).filter(([k,v])=>k.startsWith('l:')&&v>=mon).length+Object.keys(B.pd).filter(k=>k.startsWith('l:')).length;
  S.tx.forEach(t=>{if(t.t!='l'||t.r!=td||B.K['l:'+t.id]||B.pd['l:'+t.id])return;const c=t.id>1e12?t.id:new Date(t.d+'T12:00').getTime();if(now-c<3*864e5||wk()>=2)return;B.pd['l:'+t.id]={id:t.id,n:t.n||''}});
  bpWatchSoon()}
 /* Besuche zählen (für Wochenaufgaben und „Tage dabei“) */
-function bpSeen(){if(!bpOn())return;const B=S.bp,td=bpD(),d=bpDay(td),b=1<<tab;let ch=0;if(!d.o){d.o=1;ch=1}if(!((d.t||0)&b)){d.t=(d.t||0)|b;ch=1}if(B.dl!=td){B.dl=td;B.dn++;ch=1}if(ch)bpSave()}
+function bpSeen(){if(!bpOn())return;const B=S.bp,td=bpD(),d=bpDay(td),b=1<<tab;let ch=0;if(!d.o){d.o=1;ch=1}if(!((d.t||0)&b)){d.t=(d.t||0)|b;ch=1}if(B.dl!=td){if(B.dl&&typeof bpBack=='function')bpBack(B.dl,td);B.dl=td;B.dn++;ch=1}if(ch)bpSave()}
 function bpConf(){if(!bpOn())return;const B=S.bp,td=bpD();if(B.K['c:'+td])return;B.K['c:'+td]=Date.now();B.f.cf=1;bpDay(td).c=1;bpEarn(1,'Alles erfasst bestätigt');save();vib();const p=bpPet();bpPop(p?'+1 ⭐ '+p.n+' freut sich':'+1 ⭐ Danke fürs Bestätigen');bpRe();bpHome();bpPill()}
 
 /* ===== Versteckspiel: dein Tierchen versteckt sich jeden Tag woanders (30 Verstecke) =====
-   oben: guckt hinter der Oberkante einer Karte/eines Knopfs hervor (nur wo darüber wirklich Platz ist, nie an Rundungen)
-   innen: sitzt hinter Beschriftung oder Zahl – bei Knöpfen begrenzt durch deren Form, bei Text mit weichem Übergang */
-const bpQ1=s=>$('#pg '+s),bpQA=s=>[...document.querySelectorAll('#pg '+s)],bpOf=(L,h)=>L.length?L[h%L.length]:null,bpCal=()=>bpQ1('.cal[data-c=vl]');
+   außen: guckt HINTER einer Karte/einem Knopf hervor – oben, unten (kopfüber) oder seitlich, nur wo daneben wirklich Platz ist, nie an Rundungen und nie am Bildschirmrand
+   Text: sitzt hinter einer Zahl oder Beschriftung, unten weich ausgeblendet */
+const bpQ1=s=>$('#pg '+s),bpQA=s=>[...document.querySelectorAll('#pg '+s)],bpOf=(L,h)=>L.length?L[h%L.length]:null,bpCal=()=>bpQ1('.cal[data-c=vl]'),
+bpMx=()=>S.tx.some(t=>t.d.slice(0,7)==cur()),bpMe=()=>S.tx.some(t=>t.t=='e'&&t.d.slice(0,7)==cur());
 const BPSP=[
- {id:'mcard',t:1,n:'bei „Ausgaben pro Monat“',f:()=>bpQ1('.mcard'),m:'top'},
- {id:'mb',t:1,n:'beim Balken des aktuellen Monats',f:()=>{const b=bpQ1('.mb[data-v="'+cur()+'"]');return b&&!b.disabled?b:null},m:'in'},
- {id:'hero',t:1,n:'hinter „Noch übrig“',f:()=>bpQ1('#ovm .hero h1'),m:'in',fade:1},
- {id:'bub',t:1,n:'in einer Blase der Verteilung',f:h=>bpOf(bpQA('.bbs .bb').filter(b=>b.offsetWidth>=84),h),m:'in',fade:1},
- {id:'kpi',t:1,n:'hinter einer Kennzahl',f:h=>bpOf(bpQA('#ovm .g2 .big'),h),m:'in',fade:1},
- {id:'dly',t:1,n:'bei den täglichen Ausgaben',f:()=>bpQ1('#dly .cb')||bpQ1('#dly'),m:'auto'},
- {id:'brk',t:1,n:'bei „Wofür ausgegeben“',f:h=>bpOf(bpQA('#ovm .br .ic'),h),m:'in',ok:()=>S.tx.some(t=>t.t=='e'&&t.d.slice(0,7)==cur())},
- {id:'ych',t:1,n:'bei der Jahresübersicht',f:()=>bpQ1('#ysec .ychart'),m:'top'},
- {id:'yds',t:1,n:'in der Monatsliste des Jahres',f:h=>bpOf(bpQA('#ysec .yds>div'),h),m:'in'},
- {id:'ykc',t:1,n:'bei den Jahressummen',f:h=>bpOf(bpQA('.yk .ykc'),h),m:'in'},
- {id:'tot',t:1,n:'bei „Zurückgelegt“',f:()=>bpQ1('.tot>.card:first-child'),m:'top'},
- {id:'wdr',t:1,n:'bei „Geld entnehmen“',f:()=>bpQ1('.cb[data-a=wdr]'),m:'auto',ok:()=>savTot()>0},
- {id:'srch',t:2,n:'bei der Suche',f:()=>bpQ1('.srch'),m:'top'},
- {id:'fbt',t:2,n:'beim Filter',f:()=>bpQ1('.fbt'),m:'in'},
- {id:'ct',t:2,n:'hinter dem Monatsnamen im Kalender',f:()=>{const c=bpCal();return c&&c.querySelector('.cd')?c.querySelector('.ct'):null},m:'in',fade:1},
- {id:'cd',t:2,n:'im Kalender hinter einer Zahl',f:h=>{const c=bpCal();if(!c)return null;const n=new Date().getDate(),d=cur()+'-'+P(1+h%n);return c.querySelector('.cd[data-v="'+d+'"]:not(.dis)')},m:'in',fade:1},
- {id:'cdp',t:2,n:'im Kalender vom Vormonat',how:'Blättere im Kalender einen Monat zurück',f:h=>{const c=bpCal();if(!c)return null;return bpOf([...c.querySelectorAll('.cd[data-v^="'+mkey(cur(),-1)+'"]:not(.dis)')],h)},m:'in',fade:1,
-  pre:()=>{const c=bpCal();if(c&&!c.querySelector('.cd[data-v^="'+mkey(cur(),-1)+'"]')){const b=c.querySelector('[data-a=cp][data-v="-1"]');if(b&&!b.disabled)b.click()}},ok:()=>S.tx.some(t=>t.d.slice(0,7)==mkey(cur(),-1))},
- {id:'cmo',t:2,n:'in der Monatsauswahl des Kalenders',how:'Tippe im Kalender auf den Monatsnamen',f:h=>{const c=bpCal();return c?bpOf([...c.querySelectorAll('.cmo:not(:disabled)')],h):null},m:'in',
+ {id:'mcard',t:1,n:'bei „Ausgaben pro Monat“',f:()=>bpQ1('.mcard'),m:'out'},
+ {id:'mb',t:1,n:'hinter der Beschriftung des aktuellen Monats',f:()=>{const b=bpQ1('.mb[data-v="'+cur()+'"]');return b&&!b.disabled?b:null},m:'txt'},
+ {id:'hero',t:1,n:'hinter „Noch übrig“',f:()=>bpQ1('#ovm .hero h1'),m:'txt'},
+ {id:'bub',t:1,n:'in einer Blase der Verteilung',f:h=>bpOf(bpQA('.bbs .bb').filter(b=>b.offsetWidth>=84),h),m:'txt',ok:bpMx,why:'erst mit Einträgen in diesem Monat'},
+ {id:'kpi',t:1,n:'hinter einer Kennzahl',f:h=>bpOf(bpQA('#ovm .g2 .big'),h),m:'txt'},
+ {id:'dly',t:1,n:'bei den täglichen Ausgaben',f:()=>bpQ1('#dly .cb')||bpQ1('#dly'),m:'out'},
+ {id:'brk',t:1,n:'bei „Wofür ausgegeben“',f:h=>bpOf(bpQA('#ovm .br .ic'),h),m:'out|txt',ok:bpMe,why:'erst mit Ausgaben in diesem Monat'},
+ {id:'ych',t:1,n:'bei der Jahresübersicht',f:()=>bpQ1('#ysec .ychart'),m:'out'},
+ {id:'yds',t:1,n:'in der Monatsliste des Jahres',f:h=>bpOf(bpQA('#ysec .yds>div'),h),m:'txt'},
+ {id:'ykc',t:1,n:'bei den Jahressummen',f:h=>bpOf(bpQA('.yk .ykc'),h),m:'out|txt'},
+ {id:'tot',t:1,n:'bei „Zurückgelegt“',f:()=>bpQ1('.tot>.card:first-child'),m:'out'},
+ {id:'wdr',t:1,n:'bei „Geld entnehmen“',f:()=>bpQ1('.cb[data-a=wdr]'),m:'out|txt',ok:()=>savTot()>0,why:'den Knopf gibt es erst, wenn etwas zurückgelegt ist'},
+ {id:'srch',t:2,n:'bei der Suche',f:()=>bpQ1('.srch'),m:'out'},
+ {id:'fbt',t:2,n:'beim Filter',f:()=>bpQ1('.fbt'),m:'out|txt'},
+ {id:'ct',t:2,n:'hinter dem Monatsnamen im Kalender',f:()=>{const c=bpCal();return c&&c.querySelector('.cd')?c.querySelector('.ct'):null},m:'txt'},
+ {id:'cd',t:2,n:'im Kalender hinter einer Zahl',f:h=>{const c=bpCal();if(!c)return null;const n=new Date().getDate(),d=cur()+'-'+P(1+h%n);return c.querySelector('.cd[data-v="'+d+'"]:not(.dis)')},m:'txt'},
+ {id:'cdp',t:2,n:'im Kalender vom Vormonat',how:'Blättere im Kalender einen Monat zurück',f:h=>{const c=bpCal();if(!c)return null;return bpOf([...c.querySelectorAll('.cd[data-v^="'+mkey(cur(),-1)+'"]:not(.dis)')],h)},m:'txt',
+  pre:()=>{const c=bpCal();if(c&&!c.querySelector('.cd[data-v^="'+mkey(cur(),-1)+'"]')){const b=c.querySelector('[data-a=cp][data-v="-1"]');if(b&&!b.disabled)b.click()}},ok:()=>S.tx.some(t=>t.d.slice(0,7)==mkey(cur(),-1)),why:'erst mit Einträgen im Vormonat'},
+ {id:'cmo',t:2,n:'in der Monatsauswahl des Kalenders',how:'Tippe im Kalender auf den Monatsnamen',f:h=>{const c=bpCal();return c?bpOf([...c.querySelectorAll('.cmo:not(:disabled)')],h):null},m:'txt',
   pre:()=>{const c=bpCal();if(c&&!c.querySelector('.cmo')){const b=c.querySelector('.ct');if(b)b.click()}}},
- {id:'row',t:2,n:'bei deinen Buchungen',f:h=>bpOf(bpQA('#vlist .dgp').map(g=>g.querySelector('.row')).filter(Boolean),h),m:'top',ok:()=>S.tx.length>0},
- {id:'rcinc',t:3,n:'bei den regelmäßigen Einnahmen',f:()=>bpQ1('#rc-inc'),m:'top'},
- {id:'rcfx',t:3,n:'bei den regelmäßigen Ausgaben',f:()=>bpQ1('#rc-fx .cb[data-a=ra]'),m:'auto'},
- {id:'rcsp',t:3,n:'bei den Sparplänen',f:()=>bpQ1('#rc-sp .in'),m:'in'},
- {id:'cat',t:3,n:'bei den Kategorien',f:h=>bpOf(bpQA('#catcard .cr .ic'),h),m:'in'},
- {id:'catn',t:3,n:'bei „Neue Kategorie“',f:()=>bpQ1('#catcard .cb[data-a=cn]'),m:'auto'},
- {id:'cur',t:3,n:'bei der Währung',f:()=>bpQ1('#curcard .mpb'),m:'in'},
- {id:'wg',t:3,n:'beim Widget',f:()=>bpQ1('.wgr .ic'),m:'in',ok:()=>wgOk()},
- {id:'glr',t:3,n:'bei „Liquid Glass“',f:()=>{const g=bpQ1('[data-a=gl]');return g&&g.closest('.card')},m:'auto',ok:()=>!wgOk()},
- {id:'bpc',t:3,n:'beim Bonusprogramm',f:()=>bpQ1('#bpcard .cb[data-a=bp]'),m:'auto'},
- {id:'upc',t:3,n:'bei „Updates suchen“',f:()=>bpQ1('.cb[data-a=upc]'),m:'in'},
- {id:'ex',t:3,n:'bei „Exportieren“',f:()=>bpQ1('#datcard [data-a=ex]'),m:'auto'},
- {id:'im',t:3,n:'bei „Importieren“',f:()=>bpQ1('#datcard [data-a=im]'),m:'auto'}];
+ {id:'row',t:2,n:'bei deinen Buchungen',f:h=>bpOf(bpQA('#vlist .dgp').map(g=>g.querySelector('.row')).filter(Boolean),h),m:'out',ok:()=>S.tx.length>0,why:'erst mit mindestens einer Buchung'},
+ {id:'rcinc',t:3,n:'bei den regelmäßigen Einnahmen',f:()=>bpQ1('#rc-inc'),m:'out'},
+ {id:'rcfx',t:3,n:'bei den regelmäßigen Ausgaben',f:()=>bpQ1('#rc-fx .cb[data-a=ra]'),m:'out|txt'},
+ {id:'rcsp',t:3,n:'bei den Sparplänen',f:()=>bpQ1('#rc-sp .seg button:not(.on)'),m:'txt'},
+ {id:'cat',t:3,n:'bei den Kategorien',f:h=>bpOf(bpQA('#catcard .cr .ic'),h),m:'out|txt'},
+ {id:'catn',t:3,n:'bei „Neue Kategorie“',f:()=>bpQ1('#catcard .cb[data-a=cn]'),m:'out|txt'},
+ {id:'cur',t:3,n:'bei der Währung',f:()=>bpQ1('#curcard .mpb'),m:'out|txt'},
+ {id:'wg',t:3,n:'beim Widget',f:()=>bpQ1('.wgr .ic'),m:'out|txt',ok:()=>wgOk(),why:'nur in der Android-App'},
+ {id:'glr',t:3,n:'bei „Liquid Glass“',f:()=>{const g=bpQ1('[data-a=gl]');return g&&g.closest('.card')},m:'out',ok:()=>!wgOk(),why:'ersetzt in der Web-App das Widget-Versteck'},
+ {id:'bpc',t:3,n:'beim Bonusprogramm',f:()=>bpQ1('#bpcard .cb[data-a=bp]'),m:'out|txt'},
+ {id:'upc',t:3,n:'bei „Updates suchen“',f:()=>bpQ1('.cb[data-a=upc]'),m:'out|txt'},
+ {id:'ex',t:3,n:'bei „Exportieren“',f:()=>bpQ1('#datcard [data-a=ex]'),m:'out|txt'},
+ {id:'im',t:3,n:'bei „Importieren“',f:()=>bpQ1('#datcard [data-a=im]'),m:'out|txt'}];
 let HID=null,TOUR=null;
-const bpFound=()=>!TOUR&&!!S.bp.K['m:'+bpD()],bpHideDay=()=>{const B=S.bp,td=bpD();if(B.hide.d!=td)B.hide={d:td,h:0,x:[]};if(!Array.isArray(B.hide.x))B.hide.x=[];return B.hide},
+const bpFound=()=>!TOUR&&(!!S.bp.K['m:'+bpD()]||typeof bpSick=='function'&&bpSick()>0),bpHideDay=()=>{const B=S.bp,td=bpD();if(B.hide.d!=td)B.hide={d:td,h:0,x:[]};if(!Array.isArray(B.hide.x))B.hide.x=[];return B.hide},
 bpHint=()=>TOUR?(TOUR.big?2:0):S.bp.hide.d==bpD()?S.bp.hide.h||0:0,bpPopd=()=>TOUR?!!TOUR.o:S.bp.hide.d==bpD()&&!!S.bp.hide.o;
-/* Versteck des Tages: jeden Monat eine neue Reihenfolge aller 30 Verstecke, ein Versteck pro Tag (höchstens eins wiederholt sich) */
+/* Versteck des Tages: jeden Monat eine neue Reihenfolge aller Verstecke, ein Versteck pro Tag (höchstens eins wiederholt sich) */
 function bpSpot(){if(TOUR)return{i:TOUR.i,sp:BPSP[TOUR.i],h:TOUR.h||0};const td=bpD(),H=bpHideDay(),dv=localStorage.getItem('geld_devsp');
  if(dv!=null&&BPSP[+dv]&&DEV())return{i:+dv,sp:BPSP[+dv],h:bpHash(td+'·'+dv)>>>3};
  const perm=bpPerm('geld·'+td.slice(0,7),BPSP.length),d=+td.slice(8)-1;
  for(let k=0;k<BPSP.length;k++){const i=perm[(d+k)%BPSP.length],sp=BPSP[i];if(H.x.includes(i))continue;let ok=1;try{ok=!sp.ok||sp.ok()}catch(e){ok=0}if(ok)return{i,sp,h:bpHash(td+'·'+i)>>>3}}return null}
-/* freier Platz über einem Element: Karten, Knöpfe und Text darüber zählen als Hindernis (einmal sammeln, dann für jede Stelle prüfen) */
-function bpObst(el,mx){const r=el.getBoundingClientRect(),T=r.top,O=[],rg=document.createRange(),add=q=>{if(q.width>=1&&q.height>=1&&q.bottom>T-mx&&q.top<T-.5)O.push(q)};
+/* Hindernisse rund um ein Element (Karten, Knöpfe, Text) einmal sammeln */
+function bpObst(el,mx){const r=el.getBoundingClientRect(),O=[],rg=document.createRange(),X0=r.left-mx,X1=r.right+mx,Y0=r.top-mx,Y1=r.bottom+mx,add=q=>{if(q.width>=1&&q.height>=1&&q.right>X0&&q.left<X1&&q.bottom>Y0&&q.top<Y1)O.push(q)};
  const w=document.createTreeWalker($('#pg'),NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType==1&&(n.tagName=='X-PK'||n.ownerSVGElement)?2:1});let n;
- while(n=w.nextNode()){if(n==el||(n.nodeType==1&&(el.contains(n)||n.contains(el)))){continue}if(n.nodeType==3){if(!n.textContent.trim()||el.contains(n))continue;rg.selectNodeContents(n);for(const q of rg.getClientRects())add(q);continue}
-  const q=n.getBoundingClientRect();if(q.bottom<=T-mx||q.top>=T)continue;
+ while(n=w.nextNode()){if(n==el||(n.nodeType==1&&(el.contains(n)||n.contains(el))))continue;if(n.nodeType==3){if(!n.textContent.trim()||el.contains(n))continue;rg.selectNodeContents(n);for(const q of rg.getClientRects())add(q);continue}
+  const q=n.getBoundingClientRect();if(q.right<=X0||q.left>=X1||q.bottom<=Y0||q.top>=Y1)continue;
   if(n.tagName=='svg'||n.tagName=='INPUT'||n.tagName=='IMG'){add(q);continue}const cs=getComputedStyle(n);if(cs.visibility=='hidden'||+cs.opacity==0)continue;
   if((cs.backgroundColor!='rgba(0, 0, 0, 0)'&&cs.backgroundColor!='transparent')||cs.backgroundImage!='none'||parseFloat(cs.borderTopWidth)>0)add(q)}
- return{T,O,mx}}
-const bpFree=(ob,x0,x1)=>ob.O.reduce((f,q)=>q.right<=x0||q.left>=x1?f:Math.min(f,Math.max(0,ob.T-q.bottom)),ob.mx);
+ return{r,O,mx}}
+/* freier Platz von einer Kante aus (t/b/l/r) in einem Streifen [a0,a1] */
+function bpFree(ob,d,a0,a1){const{r,O,mx}=ob;let f=mx;
+ if(d=='l'||d=='r'){f=Math.min(f,d=='l'?r.left-6:innerWidth-6-r.right)}
+ for(const q of O){if(d=='t'||d=='b'){if(q.right<=a0||q.left>=a1)continue;if(d=='t'&&q.bottom<=r.top+1)f=Math.min(f,r.top-q.bottom);if(d=='b'&&q.top>=r.bottom-1)f=Math.min(f,q.top-r.bottom)}
+  else{if(q.bottom<=a0||q.top>=a1)continue;if(d=='l'&&q.right<=r.left+1)f=Math.min(f,r.left-q.right);if(d=='r'&&q.left>=r.right-1)f=Math.min(f,q.left-r.right)}}
+ return Math.max(0,f)}
 const bpTxt=el=>{const rg=document.createRange(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,o=null;
  while(n=w.nextNode()){if(!n.textContent.trim()||n.parentElement.closest('x-pk'))continue;rg.selectNodeContents(n);for(const q of rg.getClientRects()){if(q.width<1)continue;o=o?{left:Math.min(o.left,q.left),right:Math.max(o.right,q.right),top:Math.min(o.top,q.top),bottom:Math.max(o.bottom,q.bottom)}:{left:q.left,right:q.right,top:q.top,bottom:q.bottom}}}return o};
 const CRM={};function crMeas(c){if(CRM[c.id])return CRM[c.id];const w=document.createElement('div');w.style.cssText='position:fixed;left:-300px;top:0;width:120px;height:120px;visibility:hidden;pointer-events:none';w.innerHTML=crSvg(c,{s:120,st:1});document.body.appendChild(w);
  let t=.3,e=.56;try{const sv=w.querySelector('svg'),g=sv.querySelector('.zb'),b=g.getBBox(),y=sv.querySelector('.zy');t=Math.max(0,b.y/120);e=y?(()=>{const q=y.getBBox();return(q.y+q.height/2)/120})():t+.24}catch(x){}w.remove();return CRM[c.id]={t,e}}
 const bpCont=el=>{const v=el.closest('.vside');return v&&getComputedStyle(v).position!='static'?v:$('#pg')};
+/* Hinter einer Kante hervorgucken: oben normal, unten kopfüber, seitlich geneigt */
+function bpEdge(el,sp,h,p,big){const r=el.getBoundingClientRect(),cs=getComputedStyle(el),rad=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.height/2,r.width/2),s=big?58:40,M=crMeas(p),need=Math.round((M.e-M.t+.13)*s+3),ob=bpObst(el,need+12);
+ const D=['t','b','r','l'],dirs=D.slice(h%4).concat(D.slice(0,h%4));
+ for(const d of dirs){let C=[];
+  const circ=rad>=Math.min(r.width,r.height)/2-1&&Math.abs(r.width-r.height)<6;
+  if(d=='t'||d=='b'){const pad=rad+s/2+4;if(circ)C=[r.left+r.width/2];else{if(r.width<s+2*rad+8)continue;C=[.22,.38,.55,.68,.8,.3,.62,.46].map(q=>r.left+r.width*q).filter(x=>x>=r.left+pad&&x<=r.right-pad)}}
+  else{const pad=rad+s*.3;if(r.height-2*pad<4)continue;C=[.5,.35,.65].map(q=>r.top+r.height*q).filter(y=>y>=r.top+pad&&y<=r.bottom-pad)}
+  for(let j=0;j<C.length;j++){const v=C[(h+j)%C.length],fr=d=='t'||d=='b'?bpFree(ob,d,v-s/2,v+s/2):bpFree(ob,d,v-s*.32,v+s*.32);if(fr<Math.min(need,20)||fr<16)continue;
+   const Dp=Math.round(Math.min(fr-2,need)),Cn=bpCont(el),cr=Cn.getBoundingClientRect(),ox=-cr.left+Cn.scrollLeft,oy=-cr.top+Cn.scrollTop,k=document.createElement('x-pk');k.className='bpkp bpkT e-'+d+(big?' big':'');let box,inn,rot=0,dx=0,dy=0;
+   /* runde Knöpfe: Fenster reicht in den Knopf hinein, die Kreisform wird ausgespart – so verschwindet es sauber hinter der Rundung */
+   const ov=circ?Math.round(rad*.7):0,mk=circ?(y0=>`-webkit-mask-image:radial-gradient(circle at ${s/2}px ${y0}px,transparent ${rad}px,#000 ${rad+.8}px);mask-image:radial-gradient(circle at ${s/2}px ${y0}px,transparent ${rad}px,#000 ${rad+.8}px);`):()=>'';let ms='';
+   if(d=='t'){box=[v-s/2,r.top-Dp,s,Dp+ov];inn=[0,2-M.t*s];dy=Dp+ov+4;ms=mk(Dp+rad)}
+   else if(d=='b'){box=[v-s/2,r.bottom-ov,s,Dp+ov];inn=[0,Dp+ov-2-s+M.t*s];rot=180;dy=-(Dp+ov+4);ms=mk(ov-rad)}
+   else if(d=='r'){box=[r.right,v-s/2,Dp,s];inn=[Dp-2-s*(1-M.t),0];rot=90;dx=-(Dp+4)}
+   else{box=[r.left-Dp,v-s/2,Dp,s];inn=[2-M.t*s,0];rot=-90;dx=Dp+4}
+   k.style.cssText=`left:${Math.round(box[0]+ox)}px;top:${Math.round(box[1]+oy)}px;width:${box[2]}px;height:${box[3]}px;${ms||''}`;
+   k.innerHTML=`<x-pi class="bpki" style="left:${Math.round(inn[0])}px;top:${Math.round(inn[1])}px;width:${s}px;height:${s}px;--dx:${dx}px;--dy:${dy}px"><x-pr style="transform:rotate(${rot}deg)">${crSvg(p,{s})}</x-pr></x-pi>`;
+   Cn.appendChild(k);return{el,k,m:d,x:d=='t'||d=='b'?v:(d=='r'?r.right:r.left),y:d=='t'||d=='b'?null:v}}}
+ return null}
 /* Versteck aufbauen – gibt {el,k (Guckloch), m} zurück */
-function bpPlace(el,sp,h,p,big){const r=el.getBoundingClientRect();if(r.width<20||r.height<14)return null;let m=sp.m;
- if(m!='in'){const cs=getComputedStyle(el),rad=Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.height/2),s=big?58:40,pad=rad+s/2+4;
-  if(r.width>=s+2*rad+8){const xs=[.22,.38,.55,.68,.8,.3,.62,.46].map(q=>r.left+r.width*q).filter(x=>x>=r.left+pad&&x<=r.right-pad);
-   const ob=xs.length?bpObst(el,big?44:34):null;for(let j=0;j<xs.length;j++){const x=xs[(h+j)%xs.length],fr=bpFree(ob,x-s/2,x+s/2);if(fr>=18){
-    const C=bpCont(el),cr=C.getBoundingClientRect(),M=crMeas(p),H=Math.round(Math.min(fr-2,(M.e-M.t+.13)*s+3)),k=document.createElement('x-pk');k.className='bpkp bpkT'+(big?' big':'');
-    k.style.cssText=`left:${Math.round(x-cr.left+C.scrollLeft-s/2)}px;top:${Math.round(r.top-cr.top+C.scrollTop-H)}px;width:${s}px;height:${H}px`;
-    k.innerHTML=`<x-pi class="bpki" style="top:${Math.round(2-M.t*s)}px;--dy:${H+4}px">${crSvg(p,{s})}</x-pi>`;C.appendChild(k);return{el,k,m:'top',x}}}}
-  if(m=='top')m='in'}
- /* innen: hinter Text/Zahl oder in der Form des Knopfs */
- const A=(sp.a&&sp.a())||el,ar=A.getBoundingClientRect(),tx=sp.fade?bpTxt(A):null,bx=tx||ar,M=crMeas(p);
- let s=Math.round(Math.max(28,Math.min(sp.fade?Math.max(36,(bx.bottom-bx.top)*1.2):r.height*1.15,r.width*.8,48)));if(big)s=Math.round(Math.min(s*1.4,Math.max(r.width*.95,s)));
- const lo=bx.left-r.left+s*.42,hi=bx.right-r.left-s*.42,c=hi>lo?lo+(hi-lo)*[.5,.3,.7,.42,.6][h%5]:(bx.left+bx.right)/2-r.left;
- let top,dy;if(sp.fade){const fs=parseFloat(getComputedStyle(tx?A:el).fontSize)||16,gy=(tx?bx.top+fs*.22:ar.top+ar.height*(sp.ay||.3))-r.top;top=gy-(M.e+.05)*s;dy=(M.e+.05-M.t)*s*.85}
- else{top=r.height-(M.e+.17)*s;dy=(M.e+.17-M.t)*s*.72}
- try{if(el.matches(RB))wrapT(el)}catch(e){}if(getComputedStyle(el).position=='static')el.classList.add('bpHr');el.classList.add('bpHi');
- const k=document.createElement('x-pk');k.className='bpkp bpkI'+(sp.fade?' fd':'')+(big?' big':'');
- k.innerHTML=`<x-pi class="bpki" style="left:${Math.round(c-s/2)}px;top:${Math.round(top)}px;width:${s}px;height:${s}px;--dy:${Math.round(dy)}px;--mk:${Math.round((M.e+.07)*100)}%">${crSvg(p,{s})}</x-pi>`;el.appendChild(k);return{el,k,m:'in',x:r.left+c}}
+function bpPlace(el,sp,h,p,big){const r=el.getBoundingClientRect();if(r.width<20||r.height<14)return null;const ms=sp.m.split('|');
+ for(const m of ms){if(m=='out'){const o=bpEdge(el,sp,h,p,big);if(o)return o;continue}
+  /* hinter Text/Zahl: Kopf schaut über die Schrift, der Rest ist weich ausgeblendet */
+  const A=(sp.a&&sp.a())||el,tx=bpTxt(A);if(!tx)continue;const bx=tx,M=crMeas(p);
+  let s=Math.round(Math.max(30,Math.min(Math.max(36,(bx.bottom-bx.top)*1.2),Math.max(r.width,bx.right-bx.left)*.8,48)));if(big)s=Math.round(s*1.35);
+  const lo=bx.left-r.left+s*.42,hi=bx.right-r.left-s*.42,c=hi>lo?lo+(hi-lo)*[.5,.3,.7,.42,.6][h%5]:(bx.left+bx.right)/2-r.left;
+  const fs=parseFloat(getComputedStyle(A).fontSize)||16,gy=bx.top+fs*.22-r.top,top=gy-(M.e+.05)*s,dy=(M.e+.05-M.t)*s*.85;
+  try{if(el.matches(RB))wrapT(el)}catch(e){}if(getComputedStyle(el).position=='static')el.classList.add('bpHr');el.classList.add('bpHi');
+  const k=document.createElement('x-pk');k.className='bpkp bpkI fd'+(big?' big':'');
+  k.innerHTML=`<x-pi class="bpki" style="left:${Math.round(c-s/2)}px;top:${Math.round(top)}px;width:${s}px;height:${s}px;--dy:${Math.round(dy)}px;--mk:${Math.round((M.e+.07)*100)}%">${crSvg(p,{s})}</x-pi>`;el.appendChild(k);return{el,k,m:'txt',x:r.left+c}}
+ return null}
 function bpUnhide(){document.querySelectorAll('x-pk.bpkp').forEach(x=>x.remove());document.querySelectorAll('.bpHi').forEach(x=>x.classList.remove('bpHi','bpHr'));HID=null}
 /* nach jedem Neuaufbau: Versteck bzw. herausgesprungenes Tierchen an die richtige Stelle */
 function bpCoin(fin){const p=bpPet()||(TOUR?BPI.klecks:null),act=bpOn()&&p&&!bpFound();if(!act){if(HID||$('x-pk.bpkp'))bpUnhide();return}
@@ -2113,7 +2343,7 @@ addEventListener('pointercancel',()=>{bpPd=null},true);
 addEventListener('click',e=>{if(Date.now()-bpSup<700){e.stopPropagation();e.preventDefault();bpSup=0}},true);
 /* Hinweise: 1. Bereich + Ort, 2. hinführen, groß zeigen */
 function bpHintGo(){const B=S.bp;if(bpFound())return;const H=bpHideDay();if(H.h<2)H.h++;save();const z=bpSpot();if(!z)return;const sp=z.sp,h2=H.h>=2;closeSheet();try{devLog('hide','Hinweis '+H.h+': '+sp.id)}catch(e){}
- setTimeout(()=>{if(tab!=sp.t)setTab(sp.t);setTimeout(()=>{if(h2&&sp.pre)sp.pre(z.h);setTimeout(()=>{bpCoin();if(HID&&h2){const el=HID.m=='top'||HID.out?HID.k:HID.el;el.scrollIntoView({block:'center',behavior:'smooth'});if(HID.k){HID.k.classList.remove('fl');void HID.k.offsetWidth;HID.k.classList.add('fl')}}
+ setTimeout(()=>{if(tab!=sp.t)setTab(sp.t);setTimeout(()=>{if(h2&&sp.pre)sp.pre(z.h);setTimeout(()=>{bpCoin();if(HID&&h2){const el=HID.m!='txt'||HID.out?HID.k:HID.el;el.scrollIntoView({block:'center',behavior:'smooth'});if(HID.k){HID.k.classList.remove('fl');void HID.k.offsetWidth;HID.k.classList.add('fl')}}
   toast(h2?(HID?'Da! Siehst du die Öhrchen?':'Hier irgendwo '+sp.n):'Dein Tierchen versteckt sich irgendwo '+sp.n+(sp.how?' – '+sp.how:''))},h2&&sp.pre?420:80)},420)},80)}
 new MutationObserver(()=>{if(S.bp&&bpOn())bpCoinSoon()}).observe($('#pg'),{childList:true,subtree:true});
 /* ===== Entwickler: alle Verstecke der Reihe nach zeigen ===== */
@@ -2121,9 +2351,9 @@ function bpTour(on){if(!on){TOUR=null;const b=$('#bpTour');if(b)b.remove();clear
  TOUR={i:0,big:0,o:0,h:0,auto:0};closeSheet();if(!$('#bpTour'))document.body.insertAdjacentHTML('beforeend','<div id="bpTour"></div>');bpTourGo(0)}
 let bpTourT=0;
 function bpTourGo(i){if(!TOUR)return;TOUR.i=(i+BPSP.length)%BPSP.length;TOUR.o=0;const sp=BPSP[TOUR.i];bpUnhide();if(tab!=sp.t)setTab(sp.t);else render();
- setTimeout(()=>{if(!TOUR)return;if(sp.pre)sp.pre(TOUR.h);setTimeout(()=>{if(!TOUR)return;bpCoin();if(HID)(HID.m=='top'||HID.out?HID.k:HID.el).scrollIntoView({block:'center',behavior:'smooth'});bpTourBar()},sp.pre?420:120)},380)}
+ setTimeout(()=>{if(!TOUR)return;if(sp.pre)sp.pre(TOUR.h);setTimeout(()=>{if(!TOUR)return;bpCoin();if(HID)(HID.m!='txt'||HID.out?HID.k:HID.el).scrollIntoView({block:'center',behavior:'smooth'});bpTourBar()},sp.pre?420:120)},380)}
 function bpTourBar(){const b=$('#bpTour');if(!b||!TOUR)return;const sp=BPSP[TOUR.i];let ok=1;try{ok=!sp.ok||sp.ok()}catch(e){ok=0}
- b.innerHTML=`<div class="bptt"><b>${TOUR.i+1}/${BPSP.length} · ${['Eingabe','Übersicht','Verlauf','Einstellungen'][sp.t]}</b><small>${sp.n}${HID?' · '+(HID.out?'draußen':HID.m=='top'?'Oberkante':'innen'):' · nicht gefunden'}${ok?'':' · heute ungültig'}</small></div>
+ b.innerHTML=`<div class="bptt"><b>${TOUR.i+1}/${BPSP.length} · ${['Eingabe','Übersicht','Verlauf','Einstellungen'][sp.t]}</b><small>${sp.n}${HID?' · '+(HID.out?'draußen':{t:'guckt oben hervor',b:'hängt unten kopfüber',l:'guckt links hervor',r:'guckt rechts hervor',txt:'hinter Schrift/Zahl'}[HID.m]):' · '+(ok?'nicht gefunden':'—')}${ok?'':' · wird heute übersprungen: '+(sp.why||'Bedingung nicht erfüllt')}</small></div>
 <div class="bptb"><button data-a="bptr" data-v="p">‹</button><button data-a="bptr" data-v="n">›</button><button data-a="bptr" data-v="b">${TOUR.big?'Groß':'Klein'}</button><button data-a="bptr" data-v="o">Raus</button><button data-a="bptr" data-v="a">${TOUR.auto?'■ Auto':'▶ Auto'}</button><button data-a="bptr" data-v="x">Fertig</button></div>`}
 function bpTourAct(v){if(!TOUR)return;if(v=='p'||v=='n'){TOUR.h=0;bpTourGo(TOUR.i+(v=='n'?1:-1))}else if(v=='b'){TOUR.big=!TOUR.big;TOUR.o=0;bpUnhide();bpCoin();bpTourBar()}else if(v=='o'){if(HID&&!HID.out)bpOut();bpTourBar()}
  else if(v=='a'){TOUR.auto=!TOUR.auto;clearInterval(bpTourT);if(TOUR.auto)bpTourT=setInterval(()=>{if(!TOUR){clearInterval(bpTourT);return}bpTourGo(TOUR.i+1)},3600);bpTourBar()}else if(v=='x')bpTour(0)}
@@ -2132,7 +2362,7 @@ function bpTourAct(v){if(!TOUR)return;if(v=='p'||v=='n'){TOUR.h=0;bpTourGo(TOUR.
 const bpLv=id=>{const c=BPI[id];if(!c||!S.bp)return 0;const h=S.bp.col[id]||0;if(c.r==5)return h>0?1:0;return BPR[c.r].need.filter(n=>h>=n).length},
 bpRem=c=>{const h=S.bp.col[c.id]||0,l=bpLv(c.id);return l>=3?0:BPR[c.r].need[l]-h},
 bpRwX=r=>r.startsWith('wl:')?((BPWL.find(w=>w[0]==r.slice(3))||[0,0,''])[2]).split(' ').filter(Boolean):[r],
-bpOwn=()=>{const s=new Set(['th:std','ak:std','ks:std','pf:std','fx:std','fo:std']);BPC.forEach(c=>{const l=bpLv(c.id);c.rw.forEach((r,i)=>{if(r&&l>i)bpRwX(r).forEach(x=>s.add(x))})});(S.bp.evo||[]).forEach(x=>s.add(x));return s},
+bpOwn=()=>{const s=new Set(['th:std','ak:std','ks:std','pf:std','fx:std','fo:std','it:std']);BPC.forEach(c=>{const l=bpLv(c.id);c.rw.forEach((r,i)=>{if(r&&l>i)bpRwX(r).forEach(x=>s.add(x))})});(S.bp.evo||[]).forEach(x=>s.add(x));return s},
 bpPet=()=>{const p=S.bp&&S.bp.u.pet;return p&&BPI[p]&&bpLv(p)>0?BPI[p]:null},
 /* woher kommt ein Design? Tierchen (+Level) oder Event (+Türchen) */
 bpSrc=k=>{for(const c of BPC){const i=c.rw.findIndex(r=>r&&bpRwX(r).includes(k));if(i>=0)return{c,l:i+1}}for(const e of BPEV){const d=Object.entries(e.doors).find(([n,v])=>v.split(' ').includes(k));if(d)return{e,n:+d[0]}}return null},
@@ -2149,12 +2379,12 @@ function bpHit(r){const B=S.bp,L=BPC.filter(c=>c.r==r),R=BPR[r];let c=bpPick(L.m
  if(pity){const o=L.filter(x=>bpLv(x.id)<3).sort((a,b)=>bpRem(a)-bpRem(b));if(o.length)c=o[0]}
  const h0=B.col[c.id]||0,l0=bpLv(c.id);
  if(l0>=3){B.dry++;let rf=R.rf[0]+Math.floor(Math.random()*(R.rf[1]-R.rf[0]+1));const jp=Math.random()<.04;if(jp)rf=Math.min(45,Math.round(rf*1.5));bpEarn(rf,'Doppelt gezogen: '+c.n+(jp?' (Glückstreffer)':''),{nw:1});return{c:c.id,l0,l1:3,h0,h1:h0,n:0,rf,jp:jp?1:0,rw:[]}}
- let n=bpPick(R.pc);if(pity)n=Math.max(n,bpRem(c));const h1=Math.min(R.need[2],h0+n);B.col[c.id]=h1;const l1=bpLv(c.id);B.dry=l1>l0?0:B.dry+1;
+ let n=bpPick(R.pc);if(pity)n=Math.max(n,bpRem(c));const h1=Math.min(R.need[2],h0+n);B.col[c.id]=h1;const l1=bpLv(c.id);B.dry=l1>l0?0:B.dry+1;if(l1>l0&&l0>0&&(c.r>=3||c.r==2&&Math.random()<.2)&&typeof bpMedAdd=='function'){const mk=['vt','pf','md'][Math.floor(Math.random()*3)];if(bpMedAdd(mk,'Level '+l1+' '+c.n))setTimeout(()=>bpPop('🧰 '+c.n+' bringt zu Level '+l1+' '+BPMED[mk][1]+' '+BPMED[mk][0]+' fürs Medikit mit (hält '+BPMED[mk][3]+' Tage)',{go:'mk'}),3200)}
  return{c:c.id,l0,l1,h0,h1,n:h1-h0,rw:[0,1,2].filter(i=>i>=l0&&i<l1&&c.rw[i]).map(i=>c.rw[i])}}
 function bpOpen(k,free){const B=S.bp,T=BXT[k];if(!T||!bpOn()||BX)return;
  if(free){if(!B.inv[k])return;B.inv[k]--;bpLog({p:0,t:T.n+'-Kiste (geschenkt) geöffnet'})}
  else if(!bpSpend(T.p,T.n+'-Kiste geöffnet')){vib();toast('Dafür fehlen noch '+bpNum(T.p-B.pts)+' Punkte');return}
- const fr=DEV()?localStorage.getItem('geld_devfr'):null,rs=[...Array(T.d)].map(()=>fr!=null&&fr!==''&&BPR[+fr]?+fr:bpRoll(T.w));if(T.gu&&!rs.some(r=>r>=2))rs[Math.floor(Math.random()*rs.length)]=2;
+ const fr=DEV()?localStorage.getItem('geld_devfr'):null,lk=B.lk&&B.lk.n>0?B.lk:null,W=lk?T.w.map((w,i)=>i?w*lk.f:w):T.w;if(lk){lk.n--;if(!lk.n)delete B.lk;try{devLog('box','Glücksschub ×'+lk.f.toFixed(2))}catch(e){}}const rs=[...Array(T.d)].map(()=>fr!=null&&fr!==''&&BPR[+fr]?+fr:bpRoll(W));if(T.gu&&!rs.some(r=>r>=2))rs[Math.floor(Math.random()*rs.length)]=2;
  const res=rs.map(bpHit);B.f.ch=1;B.pbx={k,res,t:Date.now()};save();bpBox(k,res)}
 /* ===== Kisten-Bühne: Truhe klappt auf, je seltener desto länger die Vorfreude, Geheimes will angetippt werden ===== */
 let BX=null;
@@ -2174,7 +2404,7 @@ function bpBoxNext(){if(!BX||BX.busy)return;const s=$('#bxs'),n=BX.res.length;
  BX.i++;
  if(BX.i==0){const c=$('#bxc'),t=BX.top,sh=t>=3?1100:t>=2?750:420;s.querySelectorAll('.bxin,.bxh').forEach(e=>e.classList.add('fade'));BX.busy=1;c.style.setProperty('--gc',t?BPR[t].c:'#ffd54a');c.classList.add('sh'+Math.min(3,t));vib();
   setTimeout(()=>{c.classList.add('open');vib();bpFx(null,t>=2?22:14,c.getBoundingClientRect())},sh);
-  setTimeout(()=>{c.classList.add('away');s.insertAdjacentHTML('beforeend','<div class="bxcd" id="bxcd"></div>');bxShow(0)},sh+780);return}
+  setTimeout(()=>{c.classList.add('away');s.insertAdjacentHTML('beforeend','<div class="bxcd" id="bxcd"></div>');bxShow(0)},sh+(RM.matches?500:1250));return}
  const j=BX.i;if(j<n){bxShow(j);return}
  if(BX.o.done){const f=BX.o.done;bpBoxEnd();f();return}
  s.innerHTML=`<p class="bxn">${BXT[BX.k]?BXT[BX.k].n+'-Kiste':''}</p><div class="bxsum">${BX.res.map(x=>{const c=BPI[x.c],R=BPR[c.r];return`<div class="r-${R.k}">${bpArt(c,46,{st:1})}<small>${x.rf?'+'+x.rf+' ⭐':x.l1>x.l0?(x.l0?'Lv '+x.l1:'Neu'):'+'+x.n}</small></div>`}).join('')}</div><button class="go" data-a="bxx">Fertig</button>`;BX.i=n+1}
@@ -2182,11 +2412,15 @@ function bpBoxNext(){if(!BX||BX.busy)return;const s=$('#bxs'),n=BX.res.length;
 function bxShow(j){const x=BX.res[j],c=BPI[x.c],d=$('#bxcd');if(!d)return;const r=c.r,k=BPR[r].k;BX.busy=1;
  if(r==0||BX.o.quick){bxReveal(j);return}
  d.className='bxcd';d.innerHTML=`${BX.res.length>1?`<p class="bxn">${j+1} / ${BX.res.length}</p>`:''}<div class="bxO r-${k}" id="bxo"><i class="bxO3"></i><i class="bxO2"></i><i class="bxO1"></i>${r==4?'<b>?</b><i class="bxK k1"></i><i class="bxK k2"></i><i class="bxK k3"></i>':''}</div>${r==4?'<p class="bxh bxhm" id="bxhm">Da regt sich etwas …</p>':''}`;
- const w=$('#bxW');w.dataset.r=k;vib();
+ const w=$('#bxW');w.dataset.r=k;vib();if(!RM.matches)bxBan(r,d);
  if(r==4){BX.wait='orb';BX.cr=0;BX.busy=0;clearTimeout(BX.ht);BX.ht=setTimeout(()=>{const h=$('#bxhm');if(h&&BX&&BX.wait=='orb'){h.textContent='Tippe auf die Kugel!';h.classList.add('on')}},4000);return}
- setTimeout(()=>{const o=$('#bxo');if(o)o.classList.add('bst');vib();if(r>=2)bxFlash(BPR[r].c);setTimeout(()=>bxReveal(j),r>=3?420:260)},[0,520,1050,1800][r])}
+ if(!RM.matches){if(r>=2)[900,1700].forEach(t=>setTimeout(()=>{if(BX&&$('#bxo')){bxFlash(BPR[r].c);vib()}},t));if(r>=3){[2300,2700].forEach(t=>setTimeout(()=>{if(BX&&$('#bxo'))bxFlash('#fff3c0')},t));setTimeout(()=>{if(BX)w.classList.add('shk')},1200);setTimeout(()=>w.classList.remove('shk'),3300)}}
+ setTimeout(()=>{const o=$('#bxo');if(o)o.classList.add('bst');vib();if(r>=2)bxFlash(BPR[r].c);if(r==3){bpRain('🌟',34);bpFx('👑',8)}const b=$('#bxbn');if(b)b.classList.add('out');setTimeout(()=>bxReveal(j),r>=3?420:260)},RM.matches?[0,300,500,700][r]:[0,1100,2100,3400][r])}
+/* Schriftzug der Seltenheit: Buchstabe für Buchstabe, je seltener desto größer und wilder */
+function bxBan(r,d){const t=['','Selten','Episch!','LEGENDÄR!!','GEHEIM!!!'][r];if(!t||!d)return;d.insertAdjacentHTML('beforeend',`<p class="bxbn b${r}" id="bxbn">${[...t].map((ch,i)=>`<span style="animation-delay:${(r>=3?.5:.15)+i*(r>=3?.09:.05)}s">${ch}</span>`).join('')}</p>`)}
 function bxCrack(){const o=$('#bxo');if(!o)return;BX.cr++;o.classList.add('bxk'+BX.cr);o.classList.remove('tap');void o.offsetWidth;o.classList.add('tap');vib();const h=$('#bxhm');if(h){h.textContent=['','Noch mal!','Gleich …',''][BX.cr]||'';h.classList.toggle('on',BX.cr<3)}
- if(BX.cr>=3){BX.wait='';BX.busy=1;clearTimeout(BX.ht);setTimeout(()=>{o.classList.add('bst');bxFlash('#ffffff');setTimeout(()=>bxFlash(BPR[4].c),180);bpFx('✨',24);setTimeout(()=>bxReveal(BX.i),520)},380)}}
+ if(BX.cr>=3){BX.wait='';BX.busy=1;clearTimeout(BX.ht);const w=$('#bxW'),M=RM.matches;if(!M){w.classList.add('shk','glt');[0,300,600,900,1200].forEach((t,i)=>setTimeout(()=>bxFlash(['#ffffff','#ff4fa3','#7ae7ff','#ffd54a','#b065ff'][i]),t));bpRain('💖',26);setTimeout(()=>bpRain('✨',30),700)}
+  setTimeout(()=>{w.classList.remove('shk','glt');o.classList.add('bst');bxFlash('#ffffff');setTimeout(()=>bxFlash(BPR[4].c),180);bpFx('✨',30);const b=$('#bxbn');if(b)b.classList.add('out');setTimeout(()=>bxReveal(BX.i),520)},M?380:1700)}}
 function bxFlash(col){const f=document.createElement('i');f.className='bxfl';f.style.background=`radial-gradient(circle at 50% 42%,${col},transparent 70%)`;$('#bxW').appendChild(f);setTimeout(()=>f.remove(),900)}
 function bxReveal(j){const x=BX.res[j],c=BPI[x.c],d=$('#bxcd');if(!d)return;const r=c.r,nl=x.l0==0&&x.l1>0,tok=BX.i,ok=()=>BX&&BX.i==tok;d.innerHTML=bxCard(x,j,BX.res.length);d.className='bxcd r-'+BPR[r].k+(nl?' nl':'');$('#bxW').dataset.r=BPR[r].k;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=d.querySelector('.bpbar i');if(b)setTimeout(()=>b.style.width=b.dataset.w+'%',700)}));
@@ -2202,19 +2436,9 @@ $('#bxW').addEventListener('click',e=>{if(!BX||e.target.closest('[data-a]'))retu
 function bpReplay(){const B=S.bp,x=B.pbx;if(!x||BX)return;bpBox(x.k,x.res.filter(r=>BPI[r.c]),{replay:1,hint:'Tippen zum Öffnen – der Inhalt ist schon sicher'})}
 /* ===== Tierchen-Bühne: kitzeln und füttern ===== */
 let bpTkT=0,bpFz=0;
-function bpTickle(el){const sv=el&&el.querySelector('.crt');if(!sv||Date.now()-bpTkT<900)return;bpTkT=Date.now();sv.classList.remove('tk');sv.getBoundingClientRect();sv.classList.add('tk');setTimeout(()=>sv.classList.remove('tk'),1300);vib();
+function bpTickle(el){const sv=el&&el.querySelector('.crt');if(!sv||Date.now()-bpTkT<900)return;bpTkT=Date.now();if(Math.random()<.35&&typeof bpUseItem=='function'&&bpUseItem(el,sv)){vib();return}sv.classList.remove('tk');sv.getBoundingClientRect();sv.classList.add('tk');setTimeout(()=>sv.classList.remove('tk'),1300);vib();
  const r=el.getBoundingClientRect();bpBubble(r,['hihi','kicher','hehe','hihihi','😆'][Math.floor(Math.random()*5)]);S.bp.f.tk=1;bpSave();bpWatchSoon()}
 function bpBubble(r,t){const b=document.createElement('i');b.className='bpbub';b.textContent=t;b.style.left=(r.left+r.width*(.25+Math.random()*.5))+'px';b.style.top=(r.top+r.height*.15)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1300)}
-function bpFeed(fo){const B=S.bp,c=BPI[bpSel];if(!c||!bpLv(c.id))return;if(!bpOwn().has('fo:'+fo)){toast('Dieses Futter ist noch gesperrt');vib();return}if(BX||bpFz)return;
- if(!bpSpend(1,'Futter für '+c.n+': '+BPFO[fo][0])){toast('Füttern kostet 1 Punkt');vib();return}bpFz=1;B.f.fe=1;B.fed[c.id]=(B.fed[c.id]||0)+1;save();bpPill();
- const st=$('#bpStA'),sv=st&&st.querySelector('.crt'),fb=$('[data-a=bpfo][data-v="'+fo+'"]');const r=st.getBoundingClientRect(),q=(fb||st).getBoundingClientRect(),fav=bpFav(c)==fo;
- const f=document.createElement('i');f.className='bpfood';f.textContent=BPFO[fo][1];document.body.appendChild(f);
- const x0=q.left+q.width/2-16,y0=q.top+q.height/2-16,x1=r.left+r.width/2-16,y1=r.top+r.height*.52-16;
- const an=f.animate?f.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:0},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-90}px) scale(1.25) rotate(-25deg)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.85) rotate(10deg)`,opacity:1}],{duration:650,easing:'cubic-bezier(.3,.7,.4,1)'}):null;
- const eat=()=>{f.remove();if(sv){sv.classList.add('eat');for(let i=0;i<5;i++)setTimeout(()=>bpBubble({left:r.left+r.width*.3,top:r.top+r.height*.45,width:r.width*.4,height:10},'·'),i*180)}
-  setTimeout(()=>{if(sv){sv.classList.remove('eat');sv.classList.add('joy')}if(fav){B.fav[c.id]=1;bpFx('💛',12,r);bpPop(c.n+' liebt '+BPFO[fo][0]+'! Lieblingsessen entdeckt')}else bpFx('❤️',6,r);vib();
-   setTimeout(()=>{if(sv)sv.classList.remove('joy');bpFz=0;save();bpRe();bpWatchSoon()},1200)},1300)};
- if(an)an.onfinish=eat;else setTimeout(eat,650);vib()}
 
 /* ===== Aufgaben ===== */
 function bpStart(){const B=S.bp,F=B.f,A=wgOk();return[['tx1','✍️','Trag deine erste Buchung ein',()=>S.tx.length>0,'add'],['cf','✅','Bestätige zum ersten Mal „Alles erfasst“',()=>!!F.cf,'conf'],['fd','🔎','Finde dein Tierchen in seinem Versteck',()=>!!F.fd,'hide'],
@@ -2292,9 +2516,9 @@ function bpWatch(){if(!S.bp||!bpOn()||!S.bp.ob||BX)return;const B=S.bp,T=bpTk().
 /* ===== Meldungen oben: wischen (hoch oder zur Seite) schließt, Tippen führt hin ===== */
 function bpPop(t,o){if(typeof o=='number')o={neg:o};o=o||{};let W=$('#bpZ');if(!W){W=document.createElement('div');W.id='bpZ';document.body.appendChild(W)}
  while(W.children.length>=4)W.firstChild.remove();
- const z=document.createElement('div');z.className='bpz'+(o.neg?' neg':'')+(o.go?' go':'');z.innerHTML=`<span></span>${o.go?'<i>›</i>':''}`;z.firstChild.textContent=t;W.appendChild(z);
+ const z=document.createElement('div'),pa=typeof bpSpP=='function'&&bpSpP();z.className='bpz'+(o.neg?' neg':'')+(o.go?' go':'')+(pa?' sp':'');z.innerHTML=`${pa?`<b class="bpzA">${crSvg(pa,{s:38})}</b>`:''}<span></span>${o.go?'<i>›</i>':''}`;z.querySelector('span').textContent=t;W.appendChild(z);if(pa)bpTalk(z,Math.min(3200,900+t.length*28));
  let tm=0,st=null;const gone=(dx,dy)=>{clearTimeout(tm);z.style.transition='transform .28s ease-in,opacity .28s';z.style.transform=`translate(${dx}px,${dy}px)`;z.style.opacity=0;setTimeout(()=>z.remove(),300)},
- arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{z.classList.add('out');setTimeout(()=>z.remove(),400)},o.long?6000:3800)};arm();
+ arm=()=>{clearTimeout(tm);tm=setTimeout(()=>{z.classList.add('out');setTimeout(()=>z.remove(),400)},o.long?6000:pa?Math.max(4200,1800+t.length*45):3800)};arm();
  z.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,id:e.pointerId,m:0};clearTimeout(tm);z.style.transition='none';try{z.setPointerCapture(e.pointerId)}catch(x){}});
  z.addEventListener('pointermove',e=>{if(!st||e.pointerId!=st.id)return;const dx=e.clientX-st.x,dy=Math.min(0,e.clientY-st.y);if(Math.abs(dx)+Math.abs(dy)>6)st.m=1;z.style.transform=`translate(${dx}px,${dy}px)`;z.style.opacity=Math.max(.2,1-Math.max(Math.abs(dx)/220,-dy/90))});
  const up=e=>{if(!st||e.pointerId!=st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y,m=st.m;st=null;
@@ -2302,7 +2526,7 @@ function bpPop(t,o){if(typeof o=='number')o={neg:o};o=o||{};let W=$('#bpZ');if(!
   z.style.transition='transform .25s cubic-bezier(.2,1.3,.4,1),opacity .2s';z.style.transform='';z.style.opacity='';if(!m&&o.go){gone(0,-60);bpPopGo(o)}else arm()};
  z.addEventListener('pointerup',up);z.addEventListener('pointercancel',e=>{if(st){st=null;z.style.transform='';z.style.opacity='';arm()}});
  try{devLog('pop',t)}catch(e){}}
-function bpPopGo(o){if(!bpOn())return;if(hRv)rvHide();if(BX)return;const T={t:'t',k:'k',c:'c',d:'d',h:'h',ev:'k'}[o.go]||'t';if(o.go=='c'){const p=bpPet();if(p)bpSel=p.id}
+function bpPopGo(o){if(!bpOn())return;if(hRv)rvHide();if(BX)return;const T={t:'t',k:'k',c:'c',d:'d',h:'h',ev:'k',mk:'c'}[o.go]||'t';if(o.go=='c'||o.go=='mk'){const p=bpPet();if(p)bpSel=p.id;if(o.go=='mk')bpMkOpen=1}
  if($('#sh.open .bph')){bpT=T;bpRe()}else bpOpenSheet(T);
  if(o.id)setTimeout(()=>{const r=$('#sh [data-t="'+o.id+'"]');if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.remove('bpfl');void r.offsetWidth;r.classList.add('bpfl')}},420)}
 
@@ -2322,16 +2546,16 @@ bpEvPts=(e,n)=>bpAddD(e.st,n-1).getDay()==0?8:3+bpHash(e.key+':'+n)%4,
 bpEvIc=k=>{const[t,x]=k.split(':');if(t=='cr'){const c=BPI[x];return c?crSvg(c,{s:30,st:1}):'🎁'}if(t=='pf')return(BPPF[x]||['','🎊'])[1];if(t=='fx')return(BPFX[x]||['','✨'])[1];if(t=='ks')return`<i class="kp ks-${x}${S.glass?' gl':''}">7</i>`;if(t=='th')return`<i class="bpsw" style="${bpThSw(x)}"></i>`;if(t=='ak')return`<i class="bpsw" style="background:${bpAkC(x)}"></i>`;return'🎁'};
 function bpEvH(){const e=bpEvNow();if(!e||!bpOn())return'';const st=bpEvSt(e),O=st.o,cols=e.dn>12?6:e.dn>7?5:7,w=BPWL.find(x=>x[0]==e.wl),wp=w?w[2].split(' '):[],own=bpOwn(),have=wp.filter(k=>own.has(k)).length;
  const crk=(Object.values(e.doors).join(' ').match(/cr:([a-z]+)/)||[])[1],cr=crk&&BPI[crk];
- const D=[...Array(e.dn)].map((_,i)=>{const n=i+1,o=O.includes(n),a=!o&&n<=e.day,rw=e.doors[n];const inner=o?(rw?rw.split(' ').slice(-1).map(bpEvIc).join(''):'<b class="bpdrp">+'+bpEvPts(e,n)+'</b><small>⭐</small>'):'';
+ const SD=bpSnD(e),MD=bpMdD(e),D=[...Array(e.dn)].map((_,i)=>{const n=i+1,o=O.includes(n),a=!o&&n<=e.day,rw=e.doors[n],sn=SD[n]&&BPSNI[SD[n]],md=MD[n];const inner=o?(rw?rw.split(' ').slice(-1).map(bpEvIc).join(''):sn?'<span class="bpdrsn">'+sn[2]+'</span>':md?'<span class="bpdrsn">'+BPMED[md][1]+'</span>':'<b class="bpdrp">+'+bpEvPts(e,n)+'</b><small>⭐</small>'):'';
   return`<button class="bpdr ${o?'o':a?'a':'l'}${n==e.day&&!o?' td':''}${rw?' bpds2':''}" data-a="bpdr" data-v="${n}"><span class="bpdrB">${inner}</span><span class="bpdrF"><b>${n}</b>${rw&&!o?'<i>✦</i>':''}</span></button>`}).join('');
  const left=e.len-e.day;
  return`<div class="card bpev" id="bpev" style="--ec:${e.col}"><div class="bpevh"><span class="bpevi">${e.ic}</span><div><b>${e.n}</b><small class="mu">${left?'Noch '+(left+1)+' Tage':'Heute ist der letzte Tag'} · verpasste Türchen kannst du nachholen</small></div></div>
 <div class="bpdrs" style="--n:${cols}">${D}</div><div class="bpevw">${w?`<span>${w[1]}: ${have}/${wp.length} Teile</span>`:''}${cr?`<span>${O.includes(+Object.keys(e.doors).find(n=>e.doors[n].includes('cr:')))?'✓ ':''}Am Ende: ${cr.n}</span>`:''}</div></div>`}
 function bpDoor(n){const e=bpEvNow();if(!e||!bpOn())return;const B=S.bp,st=bpEvSt(e);n=+n;if(st.o.includes(n)){return}if(n>Math.min(e.day,e.dn)){vib();toast('Dieses Türchen öffnet sich erst am '+bpAddD(e.st,n-1).toLocaleDateString('de-DE',{day:'numeric',month:'long'}));return}
- st.o.push(n);B.f.ev=1;const rw=e.doors[n],L=rw?rw.split(' '):[];let cr=null;
- L.forEach(k=>{if(k.startsWith('cr:')){cr=k.slice(3);B.col[cr]=1}else if(!B.evo.includes(k))B.evo.push(k)});const p=rw?2:bpEvPts(e,n);bpEarn(p,e.n+': Türchen '+n);save();
+ st.o.push(n);B.f.ev=1;const rw=e.doors[n],L=rw?rw.split(' '):[],sn=!rw&&BPSNI[bpSnD(e)[n]],md=!rw&&!sn&&bpMdD(e)[n],mdo=md&&bpMedAdd(md,e.n);let cr=null;if(sn)B.sn[sn[0]]=Math.min(9,(B.sn[sn[0]]||0)+1);
+ L.forEach(k=>{if(k.startsWith('cr:')){cr=k.slice(3);B.col[cr]=1}else if(!B.evo.includes(k))B.evo.push(k)});const p=rw||sn||mdo?2:bpEvPts(e,n);bpEarn(p,e.n+': Türchen '+n);save();
  const d=$('#sh [data-a=bpdr][data-v="'+n+'"]');vib();try{devLog('ev',e.key+' Türchen '+n+(rw?' '+rw:''))}catch(x){}
- if(d){d.classList.add('bpdo');const r=d.getBoundingClientRect();setTimeout(()=>{bpFx(L.length?'✨':'⭐',L.length?16:8,r);if(!cr)bpPop(L.length?'🎁 Neu: '+L.map(bpRwN).join(', '):'+'+p+' ⭐ Türchen '+n,{go:L.length?'d':'h'})},520)}
+ if(d){d.classList.add('bpdo');const r=d.getBoundingClientRect();setTimeout(()=>{bpFx(L.length?'✨':'⭐',L.length?16:8,r);if(!cr)bpPop(L.length?'🎁 Neu: '+L.map(bpRwN).join(', '):sn?sn[2]+' Snack für dein Tierchen: '+sn[1]+' (+'+p+' ⭐) – füttern bei „Tiere“':mdo?BPMED[md][1]+' '+BPMED[md][0]+' fürs Medikit (hält '+BPMED[md][3]+' Tage) +'+p+' ⭐':'+'+p+' ⭐ Türchen '+n,{go:L.length?'d':sn?'c':'h'})},520)}
  setTimeout(()=>{bpRe();bpPill();bpHome();if(cr){const c=BPI[cr];bpBox('e',[{c:cr,l0:0,l1:1,h0:0,h1:1,n:1,rw:[]}],{quick:1,keep:1,intro:`<div class="bxin"><span class="bxv">${e.n} · Türchen ${n}</span><b>${e.hi}</b><p>Hinter dem letzten Türchen wartet eine besondere Figur – sie bleibt für immer bei dir.</p></div>`,hint:'Tippen zum Auspacken',last:'Tippen zum Weitermachen',done:()=>{bpSel=cr;bpOpenSheet('c')}})}},cr?900:650)}
 const bpEv0H=e=>{const n=bpEvOpenable();return`<button class="bpev0" data-a="bpev" data-k="${e.key}:${n}" style="--ec:${e.col}" aria-label="${e.n}"><span>${e.ic}</span>${n?'<i></i>':''}</button>`};
 /* ===== Bildschirm-Effekte: leise im Hintergrund, ab und zu fliegt etwas vorbei ===== */
@@ -2345,14 +2569,14 @@ function bpFxParts(k,F){const t=F[2],ch=[...(F[3]||'•')],R=n=>{let v=bpHash(k+
  return[...Array(n)].map((_,i)=>{const r=R(i),x=(r()*100).toFixed(1),y=(r()*100).toFixed(1),d=(t=='fall'?9+r()*8:t=='rise'?10+r()*9:t=='drift'?6+r()*6:3+r()*4).toFixed(1),dl=(-r()*12).toFixed(1),s=(.6+r()*.8).toFixed(2),sw=((r()-.5)*120).toFixed(0),rt=((r()-.5)*720).toFixed(0);
   return`<i style="left:${x}%;top:${y}%;--d:${d}s;--dl:${dl}s;--s:${s};--sw:${sw}px;--rt:${rt}deg">${ch[i%ch.length]}</i>`}).join('')}
 function bpFlyStop(){clearTimeout(bpFlyT);bpFlyT=0;bpFlyK=''}
-function bpFlyStart(k){if(bpFlyK==k&&bpFlyT)return;bpFlyStop();bpFlyK=k;const go=()=>{bpFlyT=setTimeout(()=>{try{bpFly(k)}catch(e){}go()},(BPFX[k][2]=='burst'?5000:16000)+Math.random()*(BPFX[k][2]=='burst'?6000:22000))};bpFlyT=setTimeout(()=>{try{bpFly(k)}catch(e){}go()},2500)}
+function bpFlyStart(k){if(bpFlyK==k&&bpFlyT)return;bpFlyStop();bpFlyK=k;const go=()=>{const m=document.body.dataset.wx?.4:1;bpFlyT=setTimeout(()=>{try{bpFly(k)}catch(e){}go()},((BPFX[k][2]=='burst'?5000:16000)+Math.random()*(BPFX[k][2]=='burst'?6000:22000))*m)};bpFlyT=setTimeout(()=>{try{bpFly(k)}catch(e){}go()},2500)}
 function bpFly(k){if(document.hidden||BX||hRv||!bpOn()||S.bp.u.fx!=k||RM.matches)return;const F=BPFX[k],W=innerWidth,H=innerHeight;
  if(F[2]=='burst'){const L=$('#thfx');if(!L)return;const b=document.createElement('b');b.className='fxbu';b.style.left=(10+Math.random()*80)+'%';b.style.top=(8+Math.random()*40)+'%';b.style.setProperty('--c',['#ffd166','#7cc6ff','#ff8fb1','#b48cff','#7ee0a8'][Math.floor(Math.random()*5)]);
   b.innerHTML=[...Array(14)].map((_,i)=>`<i style="--a:${i*360/14}deg"></i>`).join('');L.appendChild(b);setTimeout(()=>b.remove(),1900);return}
  let Y=$('#thfly');if(!Y){Y=document.createElement('div');Y.id='thfly';document.body.appendChild(Y)}
  const n=k=='moewen'||k=='fledermaus'?2+Math.floor(Math.random()*2):1,lr=Math.random()<.5,streak=k=='sterne'||k=='kometen';
  for(let j=0;j<n;j++){const e=document.createElement('i');e.className='fly fly-'+k;e.textContent=F[3];Y.appendChild(e);
-  const y0=H*(.12+Math.random()*.5)+j*26,x0=lr?-60-j*34:W+60+j*34,x1=lr?W+80:-80,y1=streak?y0+H*.35:y0+(Math.random()-.5)*H*.25,dur=streak?1300:k=='schmetterlinge'||k=='geister'?7500:5200;
+  const y0=H*(.12+Math.random()*.5)+j*26,x0=lr?-60-j*34:W+60+j*34,x1=lr?W+80:-80,y1=streak?y0+H*.35:y0+(Math.random()-.5)*H*.25,dur=streak?1300:k=='schmetterlinge'?7500:k=='geister'?6200:5200;
   const K=[];for(let q=0;q<=12;q++){const t=q/12,x=x0+(x1-x0)*t,w=k=='schmetterlinge'?Math.sin(t*14)*18:k=='fledermaus'?Math.sin(t*20)*12:k=='geister'?Math.sin(t*6)*22:-Math.sin(t*Math.PI)*30;K.push({transform:`translate(${x}px,${y0+(y1-y0)*t+w}px) scaleX(${lr?-1:1}) rotate(${streak?(lr?32:-32):0}deg)`,opacity:q==0||q==12?0:1})}
   const a=e.animate?e.animate(K,{duration:dur,delay:j*260,easing:'linear'}):null;if(a)a.onfinish=()=>e.remove();else setTimeout(()=>e.remove(),dur)}}
 /* ===== Begleiter auf dem Startbildschirm: läuft herum, hüpft auf die Zahl, rennt dahinter vorbei, spielt mit dem Event-Knopf ===== */
@@ -2360,38 +2584,61 @@ let HP=null;
 function bpHome(){const a=$('#pg .amt');if(!a)return;const p=bpPet(),on=bpOn()&&!!p,e=bpOn()&&bpEvNow();
  const ev=a.querySelector('.bpev0'),eh=e?bpEv0H(e):'';if(eh){const k=(eh.match(/data-k="([^"]+)"/)||[])[1];if(!ev||ev.dataset.k!=k){if(ev)ev.remove();a.insertAdjacentHTML('beforeend',eh)}}else if(ev)ev.remove();
  let o=a.querySelector('.bph0');if(!on){if(o)o.remove();HP=null;return}
- const hid=!bpFound(),id=p.id+(hid?':h':'')+(LQ.matches?':q':'');if(o&&o.dataset.id==id)return;if(o)o.remove();
- a.insertAdjacentHTML('beforeend',hid?`<button class="bph0 gone" data-a="bphm" data-id="${id}" aria-label="${p.n} hat sich versteckt"><span>🐾</span><small>versteckt</small></button>`:`<button class="bph0" data-a="bphm" data-id="${id}" aria-label="${p.n}"><i class="bphW">${crSvg(p,{s:LQ.matches?46:58})}</i></button>`);
- if(!hid){HP={el:a.querySelector('.bph0'),x:0,y:0,busy:0,last:''};bpHpIdle()}else HP=null}
+ const sk=typeof bpSick=='function'&&bpSick(),hid=!bpFound()&&!sk,ex=typeof bpHpExtra=='function'?bpHpExtra():'',id=p.id+(hid?':h':'')+(LQ.matches?':q':'')+(sk?':k'+sk:'')+ex;if(o&&o.dataset.id==id)return;if(o)o.remove();
+ a.insertAdjacentHTML('beforeend',hid?`<button class="bph0 gone" data-a="bphm" data-id="${id}" aria-label="${p.n} hat sich versteckt"><span>🐾</span><small>versteckt</small></button>`:`<button class="bph0${sk?' sick':''}" data-a="bphm" data-id="${id}" aria-label="${p.n}"><i class="bphW"><i class="bphA">${crSvg(p,{s:LQ.matches?46:58})}</i>${typeof bpHpDeco=='function'?bpHpDeco(p):''}</i></button>`);
+ if(!hid){const el=a.querySelector('.bph0');HP={el,x:0,y:0,d:1,busy:0,last:'',n:0,kind:hpKind(p,el),p};bpHpIdle(1600)}else HP=null}
+/* Art der Bewegung: fliegen, schweben, schwimmen, kriechen oder laufen */
+function hpKind(p,el){const f=p.f||{},X=f.x||'';if(X.includes('shell'))return'crawl';if(f.t=='fish'||X.includes('octo'))return'swim';if(el&&el.querySelector('.zw'))return'fly';if((p.an||'').split(' ').includes('fl')||p.sh=='g')return'float';return'walk'}
 const hpOk=()=>HP&&HP.el.isConnected&&tab==0&&!document.hidden&&!hSh&&!hRv&&!BX&&!RM.matches;
-function bpHpIdle(){clearTimeout(bpHpIdle.t);bpHpIdle.t=setTimeout(()=>{if(!HP||!HP.el.isConnected)return;if(hpOk()&&!HP.busy){const r=Math.random(),ev=$('#pg .bpev0');
-  if(ev&&r<.14)bpHpAct('ev');else if(r<.55)bpHpAct('walk');else if(r<.68)bpHpAct('home');else if(r<.74)bpHpAct('hop')}bpHpIdle()},6500+Math.random()*8000)}
+/* Ab und zu ganz von selbst etwas tun */
+function bpHpIdle(ms){clearTimeout(bpHpIdle.t);bpHpIdle.t=setTimeout(()=>{if(!HP||!HP.el.isConnected)return;if(hpOk()&&!HP.busy&&!HP.talk){const r=Math.random(),ev=$('#pg .bpev0'),sk=HP.el.classList.contains('sick');HP.n++;
+  if(sk){r<.5?bpHpAct('limp'):hpFace('look',2400)}
+  else if(ev&&r<.12)bpHpAct('ev');else if(r<.42)bpHpAct('walk');else if(r<.54)hpFace('look',2600);else if(r<.62)bpHpAct('sniff');else if(r<.69)hpPose('strch',1500);
+  else if(r<.76)bpHpAct('spec');else if(r<.82)bpHpAct('home');else if(r<.87)bpHpAct('hops');else if(r<.93&&typeof bpHpItem=='function'&&bpHpItem(1)){}else if(HP.n>5)bpHpAct('nap');else bpHpAct('walk')}bpHpIdle()},ms||3800+Math.random()*5200)}
 /* Geometrie in Koordinaten des Betragsbereichs */
 function hpGeo(){const a=$('#pg .amt'),el=HP.el,am=$('#am');if(!a||!am)return null;const A=a.getBoundingClientRect(),M=am.getBoundingClientRect(),s=el.offsetWidth;
  const hx=el.offsetLeft,hy=el.offsetTop;return{W:A.width,H:A.height,s,hx,hy,ax:M.left-A.left,ay:M.top-A.top,aw:M.width,ah:M.height,cl:x=>Math.max(2,Math.min(A.width-s-2,x))}}
-function hpSet(x,y,z,f){const el=HP.el;HP.x=x;HP.y=y;el.style.transform=`translate(${(x-HP.g.hx).toFixed(1)}px,${(y-HP.g.hy).toFixed(1)}px)`;el.classList.toggle('bk',z==1);if(f!=null)el.classList.toggle('rt',f>0)}
-/* Pfad mit gleichmäßigem Tempo; Punkte {x,y,z,j:Sprunghöhe zum nächsten Punkt} */
-function hpRun(P,v,done){const el=HP.el,sv=el.querySelector('.crt');HP.busy=1;const g=[];let tot=0;
- for(let i=0;i<P.length-1;i++){const d=Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)+(P[i].j||0)*1.4;g.push(d);tot+=d}
- if(sv)sv.classList.add('walk');const t0=performance.now();cancelAnimationFrame(HP.raf);
+/* d = Tiefe: kleiner = weiter hinten, größer = weiter vorn */
+function hpSet(x,y,z,f,d){const el=HP.el;HP.x=x;HP.y=y;if(d!=null)HP.d=d;el.style.transform=`translate(${(x-HP.g.hx).toFixed(1)}px,${(y-HP.g.hy).toFixed(1)}px) scale(${(HP.d||1).toFixed(3)})`;el.classList.toggle('bk',z==1);if(f!=null&&Math.abs(f)>.5)el.classList.toggle('rt',f>0)}
+/* Pfad mit gleichmäßigem Tempo; Punkte {x,y,z,d,j:Sprunghöhe zum nächsten Punkt}; c = Bewegungsart (walk/fly/swim/float/crawl) */
+function hpRun(P,v,done,c){const el=HP.el,sv=el.querySelector('.crt');HP.busy=1;const g=[];let tot=0;c=c||(HP.kind=='walk'||HP.kind=='fly'&&!P.some(q=>q.air)?'walk':HP.kind);
+ for(let i=0;i<P.length-1;i++){const d=Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)+(P[i].j||0)*1.4+Math.abs((P[i+1].d||1)-(P[i].d||1))*60;g.push(d);tot+=d}
+ if(sv)sv.classList.add(c);const t0=performance.now();cancelAnimationFrame(HP.raf);
  const step=now=>{if(!HP||HP.el!==el||!el.isConnected)return;let d=Math.min(tot,(now-t0)/1000*v),i=0;while(i<g.length-1&&d>g[i]){d-=g[i];i++}
-  const a=P[i],b=P[i+1]||a,t=g[i]?Math.min(1,d/g[i]):1,j=a.j||0,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t-(j?4*j*t*(1-t):0);hpSet(x,y,a.z,b.x-a.x);
-  if((now-t0)/1000*v<tot)HP.raf=requestAnimationFrame(step);else{if(sv)sv.classList.remove('walk');HP.busy=0;done&&done()}};HP.raf=requestAnimationFrame(step)}
-function hpFace(c,ms){const sv=HP&&HP.el.querySelector('.crt');if(!sv)return;sv.classList.add(c);setTimeout(()=>sv.classList.remove(c),ms||1300)}
-function bpHpAct(k){if(!HP||!HP.el.isConnected||HP.busy)return;const G=hpGeo();if(!G)return;HP.g=G;const{s,hx,hy,ax,ay,aw,ah,cl}=G,x0=HP.x||hx,y0=HP.y||hy,cx=ax+aw/2-s/2,top=Math.max(LQ.matches?-s*.35:-s*1.2,ay+ah*.12-s*.86),mid=ay+ah*.5-s*.62,L=cl(ax-s-4),R=cl(ax+aw+4);HP.last=k;
- const home=()=>hpRun([{x:HP.x,y:HP.y,z:0},{x:hx,y:hy,z:0}],140);
- if(k=='walk'){const tx=cl(Math.random()*(G.W-s));hpRun([{x:x0,y:y0,z:0},{x:tx,y:hy,z:0}],80)}
+  const a=P[i],b=P[i+1]||a,t=g[i]?Math.min(1,d/g[i]):1,j=a.j||0,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t-(j?4*j*t*(1-t):0),da=a.d||1,dd=da+((b.d||1)-da)*t;hpSet(x,y,t<.5?a.z:b.z,b.x-a.x,dd);
+  if((now-t0)/1000*v<tot)HP.raf=requestAnimationFrame(step);else{if(sv)sv.classList.remove(c);HP.busy=0;done&&done()}};HP.raf=requestAnimationFrame(step)}
+function hpFace(c,ms){const sv=HP&&HP.el.querySelector('.crt');if(!sv)return;sv.classList.remove(c);void sv.getBBox;sv.classList.add(c);clearTimeout(sv['t'+c]);sv['t'+c]=setTimeout(()=>sv.classList.remove(c),ms||1300)}
+/* Ganzkörper-Bewegungen (Salto, Pirouette, Tanz …) am äußeren Halter – der Atem im Inneren läuft weiter */
+function hpPose(c,ms,done){const w=HP&&HP.el.querySelector('.bphA');if(!w)return;HP.busy=1;w.classList.remove(c);void w.offsetWidth;w.classList.add(c);setTimeout(()=>{w.classList.remove(c);if(HP)HP.busy=0;done&&done()},ms)}
+const hpR=(n=1)=>Math.random()*n,hpPick=L=>L[Math.floor(Math.random()*L.length)];
+function bpHpAct(k){if(!HP||!HP.el.isConnected||HP.busy)return;const G=hpGeo();if(!G)return;HP.g=G;const{s,hx,hy,ax,ay,aw,ah,cl}=G,x0=HP.x||hx,y0=HP.y||hy,d0=HP.d||1,q=LQ.matches,cx=ax+aw/2-s/2,top=Math.max(q?-s*.35:-s*1.2,ay+ah*.12-s*.86),mid=ay+ah*.5-s*.62,L=cl(ax-s-4),R=cl(ax+aw+4),K=HP.kind;HP.last=k;
+ const home=()=>hpRun([{x:HP.x,y:HP.y,z:0,d:HP.d},{x:hx,y:hy,z:0,d:1}],140),rect=()=>HP.el.getBoundingClientRect(),dep=()=>{const d=.8+hpR(.34);return{d,y:hy-Math.max(0,1-d)*(q?26:44),z:d<.9?1:0}};
+ if(k=='walk'){/* herumlaufen – auch nach hinten (kleiner) oder nach vorn (größer) */const A=dep(),B=hpR()<.5?dep():{d:1,y:hy,z:0};hpRun([{x:x0,y:y0,z:HP.d<.9?1:0,d:d0},{x:cl(hpR(G.W-s)),y:A.y,z:A.z,d:A.d},{x:cl(hpR(G.W-s)),y:B.y,z:B.z,d:B.d}],K=='crawl'?34:78)}
  else if(k=='home')home();
- else if(k=='spin'){hpFace('joy',1400);bpFx('💛',5,HP.el.getBoundingClientRect())}
- else if(k=='hop'){/* auf die Zahl springen, darauf herumhüpfen, wieder runter */const P=[{x:x0,y:y0,z:0,j:46},{x:cx,y:top,z:0,j:14},{x:cx-s*.35,y:top,z:0,j:14},{x:cx+s*.35,y:top,z:0,j:14},{x:cx,y:top,z:0,j:40},{x:R,y:hy,z:0}];hpRun(P,170,()=>{hpFace('joy');setTimeout(home,700)})}
- else if(k=='circle'){/* einmal rundherum: unten davor, oben dahinter */const rx=aw/2+s*.55,ry=Math.max(ah/2+s*.3,40),c0x=ax+aw/2-s/2,c0y=ay+ah/2-s/2,P=[{x:x0,y:y0,z:0}];
-  for(let q=0;q<=24;q++){const t=Math.PI/2-q/24*Math.PI*2,x=c0x+Math.cos(t)*rx,y=c0y+Math.sin(t)*ry*.85+s*.15;P.push({x:cl(x),y:Math.min(hy,y),z:Math.sin(t)<-.05?1:0})}P.push({x:hx,y:hy,z:0});hpRun(P,210,()=>hpFace('joy'))}
- else if(k=='behind'){/* hinter der Zahl vorbeirennen */const lr=x0>cx,P=[{x:x0,y:y0,z:0},{x:lr?R:L,y:mid,z:1},{x:lr?L:R,y:mid,z:1},{x:lr?cl(L-s*.6):cl(R+s*.6),y:hy,z:0},{x:hx,y:hy,z:0}];hpRun(P,190)}
- else if(k=='front'){/* großer Sprung vor der Zahl vorbei */const lr=x0>cx,P=[{x:x0,y:y0,z:0},{x:lr?R:L,y:hy,z:0,j:Math.min(LQ.matches?hy+s*.35:1e4,Math.max(60,hy-mid+50))},{x:lr?L:R,y:hy,z:0},{x:hx,y:hy,z:0}];hpRun(P,200,()=>hpFace('joy'))}
- else if(k=='ev'){const b=$('#pg .bpev0');if(!b){home();return}const A=$('#pg .amt').getBoundingClientRect(),q=b.getBoundingClientRect(),bx=q.left-A.left,by=q.top-A.top;
-  hpRun([{x:x0,y:y0,z:0},{x:cl(bx+q.width+2),y:hy,z:0}],110,()=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');vib();setTimeout(()=>hpRun([{x:HP.x,y:HP.y,z:0,j:34},{x:cl(bx+q.width/2-s/2),y:by-s*.8,z:0}],150,()=>{hpFace('joy',1500);setTimeout(()=>hpRun([{x:HP.x,y:HP.y,z:0,j:30},{x:cl(bx+q.width+10),y:hy,z:0},{x:hx,y:hy,z:0}],150),1600)}),450)})}}
-function bpHpTap(){if(!HP||!HP.el.isConnected)return;S.bp.f.hp=1;bpSave();bpWatchSoon();if(RM.matches){hpFace('joy');return}if(HP.busy){hpFace('tk',900);return}
- const L=['circle','hop','behind','front','spin','walk'].concat($('#pg .bpev0')?['ev','ev']:[]).filter(x=>x!=HP.last);bpHpAct(L[Math.floor(Math.random()*L.length)]);vib()}
+ else if(k=='limp'){/* krank: humpelt langsam ein Stück */hpRun([{x:x0,y:y0,z:0,d:d0},{x:cl(x0+(hpR()<.5?-1:1)*(30+hpR(40))),y:hy,z:0,d:1}],32)}
+ else if(k=='sniff'){/* zur Zahl laufen, schnuppern, zurück */const tx=hpR()<.5?L:R;hpRun([{x:x0,y:y0,z:0,d:d0},{x:tx,y:hy,z:0,d:1}],90,()=>{hpFace('tk',900);hpFace('look',1500);setTimeout(()=>{if(HP&&!HP.busy)home()},1600)})}
+ else if(k=='nap'){HP.n=0;hpPose('nap',4200);const z=document.createElement('b');z.className='hpz';z.textContent='💤';HP.el.appendChild(z);setTimeout(()=>z.remove(),4200)}
+ else if(k=='salto'){/* echter Salto (3D) mit Anlauf */hpFace('joy',1500);hpPose('salto',1050,()=>bpFx('✨',8,rect()))}
+ else if(k=='twirl'){hpPose('twirl',1100,()=>hpFace('joy'))}
+ else if(k=='hops'){/* kreuz und quer hüpfen – nach hinten wird es kleiner, nach vorn größer */const P=[{x:x0,y:y0,z:0,d:d0,j:26}];let x=x0;for(let i=0;i<4;i++){const A=i==3?{d:1,y:hy,z:0}:dep();x=cl(x+(hpR()<.5?-1:1)*(s*.6+hpR(s*.7)));P.push({x,y:A.y,z:A.z,d:A.d,j:20+hpR(16)})}P[P.length-1].j=0;hpRun(P,190,()=>hpFace('joy'))}
+ else if(k=='hop'){/* auf die Zahl springen, darauf herumhüpfen, wieder runter */const P=[{x:x0,y:y0,z:0,d:d0,j:46},{x:cx,y:top,z:0,j:14},{x:cx-s*.35,y:top,z:0,j:14},{x:cx+s*.35,y:top,z:0,j:14},{x:cx,y:top,z:0,j:40},{x:R,y:hy,z:0}];hpRun(P,170,()=>{hpFace('joy');setTimeout(home,700)})}
+ else if(k=='circle'){/* einmal rundherum: unten davor (größer), oben dahinter (kleiner) */const rx=aw/2+s*.55,ry=Math.max(ah/2+s*.3,40),c0x=ax+aw/2-s/2,c0y=ay+ah/2-s/2,P=[{x:x0,y:y0,z:0,d:d0}];
+  for(let i=0;i<=24;i++){const t=Math.PI/2-i/24*Math.PI*2,x=c0x+Math.cos(t)*rx,y=c0y+Math.sin(t)*ry*.85+s*.15;P.push({x:cl(x),y:Math.min(hy,y),z:Math.sin(t)<-.05?1:0,d:1+Math.sin(t)*.16})}P.push({x:hx,y:hy,z:0,d:1});hpRun(P,210,()=>hpFace('joy'))}
+ else if(k=='behind'){/* hinter der Zahl vorbeirennen */const lr=x0>cx,P=[{x:x0,y:y0,z:0,d:d0},{x:lr?R:L,y:mid,z:1,d:.82},{x:lr?L:R,y:mid,z:1,d:.82},{x:lr?cl(L-s*.6):cl(R+s*.6),y:hy,z:0,d:1.08},{x:hx,y:hy,z:0,d:1}];hpRun(P,190)}
+ else if(k=='front'){/* großer Sprung vor der Zahl vorbei – ganz nah, also groß */const lr=x0>cx,P=[{x:x0,y:y0,z:0,d:d0},{x:lr?R:L,y:hy,z:0,d:1.05,j:Math.min(q?hy+s*.35:1e4,Math.max(60,hy-mid+50))},{x:lr?L:R,y:hy,z:0,d:1.05},{x:hx,y:hy,z:0,d:1}];hpRun(P,200,()=>hpFace('joy'))}
+ else if(k=='spec'){/* jede Art bewegt sich auf ihre Weise */
+  if(K=='fly'){const rx=aw/2+s*.5,c0x=ax+aw/2-s/2,c0y=Math.max(q?-s*.3:-s*1.1,ay-s*.5),P=[{x:x0,y:y0,z:0,d:d0,air:1}];for(let i=0;i<=20;i++){const t=Math.PI-i/20*Math.PI*2;P.push({x:cl(c0x+Math.cos(t)*rx),y:c0y+Math.sin(t)*(q?14:26),z:Math.sin(t)<0?1:0,d:1+Math.sin(t)*.18,air:1})}P.push({x:hx,y:hy,z:0,d:1,air:1});hpRun(P,170,()=>hpFace('joy'),'fly');setTimeout(()=>bpFx('🪶',3,rect()),900)}
+  else if(K=='float'){hpRun([{x:x0,y:y0,z:0,d:d0},{x:cx,y:mid,z:1,d:.78},{x:cx+(hpR()<.5?-1:1)*s*.4,y:top,z:1,d:.7},{x:hx,y:hy,z:0,d:1.1},{x:hx,y:hy,z:0,d:1}],70,()=>bpFx('✨',6,rect()),'float')}
+  else if(K=='swim'){const P=[{x:x0,y:y0,z:0,d:d0}],dir=x0>G.W/2?-1:1;for(let i=1;i<=8;i++)P.push({x:cl(x0+dir*i*(G.W*.08)),y:hy-12-Math.sin(i*1.2)*(q?10:18),z:0,d:1+Math.sin(i*1.2)*.12});P.push({x:hx,y:hy,z:0,d:1});hpRun(P,120,null,'swim');setTimeout(()=>bpFx('🫧',6,rect()),400)}
+  else if(K=='crawl'){hpPose('shell',1800,()=>{hpRun([{x:x0,y:y0,z:0,d:d0},{x:cl(x0+(x0>G.W/2?-1:1)*s),y:hy,z:0,d:1}],30)})}
+  else{hpPose('dance',1700,()=>hpFace('joy'));bpFx('🎵',4,rect())}}
+ else if(k=='ev'){const b=$('#pg .bpev0');if(!b){home();return}const A=$('#pg .amt').getBoundingClientRect(),q2=b.getBoundingClientRect(),bx=q2.left-A.left,by=q2.top-A.top;
+  hpRun([{x:x0,y:y0,z:0,d:d0},{x:cl(bx+q2.width+2),y:hy,z:0,d:1}],110,()=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');vib();setTimeout(()=>hpRun([{x:HP.x,y:HP.y,z:0,j:34},{x:cl(bx+q2.width/2-s/2),y:by-s*.8,z:0}],150,()=>{hpFace('joy',1500);setTimeout(()=>hpRun([{x:HP.x,y:HP.y,z:0,j:30},{x:cl(bx+q2.width+10),y:hy,z:0},{x:hx,y:hy,z:0}],150),1600)}),450)})}}
+function bpHpTap(){if(!HP||!HP.el.isConnected)return;S.bp.f.hp=1;bpSave();bpWatchSoon();HP.n=0;if(typeof bpHpTapX=='function'&&bpHpTapX()){vib();return}if(RM.matches){hpFace('joy');return}if(HP.busy){hpFace('tk',900);return}
+ if(HP.el.classList.contains('sick')){hpFace('tk',900);if(typeof bpSickTap=='function')bpSickTap();vib();return}
+
+ if(typeof bpHpItem=='function'&&Math.random()<.4&&bpHpItem()){vib();return}
+ const L=['salto','twirl','hops','hops','circle','behind','front','spec','spec','hop'].concat($('#pg .bpev0')?['ev']:[]).filter(x=>x!=HP.last);bpHpAct(L[Math.floor(Math.random()*L.length)]);vib()}
 /* lange drücken öffnet das Tiere-Menü */
 (()=>{let t=0,lp=0;addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.bph0:not(.gone)');if(!b)return;lp=0;clearTimeout(t);t=setTimeout(()=>{lp=1;vib();const p=bpPet();if(p){bpSel=p.id;bpOpenSheet('c')}},520)});
  const c=()=>clearTimeout(t);addEventListener('pointerup',c);addEventListener('pointercancel',c);addEventListener('click',e=>{if(lp&&e.target.closest&&e.target.closest('.bph0')){lp=0;e.stopPropagation();e.preventDefault()}},true)})();
@@ -2408,23 +2655,26 @@ const bpEveH=()=>{if(!bpEve())return'';const p=bpPet();return`<div class="card b
 function bpFx(e,n,r){if(RM.matches)return;e=e||(BPPF[(S.bp&&S.bp.u.pf)||'std']||BPPF.std)[1];n=n||14;const w=document.createElement('div');w.className='bpfx';if(r)w.style.cssText=`--ox:${r.left+r.width/2}px;--oy:${r.top+r.height/2}px`;
  w.innerHTML=[...Array(n)].map(()=>`<i class="${r?'o':''}" style="left:${r?'var(--ox)':(8+Math.random()*84)+'%'};--x:${((Math.random()-.5)*(r?220:160)).toFixed(0)}px;--y:${r?(-60-Math.random()*140).toFixed(0)+'px':'-78vh'};--r:${((Math.random()-.5)*540).toFixed(0)}deg;--d:${(Math.random()*.25).toFixed(2)}s;--s:${(.75+Math.random()*.7).toFixed(2)}">${e}</i>`).join('');
  document.body.appendChild(w);setTimeout(()=>w.remove(),2400)}
-function bpRe(){const sp=$('#sh .sp');if(!sp||!sp.querySelector('.bph'))return;const y=sp.scrollTop;sp.innerHTML=bpH();sp.scrollTop=y;bpCoach()}
+/* Neu zeichnen, ohne die Tierchen neu zu starten: vorhandene Figuren (gleiches Tier) werden übernommen, ihr Atmen läuft einfach weiter */
+function bpRe(){const sp=$('#sh .sp');if(!sp||!sp.querySelector('.bph'))return;const y=sp.scrollTop,K=['#bpStA','#bpTkS','.bph .bpet'],old={};
+ K.forEach(q=>{const e=sp.querySelector(q),s=e&&e.querySelector('svg.crt');if(s&&e.dataset.c)old[q]=[e.dataset.c,s,s.getAttribute('width')]});sp.innerHTML=bpH();
+ K.forEach(q=>{const o=old[q],e=o&&sp.querySelector(q),n=e&&e.querySelector('svg.crt');if(n&&e.dataset.c==o[0]&&n.getAttribute('width')==o[2]&&n.getAttribute('class').replace(/ (tk|joy|eat|tlk|arm0|arm1)/g,'')==o[1].getAttribute('class').replace(/ (tk|joy|eat|tlk|arm0|arm1)/g,''))n.replaceWith(o[1])});sp.scrollTop=y;bpCoach()}
 const bpMood=()=>{const p=bpPet(),c=S.bp.K['c:'+bpD()];return p?(!bpFound()?p.n+' hat sich irgendwo versteckt …':c?p.n+' ist rundum zufrieden.':p.n+' wartet auf dein „Alles erfasst“.'):'Punkte gibt es fürs Dranbleiben – nie fürs Geldausgeben.'};
 function bpH(){const B=S.bp,p=bpPet(),hid=p&&!bpFound(),dk={t:bpTk().some(x=>x.ok),k:B.inv.b+B.inv.s+B.inv.g>0||!!B.pbx||bpEvOpenable()>0};
- return`<div class="shh"><div class="gr"></div><h4>Bonus</h4></div><div class="bph"><button class="bpet${hid?' hid':''}" data-a="bppet" aria-label="Zu deinen Tieren">${p?(hid?'<span>🐾</span>':crSvg(p,{s:60})):'⭐'}</button><div><div class="bpn">${Math.floor(B.pts)}<small> Punkte</small></div><span class="mu">${bpMood()}</span>
-${B.debt>0?`<div class="bpdebt">Bremse: ${Math.round(B.dr*100)} % neuer Punkte tilgen noch ${bpNum(B.debt)} Punkte Schuld</div>`:''}</div></div>
+ return`<div class="shh"><div class="gr"></div><h4>Bonus</h4></div><div class="bph"><button class="bpet${hid?' hid':''}" data-a="bppet" data-c="${p&&!hid?p.id:''}" aria-label="Zu deinen Tieren">${p?(hid?'<span>🐾</span>':crSvg(p,{s:60})):'⭐'}</button><div><div class="bpn">${Math.floor(B.pts)}<small> Punkte</small></div><span class="mu">${bpMood()}</span>
+${bpSick()?`<div class="bpdebt sk">${S.bp.ill.k=='v'?'🩹 Verletzt':'🤒 Krank'}: ${Math.round((1-bpSickF())*100)} % weniger Punkte, bis ${p.n} wieder gesund ist</div>`:''}${B.debt>0?`<div class="bpdebt">Bremse: ${Math.round(B.dr*100)} % neuer Punkte tilgen noch ${bpNum(B.debt)} Punkte Schuld</div>`:''}</div></div>
 <div class="wgss bpseg">${[['t','Aufgaben'],['k','Kisten'],['c','Tiere'],['d','Designs']].map(([k,l])=>`<button class="chip ${bpT==k?'on':''}" data-a="bpt" data-v="${k}">${l}${dk[k]?'<i class="bpdt"></i>':''}</button>`).join('')}</div>
 ${bpT=='t'?bpTasksH():bpT=='k'?bpBoxH():bpT=='c'?bpColH():bpT=='d'?bpDesH():bpLogH()}`}
-const bpRow=x=>`<div class="bpt${x.ok?' ok':''}" data-t="${x.id}"><span class="bpi">${x.ic}</span><div class="bptx"><b>${x.t}</b><small class="mu">${[x.s,x.p?'+'+x.p+' ⭐':'',x.ch?'🎁 '+BXT[x.ch].n+'-Kiste':''].filter(Boolean).join(' · ')}</small>${x.n?`<div class="bpbar"><i style="width:${Math.min(100,x.v/x.n*100).toFixed(1)}%"></i></div>`:''}</div>${x.ok?`<button class="bpk" data-a="bpc" data-v="${x.id}">Abholen</button>`:x.go?`<button class="bpg" data-a="bpgo" data-v="${x.go}">${x.n?bpNum(x.v)+'/'+x.n:'Los'} ›</button>`:x.n?`<span class="bpv">${bpNum(x.v)}/${x.n}</span>`:''}</div>`;
+const bpRow=x=>`<div class="bpt${x.ok?' ok':''}" data-t="${x.id}"><span class="bpi">${x.ic}</span><div class="bptx"><b>${x.t}</b><small class="mu">${[x.s,x.p?'+'+x.p+' ⭐':'',x.ch?'🎁 '+BXT[x.ch].n+'-Kiste':''].filter(Boolean).join(' · ')}</small>${x.n?`<div class="bpbar"><i style="width:${Math.min(100,x.v/x.n*100).toFixed(1)}%"></i></div>`:''}</div>${x.ok?(x.sec!='o'&&bpPet()?`<button class="bpk gv" data-a="bpgv" data-v="${x.id}">${crSvg(bpPet(),{s:22,st:1})} ${bpPet().n} hat’s</button>`:`<button class="bpk" data-a="bpc" data-v="${x.id}">Abholen</button>`):x.go?`<button class="bpg" data-a="bpgo" data-v="${x.go}">${x.n?bpNum(x.v)+'/'+x.n:'Los'} ›</button>`:x.n?`<span class="bpv">${bpNum(x.v)}/${x.n}</span>`:''}</div>`;
 function bpTasksH(){const B=S.bp,T=bpTk(),td=bpD(),c=!!B.K['c:'+td],p=bpPet(),m=bpFound(),h=bpHint(),G=s=>T.filter(x=>x.sec==s).sort((a,b)=>b.ok-a.ok),sec=(t,L,x)=>L.length?`<h5 class="eh">${t}</h5><div class="card bpc">${L.map(bpRow).join('')}${x||''}</div>`:'';
  const S1=bpStart(),sc=S1.filter(x=>B.tk[x[0]]).length;
- return`${sec('Los geht’s',G('o'))}<h5 class="eh">Heute</h5><div class="card bpc"><div class="bpt${c?'':' ok'}"><span class="bpi">✅</span><div class="bptx"><b>Alles von heute erfasst?</b><small class="mu">+1 ⭐ · zählt auch, wenn du nichts ausgegeben hast</small>${c?'':'<div class="bpyn"><button data-a="bpok">Alles drin</button><button data-a="bpok">Nichts ausgegeben</button></div>'}</div>${c?'<span class="bpv dn">✓</span>':''}</div>
+ return`${bpTkStage()}${sec('Los geht’s',G('o'))}<h5 class="eh">Heute</h5><div class="card bpc"><div class="bpt${c?'':' ok'}"><span class="bpi">✅</span><div class="bptx"><b>Alles von heute erfasst?</b><small class="mu">+1 ⭐ · zählt auch, wenn du nichts ausgegeben hast</small>${c?'':'<div class="bpyn"><button data-a="bpok">Alles drin</button><button data-a="bpok">Nichts ausgegeben</button></div>'}</div>${c?'<span class="bpv dn">✓</span>':''}</div>
 ${p?`<div class="bpt"><span class="bpi">${m?crSvg(p,{s:34,st:1}):'🐾'}</span><div class="bptx"><b>${m?p.n+' gefunden':'Finde '+p.n}</b><small class="mu">${m?'Morgen versteckt es sich woanders':'Versteckt sich irgendwo in der App · '+(3-h)+' ⭐'+(h<2?' · mit Hinweis '+(2-h)+' ⭐':'')}</small></div>${m?'<span class="bpv dn">✓</span>':`<button class="bpg" data-a="bph">${h==0?'Hinweis':h==1?'2. Hinweis':'Zeigen'}</button>`}</div>`:''}${G('d').map(bpRow).join('')}</div>
 ${sec('Diese Woche',G('w'))}${sec('Diesen Monat',G('m'))}${sec('Neu in Version '+APPV,G('u'))}${sec('Einstieg · '+sc+'/'+S1.length,G('s'))}${sec('Fortschritt',G('f'))}
 <button class="bplk" data-a="bpt" data-v="h">Punkteverlauf ›</button><p class="mu bpfoot">Für Ausgaben gibt es nie Punkte. Wer Zurückgelegtes wieder entnimmt, gibt die Punkte dieser Einzahlungen anteilig ×1,5 zurück.</p>`}
-function bpBoxH(){const B=S.bp,x=B.pbx;return`${bpEvH()}${x&&BXT[x.k]?`<div class="card bpc bppx"><div class="bpt ok"><span class="bpi">🎁</span><div class="bptx"><b>Unterbrochene ${BXT[x.k].n}-Kiste</b><small class="mu">Der Inhalt ist schon gutgeschrieben – schau ihn dir in Ruhe an</small></div><button class="bpk" data-a="bpo" data-v="${x.k}:r">Ansehen</button></div></div>`:''}
+function bpBoxH(){const B=S.bp,x=B.pbx;return`${bpEvH()}
 <div class="bpbx">${Object.entries(BXT).map(([k,T])=>`<div class="card bxk">${bxChest(k,1)}<b>${T.n}</b><small class="mu">${T.d} ${T.d>1?'Züge':'Zug'}${T.gu?' · mind. 1× Episch':''}</small>
-${B.inv[k]?`<button class="bpk" data-a="bpo" data-v="${k}:f">Gratis${B.inv[k]>1?' ×'+B.inv[k]:''}</button>`:''}<button class="${B.pts>=T.p?'bpk':'bpg'}" data-a="bpo" data-v="${k}">${T.p} ⭐</button></div>`).join('')}</div>
+${x&&x.k==k?`<button class="bpk bxrp" data-a="bpo" data-v="${k}:r">Gratis ansehen</button><small class="mu bxrpn">Unterbrochen – Inhalt ist schon bei dir</small>`:''}${B.inv[k]?`<button class="bpk" data-a="bpo" data-v="${k}:f">Gratis${B.inv[k]>1?' ×'+B.inv[k]:''}</button>`:''}<button class="${B.pts>=T.p?'bpk':'bpg'}" data-a="bpo" data-v="${k}">${T.p} ⭐</button></div>`).join('')}</div>
 <details class="card bpc bpodd"><summary>Chancen pro Zug</summary>${Object.values(BXT).map(T=>`<div><span>${T.n}</span><small class="mu">${T.w.map((w,i)=>w?`<i style="color:${BPR[i].c}">${String(w).replace('.',',')} %</i> ${BPR[i].n}`:'').filter(Boolean).join(' · ')}</small></div>`).join('')}
 <div><span>Puzzleteile pro Zug</span><small class="mu">Gewöhnlich 1–4 · Selten 1–3 · Episch 1–3 · Legendär 1–2 · Geheim 1</small></div><div><span>Schon auf Level 3?</span><small class="mu">Kommt nur noch sehr selten. Dann gibt es Punkte: Gewöhnlich 12–18, Selten 15–22, Episch 18–25, Legendär 22–28, Geheim 25–30 – mit etwas Glück ×1,5.</small></div></details>
 <p class="mu bpfoot">Jeder Zug bringt Puzzleteile eines Tierchens. Ist das Puzzle komplett, erwacht es zum Leben. Weitere Teile heben es bis Level 3 – dabei gibt es Designs. Nach 6 Zügen ohne Fortschritt ist der nächste Fortschritt sicher.</p>`}
@@ -2434,11 +2684,11 @@ function bpColH(){const B=S.bp;let c=BPI[bpSel]||bpPet()||BPC.find(x=>bpLv(x.id)
  const evs=ev?BPEV.find(e=>e.id==c.ev||Object.values(e.doors).join(' ').includes('cr:'+c.id)):null;
  const lv=ev?`<div class="bplv"><div class="${l?'on':''}"><em>Besonders</em><span>${l?'Eine besondere Figur – ganz ohne Level':'Gibt es nur im '+(evs?evs.n:'Event')}</span></div></div>`:`<div class="bplv">${[0,1,2].map(i=>`<div class="${l>i?'on':''}"><em>Level ${i+1}</em><span>${my?'???':(i==0?'Kann dein Begleiter werden':c.rw[i]?bpRwN(c.rw[i]):'Ein Stern mehr')}</span></div>`).join('')}</div>`;
  const fd=l?`<div class="bpfr"><button class="${me?'cb':'go'} bpsel" data-a="bpu" data-v="pet:${me?'':c.id}">${me?'✓ Dein Begleiter':'Als Begleiter wählen'}</button><button class="cb bpfdb${bpFeedOpen?' on':''}" data-a="bpfd">🍽 Füttern</button></div>
-${bpFeedOpen?`<div class="bpfp"><div class="bpfo">${Object.entries(BPFO).map(([k,v])=>{const o=own.has('fo:'+k),s=o?'':bpSrcT('fo:'+k);return`<button class="${o?'':'lk'}" data-a="bpfo" data-v="${k}"><span>${v[1]}</span><b>${v[0]}</b><small>${o?'1 ⭐':'🔒 '+s}</small></button>`}).join('')}</div><small class="mu">${B.fed[c.id]?B.fed[c.id]+'× gefüttert · ':''}Lieblingsessen: ${B.fav[c.id]?BPFO[bpFav(c)][1]+' '+BPFO[bpFav(c)][0]:'noch geheim'}</small></div>`:''}`:'<p class="mu bpfoot" style="margin:10px 0 0">'+(ev?'Diese Figur gibt es nur im '+(evs?evs.n:'Event')+'.':'Puzzleteile gibt es in Kisten.')+'</p>';
- const stage=`<div class="card bpstg r-${R.k}"><div class="bpstA${l?' tk':''}" id="bpStA" ${l?'data-a="bptk"':''}>${bpArt(c,150)}</div><b>${my?'???':c.n}</b><small style="color:${R.c}">${R.n}${l&&!ev?' · <span class="bpstars">'+[0,1,2].map(i=>`<i class="${i<l?'on':''}">★</i>`).join('')+'</span>':''}</small>
+${bpFeedOpen?`<div class="bpfp"><div class="bpfo">${Object.entries(BPFO).map(([k,v])=>{const o=own.has('fo:'+k),s=o?'':bpSrcT('fo:'+k);return`<button class="${o?'':'lk'}" data-a="bpfo" data-v="${k}"><span>${v[1]}</span><b>${v[0]}</b><small>${o?'1 ⭐':'🔒 '+s}</small></button>`}).join('')}</div><small class="mu">${B.fed[c.id]?B.fed[c.id]+'× gefüttert · ':''}Lieblingsessen: ${B.fav[c.id]?BPFO[bpFav(c)][1]+' '+BPFO[bpFav(c)][0]:'noch geheim'}</small>${bpSnH()}</div>`:''}`:'<p class="mu bpfoot" style="margin:10px 0 0">'+(ev?'Diese Figur gibt es nur im '+(evs?evs.n:'Event')+'.':'Puzzleteile gibt es in Kisten.')+'</p>';
+ const stage=`<div class="card bpstg r-${R.k}"><div class="bpstA${l?' tk':''}" id="bpStA" data-c="${c.id}" ${l?'data-a="bptk"':''}>${bpArt(c,150)}${l?bpItemH(c):''}${l&&me&&bpSick()?`<i class="stnd">${S.bp.ill.q.map(k=>BPMED[k][1]).join('')}</i><i class="stsk">${S.bp.ill.k=='v'?'🩹':'🤒'}</i>`:''}</div><b>${my?'???':c.n}</b><small style="color:${R.c}">${R.n}${l&&!ev?' · <span class="bpstars">'+[0,1,2].map(i=>`<i class="${i<l?'on':''}">★</i>`).join('')+'</span>':''}</small>
 ${ev?'':`<div class="bpbar"><i style="width:${Math.min(100,h/nd*100)}%"></i></div><span class="mu">${l>=3?'Höchstes Level – kommt in Kisten nur noch ganz selten':h+' / '+nd+' Puzzleteile bis '+(l?'Level '+(l+1):'zum Freischalten')}</span>`}${l?'<span class="mu bptki">Tipp: Antippen zum Kitzeln</span>':''}
 ${lv}${fd}</div>`;
- return stage+BPR.map((R,r)=>{const L=BPC.filter(c=>c.r==r);if(r==5&&!L.some(c=>bpLv(c.id))&&!bpEvNow())return'';const n=L.filter(c=>bpLv(c.id)>0).length;return`<h5 class="eh"><span style="color:${R.c}">●</span> ${R.n} · ${n}/${L.length}</h5><div class="bpgrid">${L.map(x=>{const lv=bpLv(x.id),hh=B.col[x.id]||0,mm=r==4&&!lv;
+ return stage+(l?bpMkH(c):'')+BPR.map((R,r)=>{const L=BPC.filter(c=>c.r==r);if(r==5&&!L.some(c=>bpLv(c.id))&&!bpEvNow())return'';const n=L.filter(c=>bpLv(c.id)>0).length;return`<h5 class="eh"><span style="color:${R.c}">●</span> ${R.n} · ${n}/${L.length}</h5><div class="bpgrid">${L.map(x=>{const lv=bpLv(x.id),hh=B.col[x.id]||0,mm=r==4&&!lv;
  return`<button class="bpcr r-${R.k}${lv?'':' lk'}${x.id==c.id?' on':''}${B.u.pet==x.id?' me':''}" data-a="bpcr" data-v="${x.id}">${r==5&&!lv?`<span class="cra pz" style="width:52px;height:52px"><i class="sil">${crSvg(x,{s:52,st:1})}</i></span>`:bpArt(x,52,{st:1})}<small>${lv?x.n:mm?'???':r==5?'Event':hh+'/'+R.need[0]}</small>${lv&&r<5?`<em>${[0,1,2].map(i=>`<b class="${i<lv?'on':''}">★</b>`).join('')}</em>`:''}</button>`}).join('')}</div>`}).join('')+bpBadH()}
 function bpDesH(){const B=S.bp,own=bpOwn(),U=B.u,gl=S.glass?' gl':'';
  const row=(t,k,TB,sw)=>{const L=Object.keys(TB);return`<h5 class="eh">${t} · ${L.filter(x=>own.has(k+':'+x)).length}/${L.length}</h5><div class="card bpc bpds">${L.map(x=>{const key=k+':'+x,o=own.has(key),sc=!o&&bpSec(key);return`<button class="bpdz${U[k]==x?' on':''}${o?'':' lk'}" data-a="bpu" data-v="${key}">${sc?'<i class="bpsw bpsq">?</i>':sw(x)}<span>${sc?'???':TB[x][0]}<small>${o?(U[k]==x?'Aktiv':'Antippen zum Anwenden'):'🔒 '+bpSrcT(key)}</small></span></button>`}).join('')}</div>`};
@@ -2446,16 +2696,16 @@ function bpDesH(){const B=S.bp,own=bpOwn(),U=B.u,gl=S.glass?' gl':'';
   return`<button class="card bpw${have==P_.length?'':' lk'}${on?' on':''}" data-a="bpwl" data-v="${id}"><span class="bpwp" style="${sc?'':bpThSw(th)}">${sc?'<b class="bpsq">?</b>':`${ks?`<i class="kp ks-${ks}${gl}">7</i>`:''}${fx?`<em>${BPFX[fx][1]}</em>`:''}`}</span><b>${sc?'???':n}</b><small class="mu">${have==P_.length?(on?'Aktiv':'Komplett'):have+'/'+P_.length+' Teile'}</small></button>`}).join('');
  return`<h5 class="eh">Welten</h5><div class="bpwl">${W}</div>
 ${row('Hintergrund','th',BPTH,x=>`<i class="bpsw" style="${bpThSw(x)}"></i>`)}${row('Akzentfarbe','ak',BPAK,x=>`<i class="bpsw" style="background:${bpAkC(x)}"></i>`)}${row('Tasten','ks',BPKS,x=>`<i class="kp ks-${x}${gl}">7</i>`)}
-${row('Effekte','fx',BPFX,x=>`<i class="bpsw bpse">${BPFX[x][1]}</i>`)}${row('Konfetti','pf',BPPF,x=>`<i class="bpsw bpse">${BPPF[x][1]}</i>`)}
+${row('Effekte','fx',BPFX,x=>`<i class="bpsw bpse">${BPFX[x][1]}</i>`)}${row('Konfetti','pf',BPPF,x=>`<i class="bpsw bpse">${BPPF[x][1]}</i>`)}${row('Gegenstand in der Hand','it',BPIT,x=>`<i class="bpsw bpse">${BPIT[x][1]}</i>`)}
 <p class="mu bpfoot">Designs schaltest du frei, indem du Tierchen aufstufst oder Türchen in Event-Kalendern öffnest. Eine Welt ist komplett, wenn du alle ihre Teile besitzt.</p>`}
 function bpLogH(){const L=S.bp.L;
  return`<button class="bpbk" data-a="bpt" data-v="t">‹ Aufgaben</button><h5 class="eh">Punkteverlauf</h5>${L.length?`<div class="card bpc">${L.slice(0,120).map(e=>{const d=new Date(e.d);return`<div class="bplg"><div><b>${esc(e.t)}</b><small class="mu">${P(d.getDate())}.${P(d.getMonth()+1)}. ${P(d.getHours())}:${P(d.getMinutes())}${e.pay?' · '+bpNum(e.pay)+' tilgen die Schuld':''}</small></div><em class="${e.sp?'':e.p<0?'m':e.p>0?'p':''}">${e.p>0?'+':''}${e.p?bpNum(e.p):'🎁'}</em></div>`}).join('')}</div>`:'<p class="mu" style="margin:12px 4px">Noch keine Punkte.</p>'}`}
 function bpOpenSheet(t){if(!bpOn())return;bpT=t||'t';bpFeedOpen=0;openSheet(bpH());vib();bpCoach();try{devLog('ui','Bonus geöffnet: '+bpT)}catch(e){}}
 const bpCard=()=>`<div class="card" id="bpcard"><div class="lkr"><b>⭐ Bonusprogramm${infB('bp')}</b><div class="sw ${bpOn()?'on':''}" data-a="bpon"><i></i></div></div>${infP('bp','Punkte gibt es fürs Dranbleiben: täglich bestätigen, dein verstecktes Tierchen finden, Aufgaben, Monatsrückblicke, Event-Kalender und Zurücklegen. Für Ausgaben gibt es nie Punkte. Punkte tauschst du gegen Kisten mit Tierchen und Designs. Ausgeschaltet verschwindet alles, dein Stand bleibt gespeichert.')}${bpOn()?`<button class="cb" data-a="bp" style="margin-top:12px">Bonus öffnen · ${Math.floor(S.bp.pts)} ⭐</button>`:''}</div>`;
 /* ===== Designs anwenden ===== */
-function bpApply(){const B=S.bp;if(!B)return;const own=bpOwn(),on=bpOn();['th','ak','ks','pf','fx'].forEach(k=>{if(!own.has(k+':'+B.u[k]))B.u[k]='std'});if(B.u.pet&&!bpPet())B.u.pet='';const d=document.body.dataset;
+function bpApply(){const B=S.bp;if(!B)return;const own=bpOwn(),on=bpOn();['th','ak','ks','pf','fx','it'].forEach(k=>{if(!own.has(k+':'+B.u[k]))B.u[k]='std'});if(B.u.pet&&!bpPet())B.u.pet='';const d=document.body.dataset;
  d.th=on&&B.u.th!='std'?B.u.th:'';d.ks=on&&B.u.ks!='std'?B.u.ks:'';d.ak=on&&B.u.ak!='std'?B.u.ak:'';document.body.style.removeProperty('--blue');
- if(!$('#thbg'))document.body.insertAdjacentHTML('afterbegin','<div id="thbg"></div>');bpFxApply()}
+ if(!$('#thbg'))document.body.insertAdjacentHTML('afterbegin','<div id="thbg"></div>');bpFxApply();if(typeof bpWxApply=='function')bpWxApply()}
 /* ===== Einstieg: Startkiste → Bonus-Knopf zeigen → Begleiter wählen → Belohnung abholen → Silber-Kiste öffnen ===== */
 function bpIntro(){const B=S.bp;if(!B||!bpOn()||BX)return;if(hSh||hRv||($('#lock')||{}).classList&&$('#lock').classList.contains('on')){setTimeout(bpIntro,2000);return}
  if(B.ob){if(B.f.s43==1){B.f.s43=2;bpSave();setTimeout(()=>bpPop('🎁 Geschenk zum Update: eine Silber-Kiste wartet bei „Kisten“',{go:'k',long:1}),600)}if(B.pbx)setTimeout(()=>bpPop('🎁 Deine '+BXT[B.pbx.k].n+'-Kiste wurde unterbrochen – der Inhalt ist sicher',{go:'k',long:1}),1400);if(B.tut)setTimeout(()=>bpPop('👉 Weiter mit der Einführung',{go:B.tut>=4?'k':B.tut==3?'t':'c',long:1}),900);return}
@@ -2485,7 +2735,7 @@ const BPA={bp:()=>bpOpenSheet(),bpt:v=>{bpT=v;bpFeedOpen=0;bpRe();vib()},bpc:v=>
  bppet:()=>{const p=bpPet();if(p)bpSel=p.id;bpT='c';bpFeedOpen=0;bpRe();vib()},
  bphm:()=>{const p=bpPet();if(p&&bpFound())bpHpTap();else bpOpenSheet('t')},
  bpon:()=>{S.bp.on=!S.bp.on;bpApply();save();render();remSched();toast(S.bp.on?'Bonusprogramm ist an':'Bonusprogramm ist aus – dein Stand bleibt gespeichert');if(S.bp.on)setTimeout(bpIntro,600)},
- bpn:()=>bpNt(!S.bp.nt),bptk:(v,b)=>bpTickle(b),bpfd:()=>{bpFeedOpen=!bpFeedOpen;bpRe()},bpfo:v=>bpFeed(v),bpdr:v=>bpDoor(v),
+ bpn:()=>bpNt(!S.bp.nt),bptk:(v,b)=>bpTickle(b),bpfd:()=>{bpFeedOpen=!bpFeedOpen;bpRe()},bpfo:v=>bpFeed(v),bpsn:v=>bpFeedSn(v),bpdr:v=>bpDoor(v),
  bpev:()=>{bpOpenSheet('k');setTimeout(()=>{const e=$('#sh #bpev');if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},420)},
  bptr:v=>bpTourAct(v),bpcox:()=>{S.bp.tut=0;save();bpCoach()},
  dvt:()=>devTap(),dvo:v=>devAct('dvo',v),dvs:v=>devAct('dvs',v),dvx:v=>devAct('dvx',v),dvp:v=>devAct('dvp',v),dv:v=>devAct('dv',v),dvl:v=>devAct('dvl',v),dvr:v=>devAct('dvr',v)};
@@ -2496,6 +2746,175 @@ const wgKsV=C=>{const k=C&&C.ks;try{return k&&k!='std'&&bpOn()&&bpOwn().has('ks:
 wgKsH=C=>{if(!S.bp||!bpOn())return'';const own=bpOwn(),L=Object.keys(BPKS).filter(k=>k!='std'&&own.has('ks:'+k));if(!L.length)return`<h5 class="eh">Knöpfe</h5><p class="mu wyh">Schalte im Bonusprogramm Tasten-Designs frei – dann kannst du sie hier auch für die Widget-Knöpfe nehmen.</p>`;const cur=wgKsV(C);
  return`<h5 class="eh">Knöpfe</h5><div class="wgss">${[['std','Farbig'],...L.map(k=>[k,BPKS[k][0]])].map(([k,l])=>`<button class="chip ${cur==k?'on':''}" data-a="wgks" data-v="${k}">${l}</button>`).join('')}</div><p class="mu wyh">Farbig: Ausgabe rot, Einnahme grün … Mit einem Design sehen alle Knöpfe gleich aus – passend zu Hell und Dunkel.</p>`};
 BPA.wgks=v=>{wgC().ks=v;wgSave();wgUpd();try{const sp=$('#sh .sp');if(sp){const y=sp.scrollTop;sp.innerHTML=wgH();sp.scrollTop=y;wgTxt()}}catch(e){}vib()};
+/* ===== Futter, Gegenstände, Event-Snacks und Geschenke ===== */
+Object.assign(BPFO,{apfel:['Apfel','🍎'],salat:['Salat','🥬'],honig:['Honig','🍯'],popcorn:['Popcorn','🍿'],nuss:['Nuss','🌰'],sushi:['Sushi','🍣'],pizza:['Pizza','🍕'],hotdog:['Hotdog','🌭'],melone:['Melone','🍉'],mango:['Mango','🥭'],eis:['Eis','🍦'],erdbeere:['Erdbeere','🍓']});
+/* Gegenstände, die dein Begleiter in der Hand hält: [Name, Zeichen, Art der Benutzung, Funken] */
+const BPIT={std:['Nichts','✋'],stab:['Zauberstab','🪄','sw','✨'],ball:['Flummi','🔴','ball'],jongl:['Jonglierbälle','🟡','jg'],blasen:['Seifenblasen','🫧','em','🫧'],kerze:['Wunderkerze','🎇','sw','✨'],
+ kugel:['Schneekugel','🔮','em','❄️'],kanone:['Konfettikanone','🎉','em','🎊'],ballon:['Herzballon','🎈','em','💗'],pinsel:['Eierpinsel','🖌️','sw','🟣'],schirm:['Sonnenschirm','⛱️','em','☀️'],laterne:['Kürbislaterne','🏮','sw','🦇']};
+BPCAT.it=['Gegenstand',BPIT];
+/* „Ein Stern mehr“ wird zu Futter oder einem Gegenstand */
+[['schnecke',1,'fo:salat'],['biene',1,'fo:honig'],['fisch',1,'fo:popcorn'],['igel',1,'fo:apfel'],['hoernchen',2,'fo:nuss'],['pinguin',1,'fo:sushi'],['katze',1,'fo:pizza'],['hund',1,'fo:hotdog'],['schwein',1,'fo:melone'],
+ ['koala',1,'it:blasen'],['panda',1,'it:ball'],['papagei',2,'it:kerze'],['krake',1,'it:jongl'],['faultier',1,'fo:mango'],['wal',1,'fo:eis'],['delfin',1,'it:stab'],['falter',1,'fo:erdbeere']].forEach(([id,i,r])=>{const c=BPI[id];if(c&&!c.rw[i])c.rw[i]=r});
+/* Snacks aus den Event-Kalendern: [id, Name, Zeichen, Regen, Bewegung, Sprechblase] */
+const BPSN={adv:[['lolli','Zuckerstange','🍭','❄️','twirl','Schneeeee!'],['lebku','Lebkuchen','🍪','⭐','dance','Weihnachtlich lecker!'],['kakao','Kakao','☕','🤎','warm','Mmh, schön warm …']],
+ neu:[['berliner','Berliner','🍩','🎆','salto','Prost Neujahr!'],['brause','Brause','🥂','🫧','shiver','Das kribbelt!'],['glkeks','Glückskeks','🥠','🍀','twirl','Viel Glück für dich!']],
+ val:[['praline','Praline','🍫','💗','twirl','Hab dich lieb!'],['erdb','Schoko-Erdbeere','🍓','❤️','blush','Hihi …'],['herzk','Herzkeks','💝','💕','float','Ich schwebe vor Glück!']],
+ ost:[['schokoei','Schokoei','🥚','🥚','salto','Frohe Ostern!'],['hasek','Möhrenkuchen','🥕','🌷','dance','Hopp, hopp!'],['nest','Osternest','🪺','🐣','wobble','Piep piep!']],
+ som:[['softeis','Softeis','🍦','❄️','shiver','Brrr, Hirnfrost!'],['melo','Melone','🍉','🌱','dance','Ptü, ptü!'],['limo','Zitronenlimo','🍋','💦','wobble','Uuuh, sauer!']],
+ hal:[['kbkeks','Kürbiskeks','🎃','🦇','spook','Buuuh!'],['bonbon','Bonbon','🍬','🍬','twirl','Süßes, sonst gibt’s Saures!'],['glibber','Glibber','🍮','🟢','wobble','Wabbel wabbel …']]};
+const BPSNI=Object.fromEntries(Object.entries(BPSN).flatMap(([e,L])=>L.map(x=>[x[0],x.concat(e)])));
+/* drei Türchen ohne Belohnung bekommen je einen Snack */
+const bpSnD=e=>{const L=BPSN[e.id]||[],F=[...Array(e.dn)].map((_,i)=>i+1).filter(n=>!e.doors[n]),M={};L.forEach((s,k)=>{const n=F[Math.min(F.length-1,Math.floor(F.length*(k+.5)/L.length))];if(n)M[n]=s[0]});return M};
+/* ein Türchen pro Kalender enthält Medizin fürs Medikit */
+const bpMdD=e=>{const S_=bpSnD(e),F=[...Array(e.dn)].map((_,i)=>i+1).filter(n=>!e.doors[n]&&!S_[n]);return F.length?{[F[Math.floor(F.length*.6)]]:['vt','pf'][bpHash(e.key)%2]}:{}};
+/* Geschenk am Festtag: Tag im Kalender und exklusiver Gegenstand */
+const BPGF={adv:[24,'kugel'],neu:[2,'kanone'],val:[7,'ballon'],ost:[8,'pinsel'],som:[1,'schirm'],hal:[7,'laterne']};
+const bpGift=()=>{if(!bpOn()||!bpPet())return null;const e=bpEvNow(),g=e&&BPGF[e.id];return g&&e.day>=g[0]&&!S.bp.gf[e.key]?Object.assign({it:g[1]},e):null};
+/* Deko am Begleiter auf dem Startbildschirm */
+const bpItemNow=()=>{const it=S.bp&&S.bp.u.it;return it&&it!='std'&&BPIT[it]&&bpOwn().has('it:'+it)?it:''};
+function bpHpExtra(){const g=bpGift(),it=bpItemNow(),k=typeof bpSickNeed=='function'?bpSickNeed():'';return(g?':g':'')+(it?':i'+it:'')+(k?':n'+k:'')}
+function bpHpDeco(p){const g=bpGift(),it=bpItemNow();let h='';if(g)h+=`<i class="hpgf" style="--gc:${g.col}"><b class="gfb"></b><b class="gfl"></b></i>`;else if(it)h+=`<i class="hpit it-${it}">${BPIT[it][1]}</i>`;
+ if(typeof bpSickDeco=='function')h+=bpSickDeco();return h}
+const bpItemH=c=>{const it=bpItemNow();return it&&S.bp.u.pet==c.id?`<i class="hpit st it-${it}">${BPIT[it][1]}</i>`:''};
+/* ===== Gegenstand benutzen ===== */
+function bpUseItem(root,sv){const it=bpItemNow(),el=root&&root.querySelector('.hpit');if(!it||!el||el.classList.contains('use')||RM.matches)return false;const T=BPIT[it],r=el.getBoundingClientRect(),pr=root.getBoundingClientRect(),arm=a=>{if(sv){sv.classList.remove(a);void sv.getBBox;sv.classList.add(a);setTimeout(()=>sv.classList.remove(a),700)}};
+ const fly=(ch,fs)=>{const b=document.createElement('i');b.className='bpfly1';b.textContent=ch;b.style.fontSize=(fs||r.height)+'px';document.body.appendChild(b);return b};
+ el.classList.add('use');const done=ms=>setTimeout(()=>{el.classList.remove('use','away')},ms);try{devLog('pet','Gegenstand: '+T[0])}catch(e){}
+ if(T[2]=='sw'){arm('arm1');setTimeout(()=>{const q=el.getBoundingClientRect();bpFx(T[3],14,{left:q.left+q.width*.7,top:q.top,width:2,height:2})},280);done(900)}
+ else if(T[2]=='em'){arm('arm1');setTimeout(()=>bpFx(T[3],12,r),200);if(it=='blasen'||it=='ballon')bpRise(T[3],it=='ballon'?5:9,r);done(1100)}
+ else if(T[2]=='ball'){/* Flummi springt herum und kommt in die Hand zurück */el.classList.add('away');arm('arm1');const b=fly(T[1]),x0=r.left,y0=r.top,g=pr.bottom-r.height,dir=x0>innerWidth/2?-1:1,w=Math.min(innerWidth*.3,150)*dir,K=[];
+  const pts=[[0,0],[w*.25,-90],[w*.45,g-y0],[w*.65,-40],[w*.82,g-y0],[w,-20],[w*.9,g-y0],[w*.5,-110],[0,0]];pts.forEach(([x,y],i)=>K.push({transform:`translate(${x0+x}px,${y0+y}px) rotate(${i*80*dir}deg)`,offset:i/(pts.length-1),easing:i%2?'cubic-bezier(.4,0,1,1)':'cubic-bezier(0,0,.6,1)'}));
+  const a=b.animate(K,{duration:2100});a.onfinish=()=>{b.remove();el.classList.remove('use','away');arm('arm1')};setTimeout(vib,700)}
+ else if(T[2]=='jg'){/* Jonglieren: drei Bälle im Kreis über dem Kopf */el.classList.add('away');const B3=['🔴','🟡','🔵'].map(c=>fly(c,r.height*.8)),cx=pr.left+pr.width/2,top=pr.top-r.height*.2,R=pr.width*.42,t0=performance.now();let k=0;
+  const st=now=>{const t=(now-t0)/1000;B3.forEach((b,i)=>{const a=t*5.2+i*2.09;b.style.transform=`translate(${cx+Math.cos(a)*R-r.height*.4}px,${top-Math.max(0,Math.sin(a))*R*1.25+(Math.sin(a)<0?-Math.sin(a)*R*.15:0)}px)`});if(Math.floor(t*2.6)!=k){k=Math.floor(t*2.6);arm(k%2?'arm0':'arm1')}
+   if(t<2.4)requestAnimationFrame(st);else{B3.forEach(b=>b.remove());el.classList.remove('use','away');bpFx('✨',6,pr)}};requestAnimationFrame(st)}
+ return true}
+/* Dinge steigen nach oben (Seifenblasen, Ballons) */
+function bpRise(ch,n,r){if(RM.matches)return;for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bpfly1';b.textContent=ch;b.style.fontSize=(12+Math.random()*14)+'px';document.body.appendChild(b);const x=r.left+r.width/2+(Math.random()-.5)*40,y=r.top,dx=(Math.random()-.5)*120;
+ b.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:0},{transform:`translate(${x+dx*.4}px,${y-60}px) scale(1)`,opacity:1,offset:.2},{transform:`translate(${x+dx}px,${y-220-Math.random()*120}px) scale(1.1)`,opacity:0}],{duration:1800+Math.random()*900,delay:i*120,easing:'ease-out',fill:'backwards'}).onfinish=()=>b.remove()}}
+/* Regen über den ganzen Bildschirm (Schnee, Herzen, Eier …) */
+function bpRain(ch,n){if(RM.matches)return;const w=document.createElement('div');w.className='bprain';for(let i=0;i<(n||36);i++){const s=document.createElement('i');s.textContent=ch;s.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*16}px;animation-duration:${2.2+Math.random()*1.8}s;animation-delay:${Math.random()*1.6}s;--dx:${(Math.random()-.5)*60}px`;w.appendChild(s)}document.body.appendChild(w);setTimeout(()=>w.remove(),5800)}
+/* ===== Fressen: Futter fliegt zum Mund, wird in drei Bissen verputzt, Krümel fliegen ===== */
+function bpEatAnim(st,sv,ch,from,big,done){const r=st.getBoundingClientRect(),m=sv&&sv.querySelector('.zm'),mr=m?m.getBoundingClientRect():{left:r.left+r.width/2,top:r.top+r.height*.55,width:0,height:0},fx=mr.left+mr.width/2,fy=mr.top+mr.height/2;
+ const f=document.createElement('i');f.className='bpfood';f.textContent=ch;document.body.appendChild(f);const x0=from.left+from.width/2-16,y0=from.top+from.height/2-16,x1=fx-16+r.width*.12,y1=fy-22;
+ const an=f.animate?f.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:0},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-110}px) scale(1.35) rotate(-200deg)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(1.15) rotate(-360deg)`,opacity:1}],{duration:700,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'}):null;
+ const crumbs=()=>{for(let i=0;i<7;i++){const c=document.createElement('i');c.className='bpfly1';c.textContent=ch;c.style.fontSize=(6+Math.random()*6)+'px';document.body.appendChild(c);const dx=(Math.random()-.5)*90,up=20+Math.random()*40;
+  c.animate([{transform:`translate(${fx}px,${fy}px) rotate(0)`,opacity:1},{transform:`translate(${fx+dx*.5}px,${fy-up}px) rotate(${dx*3}deg)`,opacity:1,offset:.35},{transform:`translate(${fx+dx}px,${fy+50+Math.random()*30}px) rotate(${dx*6}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.6,1)'}).onfinish=()=>c.remove()}};
+ const bite=i=>{if(sv){sv.classList.remove('eat');void sv.getBBox;sv.classList.add('eat')}st.classList.remove('chomp');void st.offsetWidth;st.classList.add('chomp');crumbs();vib();
+  f.animate([{transform:`translate(${x1}px,${y1}px) scale(${1.15-i*.35}) rotate(${i%2?8:-8}deg)`},{transform:`translate(${x1-6}px,${y1+2}px) scale(${.95-i*.35}) rotate(${i%2?-6:6}deg)`}],{duration:220,fill:'forwards'});if(i==2)setTimeout(()=>f.remove(),220)};
+ const eat=()=>{[0,1,2].forEach(i=>setTimeout(()=>bite(i),i*420));
+  setTimeout(()=>{if(sv){sv.classList.remove('eat');sv.classList.add('joy')}st.classList.remove('chomp');bpBubble(r,big?'MJAAAM! 😍':['Mjam!','Lecker!','Mmmh!','Nom nom!'][Math.floor(Math.random()*4)]);bpFx(big?'💛':'❤️',big?16:9,r);if(big)bpRain('💛',22);
+   setTimeout(()=>{if(sv)sv.classList.remove('joy');done&&done()},1300)},1350)};
+ if(an)an.onfinish=eat;else setTimeout(eat,700);vib()}
+function bpFeed(fo){const B=S.bp,c=BPI[bpSel];if(!c||!bpLv(c.id))return;if(!bpOwn().has('fo:'+fo)){toast('Dieses Futter ist noch gesperrt');vib();return}if(BX||bpFz)return;
+ if(!bpSpend(1,'Futter für '+c.n+': '+BPFO[fo][0])){toast('Füttern kostet 1 Punkt');vib();return}bpFz=1;B.f.fe=1;B.fed[c.id]=(B.fed[c.id]||0)+1;save();bpPill();
+ const st=$('#bpStA'),sv=st&&st.querySelector('.crt'),fb=$('[data-a=bpfo][data-v="'+fo+'"]'),fav=bpFav(c)==fo;
+ bpEatAnim(st,sv,BPFO[fo][1],(fb||st).getBoundingClientRect(),fav,()=>{if(fav){B.fav[c.id]=1;bpPop(c.n+' liebt '+BPFO[fo][0]+'! Lieblingsessen entdeckt')}bpFz=0;save();bpRe();bpWatchSoon()})}
+/* Event-Snacks: kosten nichts, lösen etwas Besonderes aus */
+function bpFeedSn(id){const B=S.bp,c=BPI[bpSel],s=BPSNI[id];if(!c||!bpLv(c.id)||!s||!(B.sn[id]>0)||BX||bpFz)return;bpFz=1;B.sn[id]--;if(!B.sn[id])delete B.sn[id];B.f.fe=1;B.fed[c.id]=(B.fed[c.id]||0)+1;save();try{devLog('pet','Snack '+s[1])}catch(e){}
+ const st=$('#bpStA'),sv=st&&st.querySelector('.crt'),fb=$('[data-a=bpsn][data-v="'+id+'"]');
+ bpEatAnim(st,sv,s[2],(fb||st).getBoundingClientRect(),0,()=>{bpRain(s[3],40);bpPoseEl(st,s[4],1800);setTimeout(()=>bpBubble(st.getBoundingClientRect(),s[5]),300);setTimeout(()=>{bpFz=0;bpRe()},2000)})}
+function bpPoseEl(el,c,ms){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms||1600)}
+const bpSnH=()=>{const L=Object.entries(S.bp.sn||{}).filter(([k,n])=>n>0&&BPSNI[k]);return L.length?`<h5 class="eh" style="margin:12px 2px 6px">Snacks aus dem Kalender · gratis</h5><div class="bpfo">${L.map(([k,n])=>`<button class="sn" data-a="bpsn" data-v="${k}"><span>${BPSNI[k][2]}</span><b>${BPSNI[k][1]}</b><small>${n}× · gratis</small></button>`).join('')}</div>`:''};
+/* ===== Geschenk öffnen: Deckel fliegt hoch, Papier fällt herunter, Inhalt schießt heraus ===== */
+function bpGiftOpen(){const g=bpGift();if(!g||!HP)return false;const B=S.bp,el=HP.el.querySelector('.hpgf');B.gf[g.key]=Date.now();const it=g.it,T=BPIT[it];if(!B.evo.includes('it:'+it))B.evo.push('it:'+it);B.u.it=it;
+ const sid=(BPSN[g.id]||[])[Math.floor(Math.random()*3)];if(sid)B.sn[sid[0]]=(B.sn[sid[0]]||0)+1;bpEarn(10,g.n+': Geschenk');save();try{devLog('ev','Geschenk '+g.key+' → '+it)}catch(e){}
+ const r=(el||HP.el).getBoundingClientRect(),s=Math.max(64,Math.min(110,innerWidth*.22)),x=Math.min(innerWidth-s-10,Math.max(10,r.left+r.width/2-s/2)),y=Math.max(70,r.top-s*.9);
+ const w=document.createElement('div');w.className='bpgfx';w.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px;--gc:${g.col}`;w.innerHTML=`<b class="gfb"></b><b class="gfl"></b><i class="gfp p0"></i><i class="gfp p1"></i><i class="gfp p2"></i><i class="gfp p3"></i><em class="gfc">${T[1]}</em><i class="gfr"></i>`;document.body.appendChild(w);if(el)el.style.visibility='hidden';
+ vib();setTimeout(()=>{w.classList.add('op');vib();bpFx('✨',18,w.getBoundingClientRect())},700);
+ setTimeout(()=>{w.remove();bpPop(`🎁 ${g.hi} Im Geschenk: ${T[0]}${sid?' und ein Snack ('+sid[2]+' '+sid[1]+')':''} – +10 ⭐`,{go:'c'});bpRe();bpPill();bpHome()},2600);return true}
+function bpHpTapX(){if(bpGift())return bpGiftOpen();return false}
+function bpHpItem(idle){if(!HP||!bpItemNow()||HP.busy||bpGift())return false;if(idle&&Math.random()<.5)return false;HP.busy=1;setTimeout(()=>{if(HP)HP.busy=0},2400);return bpUseItem(HP.el.querySelector('.bphW'),HP.el.querySelector('.crt'))}
+/* ===== Krank & verletzt: Schulden im Monat machen krank, Entnahmen verletzen – geheilt wird mit dem Medikit ===== */
+/* Medizin: [Name, Zeichen, Preis, Tage haltbar, Ablauf-Text] */
+const BPMED={pf:['Pflaster','🩹',30,3,'klebt nicht mehr'],md:['Medizin','💊',60,10,'läuft ab'],vt:['Vitamine','🍊',40,5,'werden schlecht']};
+let bpMkOpen=0;
+const bpIll=()=>{const B=S.bp;if(!B.ill||typeof B.ill!='object')B.ill={q:[],wd:{}};if(!Array.isArray(B.ill.q))B.ill.q=[];if(!B.ill.wd)B.ill.wd={};return B.ill},
+bpSick=()=>S.bp&&bpOn()&&bpPet()&&S.bp.ill&&Array.isArray(S.bp.ill.q)?S.bp.ill.q.length:0,
+bpSickNeed=()=>bpSick()?S.bp.ill.q.join(''):'',
+bpMeds=()=>{const B=S.bp,n=Date.now();if(!Array.isArray(B.med))B.med=[];B.med=B.med.filter(m=>m&&BPMED[m.k]&&m.x>n);return B.med};
+/* Monatsdifferenz ohne Zurückgelegtes: Einnahmen − Ausgaben (− Verliehenes + Zurückbekommenes) */
+const bpMonDiff=m=>{const s=st(m);return{i:s.i,d:s.l+s.z-s.w}};
+const bpSev=(i,d)=>d>=0?0:1+(d<-.1*i?1:0)+(d<-.3*i?1:0);
+function bpIllCheck(){if(bpOn()&&S.bp.f.a44){delete S.bp.f.a44;bpSave();setTimeout(()=>{S.bp&&(bpSel='geist');bpPop('✨ Spuki hat sich verwandelt: Ab jetzt heißt es Aurora und leuchtet in Polarlicht-Farben – die Welt dazu auch!',{go:'c',long:1})},1500)}if(!bpOn()||!bpPet())return;const B=S.bp,I=bpIll(),m=bpD().slice(0,7),{i,d}=bpMonDiff(m),sv=i>0?bpSev(i,d):0;let ch=0;const p=bpPet(),k0=I.q.length;
+ if(I.m!=m){if(I.neg&&I.q.length){bpHealOne('auto');ch=1}I.m=m;I.neg=0;I.sv=0;ch=1}
+ if(sv>(I.sv||0)){const add=sv-(I.sv||0);for(let n=0;n<add&&I.q.length<3;n++)I.q.push(['md','vt','md'][(I.sv||0)+n]||'md');I.sv=sv;I.neg=1;I.k=I.k&&k0?I.k:'k';ch=1;
+  try{devLog('pet','krank: Monatsdifferenz '+d.toFixed(2))}catch(e){}if(I.q.length>k0)setTimeout(()=>bpPop('🤒 '+p.n+' ist krank geworden – diesen Monat ist mehr rausgegangen als reingekommen. Es gibt weniger Punkte, bis du '+p.n+' gesund pflegst.',{neg:1,go:'mk'}),400)}
+ else if(sv==0&&I.neg){I.neg=0;I.sv=0;ch=1;if(I.q.length){bpHealOne('auto');setTimeout(()=>bpPop('🌤️ Dein Monat ist wieder im Plus – '+p.n+' erholt sich ein wenig'+(I.q.length?', braucht aber noch '+bpNeedT():'')+'.',{go:'mk'}),400)}}
+ if(ch)bpSave()}
+const bpNeedT=()=>{const c={};S.bp.ill.q.forEach(k=>c[k]=(c[k]||0)+1);return Object.entries(c).map(([k,n])=>(n>1?n+'× ':'')+BPMED[k][0]).join(' und ')};
+function bpHealOne(src){const I=bpIll();if(!I.q.length)return;const j=src=='auto'?(I.q.lastIndexOf('vt')>=0?I.q.lastIndexOf('vt'):I.q.length-1):-1;if(j>=0)I.q.splice(j,1);if(!I.q.length){I.k='';I.wd={}}}
+/* Entnahme aus dem Zurückgelegten verletzt (wird die Entnahme gelöscht, heilt es wieder) */
+function bpInjure(t){if(!bpPet())return;const I=bpIll(),p=bpPet();if(I.wd[t.id])return;I.wd[t.id]=1;if(I.q.length<3){if(!I.q.length)I.k='v';I.q.push('pf')}try{devLog('pet','verletzt: Entnahme')}catch(e){}
+ setTimeout(()=>bpPop('🩹 Autsch! '+p.n+' hat sich bei der Entnahme verletzt und braucht ein Pflaster. Bis dahin gibt es weniger Punkte.',{neg:1,go:'mk'}),1600)}
+function bpUninjure(id){const I=bpIll();if(!I.wd[id])return;delete I.wd[id];const j=I.q.lastIndexOf('pf');if(j>=0)I.q.splice(j,1);if(!I.q.length)I.k=''}
+/* Weniger Punkte, solange es krank ist (zusätzlich zur Bremse) */
+const bpSickF=()=>{const n=bpSick();return n?1-.15*n:1};
+/* Medizin bekommen (Kalender, Level, Kauf) – höchstens 3 im Medikit */
+function bpMedAdd(k,why){const L=bpMeds();if(L.length>=3||!BPMED[k])return false;L.push({k,x:Date.now()+BPMED[k][3]*864e5});try{devLog('pet','Medizin '+BPMED[k][0]+' ('+why+')')}catch(e){}return true}
+function bpMedBuy(k){const T=BPMED[k],B=S.bp;if(!T)return;if(!bpSick()){toast('Medizin gibt es nur, wenn dein Tierchen sie braucht');vib();return}if(bpMeds().length>=3){toast('Das Medikit ist voll');vib();return}
+ if(!bpSpend(T[2],'Medizin: '+T[0])){toast(T[0]+' kostet '+T[2]+' ⭐');vib();return}bpMedAdd(k,'gekauft');save();bpPill();bpRe();vib()}
+/* Medizin anwenden: fliegt zum Tierchen, das Symbol über dem Kopf verschwindet */
+function bpMedUse(i){const L=bpMeds(),m=L[+i],I=bpIll(),p=bpPet();if(!m||!p)return;const j=I.q.indexOf(m.k);if(j<0){toast(I.q.length?p.n+' braucht gerade '+bpNeedT():p.n+' ist gesund');vib();return}
+ L.splice(+i,1);I.q.splice(j,1);const done=!I.q.length;if(done){I.k='';I.wd={}}save();const b=$('#sh [data-a=bpmu][data-v="'+i+'"]'),stg=$('#bpStA')||$('#bpTkS');
+ if(b&&stg){const f=document.createElement('i');f.className='bpfood';f.textContent=BPMED[m.k][1];document.body.appendChild(f);const q=b.getBoundingClientRect(),r=stg.getBoundingClientRect();
+  f.animate([{transform:`translate(${q.left+q.width/2-16}px,${q.top}px) scale(.7)`},{transform:`translate(${r.left+r.width/2-16}px,${r.top+r.height*.35}px) scale(1.3) rotate(20deg)`,offset:.7},{transform:`translate(${r.left+r.width/2-16}px,${r.top+r.height*.45}px) scale(0)`,opacity:0}],{duration:750,easing:'ease-in-out'}).onfinish=()=>{f.remove();bpFx(done?'💖':'✨',done?18:8,r);if(done)bpRain('💖',24)}}
+ vib();setTimeout(()=>{bpRe();bpHome();if(done)bpPop('💖 '+p.n+' ist wieder gesund! Ab jetzt gibt es wieder volle Punkte.',{go:'c'})},800)}
+/* Deko am Begleiter: Pflaster/Fieber + Bedarf über dem Kopf */
+const bpSickDeco=()=>{if(!bpSick())return'';const I=S.bp.ill;return`<i class="hpsk">${I.k=='v'?'🩹':'🤒'}</i><i class="hpnd">${I.q.map(k=>BPMED[k][1]).join('')}</i>`};
+function bpSickTap(){const p=bpPet();if(!p)return;bpBubble(HP.el.getBoundingClientRect(),I_need());setTimeout(()=>{bpSel=p.id;bpMkOpen=1;bpOpenSheet('c')},650)}
+const I_need=()=>['Mir geht’s nicht gut …','Hilfst du mir?','Aua …','Ich brauche '+bpNeedT()][Math.floor(Math.random()*4)];
+/* Medikit (aufklappbar) im Tiere-Bereich */
+function bpMkH(c){const B=S.bp,me=B.u.pet==c.id;if(!me||!bpOn())return'';const L=bpMeds(),n=bpSick(),I=bpIll();if(!n&&!L.length)return'';const now=Date.now(),cd=x=>{const s=Math.max(0,x-now),d=Math.floor(s/864e5),h=Math.floor(s%864e5/36e5),mi=Math.floor(s%36e5/6e4);return d?d+' T '+h+' Std':h?h+' Std '+mi+' Min':mi+' Min'};
+ const slots=[0,1,2].map(i=>{const m=L[i];return m?`<button class="mks${I.q.includes(m.k)?' need':''}" data-a="bpmu" data-v="${i}"><span>${BPMED[m.k][1]}</span><b>${BPMED[m.k][0]}</b><small>⏳ ${BPMED[m.k][4]} in ${cd(m.x)}</small></button>`:`<div class="mks em"><span>＋</span><small>Leer</small></div>`}).join('');
+ return`<div class="card bpmk${bpMkOpen?' open':''}"><button class="mkh" data-a="bpmk"><span class="mkbx"><i></i></span><b>Medikit</b><small>${n?'Braucht: '+I.q.map(k=>BPMED[k][1]).join(' '):L.length+' / 3'}</small><em>${bpMkOpen?'▴':'▾'}</em></button>
+<div class="mkb"><div class="mkin">${slots}</div>${n?`<p class="mu mkt">${c.n} ist ${I.k=='v'?'verletzt':'krank'}: ${Math.round((1-bpSickF())*100)} % weniger Punkte. Tippe passende Medizin an. Wird der Monat wieder positiv, erholt sich ${c.n} etwas von selbst.</p><div class="mkshop">${Object.entries(BPMED).map(([k,v])=>`<button class="cb" data-a="bpmb" data-v="${k}"${I.q.includes(k)?'':' disabled'}>${v[1]} ${v[0]} · ${v[2]} ⭐</button>`).join('')}</div>`:`<p class="mu mkt">Medizin hält nicht ewig – sie verschwindet, wenn sie abläuft.</p>`}</div></div>`}
+BPA.bpmk=()=>{bpMkOpen=!bpMkOpen;bpRe();vib()};BPA.bpmb=v=>bpMedBuy(v);BPA.bpmu=v=>bpMedUse(v);
+/* ===== Aufgaben: dein Begleiter überreicht die Belohnungen ===== */
+const bpHand=()=>bpPet()?bpTk().filter(x=>x.ok&&x.sec!='o'):[];
+const bpGvT=(p,x)=>{const r=x.ch?'eine '+BXT[x.ch].n+'-Kiste':x.p+' ⭐',L=[`Ich habe hier ${r} für dich gefunden, als ich weg war!`,`Du hast „${bpUn(x.t)}“ geschafft – hier, ${r} für dich!`,`Schau mal, was ich mitgebracht habe: ${r}!`,`Psst … ${r}. Für dich. Weil du so dranbleibst!`];return L[bpHash(x.id+bpD())%L.length]};
+function bpTkStage(){const p=bpPet();if(!p||!bpFound()&&!bpSick())return p?`<div class="card bptks hid"><span class="bptkh">🐾</span><div class="bptkb q"><small>${esc(bpMood())}</small></div></div>`:'';const L=bpHand(),x=L[0],sk=bpSick();
+ return`<div class="card bptks${x?' gv':''}"><div class="bptkA" id="bpTkS" data-c="${p.id}" data-a="${x?'bpgv':'bptk'}"${x?` data-v="${x.id}"`:''}>${crSvg(p,{s:104})}${bpItemH(p)}${sk?`<i class="stnd">${S.bp.ill.q.map(k=>BPMED[k][1]).join('')}</i>`:''}</div>
+<div class="bptkb${x?'':' q'}">${x?`<b>${esc(bpGvT(p,x))}</b><button class="bpk" data-a="bpgv" data-v="${x.id}">Danke, ${esc(p.n)}!</button>${L.length>1?`<small class="mu">${p.n} hat noch ${L.length-1} weitere${L.length-1>1?'':'s'} für dich</small>`:''}`:`<small>${esc(sk?p.n+' fühlt sich nicht gut – schau ins Medikit bei „Tiere“.':bpMood())}</small>`}</div></div>`}
+/* Überreichen: Tierchen hüpft, Sterne fliegen zu den Punkten, dann wird gutgeschrieben */
+function bpHandOver(id){const x=bpTk().find(t=>t.id==id&&t.ok);if(!x){return}if(bpHandOver.b)return;bpHandOver.b=1;setTimeout(()=>bpHandOver.b=0,1200);
+ const st=$('#bpTkS'),sv=st&&st.querySelector('.crt'),tg=$('#sh .bph .bpn');if(!st||!tg||RM.matches){bpClaim(id);return}
+ const top=$('#sh .sp');if(top&&st.getBoundingClientRect().top<0)top.scrollTo({top:0,behavior:'smooth'});
+ if(sv){sv.classList.remove('joy');void sv.getBBox;sv.classList.add('joy');sv.classList.add('tlk');setTimeout(()=>sv.classList.remove('joy','tlk'),1300)}
+ const r=st.getBoundingClientRect(),q=tg.getBoundingClientRect(),n=x.ch?1:Math.min(8,Math.max(3,x.p||3));
+ for(let i=0;i<n;i++){const s=document.createElement('i');s.className='bpfly1';s.textContent=x.ch?'🎁':'⭐';s.style.fontSize=(x.ch?30:18)+'px';document.body.appendChild(s);const x0=r.left+r.width/2-9,y0=r.top+r.height*.45,x1=q.left+10,y1=q.top+6,mx=(x0+x1)/2+(Math.random()-.5)*120;
+  s.animate([{transform:`translate(${x0}px,${y0}px) scale(.3)`,opacity:0},{transform:`translate(${mx}px,${Math.min(y0,y1)-70-Math.random()*40}px) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.6)`,opacity:.9}],{duration:750+i*60,delay:i*70,easing:'cubic-bezier(.4,.1,.4,1)'}).onfinish=()=>s.remove()}
+ vib();setTimeout(()=>{bpClaim(id);const nn=$('#sh .bph .bpn');if(nn){nn.classList.remove('bump');void nn.offsetWidth;nn.classList.add('bump')}},780+n*70)}
+BPA.bpgv=v=>bpHandOver(v);
+/* ===== Willkommen zurück: nach einer Pause heimlich mehr Glück in Kisten + eine Willkommens-Kiste ===== */
+function bpBack(d0,d1){const B=S.bp,g=Math.round((new Date(d1+'T12:00')-new Date(d0+'T12:00'))/864e5);if(!(g>=3))return;
+ B.lk={n:g>=14?4:3,f:Math.min(2.6,1.25+g/12)};try{devLog('bonus','Pause '+g+' Tage → Glücksschub')}catch(e){}
+ if(g<4||!bpOn())return;const k=g>=21?'g':g>=9?'s':'b',p=bpPet();B.inv[k]++;bpLog({p:0,t:'Willkommen zurück nach '+g+' Tagen → '+BXT[k].n+'-Kiste'});
+ setTimeout(()=>bpPop(`👋 Willkommen zurück! ${p?p.n+' hat':'Wir haben'} dir eine ${BXT[k].n}-Kiste aufgehoben – je länger du weg warst, desto besser die Kiste.`,{go:'k'}),900)}
+/* ===== Besondere Welten (legendär & geheim): eigene Tasten-Effekte, mehr Vorbeiflüge, lebendiger Hintergrund ===== */
+const BPWX={drache:['🔥','#ff7a45','•'],sturm:['🪶','#62b4ff','≈'],mond:['✧','#c3cae0','✧'],geist:['✦','#5de8c4','✦'],kosmos:['★','#d98bff','★'],licht:['✨','#ffd84d','●']};
+function bpWxApply(){const B=S.bp,U=B&&B.u;let wx='';if(U&&bpOn())for(const w of BPWL){if(!w[3]||!BPWX[w[0]])continue;if(w[2].split(' ').every(x=>{const[k,v]=x.split(':');return U[k]==v})){wx=w[0];break}}
+ const d=document.body.dataset;if((d.wx||'')!=wx){d.wx=wx;document.body.style.setProperty('--wxc',wx?BPWX[wx][1]:'');try{devLog('bonus','Welt-Effekte: '+(wx||'aus'))}catch(e){}}}
+/* Tastendruck: kleine Explosion im Stil der Welt */
+addEventListener('pointerdown',e=>{const wx=document.body.dataset.wx;if(!wx||RM.matches)return;const k=e.target.closest&&e.target.closest('.pad .key,.cb,.go,.chip');if(!k)return;const W=BPWX[wx],r=k.getBoundingClientRect(),x=e.clientX||r.left+r.width/2,y=e.clientY||r.top+r.height/2,big=k.classList.contains('key');
+ const g=document.createElement('i');g.className='wxr wx-'+wx;g.style.cssText=`left:${x}px;top:${y}px`;document.body.appendChild(g);setTimeout(()=>g.remove(),650);
+ const n=big?6:3;for(let i=0;i<n;i++){const p=document.createElement('i');p.className='bpfly1 wxp wx-'+wx;p.textContent=i%2?W[2]:W[0];p.style.fontSize=(big?11:9)+Math.random()*7+'px';document.body.appendChild(p);const a=Math.random()*Math.PI*2,d=26+Math.random()*(big?40:24);
+  p.animate([{transform:`translate(${x-6}px,${y-6}px) scale(.4)`,opacity:1},{transform:`translate(${x-6+Math.cos(a)*d}px,${y-6+Math.sin(a)*d-(wx=='drache'||wx=='licht'?24:0)}px) scale(1) rotate(${a*80}deg)`,opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}},true);
+/* ===== Meldungen als Sprechblase des Begleiters ===== */
+function bpSpP(){try{return S.bp&&bpOn()&&bpPet()||null}catch(e){return null}}
+function bpTalk(el,ms){const sv=el&&el.querySelector('svg.crt');if(!sv)return;sv.classList.add('tlk');el.classList.add('talk');setTimeout(()=>{sv.classList.remove('tlk');el.classList.remove('talk')},ms||1800);
+ if(HP&&HP.el.isConnected&&!HP.busy&&!RM.matches){const h=HP.el.querySelector('.crt');if(h){h.classList.add('tlk');HP.talk=1;setTimeout(()=>{h.classList.remove('tlk');if(HP)HP.talk=0},ms||1800)}}}
+/* ===== App-Symbol (nur Android-App, normale Einstellung – nicht Teil des Bonusprogramms) ===== */
+const ICS={eur:'€',usd:'$',gbp:'£',jpy:'¥'},ICT={std:'Klassisch',neon:'Cyberpunk',gold:'Gold',mint:'Mint'};
+const icoOk=()=>{try{return NP()!='web'&&!!NAV('AppIcon')}catch(e){return false}},icoCur=()=>{const v=localStorage.getItem('geld_ico')||'eur_std',[a,b]=v.split('_');return ICS[a]&&ICT[b]?[a,b]:['eur','std']};
+let icoSel=null,icoSynced=0;
+function icoCard(){if(!icoOk())return'';if(!icoSynced){icoSynced=1;try{plug('AppIcon').get().then(r=>{if(r&&r.id&&r.id!=(localStorage.getItem('geld_ico')||'eur_std')){localStorage.setItem('geld_ico',r.id);if(tab==3)render()}}).catch(()=>{})}catch(e){}}
+ const[cs,ct]=icoCur(),sg=icoSel||cs;
+ return`<div class="card" id="icocard"><h4>App-Symbol</h4><div class="icsg">${Object.entries(ICS).map(([k,v])=>`<button class="${k==sg?'on':''}" data-a="icos" data-v="${k}">${v}</button>`).join('')}</div>
+<div class="icst">${Object.entries(ICT).map(([k,n])=>{const on=sg==cs&&k==ct;return`<button class="icb${on?' on':''}" data-a="ico" data-v="${sg}_${k}"><i class="icg ic-${k}"><b>${ICS[sg]}</b></i><small>${n}</small></button>`}).join('')}</div><p class="mu" style="margin:10px 2px 0;font-size:12px">Das Symbol auf dem Startbildschirm wechselt nach ein paar Sekunden. Manche Startbildschirme brauchen danach einen neuen Platz für die App.</p></div>`}
+BPA.icos=v=>{if(ICS[v]){icoSel=v;render();vib()}};
+BPA.ico=v=>{const[a,b]=String(v).split('_');if(!ICS[a]||!ICT[b])return;let P=null;try{P=plug('AppIcon')}catch(e){}if(!P){toast('Geht nur in der Android-App');return}
+ P.set({id:a+'_'+b}).then(()=>{localStorage.setItem('geld_ico',a+'_'+b);icoSel=null;vib();toast('Neues App-Symbol: '+ICS[a]+' · '+ICT[b]);render();try{devLog('app','App-Symbol '+a+'_'+b)}catch(e){}}).catch(e=>{toast('App-Symbol konnte nicht geändert werden');try{devErr('AppIcon: '+(e&&e.message))}catch(x){}})};
 
 /* ===== Entwicklermodus: nur auf entsperrten Geräten sichtbar, eigener Testnutzer, alles umkehrbar ===== */
 const DEV=()=>!!localStorage.getItem('geld_devon'),DVK=()=>!!localStorage.getItem('geld_dev');let DVT=[];
@@ -2507,8 +2926,13 @@ function devLog(k,t){if(!devLogOn())return;const L=devLogs();L.push([Date.now(),
 const devDesc=el=>{if(!el||!el.tagName)return'?';const b=el.closest('[data-a]')||el,cl=(typeof b.className=='string'?b.className:'').trim().split(/\s+/).filter(Boolean).slice(0,3).join('.'),tx=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,32);
  return b.tagName.toLowerCase()+(b.id?'#'+b.id:'')+(cl?'.'+cl:'')+(b.dataset&&b.dataset.a?' [a='+b.dataset.a+(b.dataset.v!=null?' v='+b.dataset.v:'')+']':'')+(tx?' „'+tx+'“':'')+(b!==el?' ← '+el.tagName.toLowerCase():'')};
 addEventListener('click',e=>{if(devLogOn())devLog('tap',devDesc(e.target)+' @'+Math.round(e.clientX)+','+Math.round(e.clientY))},true);
-addEventListener('error',e=>devLog('err',(e.message||'Fehler')+' '+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
-addEventListener('unhandledrejection',e=>devLog('err','Promise: '+String(e.reason&&(e.reason.message||e.reason))));
+/* Fehler: auf Entwickler-Geräten sofort Hinweis zeigen und das Protokoll rot leuchten lassen, bis es geteilt oder geleert wurde */
+let DVE=0;const devErrOn=()=>DVK()&&localStorage.getItem('geld_deverr')=='1';
+function devErr(m){devLog('err',m);if(!DVK())return;localStorage.setItem('geld_deverr','1');document.body.classList.add('dverrb');if(Date.now()-DVE>20000){DVE=Date.now();setTimeout(()=>{try{toast('⚠️ Fehler aufgetreten – bitte Protokoll teilen (Entwickler → Protokoll)')}catch(e){}},50)}
+ document.querySelectorAll('[data-a=dvo],[data-v=l1],[data-v=l3]').forEach(b=>b.classList.add('dverr'))}
+const devErrOff=()=>{localStorage.removeItem('geld_deverr');document.body.classList.remove('dverrb');document.querySelectorAll('.dverr').forEach(b=>b.classList.remove('dverr'))};
+addEventListener('error',e=>devErr((e.message||'Fehler')+' '+(e.filename||'').split('/').pop()+':'+(e.lineno||'')+(e.error&&e.error.stack?' · '+String(e.error.stack).split('\n').slice(1,3).join(' ').replace(/\s+/g,' ').slice(0,140):'')));
+addEventListener('unhandledrejection',e=>devErr('Promise: '+String(e.reason&&(e.reason.message||e.reason))));
 document.addEventListener('visibilitychange',()=>devLog('app',document.hidden?'in den Hintergrund':'wieder sichtbar'));
 let DVV='';const devTick=()=>{if(!devLogOn())return;const v='tab '+tab+(hSh?' · Fenster':'')+(LQ.matches?' · quer':'');if(v!=DVV){DVV=v;devLog('view',v)}};
 new MutationObserver(()=>{if(!devLogOn())return;const h=$('#sh .sp h4');if(h&&$('#sh.open'))devLog('sheet',h.textContent.slice(0,40))}).observe($('#sh'),{childList:true});
@@ -2517,7 +2941,7 @@ async function devShare(txt,name){if(NP()!='web'){const F=plug('Filesystem'),Sh=
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 const devLogTxt=()=>{const o=+localStorage.getItem('geld_devt')||0;return`Geld ${APPV}/${NATV} · ${NP()} · ${innerWidth}×${innerHeight} · ${S.glass?'Glas':'normal'} · ${bpDark()?'dunkel':'hell'} · ${DEV()?'Testnutzer':'echte Daten'}${o?' · Zeitreise '+Math.round(o/864e5)+' Tage':''}\n`+
  devLogs().map(([d,k,t])=>{const x=new Date(d);return P(x.getDate())+'.'+P(x.getMonth()+1)+' '+P(x.getHours())+':'+P(x.getMinutes())+':'+P(x.getSeconds())+'.'+String(x.getMilliseconds()).padStart(3,'0')+' '+k.padEnd(5)+' '+t}).join('\n')};
-const devLink=()=>DVK()?`<button class="dvl" data-a="dvo">${DEV()?'🛠 Entwicklermodus aktiv – öffnen':'Entwickler'}</button>`:'';
+const devLink=()=>DVK()?`<button class="dvl${devErrOn()?' dverr':''}" data-a="dvo">${devErrOn()?'⚠️ Fehler im Protokoll – ':''}${DEV()?'🛠 Entwicklermodus aktiv – öffnen':'Entwickler'}</button>`:'';
 function devTap(){const n=Date.now();DVT=DVT.filter(t=>n-t<3000);DVT.push(n);if(DVT.length>=7){DVT=[];devPw()}}
 function devPw(){openSheet(`<div class="shh"><div class="gr"></div><h4>Entwickler</h4></div><div class="card" style="padding:16px"><div class="in"><input id="dvpw" type="password" placeholder="Passwort" autocomplete="off"></div><button class="go" data-a="dvp" style="margin-top:12px">Entsperren</button></div>`);setTimeout(()=>{const i=$('#dvpw');if(i)i.focus()},300)}
 function devOn(){localStorage.setItem('geld_devbak',JSON.stringify({a:localStorage.getItem(K),e:localStorage.getItem('geldecu')}));localStorage.setItem('geld_devon','1');localStorage.removeItem(K);localStorage.removeItem('geldecu');devLog('dev','Testnutzer gestartet');location.reload()}
@@ -2566,27 +2990,31 @@ const DVA={
  n1:['Erinnerung in 5 s',()=>devN(1899,'Geld','Heute schon etwas ausgegeben? Jetzt kurz eintragen.','add')],n2:['Verliehen in 5 s',()=>devN(1999,'Geld · Verliehen','Test: offene Beträge ansehen','lent')],
  n3:['Spar-Moment in 5 s',()=>{S.bp.np.push(Date.now()+5000);devN(2099,'Geld · Spar-Moment','Lust, jetzt etwas zurückzulegen? Jeder Betrag zählt.','save')}],
  x1:['Beispieldaten (6 Monate)',devData],x2:['Verliehen, 4 Tage alt',()=>S.tx.push({id:Date.now()-4*864e5,t:'l',a:20,c:S.cats[0].id,d:ymd(new Date(Date.now()-4*864e5)),n:'Test'})],
- x3:['Alles leeren (nur Testnutzer)',()=>{if(!DEV()){toast('Nur im Testnutzer');return}localStorage.removeItem(K);location.reload()}],w1:['Widget aktualisieren',()=>{PETPNG={id:'',d:''};wdSync();toast('Widget wird aktualisiert')}],
+ k1:['Tierchen krank machen',()=>{const I=bpIll();I.q=['md','vt'];I.k='k';bpHome()}],k2:['Tierchen verletzen',()=>{const I=bpIll();I.q=['pf'];I.k='v';bpHome()}],k3:['Wieder gesund',()=>{const I=bpIll();I.q=[];I.k='';I.wd={};I.neg=0;I.sv=0;bpHome()}],
+ k4:['Medizin ins Medikit',()=>{['pf','md','vt'].forEach(k=>bpMedAdd(k,'Entwickler'))}],k5:['Medizin fast abgelaufen',()=>{bpMeds().forEach(m=>m.x=Date.now()+90e3)}],
+ k6:['Snacks vom Event geben',()=>{const e=bpEvNow(),L=BPSN[e?e.id:'adv'];L.forEach(s=>S.bp.sn[s[0]]=(S.bp.sn[s[0]]||0)+1)}],k7:['Geschenk wieder zeigen',()=>{S.bp.gf={};bpHome()}],
+ k8:['Alle Gegenstände',()=>{Object.keys(BPIT).forEach(k=>{if(k!='std'&&!S.bp.evo.includes('it:'+k))S.bp.evo.push('it:'+k)})}],k9:['Willkommen zurück (12 Tage)',()=>{bpBack(ymd(new Date(Date.now()-12*864e5)),bpD())}],
+ x3:['Alles leeren (nur Testnutzer)',()=>{if(!DEV()){toast('Nur im Testnutzer');return}window.GDVX=1;localStorage.removeItem(K);localStorage.removeItem('geldecu');location.reload()}],w1:['Widget aktualisieren',()=>{PETPNG={id:'',d:''};wdSync();toast('Widget wird aktualisiert')}],
  l1:['Protokoll ansehen',()=>openSheet(devLogH())],l2:['Protokoll kopieren',()=>{try{navigator.clipboard.writeText(devLogTxt()).then(()=>toast('Kopiert'),()=>toast('Kopieren nicht möglich'))}catch(e){toast('Kopieren nicht möglich')}}],
  l3:['Protokoll teilen',()=>{const d=new Date();devShare(devLogTxt(),'geld-protokoll-'+ymd(d)+'_'+P(d.getHours())+'-'+P(d.getMinutes())+'.txt')}],l4:['Protokoll leeren',()=>{DVL=[];localStorage.removeItem('geld_devlog')}],
  l5:['Protokoll an/aus',()=>{localStorage.getItem('geld_devlogoff')=='1'?localStorage.removeItem('geld_devlogoff'):localStorage.setItem('geld_devlogoff','1')}],
  off:['Entwicklermodus beenden',devOff]};
 const DVG=[['Protokoll',['l1','l2','l3','l4','l5']],['Zeitreise',['t1','t7','t30','tm1','t0']],['Events',['e1','e24','e31','ev','eo','es','eh','ea','e0']],['Punkte',['p10','p100','p1k','p0','pd']],
  ['Kisten',['kb','ks','kg','ko','kp','f0','f2','f3','f4']],['Tierchen & Designs',['am','a3','al','ag','a1','ap','an','ad','a0','x9']],['Versteck',['h9','h0','h1','h2','h3']],
- ['Aufgaben & Einführung',['d0','dw','dw2','ds','dp','di','dn']],['Anzeigen',['rm','ry','up']],['Benachrichtigungen',['n1','n2','n3']],['Daten',['x1','x2','w1','x3']]];
+ ['Aufgaben & Einführung',['d0','dw','dw2','ds','dp','di','dn']],['Anzeigen',['rm','ry','up']],['Benachrichtigungen',['n1','n2','n3']],['Tierchen v44',['k1','k2','k3','k4','k5','k6','k7','k8','k9']],['Daten',['x1','x2','w1','x3']]];
 function devLogH(){const L=devLogs().slice(-250).reverse();return`<div class="shh"><div class="gr"></div><h4>Protokoll · ${devLogs().length}</h4></div><div class="dvg"><button class="cb" data-a="dv" data-v="l2">Kopieren</button><button class="cb" data-a="dv" data-v="l3">Teilen</button></div>
 <div class="card dvlog">${L.length?L.map(([d,k,t])=>{const x=new Date(d);return`<div><time>${P(x.getHours())}:${P(x.getMinutes())}:${P(x.getSeconds())}</time><b class="k-${esc(k)}">${esc(k)}</b><span>${esc(t)}</span></div>`}).join(''):'<p class="mu">Noch leer.</p>'}</div><button class="cb" data-a="dvo">‹ Zurück</button>`}
 function devH(){const o=+localStorage.getItem('geld_devt')||0,fr=localStorage.getItem('geld_devfr'),z=bpSpot();return`<div class="shh"><div class="gr"></div><h4>Entwicklermodus</h4></div>${DEV()?`<p class="mu" style="margin:0 4px 10px">Testnutzer aktiv · ${new Date().toLocaleDateString('de-DE')}${o?' ('+(o>0?'+':'')+Math.round(o/864e5)+' Tage)':''} · ${Math.floor(S.bp.pts)} Punkte · Versteck: ${z?z.sp.id+' – '+z.sp.n:'–'}${fr?' · Zug: '+BPR[+fr].n:''} · Protokoll: ${devLogOn()?devLogs().length+' Einträge':'aus'}</p>
-${DVG.map(([t,L])=>`<h5 class="eh">${t}</h5><div class="dvg">${L.map(k=>`<button class="cb" data-a="dv" data-v="${k}">${DVA[k][0]}</button>`).join('')}</div>`).join('')}<button class="btn" data-a="dv" data-v="off" style="margin-top:18px">Entwicklermodus beenden – echte Daten zurück</button>`
+${DVG.map(([t,L])=>`<h5 class="eh">${t}</h5><div class="dvg">${L.map(k=>`<button class="cb${devErrOn()&&(k=='l1'||k=='l3')?' dverr':''}" data-a="dv" data-v="${k}">${DVA[k][0]}</button>`).join('')}</div>`).join('')}<button class="btn" data-a="dv" data-v="off" style="margin-top:18px">Entwicklermodus beenden – echte Daten zurück</button>`
 :`<p class="mu" style="margin:0 4px 14px">Startet einen leeren Testnutzer. Deine echten Daten werden sicher beiseitegelegt und beim Beenden genau so zurückgeholt.</p><button class="go" data-a="dvs">Entwicklermodus starten</button>
-<h5 class="eh">Protokoll</h5><div class="dvg"><button class="cb" data-a="dv" data-v="l1">Ansehen (${devLogs().length})</button><button class="cb" data-a="dv" data-v="l3">Teilen</button><button class="cb" data-a="dv" data-v="l4">Leeren</button><button class="cb" data-a="dv" data-v="l5">${devLogOn()?'Aufzeichnung aus':'Aufzeichnung an'}</button></div>`}
+<h5 class="eh">Protokoll</h5><div class="dvg"><button class="cb${devErrOn()?' dverr':''}" data-a="dv" data-v="l1">Ansehen (${devLogs().length})</button><button class="cb${devErrOn()?' dverr':''}" data-a="dv" data-v="l3">Teilen</button><button class="cb" data-a="dv" data-v="l4">Leeren</button><button class="cb" data-a="dv" data-v="l5">${devLogOn()?'Aufzeichnung aus':'Aufzeichnung an'}</button></div>`}
 <h5 class="eh">Echte Daten</h5><button class="cb" data-a="dvr">${DVR?'Wirklich? Tierchen, Punkte, Kisten und Designs auf Anfang':'Bonusprogramm auf Anfang setzen (wie bei neuen Nutzern)'}</button><p class="mu" style="margin:6px 4px 0;font-size:12px">Deine Buchungen bleiben. Danach startet die Einführung wie bei allen anderen.</p>
 ${DEV()?'':'<button class="btn" data-a="dvx" style="margin-top:14px">Entwickler-Eintrag auf diesem Gerät ausblenden</button>'}`}
 let DVR=0;
 function devAct(a,v){if(a=='dvo'){openSheet(devH());return}if(a=='dvs'){devOn();return}if(a=='dvx'){localStorage.removeItem('geld_dev');closeSheet();render();return}
  if(a=='dvr'){if(!DVR){DVR=1;const sp=$('#sh .sp');if(sp){const y=sp.scrollTop;sp.innerHTML=devH();sp.scrollTop=y}setTimeout(()=>{DVR=0},5000);return}DVR=0;devRealReset();return}
  if(a=='dvp'){const i=$('#dvpw');if(i&&bpHash('geld:'+i.value.trim())==1056024201){localStorage.setItem('geld_dev','1');vib();devLog('dev','Gerät entsperrt');openSheet(devH());render()}else{vib();toast('Falsches Passwort')}return}
- if(a=='dv'){const f=DVA[v];if(!f)return;devLog('dev',f[0]);f[1]();if(v=='l1'||v=='off'||v=='h9')return;if(/^l[2-5]$/.test(v)){const sp=$('#sh .sp');if(sp&&sp.querySelector('.dvg')&&!sp.querySelector('.dvlog')){const y=sp.scrollTop;sp.innerHTML=devH();sp.scrollTop=y}return}
+ if(a=='dv'){const f=DVA[v];if(!f)return;devLog('dev',f[0]);f[1]();if(window.GDVX)return;if(v=='l3'||v=='l4')devErrOff();if(v=='l1'||v=='off'||v=='h9')return;if(/^l[2-5]$/.test(v)){const sp=$('#sh .sp');if(sp&&sp.querySelector('.dvg')&&!sp.querySelector('.dvlog')){const y=sp.scrollTop;sp.innerHTML=devH();sp.scrollTop=y}return}
   if(S.bp)S.bp.nf=null;save();bpApply();render();const sp=$('#sh .sp');if(sp&&sp.querySelector('.dvg')&&!sp.querySelector('.dvlog')){const y=sp.scrollTop;sp.innerHTML=devH();sp.scrollTop=y}toast('✓ '+f[0])}}
 
 /* ===== Updates: neue Version von GitHub Pages holen ===== */
@@ -2604,7 +3032,7 @@ if(UP.st=='new'){if(!man&&UP.auto){UP.armed=1}else toast('Version '+UP.v+' ist d
 async function upApply(){if(UP.st!='new')return;toast('Wird aktualisiert …');if(APK()){try{await UPP().install({html:UP.html,v:UP.v})}catch(e){toast('Update fehlgeschlagen');UP.st='';upUi()}return}
 try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}setTimeout(()=>location.reload(),300)}
 function upPop(){const l=$('#lock');if(hSh||hRv||(l&&l.classList.contains('on')))return false;const a=UP.st=='apk';
- openSheet(`<div class="shh"><div class="gr"></div><h4>Update verfügbar</h4></div><div class="upp"><div class="upi">✨</div><b>Version ${UP.v} ist da</b><p class="mu">${a?'Dafür wird die App einmal neu installiert. Deine Daten bleiben erhalten.':'Die App lädt kurz neu. Deine Daten bleiben erhalten.'}</p><button class="go" data-a="upn">Jetzt aktualisieren</button><button class="cb" data-a="sx">Später</button></div>`);return true}
+ openSheet(`<div class="shh"><div class="gr"></div><h4>Update verfügbar</h4></div><div class="upp">${typeof bpSpP=='function'&&bpSpP()?`<div class="upi upiA">${crSvg(bpSpP(),{s:64})}</div><b class="upsb">Psst! Version ${UP.v} ist da</b>`:`<div class="upi">✨</div><b>Version ${UP.v} ist da</b>`}<p class="mu">${a?'Dafür wird die App einmal neu installiert. Deine Daten bleiben erhalten.':'Die App lädt kurz neu. Deine Daten bleiben erhalten.'}</p><button class="go" data-a="upn">Jetzt aktualisieren</button><button class="cb" data-a="sx">Später</button></div>`);return true}
 function upApkOld(){const P=UPP();if(P&&P.open)P.open({url:APKU}).catch(()=>location.href=APKU);else location.href=APKU}
 let upL=0;
 async function upApk(){const P=UPP();if(!(P&&UP.my>=4)){upApkOld();return}if(UP.dl!=null)return;
@@ -2906,7 +3334,9 @@ else if(a=='im'){LK.skip=Date.now();$('#imp').click()}
 else if(a=='ia'){const x=Math.round(parseFloat(($('#ina').value||'').replace(',','.'))*100)/100;if(!x||x<=0){vib();$('#ina').focus();return}S.inc.push({id:S.nid++,n:($('#inn').value||'').trim(),a:x,f:cur()});save();render();toast('Einkommen '+f(x)+' hinzugefügt')}
 else if(a=='ix'){const i=S.inc.findIndex(x=>x.id==v),w=S.inc[i];if(w){const rem=w.f>=cur();if(rem)S.inc.splice(i,1);else w.u=cur();save();render();toast('Einkommen gelöscht',()=>{if(rem)S.inc.splice(i,0,w);else delete w.u;save();render()})}}
 else if(a=='cm'){S.cm=!S.cm;amt='';save();render()}
-else if(a=='rs'){if(!arm){arm=1;render();setTimeout(()=>{arm=0;if(tab==3)render()},3000)}else{arm=0;S={tx:[],bud:{},inc:[],fix:{},fx:[],wk:[],yr:[],sp:[],cm:S.cm,glass:S.glass,cats:S.cats,nid:S.nid,bp:Object.assign(S.bp,{dp:{},wd:{},sk:[],skU:0})};save();toast('Alle Einträge gelöscht');render()}}});
+else if(a=='rs'){clearTimeout(window.RST);if(arm<2){arm++;render();window.RST=setTimeout(()=>{arm=0;if(tab==3)render()},4500)}else{arm=0;render();openSheet(`<div class="shh"><div class="gr"></div><h4>Alles löschen?</h4></div><p class="mu rsp">Alle Einträge, regelmäßigen Buchungen, Sparpläne und Budgets werden gelöscht. Kategorien, Einstellungen und dein Tierchen bleiben.</p><button class="cb dx" data-a="ex" style="margin-top:4px">Vorher eine Sicherung exportieren</button><button class="rsy" data-a="rsy">Löschen</button><button class="cb" data-a="rsn">Abbrechen</button>`)}}
+else if(a=='rsn'){closeSheet()}
+else if(a=='rsy'){{closeSheet();S={tx:[],bud:{},inc:[],fix:{},fx:[],wk:[],yr:[],sp:[],cm:S.cm,glass:S.glass,cats:S.cats,nid:S.nid,bp:Object.assign(S.bp,{dp:{},wd:{},sk:[],skU:0})};save();toast('Alle Einträge gelöscht');render()}}});
 async function exportData(){const txt=backupTxt(),d=new Date(),name='geld-backup-'+ymd(d)+'_'+P(d.getHours())+'-'+P(d.getMinutes())+'.json';
 if(NP()!='web'){const F=plug('Filesystem'),Sh=plug('Share');if(F&&Sh){try{const r=await F.writeFile({path:name,data:txt,directory:'CACHE',encoding:'utf8'});await Sh.share({title:'Geld-Backup',url:r.uri,dialogTitle:'Backup speichern'})}catch(e){if(!/cancel/i.test(String(e&&(e.message||e))))toast('Export nicht möglich')}return}}
 try{const file=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Geld-Backup'});return}}catch(e){if(e&&e.name=='AbortError')return}
