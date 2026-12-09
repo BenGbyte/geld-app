@@ -134,7 +134,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 13;
+  static final int NAT = 14;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -382,6 +382,7 @@ public class WidgetDataPlugin extends Plugin {
         .putBoolean("ol", Boolean.TRUE.equals(call.getBoolean("ol", false)))
         .putString("tm", call.getString("tm", "a"))
         .putString("pet", call.getString("pet", ""))
+        .putString("ks", call.getString("ks", "std"))
         .apply();
     GeldWidget.updateAll(getContext());
     call.resolve(new JSObject());
@@ -668,9 +669,10 @@ public class GeldWidget extends AppWidgetProvider {
     int yo = p.getInt("yo", 0);
     boolean ol = p.getBoolean("ol", false);
     String tm = p.getString("tm", "a");
+    String ks = p.getString("ks", "std");
     try {
       JSONObject c = new JSONObject(p.getString("per", "{}")).optJSONObject(String.valueOf(id));
-      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); yo = c.optInt("yo", yo); ol = c.optBoolean("ol", ol); tm = c.optString("tm", tm); }
+      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); yo = c.optInt("yo", yo); ol = c.optBoolean("ol", ol); tm = c.optString("tm", tm); ks = c.optString("ks", ks); }
     } catch (Exception ignored) {}
     JSONArray a;
     try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
@@ -730,6 +732,19 @@ public class GeldWidget extends AppWidgetProvider {
         int rc = "i".equals(bt) ? 2 : "l".equals(bt) ? 3 : "s".equals(bt) ? 4 : 1;
         RemoteViews b = new RemoteViews(pkg, lay(ctx, hz ? R.layout.widget_bt_h : R.layout.widget_bt_v, ol, tm));
         b.setTextViewText(R.id.wb, it.optString("l", "+"));
+        // v43: Knopf-Design aus dem Bonusprogramm (Hintergrund + Schriftfarbe, hell/dunkel passend zur Darstellung)
+        if (ks != null && !ks.isEmpty() && !"std".equals(ks)) {
+          String sk = "d".equals(tm) ? "_d" : "l".equals(tm) ? "_l" : "";
+          int kd = ctx.getResources().getIdentifier("widget_ks_" + ks + sk, "drawable", pkg);
+          int kc = ctx.getResources().getIdentifier("wks_" + ks + sk, "color", pkg);
+          if (kd != 0 && kc != 0) {
+            dr = kd;
+            try {
+              if (Build.VERSION.SDK_INT >= 31) b.setColorStateList(R.id.wb, "setTextColor", kc);
+              else b.setTextColor(R.id.wb, ctx.getColor(kc));
+            } catch (Throwable ignored) {}
+          }
+        }
         b.setInt(R.id.wb, "setBackgroundResource", dr);
         Intent ai = new Intent(ctx, MainActivity.class);
         ai.setAction(Intent.ACTION_VIEW);
@@ -1145,6 +1160,51 @@ cat > "$R/drawable/widget_btn_i.xml" <<'XML'
     <corners android:radius="16dp" />
 </shape>
 XML
+# v43: Knopf-Designs aus dem Bonusprogramm – je Design hell, dunkel und automatisch (über -night)
+mkdir -p "$R/drawable-night" "$R/values-night"
+ksd(){ cat > "$1" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#$2" />
+    <stroke android:width="1dp" android:color="#$3" />
+    <corners android:radius="16dp" />
+</shape>
+XML
+}
+printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' > "$R/values/widget_ks.xml"
+printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' > "$R/values-night/widget_ks.xml"
+while IFS='|' read -r k bl fl rl bd fd rd; do
+  [ -z "$k" ] && continue
+  ksd "$R/drawable/widget_ks_${k}.xml" "$bl" "$rl"
+  ksd "$R/drawable-night/widget_ks_${k}.xml" "$bd" "$rd"
+  ksd "$R/drawable/widget_ks_${k}_l.xml" "$bl" "$rl"
+  ksd "$R/drawable/widget_ks_${k}_d.xml" "$bd" "$rd"
+  printf '    <color name="wks_%s">#%s</color>\n    <color name="wks_%s_l">#%s</color>\n    <color name="wks_%s_d">#%s</color>\n' "$k" "$fl" "$k" "$fl" "$k" "$fd" >> "$R/values/widget_ks.xml"
+  printf '    <color name="wks_%s">#%s</color>\n' "$k" "$fd" >> "$R/values-night/widget_ks.xml"
+done <<'KS'
+wasser|FFE3F2FF|FF1769B5|241769B5|FF13263A|FF8FD0FF|298FD0FF
+pastell|FFFDEBF3|FFC2457C|1FC2457C|FF2B1A24|FFFFB3D1|24FFB3D1
+holz|FFF3E5D2|FF7A4A1E|247A4A1E|FF2A2017|FFE8C39A|24E8C39A
+neon|FFFFFFFF|FF0A9FB8|730A9FB8|FF10131F|FF6FF3FF|6B6FF3FF
+marmor|FFFBFBFC|FF3C4050|1A3C4050|FF23252D|FFE6E8EF|1AE6E8EF
+sterne|FFEEF0FB|FF4B4FA8|1F4B4FA8|FF151936|FFE7E9FF|1FE7E9FF
+gold|FFFBF1D4|FF8A6200|298A6200|FF2A2210|FFFFD666|2EFFD666
+bonbon|FFFFF1F6|FFD23F78|1FD23F78|FF2A1620|FFFF9FC4|24FF9FC4
+pixel|FFF1F4EF|FF2E7D32|382E7D32|FF1B201B|FF9CFF57|389CFF57
+eis|FFEEF8FF|FF2F86C2|292F86C2|FF142433|FFBFE6FF|2EBFE6FF
+lava|FFFFF0E8|FFC2410C|29C2410C|FF26120D|FFFF9A5A|33FF9A5A
+wolke|FFF7FBFF|FF4B6B8F|1F4B6B8F|FF1D2530|FFD7E6F7|1FD7E6F7
+perlmutt|FFFAF7FF|FF7A6AA8|247A6AA8|FF231F2B|FFE8DCFF|24E8DCFF
+geist|FFF6F4FD|FF6B5CA8|1F6B5CA8|FF1A1726|FFD9D0FF|24D9D0FF
+galaxie|FFF3EEFE|FF6A3FD1|246A3FD1|FF160F2E|FFE5C8FF|29E5C8FF
+licht|FFFFFBEA|FFA87200|29A87200|FF241D0C|FFFFE27A|33FFE27A
+herz|FFFFF0F4|FFD6336C|24D6336C|FF2A1219|FFFF8FB0|29FF8FB0
+ei|FFFFFAF0|FFA06D00|24A06D00|FF26220F|FFFFE58A|29FFE58A
+sand|FFFBF3E3|FF9A6B2C|249A6B2C|FF28221A|FFF2D6A6|24F2D6A6
+kuerbis|FFFFF2E6|FFC2410C|24C2410C|FF2A1608|FFFFA94D|29FFA94D
+KS
+printf '</resources>\n' >> "$R/values/widget_ks.xml"
+printf '</resources>\n' >> "$R/values-night/widget_ks.xml"
 cat > "$R/values/widget_colors.xml" <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
