@@ -135,7 +135,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 19;
+  static final int NAT = 20;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -1304,7 +1304,7 @@ for f in "$R"/layout/widget_geld.xml "$R"/layout/widget_it_*.xml "$R"/layout/wid
   sed 's#<TextView#<TextView android:shadowColor="@color/wl_ol" android:shadowDx="0" android:shadowDy="0" android:shadowRadius="2.5"#g' "${b}_l.xml" > "${b}_l_o.xml"
 done
 for o in v h; do
-  if [ "$o" = v ]; then PW='android:layout_width="match_parent" android:layout_height="wrap_content"'; else PW='android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginLeft="3dp" android:layout_marginRight="3dp"'; fi
+  if [ "$o" = v ]; then PW='android:layout_width="match_parent" android:layout_height="wrap_content"'; else PW='android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginLeft="3dp" android:layout_marginRight="3dp"'; fi
   cat > "$R/layout/widget_pet_${o}.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
