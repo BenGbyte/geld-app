@@ -135,7 +135,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 18;
+  static final int NAT = 19;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
