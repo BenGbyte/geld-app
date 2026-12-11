@@ -1644,6 +1644,21 @@ body[data-ak]:not([data-ak=""]) #sh .gr{background:color-mix(in srgb,var(--blue)
 .wlpl small{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.wlpl small em{font-style:normal;font-weight:600;font-size:10px;color:var(--mu)}
 .stnd,.hpnd{white-space:nowrap}.stnd .hmd,.hpnd .hmd{display:inline;white-space:nowrap}
 
+.bph0 .hpnd.ndout{animation:ndOut .25s ease-in forwards}@keyframes ndOut{to{opacity:0;transform:translate(-50%,-6px) scale(.8)}}
+/* ===== v54: Sprechblase – Spitze zeigt immer genau auf die Mitte des Tierchens =====
+   Punkte-Blase: immer mittig über dem Kopf (kein Seitenwechsel beim Laufen → kein Springen/Nachziehen).
+   Große Blase: links oder rechts, aber die Spitze liegt immer über der Mitte. */
+.bph0 .hps.mini,.bph0 .hps.mini.r,.bph0 .hps.mini.l,.bph0 .hps.mini.tp,.bph0 .hps.mini.tp.r,.bph0 .hps.mini.tp.l{left:calc(50% - 26px)!important;right:auto!important;width:52px;bottom:calc(100% - var(--it,14%) + 8px)!important}
+.bph0 .hps.mini::before{left:16px!important;right:auto!important}.bph0 .hps.mini::after{left:18.4px!important;right:auto!important}
+.bph0 .hps.open.r{left:calc(50% - 26px)!important;right:auto!important}.bph0 .hps.open.l{right:calc(50% - 26px)!important;left:auto!important}
+.bph0 .hps.open.r::before{left:16px!important;right:auto!important}.bph0 .hps.open.r::after{left:18.4px!important;right:auto!important}
+.bph0 .hps.open.l::before{right:16px!important;left:auto!important}.bph0 .hps.open.l::after{right:18.4px!important;left:auto!important}
+.bph0 .hps.open{bottom:calc(100% - var(--it,14%) + 8px)!important}
+.bph0:has(.hpnd) .hps.mini,.bph0:has(.hpnd) .hps.mini.r,.bph0:has(.hpnd) .hps.mini.l,.bph0:has(.hpnd) .hps.mini.tp,.bph0:has(.hpnd) .hps.open{bottom:calc(100% - var(--it,14%) + 38px)!important}
+.bph0 .hps{transition:none!important;will-change:auto}
+
+.icg.icimg{background:none!important}.icg.icimg img{width:100%;height:100%;display:block}
+
 
 /* ===== Tierchen: Grundanimationen ===== */
 .crt{display:block;overflow:visible}
@@ -1734,7 +1749,7 @@ body.glass .cb.dx{background:linear-gradient(135deg,color-mix(in srgb,var(--blue
 /* Entwicklermodus: Zeitreise (wirkt nur, solange der Testnutzer aktiv ist) */
 (()=>{try{const o=+localStorage.getItem('geld_devt')||0;if(o&&localStorage.getItem('geld_devon')){const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}}catch(e){}})();
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=53,NATV=22;
+const APPV=54,NATV=22;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3085,10 +3100,12 @@ function bpFly(k){if(document.hidden||BX||hRv||!bpOn()||S.bp.u.fx!=k||RM.matches
   const a=e.animate?e.animate(K,{duration:dur,delay:j*260,easing:'linear'}):null;if(a)a.onfinish=()=>e.remove();else setTimeout(()=>e.remove(),dur)}}
 /* ===== Begleiter auf dem Startbildschirm: läuft herum, hüpft auf die Zahl, rennt dahinter vorbei, spielt mit dem Event-Knopf ===== */
 let HP=null;
+/* Hinweis-Kästchen am Tierchen nachziehen, ohne das Tierchen neu aufzubauen (z. B. Hunger weg nach dem Füttern) */
+function bpDecoSync(o){try{const h=typeof bpSickDeco=='function'?bpSickDeco():'',n=o.querySelector('.hpnd');o.classList.toggle('hungry',!!(typeof bpHg=='function'&&bpHg()));if(!h){if(n){n.classList.add('ndout');setTimeout(()=>n.remove(),260)}return}const t=document.createElement('div');t.innerHTML=h;const nn=t.querySelector('.hpnd');if(!nn)return;if(!n)o.appendChild(nn);else if(n.innerHTML!=nn.innerHTML)n.innerHTML=nn.innerHTML}catch(e){}}
 function bpHome(){const a=$('#pg .amt');if(!a)return;const p=bpPet(),on=bpOn()&&!!p,e=bpOn()&&bpEvNow();
  const ev=a.querySelector('.bpev0'),eh=e?bpEv0H(e):bpOn()?bpSt0H():'';if(eh){const k=(eh.match(/data-k="([^"]+)"/)||[])[1];if(!ev||ev.dataset.k!=k){if(ev)ev.remove();a.insertAdjacentHTML('beforeend',eh)}}else if(ev)ev.remove();
  let o=a.querySelector('.bph0');if(!on){if(o)o.remove();HP=null;return}
- const sk=typeof bpSick=='function'&&bpSick(),hid=!bpFound()&&!sk,ex=typeof bpHpExtra=='function'?bpHpExtra():'',id=p.id+(hid?':h':'')+(LQ.matches?':q':'')+(sk?':k'+sk:'')+ex;if(o&&o.dataset.id==id)return;if(o)o.remove();
+ const sk=typeof bpSick=='function'&&bpSick(),hid=!bpFound()&&!sk,ex=typeof bpHpExtra=='function'?bpHpExtra():'',id=p.id+(hid?':h':'')+(LQ.matches?':q':'')+(sk?':k'+sk:'')+ex;if(o&&o.dataset.id==id){bpDecoSync(o);return}if(o)o.remove();
  a.insertAdjacentHTML('beforeend',hid?`<button class="bph0 gone" data-a="bphm" data-id="${id}" aria-label="${p.n} hat sich versteckt"><span>🐾</span><small>versteckt</small></button>`:`<button class="bph0${sk?' sick':''}${typeof bpHg=='function'&&bpHg()?' hungry':''}" data-a="bphm" data-id="${id}" aria-label="${p.n}"><i class="bphW"><i class="bphA">${crSvg(p,{s:LQ.matches?46:58,dup:1})}</i></i>${typeof bpHpDeco=='function'?bpHpDeco(p):''}</button>`);
  if(!hid){const el=a.querySelector('.bph0');HP={el,x:0,y:0,d:1,busy:0,last:'',n:0,kind:hpKind(p,el),p};requestAnimationFrame(()=>{try{hpIt(el)}catch(_){}});bpHpIdle(1600);try{meGreet()}catch(e){}try{bpSayAuto()}catch(e){}}else{HP=null}}
 /* Art der Bewegung: fliegen, schweben, schwimmen, kriechen oder laufen */
@@ -3453,7 +3470,7 @@ const bpSev=(i,d)=>{if(!(d<-.004))return 0;const r=Math.max(i,200);return 1+(d<-
 const bpHg=()=>S.bp&&S.bp.hg&&S.bp.hg.n>0?S.bp.hg.n:0;
 function bpHungry(n,why,quiet){const B=S.bp,p=bpPet();if(!p)return;const o=bpHg();if(n<=o&&B.hg&&B.hg.w==why)return;B.hg={n:Math.max(o,n),w:why,t:Date.now()};try{devLog('pet','Hunger '+B.hg.n+'× ('+why+')')}catch(e){}
  if(!quiet)setTimeout(()=>bpPop(why=='debt'?'🌤️ Dein Monat ist wieder im Plus! '+p.n+' ist nicht mehr krank, hat aber großen Hunger – füttere '+p.n+' '+B.hg.n+'×, dann gibt es wieder volle Punkte.':'🍽️ '+p.n+' hat seit einer Woche nichts gefressen und hat Hunger. Einmal füttern hilft!',{go:'c',long:1}),500)}
-function bpFedOne(){const B=S.bp,p=bpPet();B.lf=Date.now();if(!bpHg())return;B.hg.n--;if(B.hg.n<=0){delete B.hg;setTimeout(()=>bpPop(bpSick()?'😋 '+p.n+' ist satt! Sobald '+p.n+' wieder gesund ist, gibt es volle Punkte.':'😋 '+p.n+' ist satt und glücklich – wieder volle Punkte!',{go:'c'}),2600)}else setTimeout(()=>{toast(p.n+' braucht noch '+B.hg.n+'× Futter')},2600)}
+function bpFedOne(){const B=S.bp,p=bpPet();B.lf=Date.now();if(!bpHg())return;B.hg.n--;setTimeout(()=>{try{bpHome()}catch(e){}},0);if(B.hg.n<=0){delete B.hg;setTimeout(()=>bpPop(bpSick()?'😋 '+p.n+' ist satt! Sobald '+p.n+' wieder gesund ist, gibt es volle Punkte.':'😋 '+p.n+' ist satt und glücklich – wieder volle Punkte!',{go:'c'}),2600)}else setTimeout(()=>{toast(p.n+' braucht noch '+B.hg.n+'× Futter')},2600)}
 function bpIllCheck(){if(bpOn()&&S.bp.f.a44){delete S.bp.f.a44;bpSave();setTimeout(()=>{S.bp&&(bpSel='geist');bpPop('✨ Spuki hat sich verwandelt: Ab jetzt heißt es Aurora und leuchtet in Polarlicht-Farben – die Welt dazu auch!',{go:'c',long:1})},1500)}
  if(!bpOn()||!bpPet())return;const B=S.bp,I=bpIll(),m=bpD().slice(0,7),{i,d}=bpMonDiff(m),sv=bpSev(i,d);let ch=0;const p=bpPet(),k0=I.q.length;
  if(!B.lf){B.lf=Date.now();ch=1}else if(Date.now()-B.lf>7*864e5&&!bpHg()&&!(TOUR)){bpHungry(1,'week');ch=1}
@@ -3541,7 +3558,9 @@ const icoOk=()=>{try{return NP()!='web'&&!!NAV('AppIcon')}catch(e){return false}
 const icoId=(a,b,m)=>a=='eur'&&b=='std'&&m=='l'?'eur_std':a+'_'+b+'_'+m;
 const icoCur=()=>{const v=(icoWeb()?localStorage.getItem('geld_icow'):localStorage.getItem('geld_ico'))||'eur_std';if(v=='eur_std')return['eur','std','l'];const[a,b,m]=v.split('_');return ICS[a]&&ICT[b]&&ICM[m]?[a,b,m]:ICS[a]&&ICT[b]?[a,b,'d']:['eur','std','l']};
 let icoSel=null,icoSynced=0;
-const icoPv=(a,b,m,big)=>`<i class="icg ic-${b} icm-${m}${big?' big':''}"><b>${ICS[a]}</b></i>`;
+/* Gold: Vorschau als echtes Bild (gleich gezeichnet wie das App-Symbol) – so ist die dunkle Kontur glatt und rund statt treppig */
+const ICIMG={},icoImg=(a,b,m)=>ICIMG[a+b+m]||(ICIMG[a+b+m]=icoDraw(a,b,m,240));
+const icoPv=(a,b,m,big)=>b=='gold'?`<i class="icg ic-${b} icm-${m} icimg${big?' big':''}"><img src="${icoImg(a,b,m)}" alt=""></i>`:`<i class="icg ic-${b} icm-${m}${big?' big':''}"><b>${ICS[a]}</b></i>`;
 function icoCard(){if(!icoOk()&&!icoWeb())return'';if(icoWeb()){const[a,b,m]=icoCur();return`<div class="card"><button class="cr icocr" data-a="icoo">${icoPv(a,b,m)}<b>App-Symbol</b><span class="mu">${ICT[b]} · ${ICM[m]} ›</span></button>${isPWA()?'':'<button class="go pwib" data-a="pwy">📲 Als App installieren</button>'}</div>`}if(!icoSynced){icoSynced=1;try{plug('AppIcon').get().then(r=>{if(r&&r.id&&r.id!=(localStorage.getItem('geld_ico')||'eur_std')){localStorage.setItem('geld_ico',r.id);if(tab==3)render()}}).catch(()=>{})}catch(e){}}
  const[a,b,m]=icoCur();return`<div class="card"><button class="cr icocr" data-a="icoo">${icoPv(a,b,m)}<b>App-Symbol</b><span class="mu">${ICT[b]} · ${ICM[m]} ›</span></button></div>`}
 const icoH=()=>{const[a,b,m]=icoSel||icoCur(),cur=icoCur().join(),ch=[a,b,m].join()!=cur;
@@ -3747,7 +3766,7 @@ function bpSay(t,o){o=o||{};if(!HP||!HP.el.isConnected||HP.el.classList.contains
  if(!heard)try{bpTalk(HP.el,Math.min(2600,900+t.length*30))}catch(e){}
  clearTimeout(bpSay.tm);bpSay.tm=setTimeout(()=>{const x=HP&&HP.el.querySelector('.hps');if(!x)return;if(x.dataset.p){x.classList.replace('open','mini');bpSayPos()}else{x.classList.add('out');setTimeout(()=>x.remove(),300)}},o.ms||(heard?3800:Math.min(6500,2600+t.length*45)));return true}
 /* Seite wählen: Blase geht vom Kopf nach links, wenn das Tierchen rechts steht, sonst nach rechts */
-function bpSayPos(){const b=HP&&HP.el.querySelector('.hps'),a=$('#pg .amt');if(!b||!a)return;const A=a.getBoundingClientRect(),P=HP.el.getBoundingClientRect(),cx=P.left+P.width/2,w=b.offsetWidth||40,
+function bpSayPos(){const b=HP&&HP.el.querySelector('.hps'),a=$('#pg .amt');if(!b||!a)return;if(b.classList.contains('mini')){b.classList.remove('tp','l');b.classList.add('r');bpSayPos.f=0;return}const A=a.getBoundingClientRect(),P=HP.el.getBoundingClientRect(),cx=P.left+P.width/2,w=b.offsetWidth||40,
  left=cx+w+14>Math.min(innerWidth,A.right)-6?true:cx-w-14<Math.max(0,A.left)+6?false:cx>A.left+A.width*.55;const mv=HP&&HP.busy&&!bpSayPos.f;bpSayPos.f=0;if(mv){if(b.classList.contains('l')!=left&&(cx+w+14>Math.min(innerWidth,A.right)-6||cx-w-14<Math.max(0,A.left)+6)){b.classList.toggle('l',left);b.classList.toggle('r',!left)}return}b.classList.toggle('l',left);b.classList.toggle('r',!left);b.classList.remove('tp');if(b.classList.contains('mini')&&!bpSayRoom(b)){b.classList.toggle('l',!left);b.classList.toggle('r',left);if(!bpSayRoom(b)){b.classList.toggle('l',left);b.classList.toggle('r',!left);b.classList.add('tp')}}/* läuft das Tierchen mit offener Blase vor etwas, klappt sie zu Punkten zusammen */if(b.classList.contains('open')&&!b.dataset.u&&!bpSayRoom(b)){if(!b.dataset.p){b.classList.add('out');setTimeout(()=>b.remove(),280);return}b.classList.replace('open','mini');b.classList.toggle('l',left);b.classList.toggle('r',!left)}}
 /* Ist für die große Blase Platz? (nichts überdecken: Betrag, Datum, Knöpfe) */
 function bpSayRoom(b){const a=$('#pg .amt');if(!a)return true;b.style.animation='none';const q=b.getBoundingClientRect();b.style.animation='';const tight=e=>{if(e.id=='am'){const r=document.createRange();r.selectNodeContents(e);const x=r.getBoundingClientRect();if(x.width)return x}return e.getBoundingClientRect()};
