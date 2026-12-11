@@ -1545,8 +1545,8 @@ body[data-ak]:not([data-ak=""]) #sh .gr{background:color-mix(in srgb,var(--blue)
 .glass .bdq.rc{box-shadow:var(--rim),inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 55%,transparent)}
 
 /* Gold auf hellem Grund: dunkleres Gold mit Kontur */
-.ic-gold.icm-l b{background:linear-gradient(180deg,#f6c637,#d49a00 50%,#8f5d00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px #5c3a00;filter:drop-shadow(0 2px 2px rgba(110,70,0,.3))}
-.ic-gold.icm-l.big b{-webkit-text-stroke:2px #5c3a00}
+.ic-gold b{font-weight:700}.ic-gold.icm-l b{background:linear-gradient(180deg,#f6c637,#d49a00 50%,#8f5d00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;--o:.9px;filter:drop-shadow(var(--o) 0 0 #5c3a00) drop-shadow(calc(-1*var(--o)) 0 0 #5c3a00) drop-shadow(0 var(--o) 0 #5c3a00) drop-shadow(0 calc(-1*var(--o)) 0 #5c3a00) drop-shadow(0 2px 2px rgba(110,70,0,.3))}
+.ic-gold.icm-l.big b{--o:1.6px}
 .pwib{width:100%;margin-top:12px}
 .bpfbx.open .fbxb>div{padding:12px 10px 12px}.fbxb .bpfo{margin-top:0}
 /* Bonus-Fenster öffnet sich immer gleich hoch (auch „Kisten“ ohne Event) */#sh .sp:has(.bpseg){min-height:92%}
@@ -1597,28 +1597,52 @@ body[data-ak]:not([data-ak=""]) #sh .gr{background:color-mix(in srgb,var(--blue)
 .bptkb.gvin{animation:gvIn .42s cubic-bezier(.2,1.4,.4,1)}@keyframes gvIn{from{transform:translateY(12px) scale(.92);opacity:0}}
 
 /* Teile der Welt: kompakte Liste mit kleiner Vorschau und benötigtem Level */
-.bpwlp{display:flex;flex-direction:column;gap:6px;min-height:0;margin:0 0 16px}
+.bpwlp{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;align-content:normal;gap:6px;min-height:0;margin:0 auto 16px;width:100%;max-width:440px}
 .wlpr{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 8px;border-radius:12px;background:var(--fill);box-shadow:inset 3px 0 0 var(--rc)}
 .wlpr.ok{opacity:.8}.wlpv{flex:none;width:34px;height:28px;display:grid;place-items:center}.wlpv .bpsw{width:30px;height:24px;border-radius:7px}.wlpv .bpse{font-size:17px;background:none}.wlpv .kp{width:30px;height:26px;font-size:12px}
 .wlpt{flex:1;min-width:0;display:flex;flex-direction:column}.wlpt b{font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wlpt small{font-size:10.5px;color:var(--mu)}
 .wlpl{flex:none;text-align:right;max-width:46%}.wlpl small{font-size:11px;font-weight:700;color:var(--rc);line-height:1.2}.wlpl i{font-style:normal;font-weight:900;color:var(--rc)}
 .glass .wlpr{background:var(--gk);box-shadow:var(--rim),inset 3px 0 0 var(--rc)}
-/* Spur der besonderen Tastensets */
-#kstr{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-#kstr i{position:fixed;display:block;pointer-events:none}
-#kstr .ksg{background:var(--c);opacity:.2;filter:blur(1.5px);mix-blend-mode:screen;animation:ksG .42s ease-out forwards}
-@keyframes ksG{to{opacity:0;transform:scale(.86,.7)}}
-.light #kstr .ksg,body:not(.dark) #kstr .ksg{mix-blend-mode:normal;opacity:.14}
-#kstr .ksp{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);animation:ksP .7s ease-out forwards}
-#kstr .ksp-b{background:transparent;border:1.5px solid var(--c);width:8px;height:8px;box-shadow:none}
-#kstr .ksp-s,#kstr .ksp-f{width:9px;height:9px;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-#kstr .ksp-g{width:12px;height:3px;border-radius:2px;box-shadow:0 0 8px var(--c),0 0 14px var(--c)}
-#kstr .ksp-e{background:radial-gradient(circle,#ffe08a,var(--c) 60%);box-shadow:0 0 8px #ff5a00}
-#kstr .ksp-c{width:11px;height:11px;opacity:.8;filter:blur(1px);box-shadow:none}
-#kstr .ksp-i{background:linear-gradient(135deg,#ffd6f0,#c9f1ff,#e9ffd0)}
-#kstr .ksp-h{width:9px;height:9px;border-radius:0;clip-path:path('M4.5 8.5 0.6 4.4A2.2 2.2 0 0 1 4.5 1.6 2.2 2.2 0 0 1 8.4 4.4Z')}
-#kstr .ksp-q{border-radius:1px;box-shadow:none}
-@keyframes ksP{0%{opacity:.95;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+/* Spur der besonderen Tastensets – dezent, im Schiebebalken hinter der Schrift */
+.sl>.ksg,.sl>.ksp{position:absolute;display:block;pointer-events:none;z-index:0}
+.sl>.ksg{background:var(--c);opacity:.42;animation:ksG .36s ease-out forwards}
+@keyframes ksG{to{opacity:0;transform:scale(.92,.8)}}
+.sl>.ksp{width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--c);opacity:.8;animation:ksP .56s ease-out forwards}
+.sl>.ksp-b{background:transparent;border:1.2px solid var(--c);width:5px;height:5px}
+.sl>.ksp-s,.sl>.ksp-f{width:6px;height:6px;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.sl>.ksp-g{width:8px;height:2px;border-radius:1px}
+.sl>.ksp-h{width:6px;height:6px;border-radius:0;clip-path:path('M3 5.6 0.4 2.9A1.45 1.45 0 0 1 3 1.05 1.45 1.45 0 0 1 5.6 2.9Z')}
+.sl>.ksp-q{border-radius:0}
+@keyframes ksP{0%{opacity:.8;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+
+
+/* App-Symbol: zuerst nur Symbol + Ändern-Knopf + Bestätigung; Auswahl klappt erst auf Wunsch auf */
+.icpvw{position:relative;display:inline-block}
+.icedb{position:absolute;right:-10px;bottom:-10px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-size:19px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 4px var(--card),0 6px 16px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.icedb:active{transform:scale(.9)}.icedb.on{background:#22b35e}
+.icedt{margin-top:2px;padding:8px 16px;border-radius:999px;background:var(--fill);color:var(--blue);font-weight:700;font-size:14px}
+.iced{animation:icedIn .32s cubic-bezier(.2,1,.4,1)}@keyframes icedIn{from{opacity:0;transform:translateY(-8px)}}
+.glass .icedt{background:var(--gk);box-shadow:var(--rim)}
+/* ===== v53: Hinweise über dem Tierchen aufeinander abgestimmt =====
+   Reihenfolge von unten nach oben: Tierchen → Hinweis-Kästchen (direkt über dem Kopf) → Sprechblase.
+   Alles hängt am selben Element wie das Tierchen und bewegt sich deshalb ohne Verzögerung mit. */
+.hpnd,.stnd{display:inline-flex!important;align-items:center;gap:3px;font-size:13px;line-height:1}
+.hpnd .hsk,.stnd .hsk{font-weight:400;font-size:14px}
+.hpnd .hmd,.stnd .hmd{letter-spacing:-1px}
+.hpnd .hsep,.stnd .hsep{width:1px;height:12px;background:currentColor;opacity:.25;margin:0 2px}
+.hpnd .hgn,.stnd .hgn{display:inline-flex;align-items:baseline;gap:1px;margin:0;font-size:13px;filter:drop-shadow(0 0 .6px rgba(0,0,0,.55))}
+.hgn small{font-size:11px;font-weight:800;filter:none;color:var(--tx);opacity:.85}
+.bph0 .hpnd{bottom:calc(100% - var(--it,14%) + 4px);margin-bottom:0;padding:3px 7px;z-index:5}
+@media (prefers-color-scheme:light){.hpnd,.stnd{background:color-mix(in srgb,#ff9f1a 40%,var(--card))!important}.hpnd::after{border-top-color:color-mix(in srgb,#ff9f1a 40%,var(--card))!important}}
+/* Sprechblase steht über dem Kästchen – als Punkte genauso wie aufgeklappt, nie daneben oder darüber gelegt */
+.bph0:has(.hpnd) .hps.mini,.bph0:has(.hpnd) .hps.mini.tp,.bph0:has(.hpnd) .hps.open{bottom:calc(100% - var(--it,14%) + 38px)}
+.bph0:has(.hpnd) .hps.mini.r,.bph0:has(.hpnd) .hps.mini.tp.r{left:38%;right:auto}
+.bph0:has(.hpnd) .hps.mini.l,.bph0:has(.hpnd) .hps.mini.tp.l{right:38%;left:auto}
+
+.wlpr{width:100%;box-sizing:border-box}
+.wlpl{display:flex;align-items:center;gap:6px;justify-content:flex-end}.wlpl .crw{flex:none;width:26px;height:26px;display:grid;place-items:center}.wlpl .crw svg{width:26px;height:26px}
+.wlpl small{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.wlpl small em{font-style:normal;font-weight:600;font-size:10px;color:var(--mu)}
+.stnd,.hpnd{white-space:nowrap}.stnd .hmd,.hpnd .hmd{display:inline;white-space:nowrap}
 
 
 /* ===== Tierchen: Grundanimationen ===== */
@@ -1710,7 +1734,7 @@ body.glass .cb.dx{background:linear-gradient(135deg,color-mix(in srgb,var(--blue
 /* Entwicklermodus: Zeitreise (wirkt nur, solange der Testnutzer aktiv ist) */
 (()=>{try{const o=+localStorage.getItem('geld_devt')||0;if(o&&localStorage.getItem('geld_devon')){const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}}catch(e){}})();
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=52,NATV=21;
+const APPV=53,NATV=22;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3066,7 +3090,7 @@ function bpHome(){const a=$('#pg .amt');if(!a)return;const p=bpPet(),on=bpOn()&&
  let o=a.querySelector('.bph0');if(!on){if(o)o.remove();HP=null;return}
  const sk=typeof bpSick=='function'&&bpSick(),hid=!bpFound()&&!sk,ex=typeof bpHpExtra=='function'?bpHpExtra():'',id=p.id+(hid?':h':'')+(LQ.matches?':q':'')+(sk?':k'+sk:'')+ex;if(o&&o.dataset.id==id)return;if(o)o.remove();
  a.insertAdjacentHTML('beforeend',hid?`<button class="bph0 gone" data-a="bphm" data-id="${id}" aria-label="${p.n} hat sich versteckt"><span>🐾</span><small>versteckt</small></button>`:`<button class="bph0${sk?' sick':''}${typeof bpHg=='function'&&bpHg()?' hungry':''}" data-a="bphm" data-id="${id}" aria-label="${p.n}"><i class="bphW"><i class="bphA">${crSvg(p,{s:LQ.matches?46:58,dup:1})}</i></i>${typeof bpHpDeco=='function'?bpHpDeco(p):''}</button>`);
- if(!hid){const el=a.querySelector('.bph0');HP={el,x:0,y:0,d:1,busy:0,last:'',n:0,kind:hpKind(p,el),p};bpHpIdle(1600);try{meGreet()}catch(e){}try{bpSayAuto()}catch(e){}}else{HP=null}}
+ if(!hid){const el=a.querySelector('.bph0');HP={el,x:0,y:0,d:1,busy:0,last:'',n:0,kind:hpKind(p,el),p};requestAnimationFrame(()=>{try{hpIt(el)}catch(_){}});bpHpIdle(1600);try{meGreet()}catch(e){}try{bpSayAuto()}catch(e){}}else{HP=null}}
 /* Art der Bewegung: fliegen, schweben, schwimmen, kriechen oder laufen */
 function hpKind(p,el){const f=p.f||{},X=f.x||'';if(X.includes('shell'))return'crawl';if(f.t=='fish'||X.includes('octo'))return'swim';if(el&&el.querySelector('.zw'))return'fly';if((p.an||'').split(' ').includes('fl')||p.sh=='g')return'float';return'walk'}
 const hpOk=()=>HP&&HP.el.isConnected&&tab==0&&!document.hidden&&!hSh&&!hRv&&!BX&&!RM.matches;
@@ -3076,10 +3100,12 @@ function bpHpIdle(ms){clearTimeout(bpHpIdle.t);bpHpIdle.t=setTimeout(()=>{if(!HP
   else if(ev&&r<.12)bpHpAct('ev');else if(r<.42)bpHpAct('walk');else if(r<.54)hpFace('look',2600);else if(r<.62)bpHpAct('sniff');else if(r<.69)hpPose('strch',1500);
   else if(r<.76)bpHpAct('spec');else if(r<.82)bpHpAct('home');else if(r<.87)bpHpAct('hops');else if(r<.93&&typeof bpHpItem=='function'&&bpHpItem(1)){}else if(HP.n>5)bpHpAct('nap');else bpHpAct('walk')}bpHpIdle()},ms||3800+Math.random()*5200)}
 /* Geometrie in Koordinaten des Betragsbereichs */
+/* Abstand vom oberen Rand bis zum Kopf – damit Hinweise direkt über dem Kopf sitzen (nicht über dem leeren Rand) */
+function hpIt(el){const sv=el&&el.querySelector('.bphA svg.crt');if(!sv)return;const bb=sv.querySelector('.zb').getBBox(),s=el.offsetWidth,sw=sv.getBoundingClientRect().width||s,k=sw/120;el.style.setProperty('--it',Math.round((s-sw)/2+bb.y*k)+'px')}
 function hpGeo(){const a=$('#pg .amt'),el=HP.el,am=$('#am');if(!a||!am)return null;const A=a.getBoundingClientRect(),M=am.getBoundingClientRect(),s=el.offsetWidth;
  const hx=el.offsetLeft,hy=el.offsetTop;
  /* Hitbox = sichtbares Tierchen (nicht das ganze Kästchen): breite Tiere stoßen früher an, kleine laufen näher an die Wand */
- let il=s*.15,ir=s*.15,it=s*.2,ib=s*.06;try{const sv=el.querySelector('.bphA svg.crt'),bb=sv.querySelector('.zb').getBBox(),sw=sv.getBoundingClientRect().width||s,k=sw/120,off=(s-sw)/2;il=off+bb.x*k;ir=s-(off+(bb.x+bb.width)*k);it=off+bb.y*k;ib=Math.max(0,s-(off+(bb.y+bb.height)*k))}catch(x){}
+ let il=s*.15,ir=s*.15,it=s*.2,ib=s*.06;try{const sv=el.querySelector('.bphA svg.crt'),bb=sv.querySelector('.zb').getBBox(),sw=sv.getBoundingClientRect().width||s,k=sw/120,off=(s-sw)/2;il=off+bb.x*k;ir=s-(off+(bb.x+bb.width)*k);it=off+bb.y*k;ib=Math.max(0,s-(off+(bb.y+bb.height)*k));el.style.setProperty('--it',Math.round(it)+'px')}catch(x){}
  const vw=s-il-ir,vh=s-it-ib,jf=Math.max(.7,Math.min(1.2,1.35-(vw*vh)/(s*s)*.9));
  return{W:A.width,H:A.height,s,hx,hy,il,ir,it,ib,jf,ax:M.left-A.left,ay:M.top-A.top,aw:M.width,ah:M.height,cl:x=>Math.max(2-il,Math.min(A.width-s+ir-2,x))}}
 /* freie Stelle zum Stehenbleiben (nicht vor Knöpfen, Zahlen oder Text) */
@@ -3427,7 +3453,7 @@ const bpSev=(i,d)=>{if(!(d<-.004))return 0;const r=Math.max(i,200);return 1+(d<-
 const bpHg=()=>S.bp&&S.bp.hg&&S.bp.hg.n>0?S.bp.hg.n:0;
 function bpHungry(n,why,quiet){const B=S.bp,p=bpPet();if(!p)return;const o=bpHg();if(n<=o&&B.hg&&B.hg.w==why)return;B.hg={n:Math.max(o,n),w:why,t:Date.now()};try{devLog('pet','Hunger '+B.hg.n+'× ('+why+')')}catch(e){}
  if(!quiet)setTimeout(()=>bpPop(why=='debt'?'🌤️ Dein Monat ist wieder im Plus! '+p.n+' ist nicht mehr krank, hat aber großen Hunger – füttere '+p.n+' '+B.hg.n+'×, dann gibt es wieder volle Punkte.':'🍽️ '+p.n+' hat seit einer Woche nichts gefressen und hat Hunger. Einmal füttern hilft!',{go:'c',long:1}),500)}
-function bpFedOne(){const B=S.bp,p=bpPet();B.lf=Date.now();if(!bpHg())return;B.hg.n--;if(B.hg.n<=0){delete B.hg;setTimeout(()=>bpPop('😋 '+p.n+' ist satt und glücklich – wieder volle Punkte!',{go:'c'}),2600)}else setTimeout(()=>{toast(p.n+' braucht noch '+B.hg.n+'× Futter')},2600)}
+function bpFedOne(){const B=S.bp,p=bpPet();B.lf=Date.now();if(!bpHg())return;B.hg.n--;if(B.hg.n<=0){delete B.hg;setTimeout(()=>bpPop(bpSick()?'😋 '+p.n+' ist satt! Sobald '+p.n+' wieder gesund ist, gibt es volle Punkte.':'😋 '+p.n+' ist satt und glücklich – wieder volle Punkte!',{go:'c'}),2600)}else setTimeout(()=>{toast(p.n+' braucht noch '+B.hg.n+'× Futter')},2600)}
 function bpIllCheck(){if(bpOn()&&S.bp.f.a44){delete S.bp.f.a44;bpSave();setTimeout(()=>{S.bp&&(bpSel='geist');bpPop('✨ Spuki hat sich verwandelt: Ab jetzt heißt es Aurora und leuchtet in Polarlicht-Farben – die Welt dazu auch!',{go:'c',long:1})},1500)}
  if(!bpOn()||!bpPet())return;const B=S.bp,I=bpIll(),m=bpD().slice(0,7),{i,d}=bpMonDiff(m),sv=bpSev(i,d);let ch=0;const p=bpPet(),k0=I.q.length;
  if(!B.lf){B.lf=Date.now();ch=1}else if(Date.now()-B.lf>7*864e5&&!bpHg()&&!(TOUR)){bpHungry(1,'week');ch=1}
@@ -3449,16 +3475,20 @@ function bpMedAdd(k,why){const L=bpMeds();if(L.length>=3||!BPMED[k])return false
 function bpMedBuy(k){const T=BPMED[k],B=S.bp;if(!T)return;if(!bpSick()){vib();return}if(bpMeds().length>=3){toast('Das Medikit ist voll');vib();return}
  if(!bpSpend(T[2],'Medizin: '+T[0])){toast(T[0]+' kostet '+T[2]+' ⭐');vib();return}bpMedAdd(k,'gekauft');save();bpPill();bpRe();vib()}
 /* Medizin anwenden: fliegt zum Tierchen, das Symbol über dem Kopf verschwindet */
+/* Meldung nach dem Gesundwerden: volle Punkte nur, wenn das Tierchen auch satt ist */
+const bpHealT=p=>{const h=bpHg();return h?'💖 '+p.n+' ist wieder gesund! Aber '+p.n+' hat noch Hunger – füttere '+p.n+(h>1?' '+h+'×':' einmal')+', dann gibt es wieder volle Punkte.':'💖 '+p.n+' ist wieder gesund! Ab jetzt gibt es wieder volle Punkte.'};
 function bpMedUse(i){const L=bpMeds(),m=L[+i],I=bpIll(),p=bpPet();if(!m||!p)return;const j=I.q.indexOf(m.k);if(j<0){vib();return}
  L.splice(+i,1);I.q.splice(j,1);const done=!I.q.length;if(done){I.k='';I.wd={}}save();const b=$('#sh [data-a=bpmu][data-v="'+i+'"]'),stg=$('#bpStA')||$('#bpTkS');
  /* wie beim Füttern: nach oben scrollen, das Tierchen nimmt die Medizin mit der freien Hand zum Mund */
  if(b&&stg){const q=b.getBoundingClientRect(),sv=stg.querySelector('svg.crt'),from=bpLoc(stg).abs?{left:q.left,top:q.top,width:q.width,height:q.height}:q;window.BPHS=typeof bpHandsBlock=='function'?(bpLoot()?1:0):0;
-  bpFeedPrep(()=>bpEatAnim(stg,sv,BPMED[m.k][1],from,'med',()=>{const r=stg.getBoundingClientRect();if(stg.isConnected){bpFx(done?'💖':'✨',done?18:8,r);if(done)bpRain('💖',24)}bpRe();bpHome();if(done)bpPop('💖 '+p.n+' ist wieder gesund! Ab jetzt gibt es wieder volle Punkte.',{go:'c'})}))}
- else{setTimeout(()=>{bpRe();bpHome();if(done)bpPop('💖 '+p.n+' ist wieder gesund! Ab jetzt gibt es wieder volle Punkte.',{go:'c'})},300)}vib()}
+  bpFeedPrep(()=>bpEatAnim(stg,sv,BPMED[m.k][1],from,'med',()=>{const r=stg.getBoundingClientRect();if(stg.isConnected){bpFx(done?'💖':'✨',done?18:8,r);if(done)bpRain('💖',24)}bpRe();bpHome();if(done)bpPop(bpHealT(p),{go:'c'})}))}
+ else{setTimeout(()=>{bpRe();bpHome();if(done)bpPop(bpHealT(p),{go:'c'})},300)}vib()}
 /* Deko am Begleiter: Pflaster/Fieber + Bedarf über dem Kopf */
 /* Krank/Hunger-Hinweise – überall gleich: Startbildschirm, Aufgaben, Tiere (Widget zeigt sie im Bild) */
-const bpStatH=()=>{const n=bpSick(),h=bpHg();if(!n&&!h)return'';const I=S.bp.ill;return`<i class="stnd">${n?I.q.map(k=>BPMED[k][1]).join(''):''}${h?`<b class="hgn">🍽️${h>1?'×'+h:''}</b>`:''}</i>${n?`<i class="stsk">${I.k=='v'?'🩹':'🤒'}</i>`:''}`};
-const bpSickDeco=()=>{const n=bpSick(),h=bpHg();if(!n&&!h)return'';const I=S.bp.ill;return`${n?`<i class="hpsk">${I.k=='v'?'🩹':'🤒'}</i>`:''}<i class="hpnd">${I.q.map(k=>BPMED[k][1]).join('')}${h?`<b class="hgn">🍽️${h>1?'×'+h:''}</b>`:''}</i>`};
+/* ein einziges Hinweis-Kästchen: Zustand (🤒/🩹) · was gebraucht wird · Hunger */
+const bpNdIn=()=>{const n=bpSick(),h=bpHg(),I=S.bp.ill;return`${n?`<b class="hsk">${I.k=='v'?'🩹':'🤒'}</b><span class="hmd">${I.q.map(k=>BPMED[k][1]).join('')}</span>`:''}${n&&h?'<i class="hsep"></i>':''}${h?`<b class="hgn">🍽️${h>1?'<small>×'+h+'</small>':''}</b>`:''}`};
+const bpStatH=()=>{const n=bpSick(),h=bpHg();if(!n&&!h)return'';return`<i class="stnd">${bpNdIn()}</i>`};
+const bpSickDeco=()=>{const n=bpSick(),h=bpHg();if(!n&&!h)return'';return`<i class="hpnd">${bpNdIn()}</i>`};
 function bpSickTap(){const p=bpPet();if(!p)return;const sk=bpSick();try{sndPet('no')}catch(e){}setTimeout(()=>{bpSel=p.id;if(sk)bpMkOpen=1;else bpFeedOpen=1;bpOpenSheet('c');if(!sk)bpFeedOpen=1,bpRe()},350)}
 const I_need=()=>['Mir geht’s nicht gut … heute keine Kunststücke.','Hilfst du mir?','Aua …','Ich brauche '+bpNeedT()][Math.floor(Math.random()*4)];
 const I_hg=()=>{const h=bpHg(),n=bpNm();return['Ich hab so Hunger'+(n?', '+n:'')+' … 🍽️','Erst essen, dann Kunststücke!','Mein Bauch knurrt …'+(h>1?' noch '+h+'× Futter, bitte!':'')][Math.floor(Math.random()*3)]};
@@ -3515,13 +3545,14 @@ const icoPv=(a,b,m,big)=>`<i class="icg ic-${b} icm-${m}${big?' big':''}"><b>${I
 function icoCard(){if(!icoOk()&&!icoWeb())return'';if(icoWeb()){const[a,b,m]=icoCur();return`<div class="card"><button class="cr icocr" data-a="icoo">${icoPv(a,b,m)}<b>App-Symbol</b><span class="mu">${ICT[b]} · ${ICM[m]} ›</span></button>${isPWA()?'':'<button class="go pwib" data-a="pwy">📲 Als App installieren</button>'}</div>`}if(!icoSynced){icoSynced=1;try{plug('AppIcon').get().then(r=>{if(r&&r.id&&r.id!=(localStorage.getItem('geld_ico')||'eur_std')){localStorage.setItem('geld_ico',r.id);if(tab==3)render()}}).catch(()=>{})}catch(e){}}
  const[a,b,m]=icoCur();return`<div class="card"><button class="cr icocr" data-a="icoo">${icoPv(a,b,m)}<b>App-Symbol</b><span class="mu">${ICT[b]} · ${ICM[m]} ›</span></button></div>`}
 const icoH=()=>{const[a,b,m]=icoSel||icoCur(),cur=icoCur().join(),ch=[a,b,m].join()!=cur;
- return`<div class="shh"><div class="gr"></div><h4>${W_ICO?'Als App installieren':'App-Symbol'}</h4></div><div class="icpv0">${icoPv(a,b,m,1)}<small class="mu">${ICS[a]} · ${ICT[b]} · ${ICM[m]}</small></div>
-<h5 class="eh">Zeichen</h5><div class="icsg">${Object.entries(ICS).map(([k,v])=>`<button class="${k==a?'on':''}" data-a="icos" data-v="s:${k}">${v}</button>`).join('')}</div>
+ return`<div class="shh"><div class="gr"></div><h4>${W_ICO?'Als App installieren':'App-Symbol'}</h4></div><div class="icpv0"><div class="icpvw">${icoPv(a,b,m,1)}<button class="icedb${icoEd?' on':''}" data-a="icoe" aria-label="Symbol ändern">${icoEd?'✓':'✎'}</button></div><small class="mu">${ICS[a]} · ${ICT[b]} · ${ICM[m]}</small>${icoEd?'':'<button class="icedt" data-a="icoe">Symbol ändern</button>'}</div>
+${icoEd?`<div class="iced"><h5 class="eh">Zeichen</h5><div class="icsg">${Object.entries(ICS).map(([k,v])=>`<button class="${k==a?'on':''}" data-a="icos" data-v="s:${k}">${v}</button>`).join('')}</div>
 <h5 class="eh">Stil</h5><div class="icst">${Object.entries(ICT).map(([k,n])=>`<button class="icb${k==b?' on':''}" data-a="icos" data-v="t:${k}">${icoPv(a,k,m)}<small>${n}</small></button>`).join('')}</div>
-<h5 class="eh">Hintergrund</h5><div class="icsg icmo">${Object.entries(ICM).map(([k,n])=>`<button class="${k==m?'on':''}" data-a="icos" data-v="m:${k}">${icoPv(a,b,k)}<span>${n}</span></button>`).join('')}</div>
+<h5 class="eh">Hintergrund</h5><div class="icsg icmo">${Object.entries(ICM).map(([k,n])=>`<button class="${k==m?'on':''}" data-a="icos" data-v="m:${k}">${icoPv(a,b,k)}<span>${n}</span></button>`).join('')}</div></div>`:''}
 ${icoWeb()?(W_ICO?`<button class="go" data-a="icoa">📲 Installieren</button><button class="btn pwcx" data-a="pwn">Abbrechen</button><label class="pwnr"><input type="checkbox" id="pwno"><span>Nicht mehr erinnern</span></label>`:`<button class="go" data-a="icoa">Als App-Symbol verwenden</button>`):`<button class="go" data-a="icoa"${ch?'':' disabled'}>${ch?'Als App-Symbol verwenden':'Ist dein aktuelles Symbol'}</button>`}`};
 const icoRe=()=>{const sp=$('#sh .sp');if(sp)sp.innerHTML=icoH()};
-BPA.icoo=()=>{icoSel=null;openSheet(icoH())};
+BPA.icoo=()=>{icoSel=null;icoEd=0;openSheet(icoH())};
+BPA.icoe=()=>{icoEd=!icoEd;icoRe();vib()};var icoEd=0;
 BPA.icos=v=>{const[k,x]=String(v).split(':'),s=(icoSel||icoCur()).slice();if(k=='s'&&ICS[x])s[0]=x;else if(k=='t'&&ICT[x])s[1]=x;else if(k=='m'&&ICM[x])s[2]=x;else return;icoSel=s;icoRe();vib()};
 BPA.icoa=()=>{const[a,b,m]=icoSel||icoCur(),id=icoId(a,b,m);if(icoWeb()){localStorage.setItem('geld_icow',a+'_'+b+'_'+m);icoWebSave(a,b,m);icoSel=null;vib();/* neu laden: so steht das gewählte Symbol schon beim Seitenaufbau fest – Safari übernimmt es dann sicher beim Hinzufügen */if(!isPWA()){/* Android-Browser: Installationsfenster direkt öffnen (das Symbol steckt schon im App-Steckbrief). iPhone: neu laden, damit Safari das Symbol sicher übernimmt */localStorage.setItem('geld_pwahow','1');setTimeout(()=>location.reload(),120)}return}let P=null;try{P=plug('AppIcon')}catch(e){}if(!P){toast('Geht nur in der Android-App');return}
  P.set({id}).then(()=>{localStorage.setItem('geld_ico',id);icoSel=null;vib();0;icoRe();render();try{devLog('app','App-Symbol '+id)}catch(e){}}).catch(e=>{toast('App-Symbol konnte nicht geändert werden');try{devErr('AppIcon: '+(e&&e.message))}catch(x){}})};
@@ -3579,7 +3610,7 @@ addEventListener('click',e=>{if(!bpTutLock())return;const t=e.target;if(!t.close
  addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true)})();
 /* ===== Töne: niedliche Tierchen-Geräusche und Tastentöne (alles live erzeugt, keine Dateien) ===== */
 const SNDST={weich:'Weich',klick:'Klick',holz:'Holz',blubb:'Blubb'};
-const SNDUI=new Set(['open','close','tab','seg','toggle','toggleoff']);
+let sndStepA=0;const SNDUI=new Set(['open','close','tab','seg','toggle','toggleoff']);
 function sndCfg(){const c=S.snd&&typeof S.snd=='object'?S.snd:{};return{pet:c.pet!==0&&c.pet!==false,ui:c.ui!==0&&c.ui!==false,key:!!c.key,v:isFinite(c.v)?Math.max(0,Math.min(100,+c.v)):75}}
 let SNDX=null;function sndCtx(){try{if(SNDX&&SNDX.state=='closed'){SNDX=null;sndWake.ok=0}if(!SNDX){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;SNDX=new A();SNDX.onstatechange=()=>{}}if(SNDX.state!='running')SNDX.resume().catch(()=>{});return SNDX}catch(e){return null}}
 /* Nach Minimieren/Wiederöffnen: Android lässt den Ton manchmal „hängen“ – kommt er nach einem Tippen nicht wieder in Gang, wird er neu aufgebaut */
@@ -3623,8 +3654,8 @@ function sndCrunch(){const c=sndCfg();if(!c.pet)return;const C=sndCtx();if(!C||C
  s.connect(bp).connect(lp).connect(ga).connect(C.destination);s.start(t0);sndT(180+Math.random()*40,110,.07,'sine',.08,0)}
 /* kleine Spielgeräusche */
 function sndFx(k){try{const c=sndCfg();if(!c.pet&&!SNDUI.has(k))return;if(SNDUI.has(k)&&!c.ui)return;
- if(k=='boing'){const f=sndJ(380,.08);sndT(f,f*2.1,.16,'sine',.05,0,6)}else if(k=='land'){sndNf(260,.06,.05,0,'lowpass',1);sndT(180,120,.05,'sine',.03)}
- else if(k=='step'){const f=sndJ(1100,.12);sndT(f,f*.8,.022,'sine',.014)}else if(k=='swish'){sndNf(sndJ(1500,.15),.28,.05,0,'bandpass',.9);sndT(600,1400,.22,'sine',.016)}
+ if(k=='boing'){const f=sndJ(300,.1);sndT(f,f*1.9,.12,'sine',.035);sndNf(sndJ(900,.2),.08,.018,0,'bandpass',.8)}else if(k=='land'){sndNf(260,.06,.05,0,'lowpass',1);sndT(180,120,.05,'sine',.03)}
+ else if(k=='step'){sndStepA=!sndStepA;const f=sndJ(sndStepA?520:440,.1);sndT(f,f*.7,.03,'sine',.016);sndNf(sndJ(1400,.2),.025,.008,0,'bandpass',1.2)}else if(k=='swish'){sndNf(sndJ(1500,.15),.28,.05,0,'bandpass',.9);sndT(600,1400,.22,'sine',.016)}
  else if(k=='spin'){for(let i=0;i<4;i++)sndT(sndJ(900+i*220),sndJ(1000+i*220),.05,'sine',.02,i*.07)}else if(k=='wiggle'){for(let i=0;i<3;i++)sndT(700,i%2?560:840,.07,'triangle',.022,i*.09)}
  else if(k=='chime'){[1,1.25,1.5,2].forEach((m,i)=>sndT(1046*m,1046*m,.16,'sine',.03,i*.06))}else if(k=='bubble'){for(let i=0;i<3;i++)sndT(sndJ(500+i*180),sndJ(900+i*180),.04,'sine',.035,i*.08)}
  else if(k=='open'){sndT(520,780,.07,'sine',.022);sndNf(2400,.09,.012,0,'bandpass',.8)}else if(k=='close'){sndT(700,470,.07,'sine',.018)}
@@ -3633,28 +3664,37 @@ function sndFx(k){try{const c=sndCfg();if(!c.pet&&!SNDUI.has(k))return;if(SNDUI.
  else if(k=='coin'){sndT(1568,1568,.06,'sine',.06);sndT(2093,2093,.1,'sine',.055,.06)}else if(k=='whoosh'){sndNf(800,.22,.06,0,'bandpass',.6)}else if(k=='sparkle'){for(let i=0;i<3;i++)sndT(sndJ(2400+i*350),sndJ(2600+i*350),.05,'sine',.025,i*.06)}else if(k=='pop'){sndT(520,760,.04,'sine',.05)}}catch(e){}}
 /* Tierchen: leise, kurze Laute – Tonhöhe passend zum Tierchen, ohne Vibrato */
 /* niedliche Stimme: Stimmband-Schwingung (Sägezahn) durch zwei Formant-Filter → klingt wie ein kleines „ji-pii!“ oder „mmh“ */
-function sndVoice(seq,base){try{const c=sndCfg();if(!c.pet)return;const C=sndCtx();if(!C||C.state!='running')return;const V=c.v/100;let t=C.currentTime;base*=1.22;
- /* niedlicher als vorher: runder Sinus-Grundton + leiser Oberton statt Sägezahn (der klang nach Tröte), weicher Tiefpass je Vokal, kurzer Hauch am Anfang */
- const LP={i:3400,e:2800,a:2200,u:1300,m:900,o:1600},H2={i:.28,e:.22,a:.2,u:.1,m:.06,o:.14};
- seq.forEach(s=>{const[vw,d0,p0,p1,gap,amp]=s,d=d0*.85,o=C.createOscillator(),o2=C.createOscillator(),g2=C.createGain(),g=C.createGain(),lp=C.createBiquadFilter();
-  o.type='sine';o2.type='sine';const f0=base*p0,f1=base*p1;
-  o.frequency.setValueAtTime(f0*.92,t);o.frequency.exponentialRampToValueAtTime(f0,t+Math.min(.03,d*.3));o.frequency.exponentialRampToValueAtTime(f1,t+d);
-  o2.frequency.setValueAtTime(f0*1.84,t);o2.frequency.exponentialRampToValueAtTime(f0*2,t+Math.min(.03,d*.3));o2.frequency.exponentialRampToValueAtTime(f1*2,t+d);
-  const vb=C.createOscillator(),vg=C.createGain();vb.frequency.value=11;vg.gain.value=f0*.012;vb.connect(vg);vg.connect(o.frequency);
-  g2.gain.value=H2[vw]??.2;o2.connect(g2);lp.type='lowpass';lp.frequency.value=LP[vw]||2600;lp.Q.value=.7;o.connect(lp);g2.connect(lp);lp.connect(g);
-  const A=(amp||1)*V*.34;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(A,t+.012);g.gain.setValueAtTime(A*.92,t+d*.6);g.gain.exponentialRampToValueAtTime(.0005,t+d);g.connect(C.destination);
-  [o,o2,vb].forEach(x=>{x.start(t);x.stop(t+d+.02)});
-  try{sndNf(vw=='m'?900:5200,.035,.012*(amp||1),t-C.currentTime,'bandpass',1.2)}catch(e){}
+/* Stimme der Tierchen: ein Oszillator mit eigener Obertonmischung je Vokal (klingt nach Stimme, nicht nach Tröte),
+   natürliche Tonhöhenkurve mit kleinem Ansatz-Schleifer, leichtes Zittern, Silben-Atmung und ein Hauch am Anfang */
+const VWH={i:[1,.32,.1,.05],e:[1,.4,.16,.06],a:[1,.55,.32,.14],o:[1,.45,.12,.04],u:[1,.16,.04,0],m:[1,.07,.02,0],ü:[1,.22,.08,.02]},VWLP={i:3600,e:3000,a:2600,o:1700,u:1300,m:850,ü:2200};
+const sndPW={};function sndWave(C,vw){const k=vw in VWH?vw:'i';if(sndPW[k]&&sndPW[k].c===C)return sndPW[k].w;const H=VWH[k],re=new Float32Array(H.length+1),im=new Float32Array(H.length+1);H.forEach((a,n)=>im[n+1]=a);const w=C.createPeriodicWave(re,im);sndPW[k]={c:C,w};return w}
+function sndVoice(seq,base,o){try{const c=sndCfg();if(!c.pet)return;const C=sndCtx();if(!C||C.state!='running')return;o=o||{};const V=c.v/100;let t=C.currentTime+(o.at||0);base*=1.2*(o.k||1);
+ seq.forEach(sy=>{const[vw,d0,p0,p1,gap,amp]=sy,d=d0*.9*sndJ(1,.12),os=C.createOscillator(),g=C.createGain(),lp=C.createBiquadFilter(),f0=base*p0*sndJ(1,.04),f1=base*p1*sndJ(1,.04);
+  os.setPeriodicWave(sndWave(C,vw));
+  /* Ansatz: kurz von unten in den Ton gleiten, dann zur Zielhöhe; am Ende leicht abfallen wie beim Sprechen */
+  os.frequency.setValueAtTime(f0*.86,t);os.frequency.exponentialRampToValueAtTime(f0,t+Math.min(.035,d*.25));os.frequency.exponentialRampToValueAtTime(f1,t+d*.82);os.frequency.exponentialRampToValueAtTime(f1*.94,t+d);
+  const vb=C.createOscillator(),vg=C.createGain();vb.frequency.value=sndJ(9,.3);vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f0*.018,t+d*.6);vb.connect(vg);vg.connect(os.frequency);
+  const tr=C.createOscillator(),tg=C.createGain();tr.frequency.value=sndJ(18,.3);tg.gain.value=.12;tr.connect(tg);
+  lp.type='lowpass';lp.frequency.setValueAtTime((VWLP[vw]||2600)*(1+(base-700)/2600),t);lp.Q.value=1.1;os.connect(lp);lp.connect(g);
+  const A=(amp||1)*V*.36,am=C.createGain();am.gain.value=1;tg.connect(am.gain);g.connect(am);am.connect(C.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(A*1.08,t+.014);g.gain.linearRampToValueAtTime(A,t+.05);g.gain.setValueAtTime(A*.9,t+d*.65);g.gain.exponentialRampToValueAtTime(.0005,t+d);
+  [os,vb,tr].forEach(x=>{x.start(t);x.stop(t+d+.03)});
+  try{sndNf(vw=='m'||vw=='u'?1000:4800,.03,.01*(amp||1)*(o.br||1),t-C.currentTime,'bandpass',1.4)}catch(e){}
   t+=d+(gap||0)})}catch(e){}}
-function sndPet(m,c){try{const g=sndCfg();if(!g.pet)return;c=c||bpPet();const h=c?bpHash(c.id):7,b=sndJ(520+(h%9)*60,.05),R=sndR;
- if(m=='tap')R([()=>sndT(b,b*1.3,.09,'sine',.09),()=>{sndT(b*1.1,b*1.25,.05,'sine',.08);sndT(b*1.3,b*1.45,.06,'sine',.08,.07)},()=>sndT(b*.9,b*1.6,.12,'triangle',.08,0,9),()=>{sndT(b*1.4,b,.08,'sine',.08);sndT(b,b*1.5,.1,'sine',.08,.08)}])();
- else if(m=='tk'){/* Kichern: „hi-hi-hi-hi“ mit Stimme */const n=4+Math.floor(Math.random()*3);sndVoice([...Array(n)].map((x,i)=>['i',.065,1.6-i*.06,1.35-i*.06,.045,.75]),b)}
- else if(m=='joy'){/* Freude: „ji-pii!“ */sndR([()=>sndVoice([['i',.09,1,1.15,.05,.9],['i',.22,1.5,1.9,0,1]],b),()=>sndVoice([['u',.1,1,1.3,.02],['i',.2,1.5,1.8,0,1]],b),()=>sndVoice([['e',.08,1.1,1.3,.04],['i',.08,1.3,1.5,.03],['i',.2,1.6,2,0,1]],b)])()}
- else if(m=='love'){/* nach dem Fressen: zufriedenes „mmmh!“ und ein kleines „hii“ */sndVoice([['m',.26,.85,1,.04,.8],['i',.16,1.35,1.6,0,.8]],b)}
- else if(m=='no'){sndT(b*.9,b*.7,.12,'triangle',.07);sndT(b*.78,b*.6,.14,'triangle',.06,.13)}
- else if(m=='eat'){sndCrunch()}
- else if(m=='talk'){const k=1+Math.floor(Math.random()*3);for(let i=0;i<k+1;i++){const f=b*sndJ(1.15,.18);sndT(f,f*sndJ(1.08,.1),.055,'triangle',.045,i*.075)}}
- else if(m=='gift'){[0,1,2,3].forEach(i=>sndT(784*[1,1.26,1.5,2][i],784*[1,1.26,1.5,2][i],.12+(i==3?.15:0),'sine',.06,i*.08))}}catch(e){}}/* Kisten: Öffnen und jede gezogene Karte – je seltener, desto mehr Töne (bleibt trotzdem leise) */
+function sndPet(m,c){try{const g=sndCfg();if(!g.pet)return;c=c||bpPet();const h=c?bpHash(c.id):7,b=sndJ(500+(h%9)*55,.04),R=sndR,v=(s,o)=>sndVoice(s,b,o);
+ /* jedes Tierchen hat seine eigene Stimmlage und Lieblingsvokale; jede Reaktion hat mehrere Varianten, damit es lebendig klingt */
+ const V1='iüeoa'[h%5],V2='ieuoi'[(h>>3)%5];
+ if(m=='tap')R([()=>v([[V1,.12,1,1.35,0,.9]]),()=>v([['m',.09,1,1.05,.02,.6],[V1,.14,1.15,1.5,0,.9]]),()=>v([[V2,.07,1.2,1.3,.05,.8],[V2,.09,1.3,1.5,0,.9]]),()=>v([['u',.1,.95,1.25,.01,.7],['i',.12,1.3,1.6,0,.9]]),()=>v([['o',.16,1.05,1.4,0,.85]])])();
+ else if(m=='tk'){/* Kichern: kurze, schnell fallende „hi-hi-hi“, mit Luft dazwischen */const n=4+Math.floor(Math.random()*3);v([...Array(n)].map((x,i)=>['i',.06,1.7-i*.07,1.4-i*.07,.035+Math.random()*.02,.8-i*.05]),{br:2})}
+ else if(m=='joy')R([()=>v([['i',.09,1,1.15,.04,.85],['i',.22,1.45,1.95,0,1]]),()=>v([['u',.09,1,1.3,.02,.8],['i',.2,1.5,1.85,0,1]]),()=>v([['e',.07,1.1,1.25,.03,.8],['i',.07,1.3,1.45,.03,.85],['i',.2,1.55,2,0,1]]),()=>v([['a',.1,1.1,1.5,.03,.9],['i',.16,1.6,1.9,0,1]])])();
+ else if(m=='love')R([()=>v([['m',.28,.85,1,.04,.75],['i',.16,1.35,1.6,0,.8]]),()=>v([['m',.18,.9,1.05,.03,.7],['m',.24,1.05,.95,0,.7]]),()=>v([['o',.12,1,1.25,.03,.8],['m',.26,1.1,.95,0,.75]])])();
+ else if(m=='no')R([()=>v([['m',.14,1,.85,.05,.75],['u',.2,.9,.7,0,.75]]),()=>v([['u',.12,1.05,.95,.04,.7],['u',.12,1,.9,.04,.7],['m',.18,.9,.75,0,.6]]),()=>v([['ü',.28,1.1,.75,0,.8]])])();
+ else if(m=='eat'){sndCrunch();if(Math.random()<.5)v([['m',.22,.95,1.05,0,.55]],{at:.55})}
+ else if(m=='talk'){/* Plappern: 2–4 Silben mit Satzmelodie (Frage steigt, Aussage fällt) */const n=2+Math.floor(Math.random()*3),q=Math.random()<.4,VV='iaeoui';v([...Array(n)].map((x,i)=>{const p=q?1+i*.12:1.3-i*.1,vw=i==0?V1:VV[Math.floor(Math.random()*VV.length)];return[vw,.06+Math.random()*.05,p,p*(q&&i==n-1?1.35:sndJ(1.05,.2)),.03+Math.random()*.04,.7]}))}
+ else if(m=='hop')R([()=>v([['u',.07,1,1.35,0,.5]]),()=>v([['i',.06,1.2,1.5,0,.45]]),()=>0,()=>0])();
+ else if(m=='wee')v([['i',.32,1.1,1.9,0,.6]]);
+ else if(m=='dance')v([['e',.08,1.1,1.3,.04,.55],['a',.08,1.25,1.05,.04,.55],['i',.12,1.2,1.5,0,.6]]);
+ else if(m=='gift'){[0,1,2,3].forEach(i=>sndT(784*[1,1.26,1.5,2][i],784*[1,1.26,1.5,2][i],.12+(i==3?.15:0),'sine',.055,i*.08));v([['o',.12,1,1.4,.02,.8],['i',.18,1.5,1.9,0,.9]],{at:.38})}}catch(e){}}/* Kisten: Öffnen und jede gezogene Karte – je seltener, desto mehr Töne (bleibt trotzdem leise) */
 function sndBox(k,r){try{const c=sndCfg();if(!c.pet)return;r=Math.max(0,Math.min(5,r|0));if(k=='shake'){sndNf(sndJ(500),.05,.07,0,'lowpass',.7);return}
  if(k=='crack'){/* Scherbe bricht: Knacken + gläsernes Klingen, jedes Mal höher */sndNf(3200,.06,.16,0,'highpass',.8);sndNf(900,.12,.09,.01,'bandpass',.9);[0,1].forEach(i=>sndT(1200+r*300+i*500,1150+r*300+i*500,.35,'sine',.04,.02+i*.03));sndT(110,55,.2,'sine',.1);return}
  if(k=='open'){sndT(200,90,.16,'sine',.12);sndNf(700,.3,.08,.02,'bandpass',.6);sndT(523,1046,.25,'triangle',.05,.05);return}
@@ -3727,8 +3767,7 @@ function icoDraw(a,b,m,S0){const c=document.createElement('canvas'),Z=S0||180;c.
  const sg=ICS[a];g.textAlign='center';g.textBaseline='middle';g.font='800 170px system-ui,-apple-system,Roboto,Arial,sans-serif';const x=144,y=152;
  if(b=='std'){const gr=g.createLinearGradient(80,80,210,220);gr.addColorStop(0,'#5aa2ff');gr.addColorStop(1,'#9fd3ff');g.fillStyle=gr;g.fillText(sg,x,y)}
  if(b=='neon'){g.shadowBlur=22;g.shadowColor='#19f0ff';g.fillStyle='rgba(25,240,255,.9)';g.fillText(sg,x-5,y+2);g.shadowColor='#ff2bd6';g.fillStyle='#ff2bd6';g.fillText(sg,x+4,y-2);g.shadowBlur=6;g.shadowColor='#fff';g.lineWidth=3;g.strokeStyle='#ffe6fb';g.strokeText(sg,x+4,y-2)}
- if(b=='gold'&&m=='l'){const gr=g.createLinearGradient(0,70,0,230);gr.addColorStop(0,'#f6c637');gr.addColorStop(.5,'#d49a00');gr.addColorStop(1,'#8f5d00');g.shadowColor='rgba(110,70,0,.3)';g.shadowOffsetY=5;g.shadowBlur=9;g.fillStyle=gr;g.fillText(sg,x,y);g.shadowColor='transparent';g.lineWidth=4;g.strokeStyle='#5c3a00';g.strokeText(sg,x,y)}
- else if(b=='gold'){const gr=g.createLinearGradient(0,70,0,230);gr.addColorStop(0,'#fff6c4');gr.addColorStop(.45,'#ffd23f');gr.addColorStop(1,'#c98a00');g.shadowColor='rgba(255,200,60,.45)';g.shadowBlur=18;g.fillStyle=gr;g.fillText(sg,x,y);g.shadowBlur=0;g.lineWidth=2.5;g.strokeStyle='#7a5200';g.strokeText(sg,x,y)}
+ if(b=='gold'){/* Gold: Kontur nur außen – erst die Kontur (doppelt so breit) zeichnen, dann die Füllung darüber; so gibt es keine Linien im Inneren, und die Lücke zwischen den Strichen bleibt frei */const hl=m=='l',gr=g.createLinearGradient(0,70,0,230);if(hl){gr.addColorStop(0,'#f6c637');gr.addColorStop(.5,'#d49a00');gr.addColorStop(1,'#8f5d00');g.shadowColor='rgba(110,70,0,.3)';g.shadowOffsetY=5;g.shadowBlur=9;g.strokeStyle='#5c3a00';g.lineWidth=5}else{gr.addColorStop(0,'#fff6c4');gr.addColorStop(.45,'#ffd23f');gr.addColorStop(1,'#c98a00');g.shadowColor='rgba(255,200,60,.45)';g.shadowBlur=18;g.strokeStyle='#7a5200';g.lineWidth=4}g.font=g.font.replace('800','700');g.lineJoin='round';g.strokeText(sg,x,y);g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;g.fillStyle=gr;g.fillText(sg,x,y)}
  if(b=='mint'){g.fillStyle=m=='l'?'#127a52':'#7ff0bf';g.shadowColor=m=='l'?'rgba(18,122,82,.25)':'rgba(127,240,191,.35)';g.shadowOffsetY=m=='l'?5:0;g.shadowBlur=m=='l'?8:16;g.fillText(sg,x,y)}
  return c.toDataURL('image/png')}
 /* gewähltes Symbol in die Seite eintragen – wird beim „Zum Home-Bildschirm“ übernommen */
@@ -3744,10 +3783,10 @@ const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=
 /* Im Browser kommt die Frage nach der Web-App vor allem anderen (auch vor Name und Geburtstag) */
 function pwaFirst(){try{if(NP()!='web'||isPWA())return false;if(!hSh)W_ICO=0;if(localStorage.getItem('geld_pwahow')){localStorage.removeItem('geld_pwahow');setTimeout(pwaReady,350);return true}
  /* bei jedem Öffnen im Browser (einmal pro Sitzung): Symbol wählen und installieren – außer „Nicht mehr erinnern“ */
- if(!localStorage.getItem('geld_pwa_no')&&!sessionStorage.getItem('geld_pwa_s')){if(!$('#meov')&&!$('#sh.open')){sessionStorage.setItem('geld_pwa_s','1');icoSel=null;W_ICO=1;openSheet(icoH())}return true}return!!(hSh&&($('#sh .pwa')||W_ICO))}catch(e){return false}}
+ if(!localStorage.getItem('geld_pwa_no')&&!sessionStorage.getItem('geld_pwa_s')){if(!$('#meov')&&!$('#sh.open')){sessionStorage.setItem('geld_pwa_s','1');icoSel=null;icoEd=0;W_ICO=1;openSheet(icoH())}return true}return!!(hSh&&($('#sh .pwa')||W_ICO))}catch(e){return false}}
 function pwaAsk(){}
 BPA.pwn=()=>{const c=$('#pwno');if(c&&c.checked)localStorage.setItem('geld_pwa_no','1');W_ICO=0;closeSheet();setTimeout(()=>{try{meCheck()}catch(e){}},380)};
-BPA.pwy=()=>{icoSel=null;W_ICO=1;openSheet(icoH())};var W_ICO=0;
+BPA.pwy=()=>{icoSel=null;icoEd=0;W_ICO=1;openSheet(icoH())};var W_ICO=0;
 /* nach dem Neuladen: das gewählte Symbol ist jetzt im App-Steckbrief – ein Tipp öffnet das Installationsfenster */
 function pwaReady(){const ios=isIOS(),src=document.querySelector('link[rel=apple-touch-icon]').href;if(ios){pwaHow();return}
  openSheet(`<div class="shh"><div class="gr"></div><h4>Bereit zum Installieren</h4></div><div class="pwa"><div class="pwai"><img src="${src}" alt=""></div><button class="go" data-a="pwi" id="pwgo">📲 Jetzt installieren</button><button class="btn" data-a="pwn">Abbrechen</button></div>`)}
@@ -3815,8 +3854,8 @@ var bpWlC=null;function bpWlParts(id){const p=$('#bpwlp');bpWlC=id;if(p)p.innerH
 function bpWlPartsH(id){const w=BPWL.find(x=>x[0]==id);if(!w)return'';const own=bpOwn(),gl=S.glass?' gl':'',N={th:'Hintergrund',ks:'Tasten',ak:'Akzentfarbe',fx:'Effekt',pf:'Konfetti'},
  SW={th:x=>`<i class="bpsw" style="${bpThSw(x)}"></i>`,ak:x=>`<i class="bpsw" style="background:${bpAkC(x)}"></i>`,ks:x=>`<i class="kp ks-${x}${gl}">7</i>`,fx:x=>`<i class="bpsw bpse">${BPFX[x][1]}</i>`,pf:x=>`<i class="bpsw bpse">${BPPF[x][1]}</i>`},
  TB={th:BPTH,ak:BPAK,ks:BPKS,fx:BPFX,pf:BPPF};
- return w[2].split(' ').map(x=>{const[k,v]=x.split(':'),o=own.has(x),sc=!o&&bpSec(x),c=bpDiffC(x)||'var(--mu)',s=bpSrc(x),lv=s&&s.c?(sc?'Geheimes Tierchen':s.c.n+' · Level '+s.l):bpSrcT(x);
-  return`<div class="wlpr${o?' ok':''}" style="--rc:${c}"><span class="wlpv">${sc?'<i class="bpsw bpsq">?</i>':(SW[k]?SW[k](v):'')}</span><span class="wlpt"><b>${sc?'???':(TB[k]&&TB[k][v]?TB[k][v][0]:v)}</b><small>${N[k]||''}</small></span><span class="wlpl">${o?'<i>✓</i>':`<small>${esc(lv)}</small>`}</span></div>`}).join('')}
+ return w[2].split(' ').map(x=>{const[k,v]=x.split(':'),o=own.has(x),sc=!o&&bpSec(x),c=bpDiffC(x)||'var(--mu)',s=bpSrc(x),cs=s&&s.c&&!(s.c.r==4&&!bpLv(s.c.id)),lv=s&&s.c?(cs?`<em>von ${esc(s.c.n)}</em>ab Level ${s.l}`:'<em>von einem</em>geheimen Tierchen'):esc(bpSrcT(x));
+  return`<div class="wlpr${o?' ok':''}" style="--rc:${c}"><span class="wlpv">${sc?'<i class="bpsw bpsq">?</i>':(SW[k]?SW[k](v):'')}</span><span class="wlpt"><b>${sc?'???':(TB[k]&&TB[k][v]?TB[k][v][0]:v)}</b><small>${N[k]||''}</small></span><span class="wlpl"><small>${o?'<em>schon da</em>✓':lv}</small>${cs?`<span class="crw">${crSvg(s.c,{s:26,st:1})}</span>`:''}</span></div>`}).join('')}
 
 /* Installationsfenster des Browsers öffnen – oder die Anleitung, wenn der Browser das nicht anbietet */
 function pwaInstall(){try{if(BIP){const e=BIP;BIP=null;e.prompt();e.userChoice.then(r=>{if(r&&r.outcome=='accepted')localStorage.setItem('geld_pwa','1')}).catch(()=>{})}else pwaHow()}catch(e){pwaHow()}}
@@ -3824,8 +3863,8 @@ function pwaInstall(){try{if(BIP){const e=BIP;BIP=null;e.prompt();e.userChoice.t
 
 /* ===== mehr Geräusche: Bewegungen des Tierchens, Menüs, Reiter, Schalter, Bonus-Aktionen ===== */
 let hpStepT=0;
-function hpSnd(p,c){if(!p)return;if(p.flip)return sndFx('swish');if(p.j)return sndFx('boing');if(c=='walk'&&performance.now()-hpStepT>260){hpStepT=performance.now();sndFx('step')}}
-function hpPoseSnd(c,ms){const k=/salto|flip|roll/.test(c)?'swish':/pir|spin|turn/.test(c)?'spin':/dance|wig|wack|shake/.test(c)?'wiggle':/hop|jump|bounce/.test(c)?'boing':'pop';sndFx(k);if(k=='boing'||k=='swish')setTimeout(()=>sndFx('land'),Math.min(ms*.85,900))}
+function hpSnd(p,c){if(!p)return;if(p.flip){sndFx('swish');return sndPet('wee')}if(p.j){sndFx('boing');return sndPet('hop')}if(c=='walk'&&performance.now()-hpStepT>260){hpStepT=performance.now();sndFx('step')}}
+function hpPoseSnd(c,ms){setTimeout(()=>{try{sndPet(/salto|flip|roll|pir|spin|turn/.test(c)?'wee':/dance|wig|wack|shake/.test(c)?'dance':'hop')}catch(_){}},60);const k=/salto|flip|roll/.test(c)?'swish':/pir|spin|turn/.test(c)?'spin':/dance|wig|wack|shake/.test(c)?'wiggle':/hop|jump|bounce/.test(c)?'boing':'pop';sndFx(k);if(k=='boing'||k=='swish')setTimeout(()=>sndFx('land'),Math.min(ms*.85,900))}
 (()=>{const sT=setTab;let last=0;const gap=()=>{const n=Date.now();if(n-last<120)return 0;last=n;return 1};
  /* Menüs: Öffnen/Schließen am Zustand des Blatts erkennen (Wechsel zwischen zwei Menüs zählt nicht als Schließen) */
  let shOn=0,shT=0;const sh=$('#sh');if(sh)new MutationObserver(()=>{const o=sh.classList.contains('open');clearTimeout(shT);if(o){if(!shOn){shOn=1;if(gap())sndFx('open')}}else if(shOn)shT=setTimeout(()=>{if(!sh.classList.contains('open')){shOn=0;if(gap())sndFx('close')}},90)}).observe(sh,{attributes:true,attributeFilter:['class']});
@@ -3836,13 +3875,15 @@ function hpPoseSnd(c,ms){const k=/salto|flip|roll/.test(c)?'swish':/pir|spin|tur
 })();/* ===== Spur hinter gleitenden Anzeigen (Reiterleiste, Woche/Monat/Jahr …) – nur bei besonderen Tastensets seltener Tierchen ===== */
 const KSTR={wasser:['#6cc4ff','b'],neon:['#ff3df2','g'],sterne:['#fff2a8','s'],gold:['#ffc93a','s'],lava:['#ff6a1a','e'],eis:['#bfeaff','f'],wolke:['#ffffff','c'],perlmutt:['#f3d9ff','i'],bonbon:['#ff8fc8','d'],marmor:['#cfd3da','d'],holz:['#c08a52','d'],pastell:['#ffb3d1','d'],pixel:['#9aa3ad','q'],geist:['#d9e6ff','c'],galaxie:['#b38cff','s'],licht:['#fff6c2','g'],herz:['#ff5c8a','h'],ei:['#ffe7a8','d'],sand:['#e6c68a','d'],kuerbis:['#ff8a1f','e']};
 function ksTrail(){const k=document.body.dataset.ks;if(!k||!KSTR[k]||RM.matches)return null;try{if(bpDiffR('ks:'+k)<1)return null}catch(e){return null}return KSTR[k]}
-let ksL=null,ksRun=new Map();
-function ksEmit(th,T){const r=th.getBoundingClientRect();if(!r.width)return;if(!ksL||!ksL.isConnected){ksL=document.createElement('div');ksL.id='kstr';document.body.appendChild(ksL)}
- const p=th._ksp||r;th._ksp=r;const dx=r.left-p.left;if(Math.abs(dx)<1.5&&Math.abs(r.top-p.top)<1.5)return;
- const gh=document.createElement('i');gh.className='ksg';gh.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(th).borderRadius};--c:${T[0]}`;ksL.appendChild(gh);setTimeout(()=>gh.remove(),420);
- for(let n=0;n<2;n++){const q=document.createElement('i'),y=r.top+r.height*(.2+Math.random()*.6),x=(dx>0?r.left+4:r.right-4)+Math.random()*8-4;q.className='ksp ksp-'+T[1];q.style.cssText=`left:${x}px;top:${y}px;--c:${T[0]};--dx:${-Math.sign(dx||1)*(8+Math.random()*16)}px;--dy:${(Math.random()-.5)*16}px`;ksL.appendChild(q);setTimeout(()=>q.remove(),720)}}
-function ksFollow(th,ms){const T=ksTrail();if(!T)return;const id=(ksRun.get(th)||0)+1;ksRun.set(th,id);th._ksp=null;const t0=performance.now();let lt=0;
- const f=now=>{if(ksRun.get(th)!==id||!th.isConnected)return;if(now-lt>26){lt=now;ksEmit(th,T)}if(now-t0<ms)requestAnimationFrame(f);else ksRun.delete(th)};requestAnimationFrame(f)}
+let ksRun=new Map();
+/* Spur liegt IM Schiebebalken direkt hinter der Blase (unter der Schrift) und hat die Farbe der Blase */
+function ksCol(th,T){const c=getComputedStyle(th).backgroundColor;return c&&c!='rgba(0, 0, 0, 0)'&&c!='transparent'?c:T[0]}
+function ksEmit(th,T){const par=th.parentElement;if(!par)return;const r=th.getBoundingClientRect(),P=par.getBoundingClientRect();if(!r.width)return;
+ const p=th._ksp||r;th._ksp=r;const dx=r.left-p.left;if(Math.abs(dx)<2)return;const col=th._ksc||(th._ksc=ksCol(th,T)),L=r.left-P.left-par.clientLeft,Tp=r.top-P.top-par.clientTop;
+ const gh=document.createElement('i');gh.className='ksg';gh.style.cssText=`left:${L}px;top:${Tp}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(th).borderRadius};--c:${col}`;th.after(gh);setTimeout(()=>gh.remove(),360);
+ if(Math.random()<.6){const q=document.createElement('i'),y=Tp+r.height*(.3+Math.random()*.4),x=(dx>0?L+6:L+r.width-6);q.className='ksp ksp-'+T[1];q.style.cssText=`left:${x}px;top:${y}px;--c:${col};--dx:${-Math.sign(dx)*(5+Math.random()*8)}px;--dy:${(Math.random()-.5)*6}px`;th.after(q);setTimeout(()=>q.remove(),560)}}
+function ksFollow(th,ms){const T=ksTrail();if(!T)return;const id=(ksRun.get(th)||0)+1;ksRun.set(th,id);th._ksp=null;th._ksc=null;const t0=performance.now();let lt=0;
+ const f=now=>{if(ksRun.get(th)!==id||!th.isConnected)return;if(now-lt>38){lt=now;ksEmit(th,T)}if(now-t0<ms)requestAnimationFrame(f);else ksRun.delete(th)};requestAnimationFrame(f)}
 addEventListener('transitionrun',e=>{const t=e.target;if(t.classList&&t.classList.contains('thumb')&&e.propertyName=='transform')ksFollow(t,700)},true);
 addEventListener('pointermove',e=>{const d=document.querySelector('.drag .thumb');if(!d)return;const T=ksTrail();if(T&&!ksRun.has(d))ksEmit(d,T)},{passive:true});
 
