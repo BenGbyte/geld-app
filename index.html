@@ -1530,6 +1530,46 @@ body[data-ak]:not([data-ak=""]) #sh .gr{background:color-mix(in srgb,var(--blue)
 /* kein Platz neben dem Tierchen: kleine Blase über allen Hinweisen */
 .bph0 .hps.mini.tp{bottom:calc(100% + 4px)}.bph0:has(.hpnd) .hps.mini.tp{bottom:calc(100% + 30px)}.bph0 .hps.mini.tp.r{left:30%}.bph0 .hps.mini.tp.l{right:30%}
 
+/* ===== Welten-Karussell: knapp drei sichtbar, die mittlere groß, magnetisch einrastend ===== */
+.bpwl2{scroll-snap-type:x mandatory;gap:6px;padding-top:8px;padding-bottom:10px}
+.bpw2{flex:0 0 34%;scroll-snap-align:center;scroll-snap-stop:normal;transform-origin:50% 60%;transition:box-shadow .2s;will-change:transform}
+.bpw2 .bpwp{height:78px}.bpw2.ctr{box-shadow:0 6px 20px rgba(0,0,0,.14)}.bpw2.ctr.on{box-shadow:inset 0 0 0 2.5px var(--blue),0 6px 20px rgba(0,0,0,.14)}
+.bpwl2{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 30%,#000 70%,rgba(0,0,0,.35) 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 30%,#000 70%,rgba(0,0,0,.35) 91%,transparent 100%)}
+.bpwlp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:-2px 0 16px;min-height:44px}
+.wlpi{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:48%;padding:6px 10px 7px 26px;position:relative;border-radius:12px;background:color-mix(in srgb,var(--rc) 12%,var(--fill));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 55%,transparent)}
+.wlpi i{position:absolute;left:8px;top:7px;font-style:normal;font-size:11px;color:var(--rc);font-weight:900}.wlpi b{font-size:12.5px;line-height:1.2;color:var(--tx)}.wlpi small{font-size:10.5px;color:var(--mu);line-height:1.2}
+.wlpi.ok{opacity:.75}
+/* Design-Kacheln: Seltenheitsfarbe als Rand und kleiner Balken */
+.bdq.rc{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 55%,transparent)}.bdq.rc::after{content:'';position:absolute;left:28%;right:28%;bottom:4px;height:3px;border-radius:2px;background:var(--rc);opacity:.85}
+.bdq{position:relative}.bdq.rc.on{box-shadow:inset 0 0 0 2.5px var(--blue)}
+.glass .bdq.rc{box-shadow:var(--rim),inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 55%,transparent)}
+
+/* Gold auf hellem Grund: dunkleres Gold mit Kontur */
+.ic-gold.icm-l b{background:linear-gradient(180deg,#f6c637,#d49a00 50%,#8f5d00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px #5c3a00;filter:drop-shadow(0 2px 2px rgba(110,70,0,.3))}
+.ic-gold.icm-l.big b{-webkit-text-stroke:2px #5c3a00}
+.pwib{width:100%;margin-top:12px}
+.bpfbx.open .fbxb>div{padding:12px 10px 12px}.fbxb .bpfo{margin-top:0}
+/* Bonus-Fenster öffnet sich immer gleich hoch (auch „Kisten“ ohne Event) */#sh .sp:has(.bpseg){min-height:92%}
+
+.bpw2{flex:0 0 var(--cw,120px);width:var(--cw,120px);min-width:0;overflow:hidden}.bpw2 b,.bpw2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpwlp{min-height:124px;align-content:flex-start}
+
+/* v51: Sprechblase – Spitze aus zwei Dreiecken (Rand + Füllung, gleicher Winkel), dadurch nahtlos an der Blase */
+.bph0 .hps::after,.bph0 .hps::before{content:'';position:absolute;width:0;height:0;box-sizing:content-box;background:none!important;border-radius:0!important;transform:none!important;box-shadow:none!important}
+.bph0 .hps::before{bottom:-12.5px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid #ffc83a;border-bottom:0}
+.bph0 .hps::after{bottom:-8.5px;border-left:6.8px solid transparent;border-right:6.8px solid transparent;border-top:8.5px solid var(--card);border-bottom:0}
+.bph0 .hps.r::before{left:10px;right:auto}.bph0 .hps.r::after{left:11.2px;right:auto}
+.bph0 .hps.l::before{right:10px;left:auto}.bph0 .hps.l::after{right:11.2px;left:auto}
+.bph0 .hps.mini.r::before{left:7px}.bph0 .hps.mini.r::after{left:8.2px}.bph0 .hps.mini.l::before{right:7px}.bph0 .hps.mini.l::after{right:8.2px}
+/* weiter über dem Kopf – die Spitze zeigt nach unten zum Tierchen */
+.bph0 .hps.open{bottom:calc(100% - 4px)}.bph0:has(.hpnd) .hps.open{bottom:calc(100% + 22px)}
+.bph0 .hps.mini{bottom:86%}.bph0 .hps.mini.r{left:70%}.bph0 .hps.mini.l{right:70%}
+.bph0 .hps{transition:none;will-change:transform}
+/* Spitze im geraden Teil der Unterkante (nicht in der Rundung) und mit dem Rand überlappend */
+.bph0 .hps::before{bottom:-11px;border-top-width:11.5px}
+.bph0 .hps.r::before{left:18px}.bph0 .hps.r::after{left:19.2px}.bph0 .hps.l::before{right:18px}.bph0 .hps.l::after{right:19.2px}
+.bph0 .hps.mini.r::before,.bph0 .hps.mini.l::before{left:calc(50% - 8px);right:auto}.bph0 .hps.mini.r::after,.bph0 .hps.mini.l::after{left:calc(50% - 6.8px);right:auto}
+
 
 /* ===== Tierchen: Grundanimationen ===== */
 .crt{display:block;overflow:visible}
@@ -1620,7 +1660,7 @@ body.glass .cb.dx{background:linear-gradient(135deg,color-mix(in srgb,var(--blue
 /* Entwicklermodus: Zeitreise (wirkt nur, solange der Testnutzer aktiv ist) */
 (()=>{try{const o=+localStorage.getItem('geld_devt')||0;if(o&&localStorage.getItem('geld_devon')){const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}}catch(e){}})();
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=49,NATV=20;
+const APPV=51,NATV=21;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1930,7 +1970,7 @@ function wgMinSz(t){const[w]=wgDim(),c0=cells(w),L=[...WSIZES.filter(([c])=>c>=c
 function wgWhy(it){const[w,h]=wgDim();if(wgFit([{...it,on:true}],w,h).out.length)return`Auf dem Widget ist kein Platz mehr frei. Entferne ein Element oder stell eines kleiner${wgNew()?' – oder wähle eine größere Größe':' – oder zieh das Widget auf dem Startbildschirm größer'}.`;
  {const m=wgMinSz({...it,on:true});if(m)return`Braucht ein Widget ab ${m}.`}return'Passt in kein Widget.'}
 function wgPrevH(){const C=wgC(),[w,hf]=wgFull(),o=wgOff(),h=hf-Math.ceil(Math.abs(o)),F=wgFit(C.items,w,h),V=wgVals();wgK=Math.min(1,290/w,230/hf);
- return`<div class="wst"><div class="wcell" style="width:${w}px;height:${hf}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*hf/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px"><div class="wpv wb-${C.bg} tm-${C.tm||'a'}${F.hz?' hz':''}${C.ol?' wol':''}" style="width:${w}px;height:${hf-Math.abs(o)}px;margin-top:${Math.max(0,o)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div></div>${F.out.length>1?'<p class="mu whint">Elemente in der Vorschau ziehen, um sie zu verschieben</p>':''}`}
+ return`<div class="wst"><div class="wcell" style="width:${w}px;height:${hf}px;transform:scale(${wgK.toFixed(3)});margin:${((wgK-1)*hf/2).toFixed(1)}px ${((wgK-1)*w/2).toFixed(1)}px"><div class="wpv wb-${C.bg} tm-${C.tm||'a'}${F.hz?' hz':''}${C.ol?' wol':''}" style="width:${w}px;height:${hf-Math.abs(o)}px;margin-top:${Math.max(0,o)}px">${F.out.length?F.out.map(it=>wgElH(it,V,F.hz,w-20)).join(''):'<span class="wpe">Noch leer – füge unten etwas hinzu</span>'}</div></div></div>`}
 const SZN={s:'Klein',m:'Mittel',l:'Groß',x:'Sehr groß'},BAN=[['v','Versetzt'],['t','Oben'],['c','Mittig'],['b','Unten'],['p','Dreieck']],ALI={l:'<path d="M4 6h16M4 12h10M4 18h13"/>',c:'<path d="M4 6h16M7 12h10M5.5 18h13"/>',r:'<path d="M4 6h16M10 12h10M7 18h13"/>'};
 function wgOptH(it){const E=WGE[it.k];if(E.b)return'';
  const sz=`<div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div>`;
@@ -1947,8 +1987,8 @@ function wgH(){const L=wgReal||[],C=wgC(),N=wgNew(),i=N?-1:L.findIndex(r=>String
 ${N?`<div class="wgss wsz">${WSIZES.map(([c,r])=>`<button class="chip ${wgS[0]==c&&wgS[1]==r?'on':''}" data-a="wgs" data-v="${c},${r}">${c}×${r}</button>`).join('')}</div>`:''}
 <div id="wpv">${wgPrevH()}</div>
 <details class="wgd wgtop" data-k="a"${WGO.a?' open':''}><summary><b>Aussehen &amp; Position</b><small>${({g:'Glas',c:'Durchsichtig',s:'Deckend'})[C.bg]||'Glas'} · ${({a:'Automatisch',d:'Dunkel',l:'Hell'})[C.tm||'a']}${C.ol?' · Kontur':''}</small></summary><h5 class="eh">Hintergrund</h5><div class="wgss">${[['g','Glas'],['c','Durchsichtig'],['s','Deckend']].map(([k,l])=>`<button class="chip ${C.bg==k?'on':''}" data-a="wgb" data-v="${k}">${l}</button>`).join('')}</div>
-<h5 class="eh">Darstellung</h5><div class="wgss">${[['a','Automatisch'],['d','Dunkel'],['l','Hell']].map(([k,l])=>`<button class="chip ${(C.tm||'a')==k?'on':''}" data-a="wgtm" data-v="${k}">${l}</button>`).join('')}</div><p class="mu wyh">Dunkel: weiße Schrift, Hell: dunkle Schrift. Automatisch folgt dem Hell- oder Dunkelmodus des Handys.</p>
-<h5 class="eh">Schrift</h5><div class="wgss">${[[0,'Normal'],[1,'Mit Kontur']].map(([k,l])=>`<button class="chip ${!!C.ol==!!k?'on':''}" data-a="wgol" data-v="${k}">${l}</button>`).join('')}</div><p class="mu wyh">Eine dezente Kontur macht die Schrift auf unruhigen Hintergrundbildern lesbar.</p>${wgKsH(C)}
+<h5 class="eh">Darstellung</h5><div class="wgss">${[['a','Automatisch'],['d','Dunkel'],['l','Hell']].map(([k,l])=>`<button class="chip ${(C.tm||'a')==k?'on':''}" data-a="wgtm" data-v="${k}">${l}</button>`).join('')}</div>
+<h5 class="eh">Schrift</h5><div class="wgss">${[[0,'Normal'],[1,'Mit Kontur']].map(([k,l])=>`<button class="chip ${!!C.ol==!!k?'on':''}" data-a="wgol" data-v="${k}">${l}</button>`).join('')}</div>${wgKsH(C)}
 <h5 class="eh">Position auf dem Startbildschirm</h5>${(r=>r.lo<r.hi?`<div class="wyr"><span>höher</span><div class="wyt"><input type="range" id="wyo" min="-100" max="100" step="any" value="${C.yo||0}" data-lo="${r.lo}" data-hi="${r.hi}" data-df="${r.df}" aria-label="Position"><i style="left:50%"></i></div><span>tiefer</span></div>`:'<p class="mu wyh">Kein Spielraum – das Widget ist voll. Stell ein Element kleiner, dann lässt es sich verschieben.</p>')(wgRng(C))}</details>
 <h5 class="eh">Auf dem Widget</h5><div id="wgl" class="wgl">${wgListH()}</div>
 <h5 class="eh">Hinzufügen</h5><div id="wgk">${wgCatH()}</div>
@@ -2999,17 +3039,17 @@ function hpHop(P,G){const a=$('#pg .amt');if(!a)return P;const A=a.getBoundingCl
 function hpFreeX(G,y,d){const a=$('#pg .amt');if(!a)return null;const A=a.getBoundingClientRect(),s=G.s,O=[...a.querySelectorAll('button,input,#am,.dtp,[data-a],b,span,small')].filter(e=>!e.closest('.bph0')&&e.offsetWidth>0).map(e=>{const q=e.getBoundingClientRect();return[q.left-A.left-6,q.top-A.top-4,q.right-A.left+6,q.bottom-A.top+4]});
  const top=y+s*(1-d)+s*.15,bot=y+s,w=s*d*.8;for(let i=0;i<16;i++){const x=G.cl(hpR(G.W-s)),l=x+s*(1-d*.8)/2,r=l+w;if(!O.some(o=>l<o[2]&&r>o[0]&&top<o[3]&&bot>o[1]))return x}return null}
 /* d = Tiefe: kleiner = weiter hinten, größer = weiter vorn */
-function hpSet(x,y,z,f,d){if(!HP||!HP.el)return;if(!HP.g){HP.g=hpGeo();if(!HP.g)return}const el=HP.el;HP.x=x;HP.y=y;if(d!=null)HP.d=d;el.style.transform=`translate(${(x-HP.g.hx).toFixed(1)}px,${(y-HP.g.hy).toFixed(1)}px) scale(${(HP.d||1).toFixed(3)})`;el.classList.toggle('bk',z==1);if(el.querySelector('.hps')&&!(HP.sp>performance.now()-150)){HP.sp=performance.now();try{bpSayPos()}catch(x){}}if(f!=null){HP.fa=(HP.fa||0)*.8+f;if(Math.abs(HP.fa)>6)el.classList.toggle('rt',HP.fa>0)}}
+function hpSet(x,y,z,f,d){if(!HP||!HP.el)return;if(!HP.g){HP.g=hpGeo();if(!HP.g)return}const el=HP.el;HP.x=x;HP.y=y;if(d!=null)HP.d=d;el.style.transform=`translate(${(x-HP.g.hx).toFixed(1)}px,${(y-HP.g.hy).toFixed(1)}px) scale(${(HP.d||1).toFixed(3)})`;el.classList.toggle('bk',z==1);if(el.querySelector('.hps')&&!(HP.sp>performance.now()-250)){HP.sp=performance.now();try{bpSayPos()}catch(x){}}if(f!=null){HP.fa=(HP.fa||0)*.8+f;if(Math.abs(HP.fa)>6)el.classList.toggle('rt',HP.fa>0)}}
 /* Pfad mit gleichmäßigem Tempo; Punkte {x,y,z,d,j:Sprunghöhe zum nächsten Punkt}; c = Bewegungsart (walk/fly/swim/float/crawl) */
 function hpRun(P,v,done,c){const el=HP.el,sv=el.querySelector('.crt');HP.busy=1;const g=[];let tot=0;c=c||(HP.kind=='walk'||HP.kind=='fly'&&!P.some(q=>q.air)?'walk':HP.kind);
  for(let i=0;i<P.length-1;i++){const d=Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)+(P[i].j||0)*1.4+Math.abs((P[i+1].d||1)-(P[i].d||1))*60;g.push(d);tot+=d}
  if(sv)sv.classList.add(c);const t0=performance.now();cancelAnimationFrame(HP.raf);HP.si=-1;
  const step=now=>{if(!HP||HP.el!==el||!el.isConnected)return;let d=Math.min(tot,(now-t0)/1000*v),i=0;while(i<g.length-1&&d>g[i]){d-=g[i];i++}
   if(i!==HP.si){HP.si=i;if(P[i]&&P[i].flip&&!RM.matches){const w=el.querySelector('.bphA');if(w){w.style.setProperty('--fd',Math.max(.45,g[i]/v)+'s');w.classList.remove('flip');void w.offsetWidth;w.classList.add('flip');setTimeout(()=>w.classList.remove('flip'),g[i]/v*1000+60)}}}const a=P[i],b=P[i+1]||a,t=g[i]?Math.min(1,d/g[i]):1,j=(a.j||0)*((HP.g&&HP.g.jf)||1),x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t-(j?4*j*t*(1-t):0),da=a.d||1,dd=da+((b.d||1)-da)*t;hpSet(x,y,t<.5?a.z:b.z,b.x-a.x,dd);
-  if((now-t0)/1000*v<tot)HP.raf=requestAnimationFrame(step);else{if(sv)sv.classList.remove(c);HP.busy=0;done&&done()}};HP.raf=requestAnimationFrame(step)}
+  if((now-t0)/1000*v<tot)HP.raf=requestAnimationFrame(step);else{if(sv)sv.classList.remove(c);HP.busy=0;setTimeout(()=>{try{bpSayPos()}catch(e){}},40);done&&done()}};HP.raf=requestAnimationFrame(step)}
 function hpFace(c,ms){const sv=HP&&HP.el.querySelector('.crt');if(!sv)return;sv.classList.remove(c);void sv.getBBox;sv.classList.add(c);clearTimeout(sv['t'+c]);sv['t'+c]=setTimeout(()=>sv.classList.remove(c),ms||1300)}
 /* Ganzkörper-Bewegungen (Salto, Pirouette, Tanz …) am äußeren Halter – der Atem im Inneren läuft weiter */
-function hpPose(c,ms,done){const w=HP&&HP.el.querySelector('.bphA');if(!w)return;HP.busy=1;w.classList.remove(c);void w.offsetWidth;w.classList.add(c);setTimeout(()=>{w.classList.remove(c);if(HP)HP.busy=0;done&&done()},ms)}
+function hpPose(c,ms,done){const w=HP&&HP.el.querySelector('.bphA');if(!w)return;HP.busy=1;w.classList.remove(c);void w.offsetWidth;w.classList.add(c);setTimeout(()=>{w.classList.remove(c);if(HP)HP.busy=0;setTimeout(()=>{try{bpSayPos()}catch(e){}},40);done&&done()},ms)}
 const hpR=(n=1)=>Math.random()*n,hpPick=L=>L[Math.floor(Math.random()*L.length)];
 function bpHpAct(k){if(!HP||!HP.el.isConnected||HP.busy)return;const G=hpGeo();if(!G)return;HP.g=G;const{s,hx,hy,ax,ay,aw,ah,cl}=G,x0=HP.x||hx,y0=HP.y||hy,d0=HP.d||1,q=LQ.matches,cx=ax+aw/2-s/2,top=Math.max(q?-s*.35:-s*1.2,ay+ah*.12-s*.86),mid=ay+ah*.5-s*.62,L=cl(ax-s-4),R=cl(ax+aw+4),K=HP.kind;HP.last=k;
  const home=()=>hpRun(hpHop([{x:HP.x,y:HP.y,z:0,d:HP.d},{x:hx,y:hy,z:0,d:1}],G),140),rect=()=>HP.el.getBoundingClientRect(),dep=()=>{const d=.8+hpR(.34);return{d,y:hy-Math.max(0,1-d)*(q?26:44),z:d<.9?1:0}};
@@ -3091,7 +3131,7 @@ function bpColH(){const B=S.bp;let c=BPI[bpSel]||bpPet()||BPC.find(x=>bpLv(x.id)
   :`<button class="go bpsel bpselx" data-a="bpu" data-v="pet:${c.id}">✨ ${c.n} als Begleiter wählen</button>`)
  :'<p class="mu bpfoot" style="margin:10px 0 0">'+(ev?'Diese Figur gibt es nur im '+(evs?evs.n:'Event')+'.':'Puzzleteile gibt es in Kisten.')+'</p>';
  const stage=`<div class="card bpstg r-${R.k}">${l&&me?bpItBtn():''}${l&&me?`<button class="bpmki${bpSick()?' need':''}" data-a="bpmk" aria-label="Medikit"><span class="mkbx"><i></i></span>${bpMeds().length?`<b>${bpMeds().length}</b>`:''}</button>`:''}<div class="bpstA${l?' tk':''}" id="bpStA" data-c="${c.id}" ${l?'data-a="bptk"':''}>${bpArt(c,150)}${l?bpItemH(c):''}${l&&me&&bpSick()?`<i class="stnd">${S.bp.ill.q.map(k=>BPMED[k][1]).join('')}</i><i class="stsk">${S.bp.ill.k=='v'?'🩹':'🤒'}</i>`:''}</div><b>${my?'???':c.n}</b><small style="color:${R.c}">${R.n}${l&&!ev?' · <span class="bpstars">'+[0,1,2].map(i=>`<i class="${i<l?'on':''}">★</i>`).join('')+'</span>':''}</small>
-${ev?'':`<div class="bpbar"><i style="width:${Math.min(100,h/nd*100)}%"></i></div><span class="mu">${l>=3?'Höchstes Level – kommt in Kisten nur noch ganz selten':h+' / '+nd+' Puzzleteile bis '+(l?'Level '+(l+1):'zum Freischalten')}</span>`}${l?'<span class="mu bptki">Tipp: Antippen zum Kitzeln</span>':''}
+${ev?'':`<div class="bpbar"><i style="width:${Math.min(100,h/nd*100)}%"></i></div><span class="mu">${l>=3?'Höchstes Level – kommt in Kisten nur noch ganz selten':h+' / '+nd+' Puzzleteile bis '+(l?'Level '+(l+1):'zum Freischalten')}</span>`}
 ${lv}${fd}</div>`;
  return stage+(l&&bpMkOpen?bpMkH(c):'')+(l&&bpItOpen?bpItPanel(c):'')+BPR.map((R,r)=>{const L=BPC.filter(c=>c.r==r);if(r==5&&!L.some(c=>bpLv(c.id))&&!bpEvNow())return'';const n=L.filter(c=>bpLv(c.id)>0).length;return`<h5 class="eh"><span style="color:${R.c}">●</span> ${R.n} · ${n}/${L.length}</h5><div class="bpgrid">${L.map(x=>{const lv=bpLv(x.id),hh=B.col[x.id]||0,mm=r==4&&!lv;
  return`<button class="bpcr r-${R.k}${lv?'':' lk'}${x.id==c.id?' on':''}${B.u.pet==x.id?' me':''}" data-a="bpcr" data-v="${x.id}">${r==5&&!lv?`<span class="cra pz" style="width:52px;height:52px"><i class="sil">${crSvg(x,{s:52,st:1})}</i></span>`:bpArt(x,52,{st:1})}<small>${lv?x.n:mm?'???':r==5?'Event':hh+'/'+R.need[0]}</small>${lv&&r<5?`<em>${[0,1,2].map(i=>`<b class="${i<lv?'on':''}">★</b>`).join('')}</em>`:''}</button>`}).join('')}</div>`}).join('')+bpBadH()}
@@ -3104,17 +3144,17 @@ function bpDesH(){const B=S.bp,own=bpOwn(),U=B.u,gl=S.glass?' gl':'',ev=bpEvNow(
  const CAT=[['Hintergrund','th',BPTH,x=>`<i class="bpsw" style="${bpThSw(x)}"></i>`],['Akzentfarbe','ak',BPAK,x=>`<i class="bpsw" style="background:${bpAkC(x)}"></i>`],['Tasten','ks',BPKS,x=>`<i class="kp ks-${x}${gl}">7</i>`],
   ['Effekte','fx',BPFX,x=>`<i class="bpsw bpse">${BPFX[x][1]}</i>`],['Konfetti','pf',BPPF,x=>`<i class="bpsw bpse">${BPPF[x][1]}</i>`]];
  /* Kachel im Raster: Vorschau groß, Name darunter; aktiv mit Haken, gesperrt mit Schloss */
- const tile=(k,TB,sw,x)=>{const key=k+':'+x,o=own.has(key),sc=!o&&bpSec(key),on=U[k]==x;return`<button class="bdq${on?' on':''}${o?'':' lk'}" data-a="bpu" data-v="${key}"><span class="bdqp">${sc?'<i class="bpsw bpsq">?</i>':sw(x)}${on?'<i class="bdqc">✓</i>':''}${o?'':'<i class="bdql">🔒</i>'}</span><b>${sc?'???':TB[x][0]}</b>${o?(EK.has(key)?'<small>Event</small>':''):`<small>${bpSrcT(key)}</small>`}</button>`};
+ const tile=(k,TB,sw,x)=>{const key=k+':'+x,o=own.has(key),sc=!o&&bpSec(key),on=U[k]==x,rc=bpDiffC(key);return`<button class="bdq${on?' on':''}${o?'':' lk'}${rc?' rc':''}" style="${rc?'--rc:'+rc:''}" data-a="bpu" data-v="${key}"><span class="bdqp">${sc?'<i class="bpsw bpsq">?</i>':sw(x)}${on?'<i class="bdqc">✓</i>':''}${o?'':'<i class="bdql">🔒</i>'}</span><b>${sc?'???':TB[x][0]}</b>${o?(EK.has(key)?'<small>Event</small>':''):`<small>${bpSrcT(key)}</small>`}</button>`};
  const COL={th:2,ak:3,ks:3,fx:3,pf:3};
- const grp=(sec,dflt)=>CAT.map(([t,k,TB,sw])=>{const L=Object.keys(TB).filter(x=>{const key=k+':'+x;return sec=='o'?own.has(key):!own.has(key)&&vis(key)});if(!L.length)return'';const id=sec+k,op=bpDO[id]!=null?bpDO[id]:dflt;
+ const grp=(sec,dflt)=>CAT.map(([t,k,TB,sw])=>{const L=Object.keys(TB).filter(x=>{const key=k+':'+x;return sec=='o'?own.has(key):!own.has(key)&&vis(key)}).sort((a,b)=>bpDiff(k+':'+a)-bpDiff(k+':'+b));if(!L.length)return'';const id=sec+k,op=bpDO[id]!=null?bpDO[id]:dflt;
   return`<div class="bpdg${op?' open':''}" data-k="${k}"><button class="bpdgh" data-a="bpdg" data-v="${id}">${sec=='o'?`<span class="bpdgc">${sw(U[k]||'std')}</span>`:''}<b>${t}${sec=='o'&&TB[U[k]]?`<small class="bpdgn">${TB[U[k]][0]}</small>`:''}</b><small>${L.length}${sec=='o'?'':' gesperrt'}</small><em>${op?'▴':'▾'}</em></button><div class="bpdgb"><div><div class="bpdgr c${COL[k]||3} k-${k}">${L.map(x=>tile(k,TB,sw,x)).join('')}</div></div></div></div>`}).join('');
- const WL=BPWL.filter(([id,n,parts])=>parts.split(' ').every(x=>vis(x))||parts.split(' ').some(x=>own.has(x)));
+ const WL=BPWL.filter(([id,n,parts])=>parts.split(' ').every(x=>vis(x))||parts.split(' ').some(x=>own.has(x)));WL.sort((a,b)=>bpWDiff(a[2])-bpWDiff(b[2]));
  const W=WL.map(([id,n,parts])=>{const P_=parts.split(' '),have=P_.filter(x=>own.has(x)).length,on=P_.every(x=>{const[k,v]=x.split(':');return U[k]==v}),sc=P_.some(bpSec),th=(P_.find(x=>x.startsWith('th:'))||'th:std').slice(3),ks=(P_.find(x=>x.startsWith('ks:'))||'').slice(3),fx=(P_.find(x=>x.startsWith('fx:'))||'').slice(3),full=have==P_.length;
   return`<button class="bpw2${full?'':' lk'}${on?' on':''}" data-a="bpwl" data-v="${id}"><span class="bpwp" style="${sc?'':bpThSw(th)}">${sc?'<b class="bpsq">?</b>':`${ks?`<i class="kp ks-${ks}${gl}">7</i>`:''}${fx?`<em>${BPFX[fx][1]}</em>`:''}`}${on?'<i class="bdqc">✓</i>':''}</span><b>${sc?'???':n}</b><small>${full?(on?'Aktiv':'Komplett'):have+'/'+P_.length+' Teile'}</small><i class="bpwb"><i style="width:${Math.round(have/P_.length*100)}%"></i></i></button>`}).join('');
  const lk=grp('l',0),full=WL.filter(([id,n,parts])=>parts.split(' ').every(x=>own.has(x))).length;
- return`<div class="bpwh"><h5 class="eh">🌍 Welten</h5><small class="mu">${full} von ${WL.length} komplett · Antippen setzt alles auf einmal</small></div><div class="bpwl2">${W}</div>
+ return`<div class="bpwh"><h5 class="eh">🌍 Welten</h5><small class="mu">${full} von ${WL.length} komplett</small></div><div class="bpwl2">${W}</div><div class="bpwlp" id="bpwlp">${typeof bpWlPartsH=='function'?bpWlPartsH(bpWlC||((WL.find(([id,n,p])=>p.split(' ').every(x=>{const[k,v]=x.split(':');return U[k]==v}))||WL.find(([id,n,p])=>p.split(' ').every(x=>own.has(x)))||WL[0]||[])[0])):''}</div>
 <h5 class="eh">Deine Designs</h5>${grp('o',0)}${lk?`<h5 class="eh">Noch gesperrt</h5>${lk}`:''}
-<p class="mu bpfoot">Designs schaltest du frei, indem du Tierchen aufstufst oder Türchen in Event-Kalendern öffnest. Event-Designs siehst du nur, solange das Event läuft.</p>`}
+`}
 function bpLogH(){const L=S.bp.L;
  return`<button class="bpbk" data-a="bpt" data-v="t">‹ Aufgaben</button><h5 class="eh">Punkteverlauf</h5>${L.length?`<div class="card bpc">${L.slice(0,120).map(e=>{const d=new Date(e.d);return`<div class="bplg"><div><b>${esc(e.t)}</b><small class="mu">${P(d.getDate())}.${P(d.getMonth()+1)}. ${P(d.getHours())}:${P(d.getMinutes())}${e.pay?' · '+bpNum(e.pay)+' tilgen die Schuld':''}</small></div><em class="${e.sp?'':e.p<0?'m':e.p>0?'p':''}">${e.p>0?'+':''}${e.p?bpNum(e.p):'🎁'}</em></div>`}).join('')}</div>`:'<p class="mu" style="margin:12px 4px">Noch keine Punkte.</p>'}`}
 function bpOpenSheet(t){if(!bpOn())return;bpT=t||'t';bpFeedOpen=0;openSheet(bpH());vib();bpCoach();try{devLog('ui','Bonus geöffnet: '+bpT)}catch(e){}}
@@ -3155,9 +3195,9 @@ function bpPng(c,cb){const img=new Image(),s=crSvg(c,{s:192,st:1,hold:typeof bpH
 const BPA={bp:()=>bpOpenSheet(),bpt:v=>{bpT=v;bpFeedOpen=0;bpRe();vib()},bpc:v=>bpClaim(v),bpgo:v=>bpGo(v),bpok:()=>{bpConf();const e=$('.bpeve');if(e)e.remove();bpPill()},bph:()=>bpHintGo(),pkc:()=>bpCatch(),
  bpo:v=>{const[k,fr]=v.split(':');if(fr=='r'){bpReplay();return}if(S.bp.tut==4&&k=='s')S.bp.tut=5;bpOpen(k,fr=='f')},bxx:()=>bpBoxEnd(),
  bpcr:v=>{bpSel=v;bpFeedOpen=0;bpRe();const sp=$('#sh .sp');if(sp)sp.scrollTo({top:0,behavior:'smooth'});vib()},
- bpu:v=>{const[k,x]=v.split(':'),B=S.bp;if(k!='pet'&&!bpOwn().has(v)){toast(bpSec(v)?'Noch ein Geheimnis …':'Noch gesperrt – '+bpSrcT(v));vib();return}B.u[k]=x;if(k!='pet'&&x!='std')B.f.ds=1;bpApply();save();bpRe();bpPill();bpHome();vib();
-  if(k=='pf')bpFx();if(k=='fx'&&x!='std')setTimeout(()=>bpFly(x),400);if(k=='pet'&&x){bpPop(BPI[x].n+' begleitet dich jetzt',{go:'c'});if(B.tut&&B.tut<3){B.tut=3;save();setTimeout(bpCoach,250)}}},
- bpwl:v=>{const w=BPWL.find(x=>x[0]==v),own=bpOwn();if(!w)return;const P_=w[2].split(' ');if(!P_.every(x=>own.has(x))){toast(P_.some(bpSec)?'Noch ein Geheimnis …':'Noch nicht komplett: '+P_.filter(x=>!own.has(x)).map(bpRwN).join(', '));vib();return}/* eine Welt ist komplett: was sie nicht mitbringt, wird zurückgesetzt (kein Laub im Goldrausch) */['th','ks','ak','fx'].forEach(k=>{S.bp.u[k]='std'});P_.forEach(x=>{const[k,y]=x.split(':');S.bp.u[k]=y});S.bp.f.ds=1;bpApply();save();bpRe();vib();bpFx()},
+ bpu:v=>{const[k,x]=v.split(':'),B=S.bp;if(k!='pet'&&!bpOwn().has(v)){vib();return}B.u[k]=x;if(k!='pet'&&x!='std')B.f.ds=1;bpApply();save();bpRe();bpPill();bpHome();vib();
+  if(k=='pf')bpFx();if(k=='fx'&&x!='std')setTimeout(()=>bpFly(x),400);if(k=='pet'&&x){0;if(B.tut&&B.tut<3){B.tut=3;save();setTimeout(bpCoach,250)}}},
+ bpwl:v=>{const w=BPWL.find(x=>x[0]==v),own=bpOwn();if(!w)return;const P_=w[2].split(' ');if(!P_.every(x=>own.has(x))){const e=document.querySelector(`.bpw2[data-v="${v}"]`),w2=e&&e.closest('.bpwl2');if(w2)w2.scrollTo({left:e.offsetLeft+e.offsetWidth/2-w2.clientWidth/2,behavior:'smooth'});vib();return}/* eine Welt ist komplett: was sie nicht mitbringt, wird zurückgesetzt (kein Laub im Goldrausch) */['th','ks','ak','fx'].forEach(k=>{S.bp.u[k]='std'});P_.forEach(x=>{const[k,y]=x.split(':');S.bp.u[k]=y});S.bp.f.ds=1;bpApply();save();bpRe();vib();bpFx()},
  bppet:()=>{const p=bpPet();if(p)bpSel=p.id;bpT='c';bpFeedOpen=0;bpRe();vib()},
  bphm:()=>{const p=bpPet();if(p&&bpFound())bpHpTap();else bpOpenSheet('t')},
  bpon:()=>{S.bp.on=!S.bp.on;bpApply();save();render();remSched();if(!S.bp.on)toast('Bonusprogramm ist aus – dein Stand bleibt gespeichert');if(S.bp.on)setTimeout(bpIntro,600)},
@@ -3166,11 +3206,11 @@ const BPA={bp:()=>bpOpenSheet(),bpt:v=>{bpT=v;bpFeedOpen=0;bpRe();vib()},bpc:v=>
  bptr:v=>bpTourAct(v),bpcox:()=>{S.bp.tut=0;save();bpCoach()},
  dvt:()=>devTap(),dvo:v=>devAct('dvo',v),dvs:v=>devAct('dvs',v),dvx:v=>devAct('dvx',v),dvp:v=>devAct('dvp',v),dv:v=>devAct('dv',v),dvl:v=>devAct('dvl',v),dvr:v=>devAct('dvr',v)};
 /* Zurück-Taste während der Kisten-Animation: Kiste zu Ende bringen statt Fenster zu schließen */
-addEventListener('popstate',e=>{if(hIgn||!BX)return;e.stopImmediatePropagation();try{history.pushState({g:'bx'},'')}catch(x){}if(BX.o.done){const f=BX.o.done;bpBoxEnd();f()}else if(BX.i>BX.res.length){bpBoxEnd()}else{BX.busy=0;BX.wait='';BX.o.quick=1;while(BX&&BX.i<BX.res.length)BX.i++;if(BX){BX.i=BX.res.length-1;bpBoxNext()}}});
+addEventListener('popstate',e=>{if(hIgn||!BX)return;e.stopImmediatePropagation();try{history.pushState({g:'bx'},'')}catch(x){}if(BX.o.done){const f=BX.o.done;bpBoxEnd();f()}else{/* Zurück-Geste: Kiste schließen (Inhalt ist schon gutgeschrieben) – nicht zur Zusammenfassung springen */bpBoxEnd()}});
 /* Widget: Knöpfe im Design eines freigeschalteten Tasten-Designs */
 const wgKsV=C=>{const k=C&&C.ks;try{return k&&k!='std'&&bpOn()&&bpOwn().has('ks:'+k)?k:'std'}catch(e){return'std'}},wgKsC=()=>{const k=wgKsV(wgC());return k=='std'?'':' wks-'+k},
 wgKsH=C=>{if(!S.bp||!bpOn())return'';const own=bpOwn(),L=Object.keys(BPKS).filter(k=>k!='std'&&own.has('ks:'+k));if(!L.length)return`<h5 class="eh">Knöpfe</h5><p class="mu wyh">Schalte im Bonusprogramm Tasten-Designs frei – dann kannst du sie hier auch für die Widget-Knöpfe nehmen.</p>`;const cur=wgKsV(C);
- return`<details class="wgd wgd2" data-k="k"${WGO.k?' open':''}><summary><b>Knöpfe</b><small>${cur=='std'?'Farbig':BPKS[cur][0]}</small></summary><div class="wgss">${[['std','Farbig'],...L.map(k=>[k,BPKS[k][0]])].map(([k,l])=>`<button class="chip ${cur==k?'on':''}" data-a="wgks" data-v="${k}">${l}</button>`).join('')}</div><p class="mu wyh">Farbig: Ausgabe rot, Einnahme grün … Mit einem Design sehen alle Knöpfe gleich aus – passend zu Hell und Dunkel.</p></details>`};
+ return`<details class="wgd wgd2" data-k="k"${WGO.k?' open':''}><summary><b>Knöpfe</b><small>${cur=='std'?'Farbig':BPKS[cur][0]}</small></summary><div class="wgss">${[['std','Farbig'],...L.map(k=>[k,BPKS[k][0]])].map(([k,l])=>`<button class="chip ${cur==k?'on':''}" data-a="wgks" data-v="${k}">${l}</button>`).join('')}</div></details>`};
 var WGO={};addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('wgd'))WGO[d.dataset.k]=d.open},true);
 BPA.wgks=v=>{wgC().ks=v;wgSave();wgUpd();try{const sp=$('#sh .sp');if(sp){const y=sp.scrollTop;sp.innerHTML=wgH();sp.scrollTop=y;wgTxt()}}catch(e){}vib()};
 /* ===== Futter, Gegenstände, Event-Snacks und Geschenke ===== */
@@ -3356,10 +3396,10 @@ function bpUninjure(id){const I=bpIll();if(!I.wd[id])return;delete I.wd[id];cons
 const bpSickF=()=>{const n=bpSick(),h=bpHg();return Math.max(.4,1-.15*n-.1*h)};
 /* Medizin bekommen (Kalender, Level, Kauf) – höchstens 3 im Medikit */
 function bpMedAdd(k,why){const L=bpMeds();if(L.length>=3||!BPMED[k])return false;L.push({k,x:Date.now()+BPMED[k][3]*864e5});try{devLog('pet','Medizin '+BPMED[k][0]+' ('+why+')')}catch(e){}return true}
-function bpMedBuy(k){const T=BPMED[k],B=S.bp;if(!T)return;if(!bpSick()){toast('Medizin gibt es nur, wenn dein Tierchen sie braucht');vib();return}if(bpMeds().length>=3){toast('Das Medikit ist voll');vib();return}
+function bpMedBuy(k){const T=BPMED[k],B=S.bp;if(!T)return;if(!bpSick()){vib();return}if(bpMeds().length>=3){toast('Das Medikit ist voll');vib();return}
  if(!bpSpend(T[2],'Medizin: '+T[0])){toast(T[0]+' kostet '+T[2]+' ⭐');vib();return}bpMedAdd(k,'gekauft');save();bpPill();bpRe();vib()}
 /* Medizin anwenden: fliegt zum Tierchen, das Symbol über dem Kopf verschwindet */
-function bpMedUse(i){const L=bpMeds(),m=L[+i],I=bpIll(),p=bpPet();if(!m||!p)return;const j=I.q.indexOf(m.k);if(j<0){toast(I.q.length?p.n+' braucht gerade '+bpNeedT():p.n+' ist gesund');vib();return}
+function bpMedUse(i){const L=bpMeds(),m=L[+i],I=bpIll(),p=bpPet();if(!m||!p)return;const j=I.q.indexOf(m.k);if(j<0){vib();return}
  L.splice(+i,1);I.q.splice(j,1);const done=!I.q.length;if(done){I.k='';I.wd={}}save();const b=$('#sh [data-a=bpmu][data-v="'+i+'"]'),stg=$('#bpStA')||$('#bpTkS');
  /* wie beim Füttern: nach oben scrollen, das Tierchen nimmt die Medizin mit der freien Hand zum Mund */
  if(b&&stg){const q=b.getBoundingClientRect(),sv=stg.querySelector('svg.crt'),from=bpLoc(stg).abs?{left:q.left,top:q.top,width:q.width,height:q.height}:q;window.BPHS=typeof bpHandsBlock=='function'?(bpLoot()?1:0):0;
@@ -3417,19 +3457,19 @@ const icoId=(a,b,m)=>a=='eur'&&b=='std'&&m=='l'?'eur_std':a+'_'+b+'_'+m;
 const icoCur=()=>{const v=(icoWeb()?localStorage.getItem('geld_icow'):localStorage.getItem('geld_ico'))||'eur_std';if(v=='eur_std')return['eur','std','l'];const[a,b,m]=v.split('_');return ICS[a]&&ICT[b]&&ICM[m]?[a,b,m]:ICS[a]&&ICT[b]?[a,b,'d']:['eur','std','l']};
 let icoSel=null,icoSynced=0;
 const icoPv=(a,b,m,big)=>`<i class="icg ic-${b} icm-${m}${big?' big':''}"><b>${ICS[a]}</b></i>`;
-function icoCard(){if(!icoOk()&&!icoWeb())return'';if(icoWeb()){const[a,b,m]=icoCur();return`<div class="card"><button class="cr icocr" data-a="icoo">${icoPv(a,b,m)}<b>App-Symbol</b><span class="mu">${ICT[b]} · ${ICM[m]} ›</span></button></div>`}if(!icoSynced){icoSynced=1;try{plug('AppIcon').get().then(r=>{if(r&&r.id&&r.id!=(localStorage.getItem('geld_ico')||'eur_std')){localStorage.setItem('geld_ico',r.id);if(tab==3)render()}}).catch(()=>{})}catch(e){}}
+function icoCard(){if(!icoOk()&&!icoWeb())return'';if(icoWeb()){const[a,b,m]=icoCur();return`<div class="card"><button class="cr icocr" data-a="icoo">${icoPv(a,b,m)}<b>App-Symbol</b><span class="mu">${ICT[b]} · ${ICM[m]} ›</span></button>${isPWA()?'':'<button class="go pwib" data-a="pwi">📲 Als App installieren</button>'}</div>`}if(!icoSynced){icoSynced=1;try{plug('AppIcon').get().then(r=>{if(r&&r.id&&r.id!=(localStorage.getItem('geld_ico')||'eur_std')){localStorage.setItem('geld_ico',r.id);if(tab==3)render()}}).catch(()=>{})}catch(e){}}
  const[a,b,m]=icoCur();return`<div class="card"><button class="cr icocr" data-a="icoo">${icoPv(a,b,m)}<b>App-Symbol</b><span class="mu">${ICT[b]} · ${ICM[m]} ›</span></button></div>`}
 const icoH=()=>{const[a,b,m]=icoSel||icoCur(),cur=icoCur().join(),ch=[a,b,m].join()!=cur;
  return`<div class="shh"><div class="gr"></div><h4>App-Symbol</h4></div><div class="icpv0">${icoPv(a,b,m,1)}<small class="mu">${ICS[a]} · ${ICT[b]} · ${ICM[m]}</small></div>
 <h5 class="eh">Zeichen</h5><div class="icsg">${Object.entries(ICS).map(([k,v])=>`<button class="${k==a?'on':''}" data-a="icos" data-v="s:${k}">${v}</button>`).join('')}</div>
 <h5 class="eh">Stil</h5><div class="icst">${Object.entries(ICT).map(([k,n])=>`<button class="icb${k==b?' on':''}" data-a="icos" data-v="t:${k}">${icoPv(a,k,m)}<small>${n}</small></button>`).join('')}</div>
 <h5 class="eh">Hintergrund</h5><div class="icsg icmo">${Object.entries(ICM).map(([k,n])=>`<button class="${k==m?'on':''}" data-a="icos" data-v="m:${k}">${icoPv(a,b,k)}<span>${n}</span></button>`).join('')}</div>
-${icoWeb()?`<button class="go" data-a="icoa">${W_ICO?'Weiter – so hinzufügen':'Als App-Symbol verwenden'}</button><p class="mu" style="margin:10px 2px 0;font-size:12px;text-align:center">Gilt, wenn du Geld (neu) zum Home-Bildschirm hinzufügst.</p>`:`<button class="go" data-a="icoa"${ch?'':' disabled'}>${ch?'Als App-Symbol verwenden':'Ist dein aktuelles Symbol'}</button><p class="mu" style="margin:10px 2px 0;font-size:12px;text-align:center">Das Symbol auf dem Startbildschirm wechselt nach ein paar Sekunden. Manche Startbildschirme brauchen danach einen neuen Platz für die App.</p>`}`};
+${icoWeb()?`<button class="go" data-a="icoa">${W_ICO?'Weiter – so hinzufügen':'Als App-Symbol verwenden'}</button>`:`<button class="go" data-a="icoa"${ch?'':' disabled'}>${ch?'Als App-Symbol verwenden':'Ist dein aktuelles Symbol'}</button>`}`};
 const icoRe=()=>{const sp=$('#sh .sp');if(sp)sp.innerHTML=icoH()};
 BPA.icoo=()=>{icoSel=null;openSheet(icoH())};
 BPA.icos=v=>{const[k,x]=String(v).split(':'),s=(icoSel||icoCur()).slice();if(k=='s'&&ICS[x])s[0]=x;else if(k=='t'&&ICT[x])s[1]=x;else if(k=='m'&&ICM[x])s[2]=x;else return;icoSel=s;icoRe();vib()};
-BPA.icoa=()=>{const[a,b,m]=icoSel||icoCur(),id=icoId(a,b,m);if(icoWeb()){localStorage.setItem('geld_icow',a+'_'+b+'_'+m);icoWebSave(a,b,m);icoSel=null;vib();/* neu laden: so steht das gewählte Symbol schon beim Seitenaufbau fest – Safari übernimmt es dann sicher beim Hinzufügen */if(!isPWA()){localStorage.setItem('geld_pwahow','1');setTimeout(()=>location.reload(),120)}else toast('Gespeichert – gilt beim nächsten Hinzufügen zum Home-Bildschirm');return}let P=null;try{P=plug('AppIcon')}catch(e){}if(!P){toast('Geht nur in der Android-App');return}
- P.set({id}).then(()=>{localStorage.setItem('geld_ico',id);icoSel=null;vib();toast('Neues App-Symbol: '+ICS[a]+' · '+ICT[b]+' · '+ICM[m]);icoRe();render();try{devLog('app','App-Symbol '+id)}catch(e){}}).catch(e=>{toast('App-Symbol konnte nicht geändert werden');try{devErr('AppIcon: '+(e&&e.message))}catch(x){}})};
+BPA.icoa=()=>{const[a,b,m]=icoSel||icoCur(),id=icoId(a,b,m);if(icoWeb()){localStorage.setItem('geld_icow',a+'_'+b+'_'+m);icoWebSave(a,b,m);icoSel=null;vib();/* neu laden: so steht das gewählte Symbol schon beim Seitenaufbau fest – Safari übernimmt es dann sicher beim Hinzufügen */if(!isPWA()){/* Android-Browser: Installationsfenster direkt öffnen (das Symbol steckt schon im App-Steckbrief). iPhone: neu laden, damit Safari das Symbol sicher übernimmt */if(!isIOS()&&BIP){W_ICO=0;closeSheet();pwaInstall()}else{localStorage.setItem('geld_pwahow','1');setTimeout(()=>location.reload(),120)}}return}let P=null;try{P=plug('AppIcon')}catch(e){}if(!P){toast('Geht nur in der Android-App');return}
+ P.set({id}).then(()=>{localStorage.setItem('geld_ico',id);icoSel=null;vib();0;icoRe();render();try{devLog('app','App-Symbol '+id)}catch(e){}}).catch(e=>{toast('App-Symbol konnte nicht geändert werden');try{devErr('AppIcon: '+(e&&e.message))}catch(x){}})};
 /* ===== Über dich: (Spitz)name und Geburtstag – beim ersten Start abgefragt ===== */
 const MEMO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function meGet(){const m=S.me&&typeof S.me=='object'?S.me:{};const n=String(m.n||'').replace(/[<>&"'`\\]/g,'').trim().slice(0,20),b=/^\d\d-\d\d$/.test(m.b||'')?m.b:'';return{n,b}}
@@ -3451,7 +3491,7 @@ function meH(){const m=meGet();if(!meSel){if(m.b){const[mm,dd]=m.b.split('-').ma
  return`<div class="meov" id="meov"><div class="mebox"><div class="mehi">👋</div><h2>${meEdit?'Über dich':'Willkommen bei Geld!'}</h2><p class="mu">${meEdit?'Ändere deinen Namen oder Geburtstag.':'Wie dürfen wir dich nennen? Und wann hast du Geburtstag? Dann kann dich die App persönlich begrüßen – und an deinem Geburtstag wartet eine Überraschung.'}</p>
 <label class="mel">Dein (Spitz)name</label><input class="mein" id="men" maxlength="20" autocomplete="nickname" value="${esc(m.n)}">
 <label class="mel">Geburtstag</label><div id="mecw">${meCalH()}</div>
-<button class="go" data-a="mesv">${meEdit?'Speichern':'Los geht’s'}</button>${meEdit?'<button class="btn mex" data-a="mex">Abbrechen</button>':''}<p class="mu mepv">Bleibt nur auf deinem Gerät. Ein Jahr brauchen wir nicht.</p></div></div>`}
+<button class="go" data-a="mesv">${meEdit?'Speichern':'Los geht’s'}</button>${meEdit?'<button class="btn mex" data-a="mex">Abbrechen</button>':''}<p class="mu mepv">Bleibt nur auf deinem Gerät.</p></div></div>`}
 BPA.mecm=v=>{meSel.v=((meSel.v-1+ +v+12)%12)+1;$('#mecw').innerHTML=meCalH()};
 BPA.mecd=v=>{meSel.m=meSel.v;meSel.d=+v;$('#mecw').innerHTML=meCalH();vib()};
 function meShow(){if($('#meov'))return;document.body.insertAdjacentHTML('beforeend',meH());const i=$('#men');if(i&&!meEdit)setTimeout(()=>{try{i.focus()}catch(e){}},300)}
@@ -3461,7 +3501,7 @@ BPA.mesv=()=>{const n=($('#men').value||'').replace(/[<>&"'`\\]/g,'').trim().sli
  if(!n){toast('Bitte gib deinen Namen ein');$('#men').focus();vib();return}if(!d||!mo){toast('Bitte wähle deinen Geburtstag');vib();return}
 
  const first=!meOk();S.me={n,b:P(mo)+'-'+P(d)};save();const o=$('#meov');if(o)o.remove();meEdit=0;meSel=null;vib();try{remSched()}catch(e){}try{devLog('app','Über dich gespeichert')}catch(e){}
- render();if(first)setTimeout(()=>toast('Schön, dass du da bist, '+n+'!'),300);else toast('Gespeichert')};
+ render();if(first)setTimeout(()=>toast('Schön, dass du da bist, '+n+'!'),300);};
 BPA.mex=()=>{const o=$('#meov');if(o)o.remove();meEdit=0;meSel=null};
 BPA.meo=()=>{meEdit=1;meSel=null;const o=$('#meov');if(o)o.remove();meShow()};
 const meCard=()=>{const m=meGet();return`<div class="card"><button class="cr mecr" data-a="meo"><span class="ic">🙂</span><b>Über dich</b><span class="mu">${m.n?esc(m.n)+(m.b?' · '+(+m.b.slice(3))+'. '+MEMO[+m.b.slice(0,2)-1]:''):'Eintragen'} ›</span></button></div>`};
@@ -3571,8 +3611,8 @@ function sndUnlock(){try{const c=sndCfg();if(!c.key&&!c.pet)return;sndTick(1900,
 /* Einstellungen: Töne */
 const sndCard=()=>{const c=sndCfg();return`<div class="card"><button class="cr" data-a="sndo"><span class="ic">🔊</span><b>Töne</b><span class="mu">${c.pet||c.key?[c.pet?'Tierchen':'',c.key?'Tasten':''].filter(Boolean).join(' · '):'Aus'} ›</span></button></div>`};
 const sndH=()=>{const c=sndCfg();return`<div class="shh"><div class="gr"></div><h4>Töne</h4></div><div class="card sndc">
-<div class="lkr"><b>Tierchen-Geräusche</b><div class="sw ${c.pet?'on':''}" data-a="sndt" data-v="pet"><i></i></div></div><p class="mu sndh">Fiepen beim Antippen, Kichern beim Kitzeln, Mampfen beim Füttern.</p>
-<div class="lkr"><b>Tastentöne</b><div class="sw ${c.key?'on':''}" data-a="sndt" data-v="key"><i></i></div></div><p class="mu sndh">Ein leises Klicken beim Tippen – wie bei der Handy-Tastatur.</p>
+<div class="lkr"><b>Tierchen-Geräusche</b><div class="sw ${c.pet?'on':''}" data-a="sndt" data-v="pet"><i></i></div></div>
+<div class="lkr"><b>Tastentöne</b><div class="sw ${c.key?'on':''}" data-a="sndt" data-v="key"><i></i></div></div>
 <h5 class="eh">Lautstärke</h5><input type="range" min="0" max="100" step="5" value="${c.v}" id="sndv" class="sndv"><button class="cb sndtry" data-a="sndp">▶ Probehören</button></div>`};
 const sndSet=(k,v)=>{const c=sndCfg();c[k]=v;S.snd=c;save()};
 BPA.sndo=()=>{if(S.bp&&S.bp.f){S.bp.f.snd=1;save()}openSheet(sndH())};
@@ -3596,7 +3636,7 @@ function bpSay(t,o){o=o||{};if(!HP||!HP.el.isConnected||HP.el.classList.contains
  clearTimeout(bpSay.tm);bpSay.tm=setTimeout(()=>{const x=HP&&HP.el.querySelector('.hps');if(!x)return;if(x.dataset.p){x.classList.replace('open','mini');bpSayPos()}else{x.classList.add('out');setTimeout(()=>x.remove(),300)}},o.ms||(heard?3800:Math.min(6500,2600+t.length*45)));return true}
 /* Seite wählen: Blase geht vom Kopf nach links, wenn das Tierchen rechts steht, sonst nach rechts */
 function bpSayPos(){const b=HP&&HP.el.querySelector('.hps'),a=$('#pg .amt');if(!b||!a)return;const A=a.getBoundingClientRect(),P=HP.el.getBoundingClientRect(),cx=P.left+P.width/2,w=b.offsetWidth||40,
- left=cx+w+14>Math.min(innerWidth,A.right)-6?true:cx-w-14<Math.max(0,A.left)+6?false:cx>A.left+A.width*.55;b.classList.toggle('l',left);b.classList.toggle('r',!left);b.classList.remove('tp');if(b.classList.contains('mini')&&!bpSayRoom(b)){b.classList.toggle('l',!left);b.classList.toggle('r',left);if(!bpSayRoom(b)){b.classList.toggle('l',left);b.classList.toggle('r',!left);b.classList.add('tp')}}/* läuft das Tierchen mit offener Blase vor etwas, klappt sie zu Punkten zusammen */if(b.classList.contains('open')&&!b.dataset.u&&!bpSayRoom(b)){b.classList.replace('open','mini');b.classList.toggle('l',left);b.classList.toggle('r',!left)}}
+ left=cx+w+14>Math.min(innerWidth,A.right)-6?true:cx-w-14<Math.max(0,A.left)+6?false:cx>A.left+A.width*.55;const mv=HP&&HP.busy;if(mv){if(b.classList.contains('l')!=left&&(cx+w+14>Math.min(innerWidth,A.right)-6||cx-w-14<Math.max(0,A.left)+6)){b.classList.toggle('l',left);b.classList.toggle('r',!left)}return}b.classList.toggle('l',left);b.classList.toggle('r',!left);b.classList.remove('tp');if(b.classList.contains('mini')&&!bpSayRoom(b)){b.classList.toggle('l',!left);b.classList.toggle('r',left);if(!bpSayRoom(b)){b.classList.toggle('l',left);b.classList.toggle('r',!left);b.classList.add('tp')}}/* läuft das Tierchen mit offener Blase vor etwas, klappt sie zu Punkten zusammen */if(b.classList.contains('open')&&!b.dataset.u&&!bpSayRoom(b)){b.classList.replace('open','mini');b.classList.toggle('l',left);b.classList.toggle('r',!left)}}
 /* Ist für die große Blase Platz? (nichts überdecken: Betrag, Datum, Knöpfe) */
 function bpSayRoom(b){const a=$('#pg .amt');if(!a)return true;b.style.animation='none';const q=b.getBoundingClientRect();b.style.animation='';const tight=e=>{if(e.id=='am'){const r=document.createRange();r.selectNodeContents(e);const x=r.getBoundingClientRect();if(x.width)return x}return e.getBoundingClientRect()};
  if(q.left<4||q.right>innerWidth-4||q.top<4)return false;return![...a.querySelectorAll('#am,.dtp,.bpev0,button:not(.bph0)')].filter(e=>e.offsetWidth&&!HP.el.contains(e)).map(tight).some(r=>q.left<r.right+3&&q.right>r.left-3&&q.top<r.bottom+3&&q.bottom>r.top-3)}
@@ -3615,7 +3655,8 @@ function icoDraw(a,b,m,S0){const c=document.createElement('canvas'),Z=S0||180;c.
  const sg=ICS[a];g.textAlign='center';g.textBaseline='middle';g.font='800 170px system-ui,-apple-system,Roboto,Arial,sans-serif';const x=144,y=152;
  if(b=='std'){const gr=g.createLinearGradient(80,80,210,220);gr.addColorStop(0,'#5aa2ff');gr.addColorStop(1,'#9fd3ff');g.fillStyle=gr;g.fillText(sg,x,y)}
  if(b=='neon'){g.shadowBlur=22;g.shadowColor='#19f0ff';g.fillStyle='rgba(25,240,255,.9)';g.fillText(sg,x-5,y+2);g.shadowColor='#ff2bd6';g.fillStyle='#ff2bd6';g.fillText(sg,x+4,y-2);g.shadowBlur=6;g.shadowColor='#fff';g.lineWidth=3;g.strokeStyle='#ffe6fb';g.strokeText(sg,x+4,y-2)}
- if(b=='gold'){const gr=g.createLinearGradient(0,70,0,230);gr.addColorStop(0,'#fff6c4');gr.addColorStop(.45,'#ffd23f');gr.addColorStop(1,'#c98a00');g.shadowColor='rgba(255,200,60,.45)';g.shadowBlur=18;g.fillStyle=gr;g.fillText(sg,x,y);g.shadowBlur=0;g.lineWidth=2.5;g.strokeStyle='#7a5200';g.strokeText(sg,x,y)}
+ if(b=='gold'&&m=='l'){const gr=g.createLinearGradient(0,70,0,230);gr.addColorStop(0,'#f6c637');gr.addColorStop(.5,'#d49a00');gr.addColorStop(1,'#8f5d00');g.shadowColor='rgba(110,70,0,.3)';g.shadowOffsetY=5;g.shadowBlur=9;g.fillStyle=gr;g.fillText(sg,x,y);g.shadowColor='transparent';g.lineWidth=4;g.strokeStyle='#5c3a00';g.strokeText(sg,x,y)}
+ else if(b=='gold'){const gr=g.createLinearGradient(0,70,0,230);gr.addColorStop(0,'#fff6c4');gr.addColorStop(.45,'#ffd23f');gr.addColorStop(1,'#c98a00');g.shadowColor='rgba(255,200,60,.45)';g.shadowBlur=18;g.fillStyle=gr;g.fillText(sg,x,y);g.shadowBlur=0;g.lineWidth=2.5;g.strokeStyle='#7a5200';g.strokeText(sg,x,y)}
  if(b=='mint'){g.fillStyle=m=='l'?'#127a52':'#7ff0bf';g.shadowColor=m=='l'?'rgba(18,122,82,.25)':'rgba(127,240,191,.35)';g.shadowOffsetY=m=='l'?5:0;g.shadowBlur=m=='l'?8:16;g.fillText(sg,x,y)}
  return c.toDataURL('image/png')}
 /* gewähltes Symbol in die Seite eintragen – wird beim „Zum Home-Bildschirm“ übernommen */
@@ -3661,16 +3702,18 @@ BPA.bpit=()=>{S.bp.f.itp=1;bpSave();bpItOpen=!bpItOpen;bpMkOpen=0;bpRe();vib();i
 {const _u=BPA.bpu;BPA.bpu=(v,b,e)=>{const r=_u(v,b,e);try{if(String(v).startsWith('it:')&&(S.bp.u.it||'std')==v.slice(3)){const sp=$('#sh .sp');if(sp&&$('#bpStA')&&sp.scrollTop>2)sp.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'})}}catch(x){}return r}}
 /* ===== Welten-Leiste: aktuelle Welt mittig, weiche Ränder, an den Enden federt es zurück ===== */
 function bpWlInit(w){if(!w||w.dataset.ini)return;w.dataset.ini=1;const c=w.querySelector('.bpw2');if(!c)return;
- const pad=()=>{const p=Math.max(18,(w.clientWidth-c.offsetWidth)/2);w.style.paddingLeft=w.style.paddingRight=p+'px'};pad();
- const cur=w.querySelector('.bpw2.on')||(()=>{const L=[...w.querySelectorAll('.bpw2')];return L.find(x=>!x.classList.contains('lk'))||L[0]})();
+ const pad=()=>{const cw=Math.round(w.clientWidth*.34);w.style.setProperty('--cw',cw+'px');const p=Math.max(18,(w.clientWidth-cw)/2);w.style.paddingLeft=w.style.paddingRight=p+'px'};pad();addEventListener('resize',pad);
+ const cur=(bpWlC&&w.querySelector(`.bpw2[data-v="${bpWlC}"]`))||w.querySelector('.bpw2.on')||(()=>{const L=[...w.querySelectorAll('.bpw2')];return L.find(x=>!x.classList.contains('lk'))||L[0]})();
  const st=(e,sm)=>{if(!e)return;const x=e.offsetLeft+e.offsetWidth/2-w.clientWidth/2;w.scrollTo({left:Math.max(0,x),behavior:sm?'smooth':'auto'})};
- w.style.scrollBehavior='auto';st(cur);if(bpWlInit.x!=null&&bpWlInit.k==(cur&&cur.dataset.v))w.scrollLeft=bpWlInit.x;
+ w.style.scrollBehavior='auto';st(cur);bpWlFx(w);w.addEventListener('scroll',()=>{if(!w._r){w._r=1;requestAnimationFrame(()=>{w._r=0;bpWlFx(w)})}},{passive:true});if(bpWlInit.x!=null&&bpWlInit.k==(cur&&cur.dataset.v))w.scrollLeft=bpWlInit.x;
  w.addEventListener('scroll',()=>{bpWlInit.x=w.scrollLeft;bpWlInit.k=cur&&cur.dataset.v},{passive:true});
  /* Gummiband am Anfang und Ende */
  let x0=0,y0=0,on=0,ov=0;w.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;on=1;ov=0;w.style.transition=''},{passive:true});
  w.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dy)>Math.abs(dx)&&!ov)return;const mx=w.scrollWidth-w.clientWidth;
   if((w.scrollLeft<=0&&dx>0)||(w.scrollLeft>=mx-1&&dx<0)){if(!ov){ov=1;x0=t.clientX}const d=t.clientX-x0;w.style.transform=`translateX(${(Math.sign(d)*Math.pow(Math.abs(d),.72)).toFixed(1)}px)`}},{passive:true});
  const end=()=>{if(!on)return;on=0;if(ov){w.style.transition='transform .45s cubic-bezier(.2,1.4,.4,1)';w.style.transform='';ov=0}};w.addEventListener('touchend',end,{passive:true});w.addEventListener('touchcancel',end,{passive:true})}
+function bpWlFx(w){const C=w.getBoundingClientRect(),cx=C.left+C.width/2;let best=null,bd=1e9;w.querySelectorAll('.bpw2').forEach(e=>{const q=e.getBoundingClientRect(),d=(q.left+q.width/2-cx)/q.width,a=Math.min(1,Math.abs(d));e.style.transform=`scale(${(1-a*.2).toFixed(3)})`;e.style.opacity=(1-a*.45).toFixed(2);if(Math.abs(d)<bd){bd=Math.abs(d);best=e}});
+ w.querySelectorAll('.bpw2.ctr').forEach(e=>{if(e!=best)e.classList.remove('ctr')});if(best&&!best.classList.contains('ctr')){best.classList.add('ctr');bpWlParts(best.dataset.v)}}
 new MutationObserver(()=>{const w=document.querySelector('.bpwl2:not([data-ini])');if(w)requestAnimationFrame(()=>bpWlInit(w))}).observe(document.body,{childList:true,subtree:true});
 
 /* Spannungs-Teppich für die Geheim-Kugel: tiefes Brummen + Herzschlag, wird mit jedem Riss lauter und schneller */
@@ -3684,6 +3727,20 @@ function sndAmb(){try{const c=sndCfg();if(!c.pet)return null;const C=sndCtx();if
 function amFit(){const a=$('#pg .amt'),am=$('#am');if(!a||!am)return;const d=am.parentElement;if(!d)return;a.style.fontSize='';const W=a.clientWidth-12,w=d.scrollWidth;if(w>W){const fs=parseFloat(getComputedStyle(a).fontSize);a.style.fontSize=Math.max(26,Math.floor(fs*W/w))+'px'}}
 new MutationObserver(m=>{if(m.some(x=>x.target.id=='am'||(x.target.closest&&x.target.closest('#am'))||[...x.addedNodes].some(n=>n.nodeType==1&&(n.id=='am'||n.querySelector&&n.querySelector('#am')))))requestAnimationFrame(amFit)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 addEventListener('resize',()=>requestAnimationFrame(amFit));
+
+/* ===== Schwierigkeit eines Design-Teils: aus Seltenheit und Level des Tierchens, das es freischaltet ===== */
+function bpDiffR(key){if(!key||/:std$/.test(key))return-1;const s=bpSrc(key);if(!s)return 0;if(s.c)return s.c.r;return 5}
+function bpDiff(key){if(!key||/:std$/.test(key))return-1;const s=bpSrc(key);if(!s)return 0;if(s.c)return({0:0,1:20,2:40,3:60,4:80,5:70})[s.c.r]+s.l;return 70+(s.n||0)/30}
+function bpDiffC(key){const r=bpDiffR(key);return r<0?'':(BPR[r]||BPR[0]).c}
+const bpWDiff=parts=>Math.max(...parts.split(' ').map(bpDiff));
+/* Teile der Welt in der Mitte: farbig nach Seltenheit, mit Haken wenn schon da */
+var bpWlC=null;function bpWlParts(id){const p=$('#bpwlp');bpWlC=id;if(p)p.innerHTML=bpWlPartsH(id)}
+function bpWlPartsH(id){const w=BPWL.find(x=>x[0]==id);if(!w)return'';const own=bpOwn(),N={th:'Hintergrund',ks:'Tasten',ak:'Akzentfarbe',fx:'Effekt',pf:'Konfetti'};
+ return w[2].split(' ').map(x=>{const[k]=x.split(':'),o=own.has(x),sc=!o&&bpSec(x),c=bpDiffC(x)||'var(--mu)';return`<span class="wlpi${o?' ok':''}" style="--rc:${c}"><i>${o?'✓':sc?'?':'🔒'}</i><b>${sc?'???':bpRwN(x).replace(/^[^„]*„|“$/g,'')}</b><small>${N[k]||''}${o?'':' · '+(sc?'Geheimnis':bpSrcT(x))}</small></span>`}).join('')}
+
+/* Installationsfenster des Browsers öffnen – oder die Anleitung, wenn der Browser das nicht anbietet */
+function pwaInstall(){try{if(BIP){const e=BIP;BIP=null;e.prompt();e.userChoice.then(r=>{if(r&&r.outcome=='accepted')localStorage.setItem('geld_pwa','1')}).catch(()=>{})}else pwaHow()}catch(e){pwaHow()}}
+BPA.pwi=()=>pwaInstall();
 
 /* ===== Entwicklermodus: nur auf entsperrten Geräten sichtbar, eigener Testnutzer, alles umkehrbar ===== */
 const DEV=()=>!!localStorage.getItem('geld_devon'),DVK=()=>!!localStorage.getItem('geld_dev');let DVT=[];
