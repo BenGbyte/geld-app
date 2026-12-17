@@ -135,7 +135,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 23;
+  static final int NAT = 24;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -653,7 +653,8 @@ public class GeldWidget extends AppWidgetProvider {
     if (it.optBoolean("x", false)) return hz ? new int[] {BHW[z], BHN[z]} : new int[] {BVH[z], 0};
     z = Math.min(z, 2);
     if (it.optBoolean("p", false)) return hz ? new int[] {PV[z], PV[z]} : new int[] {PV[z], 0};
-    return hz ? new int[] {HW[z], VH[z]} : new int[] {VH[z], 0};
+    int vh = VH[z] - (it.optBoolean("nl", false) ? 14 : 0);
+    return hz ? new int[] {HW[z], vh} : new int[] {vh, 0};
   }
 
   // Größte Blase in der Mitte, die anderen zwei links/rechts eng daneben und etwas höher; dann auf die Fläche skaliert.
@@ -787,7 +788,7 @@ public class GeldWidget extends AppWidgetProvider {
       int pvx = 0;
       if (it.optBoolean("p", false)) {
         int room = hz ? ah : ah - used - (cnt > 0 ? gap : 0);
-        float pf = new float[] {0.62f, 0.82f, 1f}[Math.min(2, sz(it.optString("sz", "m")))];
+        float pf = new float[] {0.5f, 0.75f, 1f}[Math.min(2, sz(it.optString("sz", "m")))];
         if (nd[hz ? 1 : 0] > room * pf && room >= 24) { pvx = Math.max(24, Math.round(room * pf)); nd = hz ? new int[] {pvx, pvx} : new int[] {pvx, 0}; }
       }
       if (hz && nd[1] > ah) continue;
@@ -874,7 +875,7 @@ public class GeldWidget extends AppWidgetProvider {
         nd = new int[] {0, 0};
       } else if (it.optBoolean("p", false)) {
         int room = hz ? ah : ah - used - (cnt > 0 ? gap : 0);
-        float pf = new float[] {0.62f, 0.82f, 1f}[Math.min(2, sz(it.optString("sz", "m")))];
+        float pf = new float[] {0.5f, 0.75f, 1f}[Math.min(2, sz(it.optString("sz", "m")))];
         if (nd[hz ? 1 : 0] > room * pf && room >= 24) { pvx = Math.max(24, Math.round(room * pf)); nd = hz ? new int[] {pvx, pvx} : new int[] {pvx, 0}; }
       }
       if (hz && nd[1] > ah) continue;
@@ -886,8 +887,8 @@ public class GeldWidget extends AppWidgetProvider {
       boolean stale = u.length() > 0 && td.compareTo(u) > 0;
       if (it.optBoolean("b", false)) {
         String bt = it.optString("bt", "e");
-        int dr = "i".equals(bt) ? R.drawable.widget_btn_i : "l".equals(bt) ? R.drawable.widget_btn_l : "s".equals(bt) ? R.drawable.widget_btn_s : R.drawable.widget_btn;
-        int rc = "i".equals(bt) ? 2 : "l".equals(bt) ? 3 : "s".equals(bt) ? 4 : 1;
+        int dr = "i".equals(bt) || "h".equals(bt) ? R.drawable.widget_btn_i : "l".equals(bt) ? R.drawable.widget_btn_l : "s".equals(bt) ? R.drawable.widget_btn_s : R.drawable.widget_btn;
+        int rc = "i".equals(bt) ? 2 : "l".equals(bt) ? 3 : "s".equals(bt) ? 4 : "h".equals(bt) ? 5 : 1;
         RemoteViews b = new RemoteViews(pkg, lay(ctx, hz ? R.layout.widget_bt_h : R.layout.widget_bt_v, ol, tm));
         b.setTextViewText(R.id.wb, it.optString("l", "+"));
         // v43: Knopf-Design aus dem Bonusprogramm (Hintergrund + Schriftfarbe, hell/dunkel passend zur Darstellung)
@@ -906,7 +907,7 @@ public class GeldWidget extends AppWidgetProvider {
         b.setInt(R.id.wb, "setBackgroundResource", dr);
         Intent ai = new Intent(ctx, MainActivity.class);
         ai.setAction(Intent.ACTION_VIEW);
-        ai.setData(Uri.parse("geld://add?t=" + bt));
+        ai.setData(Uri.parse("h".equals(bt) ? "geld://shop?add=1" : "geld://add?t=" + bt));
         ai.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         b.setOnClickPendingIntent(R.id.wb, PendingIntent.getActivity(ctx, id * 20 + rc, ai,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
@@ -969,16 +970,18 @@ public class GeldWidget extends AppWidgetProvider {
       } else {
         RemoteViews t = new RemoteViews(pkg, lay(ctx, IT[hz ? 1 : 0][Math.min(2, sz(it.optString("sz", "s")))], ol, tm));
         boolean ln = "lent".equals(it.optString("k", ""));
+        boolean sh = "shop".equals(it.optString("k", ""));
         Intent ti = new Intent(ctx, MainActivity.class);
         ti.setAction(Intent.ACTION_VIEW);
-        ti.setData(Uri.parse(ln ? "geld://lent" : "geld://add?t=e"));
+        ti.setData(Uri.parse(sh ? "geld://shop" : ln ? "geld://lent" : "geld://add?t=e"));
         ti.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        t.setOnClickPendingIntent(R.id.wi, PendingIntent.getActivity(ctx, id * 20 + (ln ? 9 : 8), ti,
+        t.setOnClickPendingIntent(R.id.wi, PendingIntent.getActivity(ctx, id * 20 + (sh ? 10 : ln ? 9 : 8), ti,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         int g = grav(it.optString("al", "l"));
         t.setInt(R.id.wl, "setGravity", g);
         t.setInt(R.id.wv, "setGravity", g);
         t.setTextViewText(R.id.wl, it.optString("l", ""));
+        t.setViewVisibility(R.id.wl, it.optBoolean("nl", false) ? View.GONE : View.VISIBLE);
         t.setTextViewText(R.id.wv, stale ? it.optString("z", "") : it.optString("v", ""));
         v.addView(cont, t);
       }
@@ -1203,13 +1206,13 @@ for o in v h; do
         android:includeFontPadding="false"
         android:maxLines="3"
         android:textColor="@color/widget_sub"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
     <TextView
         android:id="@+id/wv"
         android:layout_width="match_parent"
         android:layout_height="${vh}dp"
         android:autoSizeMaxTextSize="${mx}sp"
-        android:autoSizeMinTextSize="9sp"
+        android:autoSizeMinTextSize="11sp"
         android:autoSizeStepGranularity="1sp"
         android:autoSizeTextType="uniform"
         android:gravity="center_vertical"
@@ -1230,7 +1233,7 @@ for o in v h; do
     android:id="@+id/wb"
     $WL
     android:autoSizeMaxTextSize="14sp"
-    android:autoSizeMinTextSize="9sp"
+    android:autoSizeMinTextSize="11sp"
     android:autoSizeStepGranularity="1sp"
     android:autoSizeTextType="uniform"
     android:background="@drawable/widget_btn"

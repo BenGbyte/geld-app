@@ -1680,7 +1680,8 @@ body[data-ak]:not([data-ak=""]) #sh .gr{background:color-mix(in srgb,var(--blue)
 .bpitp .itg{padding-top:10px!important;margin-top:2px}
 :has(> button > .bdqc),:has(> .bpw2 > .bdqc){padding-top:8px}
 .bpmk .mkb>*>.bpitp,.bpmk .mkb>* .itg{overflow:visible}
-.bpmk.pclose{animation:pClose .34s cubic-bezier(.5,0,.7,.4) forwards}@keyframes pClose{to{opacity:0;transform:translateY(-8px) scale(.97)}}
+/* Auf-/Zuklappen per Höhe: Inhalt sofort voll da, kein halbes Zuklappen */
+.bpmk.pclosing .mkb{transition:none!important}
 /* Medikit & Gegenstände im Tiere-Menü: etwas größer und weiter weg von Rand und Ecke */
 .bpstg .bpmki,.bpstg .bpiti{top:16px!important;width:46px!important;height:42px!important;border-radius:15px!important}
 .bpstg .bpmki{right:16px!important}.bpstg .bpiti{left:16px!important}
@@ -1714,13 +1715,96 @@ body[data-ak]:not([data-ak=""]) :is(.in,.vfa,.wyt,.nrow,.rhd):focus-within{outli
 :is(input,textarea):focus-visible{outline-offset:0}
 /* Monatsauswahl: Platz für das Leuchten des gewählten Monats (wurde unten abgeschnitten) */.cbd .cgm{padding:4px 0 16px}
 /* iPhone-Web-App: Leiste etwas tiefer – näher an den unteren Rand, Knöpfe bleiben über dem Home-Balken */
-html.iospwa .tabbar{bottom:max(6px,calc(var(--sab) - 12px))}
+html.iospwa .tabbar{bottom:calc(max(8px,calc(var(--sab) - 14px)) - var(--vgap,0px))}
 
 .pwnote{font-size:13.5px;color:var(--mu);margin:0 0 10px;line-height:1.4}
 .pwk svg{width:17px;height:17px;vertical-align:-3px;color:var(--blue)}
 .pwas small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
 .pwarr{font-size:30px;font-weight:900;color:var(--blue);text-align:center;margin:2px 0 -4px;animation:pwArr 1.1s ease-in-out infinite}
 @keyframes pwArr{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(8px);opacity:1}}
+
+#bxc.away{transition:transform .55s cubic-bezier(.5,0,.8,.4) .05s,opacity .35s .25s!important}
+/* Besondere Karte als Nächstes: Zähler blinkt in allen Regenbogenfarben */
+.bxct.hot,.bxct.hot.myst{background:linear-gradient(100deg,#ff4d6d,#ffb020,#ffe14d,#3ee07a,#33c7ff,#7a6bff,#ff5bd8,#ff4d6d)!important;background-size:300% 100%!important;color:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 30px rgba(255,120,200,.7)!important;animation:ctRb 1.6s linear infinite,ctHot .8s ease-in-out infinite!important;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.bxct.hot b,.bxct.hot.myst b{color:#fff!important}
+.bxct.hot::after{content:"";position:absolute;inset:-6px;border-radius:inherit;background:inherit;filter:blur(14px);opacity:.75;z-index:-1;animation:ctRb 1.6s linear infinite}
+.bxct.hot.myst{animation:ctRb .9s linear infinite,ctHot .55s ease-in-out infinite!important}
+@keyframes ctRb{to{background-position:300% 0}}
+/* ===== Puzzle mit echten Teile-Formen ===== */
+.pq.q0{clip-path:url(#pzq0);-webkit-clip-path:url(#pzq0)}.pq.q1{clip-path:url(#pzq1);-webkit-clip-path:url(#pzq1)}
+.pq.q2{clip-path:url(#pzq2);-webkit-clip-path:url(#pzq2)}.pq.q3{clip-path:url(#pzq3);-webkit-clip-path:url(#pzq3)}
+.pq.h0{clip-path:url(#pzh0);-webkit-clip-path:url(#pzh0)}.pq.h1{clip-path:url(#pzh1);-webkit-clip-path:url(#pzh1)}
+.cra.pz{position:relative}
+.cra.pz .pzs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;transition:opacity .9s,filter .9s}
+.pzs .pzd{fill:none;stroke:rgba(20,10,40,.42);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.pzs .pzl{fill:none;stroke:rgba(255,255,255,.6);stroke-width:.75;transform:translate(.8px,.8px);stroke-linejoin:round}
+.cra.pz.done .pzs{opacity:0;filter:blur(3px)}
+.pq.new{filter:drop-shadow(0 0 0 transparent)}
+/* Puzzleteile fliegen in den Balken */
+.bxpf{position:fixed;width:22px;height:22px;margin:-11px;z-index:30;pointer-events:none;opacity:0;animation:bxPf .62s cubic-bezier(.45,0,.35,1) var(--dl) forwards;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.bxpf svg{width:100%;height:100%;display:block}.bxpf path{fill:var(--c);stroke:rgba(255,255,255,.85);stroke-width:4}
+@keyframes bxPf{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}15%{opacity:1;transform:translate(calc(var(--bx)*.25),-30px) scale(1.15) rotate(-40deg)}85%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.45) rotate(200deg)}}
+/* Balken füllt sich leuchtend */
+.bxcd .bpbar{position:relative;overflow:visible}
+.bxcd .bpbar i{transition:width .9s cubic-bezier(.2,.9,.3,1)}
+.bxcd .bpbar.fill i{box-shadow:0 0 10px #ffd54a,0 0 22px rgba(255,200,60,.8);background-image:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ffc93a,#ff9f1a)!important;background-size:60% 100%,100% 100%!important;background-repeat:no-repeat;animation:barShine 1.1s ease-out}
+@keyframes barShine{from{background-position:-80% 0,0 0}to{background-position:220% 0,0 0}}
+/* Freischalt-Effekte */
+.bxsw{position:fixed;width:520px;height:520px;margin:-260px;border-radius:50%;z-index:1;pointer-events:none;background:conic-gradient(from 0deg,#ff4d6d,#ffb020,#ffe14d,#3ee07a,#33c7ff,#7a6bff,#ff5bd8,#ff4d6d);-webkit-mask:radial-gradient(circle,transparent 18%,#000 22%,#000 40%,transparent 62%);mask:radial-gradient(circle,transparent 18%,#000 22%,#000 40%,transparent 62%);opacity:0;animation:bxSw 2.6s ease-out forwards}
+@keyframes bxSw{0%{opacity:0;transform:scale(.3) rotate(0)}20%{opacity:.75}100%{opacity:0;transform:scale(1.25) rotate(300deg)}}
+.bxrg{position:fixed;width:60px;height:60px;margin:-30px;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 18px var(--c),inset 0 0 12px var(--c);z-index:28;pointer-events:none;animation:bxRg 1.15s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes bxRg{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(7)}}
+@media (prefers-reduced-motion:reduce){.bxpf,.bxsw,.bxrg{display:none}}
+
+/* zugeklappte Sprechblase: Briefchen statt „Tippe…“-Punkte – sieht nach „antippen zum Lesen“ aus */
+.bph0 .hps.mini .hsd i{display:none!important}
+.bph0 .hps .hsd b{display:none}
+.bph0 .hps.mini .hsd b{display:block;font-size:19px;line-height:1;font-weight:400;animation:hpsW 2.6s ease-in-out infinite}
+.bph0 .hps.mini .hsd{position:relative;display:flex;align-items:center;justify-content:center}
+.bph0 .hps.mini .hsd::after{content:"";position:absolute;top:-3px;right:-6px;width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px var(--card)}
+.bph0 .hps.mini::marker{content:none}
+.bph0 .hps.mini{cursor:pointer;animation:hpsP 2.6s ease-in-out infinite}
+@keyframes hpsW{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg) scale(1.12)}84%{transform:rotate(12deg) scale(1.12)}92%{transform:rotate(-6deg)}}
+@keyframes hpsP{0%,70%,100%{box-shadow:0 0 0 0 rgba(255,180,40,.0)}80%{box-shadow:0 0 0 6px rgba(255,180,40,.25)}}
+@media (prefers-reduced-motion:reduce){.bph0 .hps.mini,.bph0 .hps.mini .hsd b{animation:none}}
+
+.bpmk.open .mkb{transition:none}
+.mks.used,.bpfo .sn.used{animation:usedOut .26s ease-in forwards}@keyframes usedOut{to{opacity:0;transform:scale(.8)}}
+/* Widget-Vorschau wie auf dem Handy: Beschriftung bricht um statt „…“ */
+.wpi small{white-space:normal!important;overflow:hidden;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:13px!important;font-size:12px!important}
+.wpb{white-space:normal!important;line-height:1.1!important;text-align:center;height:auto!important;min-height:34px;padding:3px 6px!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;place-content:center}
+/* ===== Einkaufsliste ===== */
+.amt .dtrow{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}.amt .dtrow .dtp{margin-top:0}
+.amt .shpb{position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;margin:0;line-height:1;border-radius:18px;background:var(--fill);color:var(--tx);font-size:15px;font-weight:800;vertical-align:middle;transition:transform .15s}
+.amt .shpb:active{transform:scale(.92)}.amt .shpb span{font-size:17px;line-height:1}.amt .shpb b{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#2fbf71;color:#fff;font-size:11.5px;line-height:18px;text-align:center}
+.amt .shpb.e{padding:0 10px}
+.glass .amt .shpb{background:var(--gk);box-shadow:var(--rim)}
+.shp .shin{display:flex;gap:8px;align-items:stretch;margin:2px 0 14px}.shp .shin .in{flex:1}
+.shp .shad{flex:none;width:52px;border-radius:16px;background:#2fbf71;color:#fff;font-size:26px;font-weight:700;line-height:1;transition:transform .15s}.shp .shad:active{transform:scale(.9)}
+.shl{padding:4px 6px!important}
+.shr{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line,rgba(127,127,127,.15))}.shr:last-child{border-bottom:0}
+.shc{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mu) 60%,transparent);display:grid;place-items:center;background:none;transition:background .2s,border-color .2s,transform .15s}
+.shc svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s .05s}
+.shr.dn .shc,.shr.tick .shc{background:#2fbf71;border-color:#2fbf71}.shr.dn .shc svg,.shr.tick .shc svg{stroke-dashoffset:0}
+.sht{flex:1;min-width:0;font-size:16px;font-weight:600;overflow-wrap:anywhere;transition:color .3s}
+.shr.dn .sht{color:var(--mu);text-decoration:line-through}
+.shr.tick .sht{color:var(--mu);text-decoration:line-through}
+.shr.tick{animation:shTick .42s ease-in .12s forwards}@keyframes shTick{to{opacity:0;transform:translateX(24px)}}
+.shr.del{animation:shDel .26s ease-in forwards}@keyframes shDel{to{opacity:0;transform:scale(.96);height:0;padding:0}}
+.shr.nw{animation:shNw .4s cubic-bezier(.2,1.4,.4,1)}@keyframes shNw{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.shx{flex:none;width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--mu);font-size:12px}
+.shd{opacity:.85}
+.she{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 0 18px;text-align:center}.she span{font-size:38px}.she b{font-size:17px}
+.shsg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.shsg button{padding:8px 13px;border-radius:999px;background:var(--fill);color:var(--tx);font-weight:600;font-size:14px}
+.glass .shsg button,.glass .shx,.glass .shp .shad{box-shadow:var(--rim)}
+.shclr{margin-top:10px}
+.wpb.t-h{background:#2fb45a}
+@media (orientation:landscape) and (max-height:520px){.shp .shin{margin-bottom:10px}.shr{padding:6px}}
+@media (prefers-reduced-motion:reduce){.shr.tick,.shr.del,.shr.nw{animation:none}}
+
+.shp .shin .in{min-width:0;width:auto}.shp .shin input{min-width:0;width:100%}
+.shp{overflow-x:hidden}
+.shp .shin input{font-size:17px!important;font-weight:600}
 
 
 /* ===== Tierchen: Grundanimationen ===== */
@@ -1812,7 +1896,7 @@ body.glass .cb.dx{background:linear-gradient(135deg,color-mix(in srgb,var(--blue
 /* Entwicklermodus: Zeitreise (wirkt nur, solange der Testnutzer aktiv ist) */
 (()=>{try{const o=+localStorage.getItem('geld_devt')||0;if(o&&localStorage.getItem('geld_devon')){const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}}catch(e){}})();
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=55,NATV=23;
+const APPV=56,NATV=24;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2060,13 +2144,15 @@ const WGE={
  addI:{n:'+ Einnahme',c:'b',b:'i',d:'Öffnet direkt die Eingabe für eine Einnahme'},
  addL:{n:'+ Verleihen',c:'b',b:'l',d:'Öffnet direkt die Eingabe für verliehenes Geld'},
  addS:{n:'+ Sparen',c:'b',b:'s',d:'Öffnet direkt die Eingabe zum Zurücklegen'},
- pet:{n:'Dein Tierchen',c:'p',p:1,d:'Dein Begleiter aus dem Bonusprogramm. Antippen öffnet deine Sammlung.'}};
+ pet:{n:'Dein Tierchen',c:'p',p:1,d:'Dein Begleiter aus dem Bonusprogramm. Antippen öffnet deine Sammlung.'},
+ shop:{n:'Einkaufsliste',c:'g',d:'Was noch auf deiner Einkaufsliste steht – antippen öffnet die Liste'},
+ addH:{n:'+ Einkauf',c:'b',b:'h',d:'Öffnet die Einkaufsliste, um etwas hinzuzufügen'}};
 const WGC=[['m','Dieser Monat'],['t','Heute & Woche'],['g','Gesamt'],['d','Diagramm'],['b','Schnellknöpfe'],['p','Bonus']];
 const WSZ={s:0,m:1,l:2,x:3},WVH=[34,42,54],WHW=[56,72,96],BVH=[70,100,140,200],BHW=[150,190,240,300],BHN=[58,90,130,180],
 WSIZES=[[1,1],[2,1],[1,2],[3,1],[2,2],[4,1],[1,3],[3,2],[4,2],[2,3],[4,3]],cdp=n=>n*90-10,cells=dp=>Math.max(1,Math.min(4,Math.round((dp+10)/90)));
-const WPV=[44,60,80],bpWg=()=>{try{return bpOn()&&!!bpPet()}catch(e){return false}},wNeed=(it,hz)=>{const E=WGE[it.k],z=WSZ[it.sz]||0;if(E.b)return hz?[56,32]:[36,0];if(E.p){const q=WPV[Math.min(z,2)];return hz?[q,q]:[q,0]}if(E.x)return hz?[BHW[z],BHN[z]]:[BVH[z],0];const y=Math.min(z,2);return hz?[WHW[y],WVH[y]]:[WVH[y],0]};
+const WPV=[44,60,80],bpWg=()=>{try{return bpOn()&&!!bpPet()}catch(e){return false}},wNeed=(it,hz)=>{const E=WGE[it.k],z=WSZ[it.sz]||0;if(E.b)return hz?[56,32]:[36,0];if(E.p){const q=WPV[Math.min(z,2)];return hz?[q,q]:[q,0]}if(E.x)return hz?[BHW[z],BHN[z]]:[BVH[z],0];const y=Math.min(z,2),hh=WVH[y]-(it.nl?14:0);return hz?[WHW[y],hh]:[hh,0]};
 function wgFit(items,w,h){const ah=h-20,aw=w-20,hz=h<120,gap=hz?6:4;let used=0;const out=[];
- items.forEach(it=>{if(!it.on||(WGE[it.k].p&&!bpWg()))return;const[need,hN]=wNeed(it,hz);if(hz&&hN>ah)return;let nd=need;if(WGE[it.k].p){const room=hz?ah:ah-used-(out.length?gap:0),F=[.62,.82,1][Math.min(WSZ[it.sz]||0,2)];if(nd>room*F&&room>=24)nd=Math.max(24,Math.round(room*F))}const add=nd+(out.length?gap:0);if(used+add<=(hz?aw:ah)){out.push(it);used+=add}});if(!out.length){const f=items.find(it=>it.on&&!WGE[it.k].x&&!(WGE[it.k].p&&!bpWg()));if(f)out.push(f)}return{hz,out}}
+ items.forEach(it=>{if(!it.on||(WGE[it.k].p&&!bpWg()))return;const[need,hN]=wNeed(it,hz);if(hz&&hN>ah)return;let nd=need;if(WGE[it.k].p){const room=hz?ah:ah-used-(out.length?gap:0),F=[.5,.75,1][Math.min(WSZ[it.sz]||0,2)];if(nd>room*F&&room>=24)nd=Math.max(24,Math.round(room*F));it._q=nd}const add=nd+(out.length?gap:0);if(used+add<=(hz?aw:ah)){out.push(it);used+=add}});if(!out.length){const f=items.find(it=>it.on&&!WGE[it.k].x&&!(WGE[it.k].p&&!bpWg()));if(f)out.push(f)}return{hz,out}}
 const fc=x=>{try{return new Intl.NumberFormat('de-DE',{style:'currency',currency:S.cur,maximumFractionDigits:0}).format(Math.round(x))}catch(e){return Math.round(x)+' '+sym(S.cur)}};
 function wgVals(){const t=cur(),d=new Date(),td=ymd(d),s=st(t),me=eom(t),wd=(d.getDay()+6)%7,mo=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-wd)),su=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-wd+6)),
  dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),rest=dim-d.getDate()+1,
@@ -2076,8 +2162,8 @@ function wgVals(){const t=cur(),d=new Date(),td=ymd(d),s=st(t),me=eom(t),wd=(d.g
  today:{l:'Heute',v:mn(E(x=>x==td)),z:z0,u:td},week:{l:'Diese Woche',v:mn(E(x=>x>=mo&&x<=td)),z:z0,u:su},
  sav:{l:'Zurückgelegt',v:f(savTot()),z:'',u:''},lent:{l:'Verliehen offen',v:f(outst()),z:'',u:''},
  bub:{v1:fc(s.i),v2:fc(s.e),v3:fc(s.z+lm),n1:s.i,n2:s.e,n3:s.z+lm,z:fc(0),u:me},
- addE:{l:'+ Ausgabe'},addI:{l:'+ Einnahme'},addL:{l:'+ Verleihen'},addS:{l:'+ Sparen'}}}
-const wgOut=(C,V)=>C.items.filter(x=>x.on&&(!WGE[x.k].p||(bpWg()&&PETPNG.id==bpPetKey()&&PETPNG.d))).map(x=>{const E=WGE[x.k];return{k:x.k,sz:x.sz,al:x.al,gl:!!x.gl,ba:x.ba||'v',b:!!E.b,bt:E.b||'',x:!!E.x,p:!!E.p,...V[x.k]}});
+ addE:{l:'+ Ausgabe'},addI:{l:'+ Einnahme'},addL:{l:'+ Verleihen'},addS:{l:'+ Sparen'},shop:shopWg(),addH:{l:'+ Einkauf'}}}
+const wgOut=(C,V)=>C.items.filter(x=>x.on&&(!WGE[x.k].p||(bpWg()&&PETPNG.id==bpPetKey()&&PETPNG.d))).map(x=>{const E=WGE[x.k];return{k:x.k,sz:x.sz,al:x.al,gl:!!x.gl,ba:x.ba||'v',b:!!E.b,bt:E.b||'',x:!!E.x,p:!!E.p,nl:!!x.nl,...V[x.k]}});
 function wdSync(){if(!wgOk())return;const W=plug('WidgetData');try{if(WGP()&&bpWg()&&PETPNG.id!=bpPetKey()){bpPng(bpPet(),wdSync);return}const V=wgVals(),per={};Object.entries(S.wg.per).forEach(([id,C])=>per[id]={items:JSON.stringify(wgOut(C,V)),bg:C.bg,va:'c',yo:C.yo||0,ol:!!C.ol,tm:C.tm||'a',ks:wgKsV(C)});
  Promise.resolve(W.set({items:JSON.stringify(wgOut(S.wg,V)),bg:S.wg.bg,va:'c',yo:S.wg.yo||0,ol:!!S.wg.ol,tm:S.wg.tm||'a',ks:wgKsV(S.wg),pet:bpWg()&&PETPNG.id==bpPetKey()?PETPNG.d:'',per:JSON.stringify(per)})).catch(()=>{})}catch(e){}}
 const wgCard=()=>wgOk()?`<div class="card"><button class="cr wgr" data-a="wgo"><span class="ic">▦</span><b>Widget</b><span class="mu">Anpassen ›</span></button></div>`:'';
@@ -2097,9 +2183,9 @@ function bubSvg(W,H,v,gl,md){const g=bubGeo(W,H,[v.n1,v.n2,v.n3],md),C=['#2fb45a
 /* Ein Element so, wie es auf dem Widget erscheint (Vorschau und Beispiele) */
 function wgElH(it,V,hz,aw){const E=WGE[it.k],v=V[it.k],z=WSZ[it.sz]||0;
  if(E.b)return`<span class="wpb t-${E.b}${wgKsC()}" data-k="${it.k}">${v.l}</span>`;
- if(E.p){const q=WPV[Math.min(z,2)],c=bpWg()?bpPet():null;return`<span class="wpp al-${it.al||'c'}" data-k="${it.k}" style="height:${q}px;${hz?`flex:0 0 ${q}px`:''}">${c?crSvg(c,{s:q}):'<small>Wähle im Bonusprogramm einen Begleiter</small>'}</span>`}
+ if(E.p){const q=it._q||WPV[Math.min(z,2)],c=bpWg()?bpPet():null;return`<span class="wpp al-${it.al||'c'}" data-k="${it.k}" style="height:${q}px;${hz?`flex:0 0 ${q}px`:''}">${c?crSvg(c,{s:q}):'<small>Wähle im Bonusprogramm einen Begleiter</small>'}</span>`}
  if(E.x){const W=hz?BHW[z]:aw,H=hz?BHN[z]:BVH[z];return`<span class="wpbub" data-k="${it.k}" style="height:${H}px;${hz?`flex:${[2.7,3.4,4.3,5.4][z]} 1 0`:''}">${bubSvg(W,H,v,it.gl,it.ba)}</span>`}
- return`<span class="wpi ${it.sz} al-${it.al||'l'}" data-k="${it.k}"><small>${v.l}</small><b>${v.v}</b></span>`}
+ return`<span class="wpi ${it.sz} al-${it.al||'l'}${it.nl?' nl':''}" data-k="${it.k}">${it.nl?'':`<small>${v.l}</small>`}<b>${v.v}</b></span>`}
 
 let wgS=[2,1],wgReal=null,wgSel='new',wgD=null,wpD=null,wgEx=null,wgK=1;
 const wgCopy=C=>({items:C.items.map(x=>({...x})),bg:C.bg,va:'c',yo:C.yo||0,ol:!!C.ol,tm:C.tm||'a'});
@@ -2127,6 +2213,7 @@ const SZN={s:'Klein',m:'Mittel',l:'Groß',x:'Sehr groß'},BAN=[['v','Versetzt'],
 function wgOptH(it){const E=WGE[it.k];if(E.b)return'';
  const sz=`<div class="wgz">${['s','m','l'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div>`;
  if(E.x)return`<div class="wgc2"><div class="wgz">${['s','m','l','x'].map(z=>`<button class="${it.sz==z?'on':''}" data-a="wgz" data-v="${it.k}:${z}">${SZN[z]}</button>`).join('')}</div></div><div class="wgst"><span>Anordnung</span><div class="wgz">${BAN.map(([k,l])=>`<button class="${(it.ba||'v')==k?'on':''}" data-a="wgba" data-v="${it.k}:${k}">${l}</button>`).join('')}</div></div><div class="wgst"><span>Stil</span><div class="wgz"><button class="${it.gl?'':'on'}" data-a="wgg" data-v="${it.k}:0">Farbig</button><button class="${it.gl?'on':''}" data-a="wgg" data-v="${it.k}:1">Liquid Glass</button></div></div>`;
+ if(!E.p&&!E.x)return`<div class="wgc2">${sz}<div class="wgz">${['l','c','r'].map(a=>`<button class="${(it.al||'l')==a?'on':''}" data-a="wga" data-v="${it.k}:${a}" aria-label="${{l:'Links',c:'Mitte',r:'Rechts'}[a]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${ALI[a]}</svg></button>`).join('')}</div></div><div class="wgst"><span>Text</span><div class="wgz"><button class="${it.nl?'':'on'}" data-a="wgnl" data-v="${it.k}:0">Mit Beschriftung</button><button class="${it.nl?'on':''}" data-a="wgnl" data-v="${it.k}:1">Nur Betrag</button></div></div>`;
  return`<div class="wgc2">${sz}<div class="wgz">${['l','c','r'].map(a=>`<button class="${(it.al||'l')==a?'on':''}" data-a="wga" data-v="${it.k}:${a}" aria-label="${{l:'Links',c:'Mitte',r:'Rechts'}[a]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${ALI[a]}</svg></button>`).join('')}</div></div>`}
 function wgListH(){const C=wgC(),[w,h]=wgDim(),F=wgFit(C.items,w,h),L=C.items.filter(x=>x.on);
  if(!L.length)return'<p class="mu wge0">Noch nichts auf dem Widget – füge unten etwas hinzu.</p>';
@@ -2180,12 +2267,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wgOn())wg
 
 /* v32: Widget-Knöpfe (geld://add?t=…) und Tipp auf Benachrichtigungen */
 function goAdd(t){if(hRv)rvHide();if(hSh)closeSheet();typ=['e','i','l','s'].includes(t)?t:'e';if(tab)setTab(0);else render();vib()}
-async function lnkChk(u){if(typeof u!='string')return;if(u.startsWith('geld://pet')){if(hRv)rvHide();if(hSh)closeSheet();if(tab)setTab(0);return}if(u.startsWith('geld://lent')){if(hRv)rvHide();if(hSh)closeSheet();if(tab!=1)setTab(1);setTimeout(lentSheet,380);return}if(u.startsWith('geld://add')){const m=u.match(/[?&]t=([eils])/);goAdd(m?m[1]:'e')}else if(u.startsWith('geld://grp')){const m=u.match(/[?&]g=(inc|fx|sp)/);if(!m)return;if(hRv)rvHide();if(hSh)closeSheet();om=cur();if(tab!=1)setTab(1);setTimeout(()=>{const b=document.querySelector(`.bb[data-v^="${m[1]}:"]`);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('bbj');void b.offsetWidth;b.classList.add('bbj')}setTimeout(()=>grpSheet(m[1]+':'+cur()),b?620:0)},380)}}
+async function lnkChk(u){if(typeof u!='string')return;if(u.startsWith('geld://shop')){const ad=/add=1/.test(u),w=hSh?380:60;if(hRv)rvHide();if(hSh)closeSheet();if(tab)setTab(0);setTimeout(()=>shopOpen(ad),w);return}if(u.startsWith('geld://pet')){if(hRv)rvHide();if(hSh)closeSheet();if(tab)setTab(0);return}if(u.startsWith('geld://lent')){if(hRv)rvHide();if(hSh)closeSheet();if(tab!=1)setTab(1);setTimeout(lentSheet,380);return}if(u.startsWith('geld://add')){const m=u.match(/[?&]t=([eils])/);goAdd(m?m[1]:'e')}else if(u.startsWith('geld://grp')){const m=u.match(/[?&]g=(inc|fx|sp)/);if(!m)return;if(hRv)rvHide();if(hSh)closeSheet();om=cur();if(tab!=1)setTab(1);setTimeout(()=>{const b=document.querySelector(`.bb[data-v^="${m[1]}:"]`);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('bbj');void b.offsetWidth;b.classList.add('bbj')}setTimeout(()=>grpSheet(m[1]+':'+cur()),b?620:0)},380)}}
 function lnkInit(){setTimeout(()=>{try{bpIntro()}catch(e){}},1600);if(!APK())return;try{const AP=plug('App');if(AP){AP.getLaunchUrl().then(r=>lnkChk(r&&r.url)).catch(()=>{});AP.addListener('appUrlOpen',e=>lnkChk(e&&e.url))}}catch(e){}
  try{if(remOk())plug('LocalNotifications').addListener('localNotificationActionPerformed',e=>{const g=e&&e.notification&&e.notification.extra&&e.notification.extra.go;if(g=='lent'){if(hRv)rvHide();if(tab!=1)setTab(1);setTimeout(lentSheet,380)}else if(g=='save'){sm=0;goAdd('s')}else goAdd('e')})}catch(e){}}
 
 function vEntry(){const e=typ=='e',ti=TI[typ];if(!S.cats.some(c=>c.id==cat))cat=dc();return`<div class="en"><div class="seg sl sm" data-k="ty" data-n="4" data-pad="4" data-gap="0" style="--p:${ti};--n:4"><i class="thumb"></i>${LB.map((x,i)=>`<button class="${i==ti?'on':''}">${x}</button>`).join('')}</div>
-<div class="amt"><div><span id="am">${amH(fmtA(),S.cm)}</span><button class="cub" data-a="cu" data-v="e" id="cub" aria-label="Währung"><span>${sym(ecu)}</span></button></div><div class="cvl" id="cvl">${cvlH()}</div><button class="dtp ${dt?'on':''}" data-a="dtp"><span id="dtl">${dtLab()}</span></button></div>
+<div class="amt"><div><span id="am">${amH(fmtA(),S.cm)}</span><button class="cub" data-a="cu" data-v="e" id="cub" aria-label="Währung"><span>${sym(ecu)}</span></button></div><div class="cvl" id="cvl">${cvlH()}</div><div class="dtrow"><button class="dtp ${dt?'on':''}" data-a="dtp"><span id="dtl">${dtLab()}</span></button>${shopBtn()}</div></div>
 <div class="chips">${chipsH()}</div>
 <div class="nrow"><div class="in nt"><input id="note" enterkeyhint="done" maxlength="60" placeholder="${phT()}" value="${esc(note)}"></div><button class="nbt${nsO?' on':''}" id="nbt" data-a="nbt" aria-label="Letzte Beschreibungen anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg></button></div>
 <div class="nsug${nsO?' on':''}" id="nsug"><div class="nsw" id="nsw">${nsugH()}</div></div>
@@ -2208,7 +2295,7 @@ let vq='',vcf=[];
 function vSet(){return`<h2>Einstellungen</h2>${rcard("inc")}${rcard("fx")}${rcard("sp")}
 <div class="card" id="catcard"><h4>Kategorien</h4>${S.cats.map(c=>`<div class="crw"><button class="cr" data-a="ce" data-v="${c.id}"><span class="ic">${c.e}</span><b>${esc(c.n)}</b><span class="mu">Bearbeiten</span></button><span class="hd" aria-label="Verschieben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 8h12M6 12h12M6 16h12"/></svg></span></div>`).join('')}<button class="cb" data-a="cn">＋ Neue Kategorie</button></div>
 ${curCard()}<div class="card"><div class="lkr"><b>Cent-Eingabe${infB('cm')}</b><div class="sw ${S.cm?'on':''}" data-a="cm"><i></i></div></div>${infP('cm','Jede Ziffer ist ein Cent: Tippst du 1, steht da 0,01 '+sym(S.cur)+'. Weitere Ziffern rücken nach links, ein Komma brauchst du nicht.')}</div>
-<div class="card row" style="padding:16px 18px"><b>Liquid Glass</b><div class="sw ${S.glass?'on':''}" data-a="gl"><i></i></div></div>
+<div class="card row" style="padding:16px 18px"><b>Liquid Glass</b><div class="sw ${S.glass?'on':''}" data-a="gl"><i></i></div></div> <div class="card"><div class="lkr"><b>🛒 Einkaufsliste${infB('shp')}</b><div class="sw ${shopOn()?'on':''}" data-a="shon"><i></i></div></div>${infP('shp','Schnell erreichbar über den 🛒-Knopf auf der Startseite und als Widget. Abhaken, wieder hinzufügen, fertig.')}</div>
 ${LK.ok?`<div class="card"><div class="lkr"><b>🔒 App-Sperre${infB('lk')}</b><div class="sw ${LK.on?'on':''}" data-a="lk"><i></i></div></div>${infP('lk','Beim Öffnen fragt die App nach '+lkName()+'.')}${LK.on?`<p class="mu" style="margin:12px 0 8px;font-size:13px;font-weight:600">Sperren nach</p><div class="rmo">${[[0,'Sofort'],[60,'Nach 1 Min.'],[300,'Nach 5 Min.']].map(([k,n])=>`<button class="${LK.t==k?'on':''}" data-a="lkt" data-v="${k}">${n}</button>`).join('')}</div>`:''}</div>`:''}${typeof meCard=='function'?meCard():''}${typeof sndCard=='function'?sndCard():''}${wgCard()}${typeof icoCard=='function'?icoCard():''}${bpCard()}${notCard()}${upCard()}<div class="card" id="datcard"><h4>Daten</h4><p class="mu dth">Sichere alle Einträge als Datei – z. B. vor einem Handywechsel – und hol sie jederzeit zurück.</p><div class="dtb"><button class="cb dx" data-a="ex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Exportieren</button><button class="cb dx" data-a="im"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>Importieren</button></div><input type="file" id="imp" accept=".json,application/json" hidden></div>
 <button class="rsb${arm?' arm':''}" data-a="rs">${['Alle Einträge löschen','Wirklich alles löschen?','Ganz sicher? Noch einmal tippen'][arm]||'Alle Einträge löschen'}</button>${devLink()}`}
 const RF={inc:'m',fx:'m',sp:'m'},WM={inc:+cur().slice(5),fx:+cur().slice(5),sp:+cur().slice(5)},
@@ -2935,8 +3022,20 @@ bpRoll=w=>{let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++
 bpQ=(c,h)=>c.r>=4?0:Math.min(4,Math.floor((h==null?S.bp.col[c.id]||0:h)/BPR[c.r].need[0]*4)),
 bpFav=c=>['std','keks','kuchen'][bpHash(c.id+'·mjam')%3];
 /* Tierchen-Bild: lebendig, statisch oder als Puzzle (q von 4 Teilen) */
+/* ===== Puzzle: echte Puzzleteil-Formen (Nasen & Mulden), Fugen mit Schattierung – beim Vervollständigen verschwimmen die Fugen ===== */
+/* Fuge von (x0,y0) nach (x1,y1) mit einer Nase zur Seite k (+1/-1); rückwärts gezeichnet mit -k ergibt exakt dieselbe Linie */
+function pzSeg(x0,y0,x1,y1,k){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=uy*k,ny=-ux*k,h=L*.27,P=(t,o)=>[(x0+dx*t+nx*o).toFixed(2),(y0+dy*t+ny*o).toFixed(2)].join(' ');
+ return`L${P(.36,0)} C${P(.40,h*.18)} ${P(.28,h*.92)} ${P(.5,h)} C${P(.72,h*.92)} ${P(.60,h*.18)} ${P(.64,0)} L${P(1,0)}`}
+const PZK={vt:1,vb:-1,hl:1,hr:-1};
+const PZP={q0:`M0 0 L50 0 ${pzSeg(50,0,50,50,PZK.vt)} ${pzSeg(50,50,0,50,-PZK.hl)} Z`,q1:`M50 0 L100 0 L100 50 ${pzSeg(100,50,50,50,-PZK.hr)} ${pzSeg(50,50,50,0,-PZK.vt)} Z`,q2:`M100 50 L100 100 L50 100 ${pzSeg(50,100,50,50,-PZK.vb)} ${pzSeg(50,50,100,50,PZK.hr)} Z`,q3:`M0 50 ${pzSeg(0,50,50,50,PZK.hl)} ${pzSeg(50,50,50,100,PZK.vb)} L0 100 Z`,
+ h0:`M0 0 L50 0 ${pzSeg(50,0,50,100,1)} L0 100 Z`,h1:`M50 0 L100 0 L100 100 L50 100 ${pzSeg(50,100,50,0,-1)} Z`};
+const PZS={q:`M50 0 ${pzSeg(50,0,50,50,PZK.vt)} ${pzSeg(50,50,50,100,PZK.vb)} M0 50 ${pzSeg(0,50,50,50,PZK.hl)} ${pzSeg(50,50,100,50,PZK.hr)}`,h:`M50 0 ${pzSeg(50,0,50,100,1)}`};
+(()=>{const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('width','0');d.setAttribute('height','0');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+ d.innerHTML='<defs>'+Object.entries(PZP).map(([k,p])=>`<clipPath id="pz${k}" clipPathUnits="objectBoundingBox"><path transform="scale(.01)" d="${p}"/></clipPath>`).join('')+'</defs>';document.body.appendChild(d)})();
+/* Fugen-Bild über dem Puzzle: dunkle Kerbe + heller Grat = wirkt wie ausgestanzt */
+const pzSeams=h=>`<svg class="pzs" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="pzd" d="${PZS[h?'h':'q']}"/><path class="pzl" d="${PZS[h?'h':'q']}"/></svg>`;
 function bpArt(c,s,o){o=o||{};const l=o.l!=null?o.l:bpLv(c.id);if(l||c.r==5)return`<span class="cra">${crSvg(c,{s,st:o.st,nohold:o.nh||(typeof BX!='undefined'&&!!BX)||!!$('#gfW')})}</span>`;if(c.r==4)return`<span class="cra myst" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.46)}px"><i>?</i></span>`;
- const q=o.q!=null?o.q:bpQ(c),st=crSvg(c,{s,st:1});/* so viele Puzzleteile im Bild wie es wirklich braucht: bei 2 Teilen zwei Hälften statt vier Viertel */if(c.r<4&&BPR[c.r].need[0]==2){const q2=Math.round(q/2),n2=Math.round((o.nq||0)/2);return`<span class="cra pz" style="width:${s}px;height:${s}px"><i class="sil">${st}</i>${[0,1].map(i=>`<i class="pq h${i}${i<q2?' on':''}${n2&&i>=q2-n2&&i<q2?' new':''}" style="--qd:${(n2?(i-(q2-n2))*.28:0).toFixed(2)}s">${st}</i>`).join('')}</span>`}return`<span class="cra pz" style="width:${s}px;height:${s}px"><i class="sil">${st}</i>${[0,1,2,3].map(i=>`<i class="pq q${i}${i<q?' on':''}${o.nq&&i>=q-o.nq&&i<q?' new':''}" style="--qd:${(o.nq?(i-(q-o.nq))*.28:0).toFixed(2)}s">${st}</i>`).join('')}</span>`}
+ const q=o.q!=null?o.q:bpQ(c),st=crSvg(c,{s,st:1});/* so viele Puzzleteile im Bild wie es wirklich braucht: bei 2 Teilen zwei Hälften statt vier Viertel */if(c.r<4&&BPR[c.r].need[0]==2){const q2=Math.round(q/2),n2=Math.round((o.nq||0)/2);return`<span class="cra pz" style="width:${s}px;height:${s}px"><i class="sil">${st}</i>${[0,1].map(i=>`<i class="pq h${i}${i<q2?' on':''}${n2&&i>=q2-n2&&i<q2?' new':''}" style="--qd:${(n2?(i-(q2-n2))*.28:0).toFixed(2)}s">${st}</i>`).join('')}${pzSeams(1)}</span>`}return`<span class="cra pz" style="width:${s}px;height:${s}px"><i class="sil">${st}</i>${[0,1,2,3].map(i=>`<i class="pq q${i}${i<q?' on':''}${o.nq&&i>=q-o.nq&&i<q?' new':''}" style="--qd:${(o.nq?(i-(q-o.nq))*.28:0).toFixed(2)}s">${st}</i>`).join('')}${pzSeams(0)}</span>`}
 /* Ein Zug: schon voll aufgestufte Tierchen kommen nur noch ganz selten – dann gibt es Punkte, nie mehr als die Kiste gekostet hat */
 function bpHit(r){const B=S.bp,L=BPC.filter(c=>c.r==r),R=BPR[r];let c=bpPick(L.map(x=>[x,bpLv(x.id)>=3?.03:1]));const pity=B.dry>=6;
  if(pity){const o=L.filter(x=>bpLv(x.id)<3).sort((a,b)=>bpRem(a)-bpRem(b));if(o.length)c=o[0]}
@@ -2967,7 +3066,7 @@ function bpBoxNext(){if(!BX||BX.busy)return;const s=$('#bxs'),n=BX.res.length;
  BX.i++;
  if(BX.i==0){const c=$('#bxc'),t=BX.top,sh=t>=3?1100:t>=2?750:420;s.querySelectorAll('.bxin,.bxh').forEach(e=>e.classList.add('fade'));BX.busy=1;/* Strahl in der Farbe der ersten Karte: gewöhnlich blassgelb, selten blau, episch lila … */const r0=BPI[BX.res[0].c]?BPI[BX.res[0].c].r:0;c.style.setProperty('--gc',['#ffe9a6','#5aa9ff','#b277ff','#ffc83a','#ff6fb8','#7ee0a8'][r0]||'#ffe9a6');c.classList.add('sh'+Math.min(3,t));vib();try{sndBox('shake')}catch(e){}
   setTimeout(()=>{c.classList.add('open');vib();try{sndBox('open')}catch(e){}bpFx(null,t>=2?22:14,c.getBoundingClientRect())},sh);
-  setTimeout(()=>{c.classList.add('away');s.insertAdjacentHTML('beforeend','<div class="bxcd" id="bxcd"></div>');bxShow(0)},sh+(RM.matches?400:560));return}
+  /* erst ist die Truhe ganz unten verschwunden, dann taucht die Lichtkugel auf */setTimeout(()=>{c.classList.add('away');s.insertAdjacentHTML('beforeend','<div class="bxcd" id="bxcd"></div>');setTimeout(()=>{if(BX)bxShow(0)},RM.matches?0:640)},sh+(RM.matches?400:560));return}
  const j=BX.i;if(j<n){bxShow(j);return}
  if(BX.o.done){const f=BX.o.done;bpBoxEnd();f();return}
  s.innerHTML=`<p class="bxn">${BXT[BX.k]?BXT[BX.k].n+'-Kiste':''}</p><div class="bxsum">${BX.res.map(x=>{const c=BPI[x.c],R=BPR[c.r];return`<div class="r-${R.k}">${bpArt(c,46,{st:1})}<small>${x.rf?'+'+x.rf+' ⭐':x.l1>x.l0?(x.l0?'Lv '+x.l1:'Neu'):'+'+x.n}</small></div>`}).join('')}</div><p class="bxtap">Tippe irgendwo zum Schließen</p>`;BX.i=n+1;BX.busy=1;setTimeout(()=>{if(BX)BX.busy=0},450)}
@@ -2986,21 +3085,33 @@ function bxCrack(){const o=$('#bxo');if(!o)return;BX.cr++;try{sndBox('crack',BX.
   setTimeout(()=>{w.classList.remove('shk','glt');o.classList.add('bst');bxFlash('#ffffff');setTimeout(()=>bxFlash(BPR[4].c),180);bpFx('✨',30);const b=$('#bxbn');if(b)b.classList.add('out');setTimeout(()=>bxReveal(BX.i),520)},M?380:1700)}}
 function bxFlash(col){const f=document.createElement('i');f.className='bxfl';f.style.background=`radial-gradient(circle at 50% 42%,${col},transparent 70%)`;$('#bxW').appendChild(f);setTimeout(()=>f.remove(),900)}
 function bxReveal(j){if(!BX)return;try{if(BX.rise){BX.rise.stop();BX.rise=null}if(BX.amb){BX.amb.stop();BX.amb=null}}catch(e){}const x=BX.res[j],c=BPI[x.c],d=$('#bxcd');if(!d)return;const r=c.r;try{sndBox('card',r)}catch(e){}const nl=x.l0==0&&x.l1>0,tok=BX.i,ok=()=>BX&&BX.i==tok;d.innerHTML=bxCard(x,j,BX.res.length);d.className='bxcd r-'+BPR[r].k+(nl?' nl':'');$('#bxW').dataset.r=BPR[r].k;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=d.querySelector('.bpbar i');if(b)setTimeout(()=>b.style.width=b.dataset.w+'%',700)}));
+ /* neue Puzzleteile fliegen ins Bild UND in den Fortschrittsbalken – der füllt sich leuchtend, sobald sie ankommen */
+ const nq=x.rf?0:nl?Math.max(1,4-bpQ(c,x.h0)):Math.max(0,(x.l1?4:bpQ(c,x.h1))-bpQ(c,x.h0)),pcs=x.rf?0:Math.max(nq?1:0,Math.min(6,x.n||nq));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=d.querySelector('.bpbar i');if(!b)return;if(RM.matches||!pcs){setTimeout(()=>b.style.width=b.dataset.w+'%',700);return}
+  const t0=650+Math.max(0,nq-1)*280;setTimeout(()=>{if(!ok())return;bxPzFly(d.querySelector('#bxa'),b,pcs,BPR[r].c)},t0);setTimeout(()=>{if(!ok())return;b.parentElement.classList.add('fill');b.style.width=b.dataset.w+'%';try{sndFx('chime')}catch(_){}setTimeout(()=>b.parentElement.classList.remove('fill'),1300)},t0+620+(pcs-1)*90)}));
  if(r>=2&&!x.rf)setTimeout(()=>{if(ok())bpFx(r==4?'💖':r==3?'🌟':'✨',r==4?20:r==3?18:10)},350);
  if(r==5){setTimeout(()=>{const a=$('#bxa');if(!a||!ok())return;const sv=a.querySelector('.crt');if(sv){sv.classList.add('joy');setTimeout(()=>sv.classList.remove('joy'),1500)}bpFx('✨',18,a.getBoundingClientRect());vib()},700)}
- else if(nl){/* Puzzle füllt sich, dann erwacht das Tierchen zum Leben */
+ else if(nl){/* Puzzle füllt sich, dann erwacht das Tierchen zum Leben */const TU=r>=4?500:900+(4-bpQ(c,x.h0))*280;if(r<4&&!RM.matches){setTimeout(()=>{if(!ok())return;const p=$('#bxa .cra.pz');if(p)p.classList.add('done');bxUnlockFx(BPR[r].c)},Math.max(300,TU-420))}
   setTimeout(()=>{const a=$('#bxa');if(!a||!ok())return;a.classList.add('flash');setTimeout(()=>{if(!ok())return;a.innerHTML=bpArt(c,150,{l:1,st:1});a.classList.add('wake');setTimeout(()=>{if(!ok())return;a.innerHTML=bpArt(c,150,{l:1});const sv=a.querySelector('.crt');if(sv){sv.classList.add('joy');setTimeout(()=>sv.classList.remove('joy'),1500)}const t=$('#bxtg');if(t)t.textContent=r==4?'Geheimes Wesen entdeckt!':'Erwacht zum Leben!';bpFx('💛',10,a.getBoundingClientRect());bpFx(null,16);vib()},650)},260)},r>=4?500:900+(4-bpQ(c,x.h0))*280)}
  else if(x.l1>x.l0){setTimeout(()=>{if(ok()){bpFx(null,12);vib()}},700)}
  setTimeout(()=>{if(ok())BX.busy=0},nl?1300:r>=3?1000:700)}
+/* fliegende Puzzleteile: vom Bild in einem Bogen zur Spitze des Balkens */
+function bxPzFly(src,bar,n,col){if(!src||!bar)return;const a=src.getBoundingClientRect(),br=bar.parentElement.getBoundingClientRect(),cur=bar.getBoundingClientRect(),tx=Math.max(br.left+10,cur.right),ty=br.top+br.height/2,L=$('#bxW');
+ for(let i=0;i<n;i++){const p=document.createElement('i'),sx=a.left+a.width*(.3+Math.random()*.4),sy=a.top+a.height*(.3+Math.random()*.4);p.className='bxpf';p.style.cssText=`left:${sx}px;top:${sy}px;--tx:${tx-sx+(Math.random()-.5)*8}px;--ty:${ty-sy}px;--bx:${(Math.random()-.5)*120}px;--dl:${i*.09}s;--c:${col}`;p.innerHTML=`<svg viewBox="-4 -4 72 72"><path d="${PZP.q0}"/></svg>`;L.appendChild(p);setTimeout(()=>p.remove(),1400+i*90)}}
+/* Freischalten: Fugen verschwimmen, Lichtringe, Regenbogen-Wirbel, Konfetti */
+function bxUnlockFx(col){const w=$('#bxW'),a=$('#bxa');if(!w||!a)return;const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const sw=document.createElement('i');sw.className='bxsw';sw.style.cssText=`left:${cx}px;top:${cy}px`;w.appendChild(sw);setTimeout(()=>sw.remove(),2600);
+ [0,180,360].forEach((t,i)=>setTimeout(()=>{const g=document.createElement('i');g.className='bxrg';g.style.cssText=`left:${cx}px;top:${cy}px;--c:${['#fff',col,'#ffd54a'][i]}`;w.appendChild(g);setTimeout(()=>g.remove(),1200)},t));
+ [0,220,440,660].forEach((t,i)=>setTimeout(()=>bxFlash(['#ffffff',col,'#7ae7ff','#ffd54a'][i]),t));w.classList.add('shk');setTimeout(()=>w.classList.remove('shk'),700);
+ try{bpRain('🎉',22);setTimeout(()=>bpRain('✨',26),350);sndUnlock()}catch(e){}vib()}
 function bpBoxEnd(){if(BX&&BX.ht)clearTimeout(BX.ht);try{if(BX&&BX.rise)BX.rise.stop();if(BX&&BX.amb)BX.amb.stop()}catch(e){}const o=BX&&BX.o;BX=null;const w=$('#bxW');w.className='bxw';w.innerHTML='';delete w.dataset.r;if(S.bp.pbx&&!(o&&o.keep)){S.bp.pbx=null;save()}bpRe();bpPill();bpHome();if(S.bp.tut==5){S.bp.tut=0;save();bpCoach()}}
 $('#bxW').addEventListener('click',e=>{if(!BX||e.target.closest('[data-a]'))return;if(BX.i<=BX.res.length)bpBoxNext();else if(!BX.busy)bpBoxEnd()});
 /* Unterbrochene Kiste: Inhalt ist schon gutgeschrieben, die Kiste lässt sich gratis noch einmal ansehen */
 function bpReplay(){const B=S.bp,x=B.pbx;if(!x||BX)return;bpBox(x.k,x.res.filter(r=>BPI[r.c]),{replay:1,hint:'Tippen zum Öffnen – der Inhalt ist schon sicher'})}
 /* ===== Tierchen-Bühne: kitzeln und füttern ===== */
 let bpTkT=0,bpFz=0;
-function bpTickle(el){const sv=el&&el.querySelector('.crt');if(!sv||Date.now()-bpTkT<900)return;bpTkT=Date.now();/* Geschenk oder Fund zuerst – auch wenn das Tierchen hungrig oder krank ist (überall: Tiere, Aufgaben, Startbildschirm) */if(S.bp.u.pet==bpSel||el.dataset.c==S.bp.u.pet){if(typeof bpGiftAny=='function'&&bpGiftAny()){bpGiftOpen(sv);vib();return}if(typeof bpLoot=='function'&&bpLoot()){bpLootGive(sv);return}}try{sndPet(S.bp.u.pet==bpSel&&(bpSick()||bpHg())?'no':'tk',BPI[bpSel])}catch(e){}if(S.bp.u.pet==bpSel&&typeof bpHg=='function'&&(bpSick()||bpHg())){bpPoseEl(el,'refuse',900);bpBubble(el.getBoundingClientRect(),bpSick()?I_need():I_hg());vib();return}if(S.bp.u.pet==bpSel&&typeof bpGiftAny=='function'&&bpGiftAny()){bpGiftOpen(sv);return}if(typeof bpUseItem=='function'&&bpItemNow()&&S.bp.u.pet==bpSel&&(S.bp.itU!=bpItemNow()||Math.random()<.35)&&bpUseItem(el,sv)){vib();return}sv.classList.remove('tk');sv.getBoundingClientRect();sv.classList.add('tk');setTimeout(()=>sv.classList.remove('tk'),1300);vib();
- bpBubble(el,['hihi','kicher','hehe','hihihi','😆'][Math.floor(Math.random()*5)]);S.bp.f.tk=1;try{bpDay(bpD()).k=1}catch(_){}bpSave();try{bpWatchSoon()}catch(_){};bpWatchSoon()}
+function bpTickle(el){const sv=el&&el.querySelector('.crt');if(!sv||Date.now()-bpTkT<900)return;bpTkT=Date.now();/* Geschenk oder Fund zuerst – auch wenn das Tierchen hungrig oder krank ist (überall: Tiere, Aufgaben, Startbildschirm) */if(S.bp.u.pet==bpSel||el.dataset.c==S.bp.u.pet){if(typeof bpGiftAny=='function'&&bpGiftAny()){bpGiftOpen(sv);vib();return}if(typeof bpLoot=='function'&&bpLoot()){bpLootGive(sv);return}}try{sndPet(S.bp.u.pet==bpSel&&(bpSick()||bpHg())?'no':'tk',BPI[bpSel])}catch(e){}if(S.bp.u.pet==bpSel&&typeof bpHg=='function'&&(bpSick()||bpHg())){bpPoseEl(el,'refuse',900);bpBubble(el.getBoundingClientRect(),bpSick()?I_need():I_hg());vib();return}if(S.bp.u.pet==bpSel&&typeof bpGiftAny=='function'&&bpGiftAny()){bpGiftOpen(sv);return}if(typeof bpUseItem=='function'&&bpItemNow()&&S.bp.u.pet==bpSel&&(S.bp.itU!=bpItemNow()||Math.random()<.35)&&bpUseItem(el,sv)){vib();return}sv.classList.remove('tk');sv.getBoundingClientRect();sv.classList.add('tk');setTimeout(()=>sv.classList.remove('tk'),1300);vib();try{if(S.bp.u.pet==bpSel||el.dataset.c==S.bp.u.pet){const dd=bpDay(bpD());if(!dd.k){dd.k=1;bpSave();bpWatchSoon()}}}catch(_){}
+ bpBubble(el,['hihi','kicher','hehe','hihihi','😆'][Math.floor(Math.random()*5)]);S.bp.f.tk=1;bpSave();try{bpWatchSoon()}catch(_){};bpWatchSoon()}
 /* kleine Sprechblase am Tierchen – bleibt immer im Bild, lange Sätze bleiben länger stehen */
 function bpBubble(r,t,show){const el=r&&r.nodeType?r:null;if(el)r=el.getBoundingClientRect();try{if(HP&&HP.el.isConnected&&tab==0&&!hSh&&Math.abs(HP.el.getBoundingClientRect().left-r.left)<6&&t.length>12){if(!bpSayPersist())bpSay(t);return}}catch(e){}
  document.querySelectorAll('.bpbub').forEach(x=>x.remove());
@@ -3031,7 +3142,7 @@ function bpUpd(){const F=S.bp.f,A=wgOk(),ev=bpEvNow();return[['u43a','🤭','Kit
  ...(A?[['u43e','🎛️','Gib den Widget-Knöpfen ein Design',()=>[S.wg,...Object.values(S.wg.per||{})].some(c=>c&&c.ks&&c.ks!='std'),'wg'],['u42b','🐹','Setz dein Tierchen aufs Widget',()=>WGP(),'wg']]:[]),
  ['u44a','🤝','Lass dir eine Belohnung von deinem Tierchen überreichen',()=>!!F.gv,'tk'],['u44b','🧰','Schau ins Medikit deines Tierchens',()=>!!F.mk,'tk'],['u44c','🪄','Gib deinem Tierchen einen Gegenstand in die Hand',()=>!!(S.bp.u.it&&S.bp.u.it!='std'),'tk'],
  ['u45a','🙂','Trag deinen Namen und Geburtstag ein',()=>typeof meOk=='function'&&meOk(),'me'],['u45b','📦','Öffne die Futterbox',()=>!!F.fbx,'fe'],['u45c','🔊','Schau in die Ton-Einstellungen',()=>!!F.snd,'snd'],
- ...(typeof icoOk=='function'&&icoOk()?[['u45d','🖼️','Probiere ein anderes App-Symbol',()=>(localStorage.getItem('geld_ico')||'eur_std')!='eur_std','ico']]:[['u45e','🗂️','Klapp eine Design-Kategorie auf',()=>!!F.dg,'des']]),['u47a','✋','Öffne das Gegenstände-Fach neben deinem Tierchen',()=>!!F.itp,'tk']]}
+ ...(typeof icoOk=='function'&&icoOk()?[['u45d','🖼️','Probiere ein anderes App-Symbol',()=>(localStorage.getItem('geld_ico')||'eur_std')!='eur_std','ico']]:[['u45e','🗂️','Klapp eine Design-Kategorie auf',()=>!!F.dg,'des']]),['u47a','✋','Öffne das Gegenstände-Fach neben deinem Tierchen',()=>!!F.itp,'tk'],...(typeof shopOn=='function'&&shopOn()?[['u56a','🛒','Schreib etwas auf deine neue Einkaufsliste',()=>!!F.shp||(S.shop&&S.shop.L&&S.shop.L.length>0),'shop']]:[])]}
 const WGP=()=>[S.wg,...Object.values(S.wg.per||{})].some(c=>c&&c.items&&c.items.some(x=>x.k=='pet'&&x.on));
 function bpWk(){const B=S.bp,wk=bpWeek(),m0=bpMonD(),n=Math.round(m0.getTime()/6048e5),W=BPW[((n*7)%10+10)%10],D=wk.map(d=>B.ds[d]||{});let v=0;
  switch(W[0]){case'conf':v=D.filter(d=>d.c).length;break;case'coin':v=D.filter(d=>d.m!=null).length;break;case'coin0':v=D.filter(d=>d.m===0).length;break;case'open':v=D.filter(d=>d.o).length;break;
@@ -3050,7 +3161,7 @@ function bpTk(){const B=S.bp,td=bpD(),m=td.slice(0,7),T=[],ds=Math.floor((new Da
  const yk=rvYk();if(B.pd['ry:'+yk])T.push({id:'ry:'+yk,sec:'m',ic:'🎆',t:'Jahresrückblick '+yk+' angeschaut',ok:true,p:15});
  if(!B.K['b:'+m])T.push({id:'bak',sec:'m',ic:'💾',t:'Monats-Backup: Daten exportieren',s:'Einmal pro Monat',ok:B.ex==m,go:B.ex==m?'':'bak',p:3});
  const nt=B.np.find(x=>Date.now()>=x&&Date.now()<x+864e5&&!B.K['sn:'+x]);if(nt){const e=new Date(nt+864e5);T.push({id:'sn',sec:'d',ic:'🔔',t:'Spar-Moment: leg etwas zurück',s:'Noch bis morgen '+P(e.getHours())+':'+P(e.getMinutes())+' · egal wie viel',go:'save',p:1})}
- /* zwei kleine tägliche Aufgaben – mehr Punkte für Dranbleiben, ohne Start-Flut */const dd=bpDay(td);if(bpPet()&&!B.K['dtk:'+td])T.push({id:'dtk',sec:'d',ic:'🤗',t:'Kümmer dich heute um '+bpPet().n,s:'Kitzeln oder füttern bei „Tiere“',ok:!!dd.k,go:dd.k?'':'tk',p:1});if(!B.K['dov:'+td])T.push({id:'dov',sec:'d',ic:'📊',t:'Wirf heute einen Blick in die Übersicht',ok:!!((dd.t||0)&2),go:(dd.t||0)&2?'':'ovw',p:1});
+ /* zwei kleine tägliche Aufgaben – mehr Punkte für Dranbleiben, ohne Start-Flut */const dd=bpDay(td);if(bpPet()&&!B.K['dtk:'+td])T.push({id:'dtk',sec:'d',ic:'🤭',t:'Kitzle '+bpPet().n+' heute einmal',s:'Einfach antippen – hier oben, bei „Tiere“ oder auf dem Startbildschirm',ok:!!dd.k,go:dd.k?'':'tk',p:1});if(!B.K['dov:'+td])T.push({id:'dov',sec:'d',ic:'📊',t:'Wirf heute einen Blick in die Übersicht',ok:!!((dd.t||0)&2),go:(dd.t||0)&2?'':'ovw',p:1});
 const sv=bpSkV();T.push({id:'sk',sec:'f',ic:'🏦',t:'Sparkurs: 10× etwas zurücklegen',s:'Höchstens 2 pro Woche zählen · Entnahmen werfen dich anteilig zurück',n:10,v:Math.min(10,sv),ok:sv>=10,ch:'s'});
  const dm=B.dm<BPDM.length?BPDM[B.dm]:[365*(B.dm-BPDM.length+2),'g'];T.push({id:'days',sec:'f',ic:'📅',t:'Schau an '+dm[0]+' Tagen in die App',s:'Tage zählen insgesamt – Pausen sind kein Problem',n:dm[0],v:Math.min(dm[0],B.dn),ok:B.dn>=dm[0],ch:dm[1]});
  if(!B.tk.bm1)T.push({id:'bm1',sec:'f',ic:'🌱',t:'Ein Monat Bonusprogramm',n:30,v:Math.min(30,ds),ok:ds>=30,ch:'b'});
@@ -3074,7 +3185,7 @@ function bpRvDone(kind,key){if(!S.bp)return;const B=S.bp;B.f.rv=1;if(!bpOn()){sa
 function bpGo(c){if(c=='me'||c=='snd'||c=='ico'){closeSheet();setTimeout(()=>{if(c=='me')BPA.meo();else if(c=='snd')BPA.sndo();else BPA.icoo()},350);return}if(c=='box'||c=='col'||c=='des'||c=='tk'||c=='fe'||c=='ev'){bpT=c=='box'||c=='ev'?'k':c=='des'?'d':'c';if(c=='tk'||c=='fe'){const p=bpPet();if(p)bpSel=p.id}bpRe();const sp=$('#sh .sp');if(sp)sp.scrollTo({top:0,behavior:'smooth'});if(c=='fe')setTimeout(()=>{bpFeedOpen=1;bpRe()},350);return}
  if(c=='conf'){bpConf();return}if(c=='hide'){bpHintGo();return}closeSheet();
  const F=sel=>setTimeout(()=>{const e=$(sel);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.remove('bpfl');void e.offsetWidth;e.classList.add('bpfl')}},450),T3=s=>setTimeout(()=>{setTab(3);F(s)},80);
- if(c=='ovw')setTimeout(()=>setTab(1),80);else if(c=='add')setTimeout(()=>goAdd('e'),80);else if(c=='save')setTimeout(()=>{sm=0;goAdd('s')},80);else if(c=='hist')setTimeout(()=>{setTab(2);toast(S.tx.length?'Tippe auf eine Buchung, um sie zu bearbeiten':'Trag zuerst eine Buchung ein')},80);
+ if(c=='shop')setTimeout(()=>shopOpen(1),380);else if(c=='ovw')setTimeout(()=>setTab(1),80);else if(c=='add')setTimeout(()=>goAdd('e'),80);else if(c=='save')setTimeout(()=>{sm=0;goAdd('s')},80);else if(c=='hist')setTimeout(()=>{setTab(2);toast(S.tx.length?'Tippe auf eine Buchung, um sie zu bearbeiten':'Trag zuerst eine Buchung ein')},80);
  else if(c=='flt')setTimeout(()=>{setTab(2);F('#pg .fbt')},80);else if(c=='lent')setTimeout(()=>{setTab(1);setTimeout(()=>{if(typeof lentSheet=='function')lentSheet()},380)},80);
  else if(c=='hp')setTimeout(()=>{if(tab)setTab(0);setTimeout(()=>{const h=$('#pg .bph0');if(h){h.classList.remove('bpfl');void h.offsetWidth;h.classList.add('bpfl')}toast(bpPet()?'Tippe auf '+bpPet().n+' – und halte gedrückt für das Tiere-Menü':'Wähle zuerst einen Begleiter')},300)},80);
  else if(c=='pin')setTimeout(()=>{goAdd('e');toast('Tippe auf die Uhr neben dem Kommentar und dann auf 📌')},80);else if(c=='cat')T3('#catcard');else if(c=='gl')T3('[data-a=gl]');else if(c=='rec')T3('#rc-inc');else if(c=='bak')T3('#datcard');else if(c=='lk')T3('[data-a=lk]');else if(c=='not')T3('[data-a=bpn]');
@@ -3236,7 +3347,7 @@ function bpHpAct(k){if(!HP||!HP.el.isConnected||HP.busy)return;const G=hpGeo();i
   else{hpPose('dance',1700,()=>hpFace('joy'));bpFx('🎵',4,rect())}}
  else if(k=='ev'){const b=$('#pg .bpev0');if(!b){home();return}const A=$('#pg .amt').getBoundingClientRect(),q2=b.getBoundingClientRect(),bx=q2.left-A.left,by=q2.top-A.top;
   const fromR=x0>bx;hpRun([{x:x0,y:y0,z:0,d:d0},{x:fromR?bx+q2.width-G.il-1:bx-s+G.ir+1,y:hy,z:0,d:1}],110,()=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');vib();setTimeout(()=>hpRun([{x:HP.x,y:HP.y,z:0,j:34},{x:bx+q2.width/2-s/2,y:by-(s-G.ib)+1,z:0}],150,()=>{hpFace('joy',1500);setTimeout(()=>hpRun([{x:HP.x,y:HP.y,z:0,j:40,flip:1},{x:cl(fromR?bx+q2.width+10:bx-s-10),y:hy,z:0},{x:hx,y:hy,z:0}],150),1600)}),450)})}}
-function bpHpTap(){if(!HP||!HP.el.isConnected)return;try{sndPet(HP.el.classList.contains('sick')||HP.el.classList.contains('hungry')?'no':'tap')}catch(e){}S.bp.f.hp=1;bpSave();try{bpWatchSoon()}catch(_){};bpWatchSoon();HP.n=0;if(typeof bpHpTapX=='function'&&bpHpTapX()){vib();return}if(RM.matches){hpFace('joy');return}
+function bpHpTap(){if(!HP||!HP.el.isConnected)return;/* erst die Sprechblase: zugeklappte Blase öffnen; bei Hunger/Krankheit zuerst sagen, was los ist – erst der nächste Tipp führt ins Menü */{const b=HP.el.querySelector('.hps');if(b&&b.classList.contains('mini')){BPA.hpsay();vib();return}if((HP.el.classList.contains('sick')||HP.el.classList.contains('hungry'))&&!(b&&b.classList.contains('open'))){try{sndPet('no')}catch(e){}try{hpPose('refuse',900)}catch(e){}try{bpSay(bpSick()?I_need():I_hg(),{force:1,ms:5000})}catch(e){}vib();return}}try{sndPet(HP.el.classList.contains('sick')||HP.el.classList.contains('hungry')?'no':'tap')}catch(e){}S.bp.f.hp=1;try{if(!HP.el.classList.contains('sick')&&!HP.el.classList.contains('hungry'))bpDay(bpD()).k=1}catch(_){}bpSave();try{bpWatchSoon()}catch(_){};bpWatchSoon();HP.n=0;if(typeof bpHpTapX=='function'&&bpHpTapX()){vib();return}if(RM.matches){hpFace('joy');return}
  /* Antippen unterbricht ein Herumlaufen – das Kunststück kommt sofort */
  if(HP.busy){if(HP.el.querySelector('.bphA').className.match(/salto|dance|refuse|shell|nap/)){hpFace('tk',900);return}cancelAnimationFrame(HP.raf);const sv=HP.el.querySelector('.crt');if(sv)sv.classList.remove('walk','fly','swim','float','crawl');HP.busy=0}
  if(HP.el.classList.contains('sick')||HP.el.classList.contains('hungry')){hpPose('refuse',900);if(typeof bpSickTap=='function')bpSickTap();vib();return}
@@ -3368,7 +3479,7 @@ const BPA={bp:()=>bpOpenSheet(),bpt:v=>{bpT=v;bpFeedOpen=0;bpRe();vib()},bpc:v=>
  bptr:v=>bpTourAct(v),bpcox:()=>{S.bp.tut=0;save();bpCoach()},
  dvt:()=>devTap(),dvo:v=>devAct('dvo',v),dvs:v=>devAct('dvs',v),dvx:v=>devAct('dvx',v),dvp:v=>devAct('dvp',v),dv:v=>devAct('dv',v),dvl:v=>devAct('dvl',v),dvr:v=>devAct('dvr',v)};
 /* Zurück-Taste während der Kisten-Animation: Kiste zu Ende bringen statt Fenster zu schließen */
-addEventListener('popstate',e=>{if(hIgn||!BX)return;e.stopImmediatePropagation();try{history.pushState({g:'bx'},'')}catch(x){}if(BX.o.done){const f=BX.o.done;bpBoxEnd();f()}else{/* Zurück-Geste: Kiste schließen (Inhalt ist schon gutgeschrieben) – nicht zur Zusammenfassung springen */bpBoxEnd()}});
+addEventListener('popstate',e=>{if(hIgn||!BX)return;e.stopImmediatePropagation();try{history.pushState({g:'bx'},'')}catch(x){}/* Zurück-Geste beim Kistenöffnen: bewusst ohne Wirkung – die Kiste wird nur über die Karten bzw. „Fertig“ beendet */});
 /* Widget: Knöpfe im Design eines freigeschalteten Tasten-Designs */
 const wgKsV=C=>{const k=C&&C.ks;try{return k&&k!='std'&&bpOn()&&bpOwn().has('ks:'+k)?k:'std'}catch(e){return'std'}},wgKsC=()=>{const k=wgKsV(wgC());return k=='std'?'':' wks-'+k},
 wgKsH=C=>{if(!S.bp||!bpOn())return'';const own=bpOwn(),L=Object.keys(BPKS).filter(k=>k!='std'&&own.has('ks:'+k));if(!L.length)return`<h5 class="eh">Knöpfe</h5><p class="mu wyh">Schalte im Bonusprogramm Tasten-Designs frei – dann kannst du sie hier auch für die Widget-Knöpfe nehmen.</p>`;const cur=wgKsV(C);
@@ -3480,7 +3591,7 @@ function bpFeed(fo){const B=S.bp,c=BPI[bpSel];if(!c||!bpLv(c.id))return;if(!bpOw
  const fb0=$('[data-a=bpfo][data-v="'+fo+'"]'),fr=(fb0||$('#bpStA')).getBoundingClientRect(),fav=bpFav(c)==fo;bpFeedPrep(()=>{const st=$('#bpStA'),sv=st&&st.querySelector('.crt'),fb=$('[data-a=bpfo][data-v="'+fo+'"]'),q=fb?fb.getBoundingClientRect():fr;
  bpEatAnim(st,sv,BPFO[fo][1],q,fav,()=>{bpFeedDone();if(fav){B.fav[c.id]=1;bpPop(c.n+' liebt '+BPFO[fo][0]+'! Lieblingsessen entdeckt')}bpFz=0;save();bpRe();bpWatchSoon()})})}
 /* Event-Snacks: kosten nichts, lösen etwas Besonderes aus */
-function bpFeedSn(id){const B=S.bp,c=BPI[bpSel],s=BPSNI[id];if(!c||!bpLv(c.id)||!s||!(B.sn[id]>0)||BX||bpFz)return;const hs=bpHandsBlock(c);if(hs===null)return;window.BPHS=hs<0?0:hs;bpFz=1;B.sn[id]--;if(!B.sn[id])delete B.sn[id];B.f.fe=1;B.fed[c.id]=(B.fed[c.id]||0)+1;if(B.u.pet==c.id&&typeof bpFedOne=='function')bpFedOne();save();try{devLog('pet','Snack '+s[1])}catch(e){}
+function bpFeedSn(id){const B=S.bp,c=BPI[bpSel],s=BPSNI[id];if(!c||!bpLv(c.id)||!s||!(B.sn[id]>0)||BX||bpFz)return;const hs=bpHandsBlock(c);if(hs===null)return;window.BPHS=hs<0?0:hs;bpFz=1;B.sn[id]--;if(!B.sn[id])delete B.sn[id];{const sb=$('#sh [data-a=bpsn][data-v="'+id+'"]');if(sb){const n=B.sn[id]||0;if(n){const sm=sb.querySelector('small');if(sm)sm.textContent=n+'× · gratis'}else{sb.classList.add('used');setTimeout(()=>{sb.style.display='none'},260)}}}B.f.fe=1;B.fed[c.id]=(B.fed[c.id]||0)+1;if(B.u.pet==c.id&&typeof bpFedOne=='function')bpFedOne();save();try{devLog('pet','Snack '+s[1])}catch(e){}
  bpFeedPrep(()=>{const st=$('#bpStA'),sv=st&&st.querySelector('.crt'),fb=$('[data-a=bpsn][data-v="'+id+'"]');
  bpEatAnim(st,sv,s[2],(fb||st).getBoundingClientRect(),0,()=>{bpFeedDone();bpRain(s[3],40);bpPoseEl(st,s[4],1800);setTimeout(()=>{if(st.isConnected)bpBubble(st,s[5])},300);setTimeout(()=>{bpFz=0;bpRe()},2000)})})}
 function bpPoseEl(el,c,ms){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms||1600)}
@@ -3539,7 +3650,7 @@ const bpSev=(i,d)=>{if(!(d<-.004))return 0;const r=Math.max(i,200);return 1+(d<-
 const bpHg=()=>S.bp&&S.bp.hg&&S.bp.hg.n>0?S.bp.hg.n:0;
 function bpHungry(n,why,quiet){const B=S.bp,p=bpPet();if(!p)return;const o=bpHg();if(n<=o&&B.hg&&B.hg.w==why)return;B.hg={n:Math.max(o,n),w:why,t:Date.now()};try{devLog('pet','Hunger '+B.hg.n+'× ('+why+')')}catch(e){}
  if(!quiet)setTimeout(()=>bpPop(why=='debt'?'🌤️ Dein Monat ist wieder im Plus! '+p.n+' ist nicht mehr krank, hat aber großen Hunger – füttere '+p.n+' '+B.hg.n+'×, dann gibt es wieder volle Punkte.':'🍽️ '+p.n+' hat seit einer Woche nichts gefressen und hat Hunger. Einmal füttern hilft!',{go:'c',long:1}),500)}
-function bpFedOne(){const B=S.bp,p=bpPet();B.lf=Date.now();try{bpDay(bpD()).k=1}catch(_){}if(!bpHg())return;B.hg.n--;setTimeout(()=>{try{bpHome()}catch(e){}},0);if(B.hg.n<=0){delete B.hg;setTimeout(()=>bpPop(bpSick()?'😋 '+p.n+' ist satt! Sobald '+p.n+' wieder gesund ist, gibt es volle Punkte.':'😋 '+p.n+' ist satt und glücklich – wieder volle Punkte!',{go:'c'}),2600)}else setTimeout(()=>{toast(p.n+' braucht noch '+B.hg.n+'× Futter')},2600)}
+function bpFedOne(){const B=S.bp,p=bpPet();B.lf=Date.now();if(!bpHg())return;B.hg.n--;setTimeout(()=>{try{bpHome()}catch(e){}},0);if(B.hg.n<=0){delete B.hg;setTimeout(()=>bpPop(bpSick()?'😋 '+p.n+' ist satt! Sobald '+p.n+' wieder gesund ist, gibt es volle Punkte.':'😋 '+p.n+' ist satt und glücklich – wieder volle Punkte!',{go:'c'}),2600)}else setTimeout(()=>{toast(p.n+' braucht noch '+B.hg.n+'× Futter')},2600)}
 function bpIllCheck(){if(bpOn()&&S.bp.f.a44){delete S.bp.f.a44;bpSave();setTimeout(()=>{S.bp&&(bpSel='geist');bpPop('✨ Spuki hat sich verwandelt: Ab jetzt heißt es Aurora und leuchtet in Polarlicht-Farben – die Welt dazu auch!',{go:'c',long:1})},1500)}
  if(!bpOn()||!bpPet())return;const B=S.bp,I=bpIll(),m=bpD().slice(0,7),{i,d}=bpMonDiff(m),sv=bpSev(i,d);let ch=0;const p=bpPet(),k0=I.q.length;
  if(!B.lf){B.lf=Date.now();ch=1}else if(Date.now()-B.lf>7*864e5&&!bpHg()&&!(TOUR)){bpHungry(1,'week');ch=1}
@@ -3564,7 +3675,7 @@ function bpMedBuy(k){const T=BPMED[k],B=S.bp;if(!T)return;if(!bpSick()){vib();re
 /* Meldung nach dem Gesundwerden: volle Punkte nur, wenn das Tierchen auch satt ist */
 const bpHealT=p=>{const h=bpHg();return h?'💖 '+p.n+' ist wieder gesund! Aber '+p.n+' hat noch Hunger – füttere '+p.n+(h>1?' '+h+'×':' einmal')+', dann gibt es wieder volle Punkte.':'💖 '+p.n+' ist wieder gesund! Ab jetzt gibt es wieder volle Punkte.'};
 function bpMedUse(i){const L=bpMeds(),m=L[+i],I=bpIll(),p=bpPet();if(!m||!p)return;const j=I.q.indexOf(m.k);if(j<0){vib();return}
- L.splice(+i,1);I.q.splice(j,1);const done=!I.q.length;if(done){I.k='';I.wd={}}save();const b=$('#sh [data-a=bpmu][data-v="'+i+'"]'),stg=$('#bpStA')||$('#bpTkS');
+ L.splice(+i,1);I.q.splice(j,1);const done=!I.q.length;if(done){I.k='';I.wd={}}save();const b=$('#sh [data-a=bpmu][data-v="'+i+'"]'),stg=$('#bpStA')||$('#bpTkS');/* sofort aus dem Fach nehmen – nicht erst nach dem Schlucken */if(b){b.classList.add('used');b.removeAttribute('data-a');setTimeout(()=>{b.className='mks em';b.innerHTML='<span>＋</span><small>Leer</small>'},260);document.querySelectorAll('#sh [data-a=bpmu]').forEach(x=>x.style.pointerEvents='none')}try{const n=$('#sh .stnd');if(n){const t=document.createElement('i');t.innerHTML=bpStatH();const nn=t.firstElementChild;if(nn)n.replaceWith(nn);else n.remove()}}catch(_){}
  /* wie beim Füttern: nach oben scrollen, das Tierchen nimmt die Medizin mit der freien Hand zum Mund */
  if(b&&stg){const q=b.getBoundingClientRect(),sv=stg.querySelector('svg.crt'),from=bpLoc(stg).abs?{left:q.left,top:q.top,width:q.width,height:q.height}:q;window.BPHS=typeof bpHandsBlock=='function'?(bpLoot()?1:0):0;
   bpFeedPrep(()=>bpEatAnim(stg,sv,BPMED[m.k][1],from,'med',()=>{const r=stg.getBoundingClientRect();if(stg.isConnected){bpFx(done?'💖':'✨',done?18:8,r);if(done)bpRain('💖',24)}bpRe();bpHome();if(done)bpPop(bpHealT(p),{go:'c'})}))}
@@ -3751,7 +3862,7 @@ function sndFx(k){try{const c=sndCfg();if(!c.pet&&!SNDUI.has(k))return;if(SNDUI.
  else if(k=='chime'){[1,1.25,1.5,2].forEach((m,i)=>sndT(1046*m,1046*m,.16,'sine',.03,i*.06))}else if(k=='bubble'){for(let i=0;i<3;i++)sndT(sndJ(500+i*180),sndJ(900+i*180),.04,'sine',.035,i*.08)}
  else if(k=='open'){sndT(520,780,.07,'sine',.022);sndNf(2400,.09,.012,0,'bandpass',.8)}else if(k=='close'){sndT(700,470,.07,'sine',.018)}
  else if(k=='tab'){sndT(1320,1320,.028,'sine',.018)}else if(k=='seg'){sndT(1760,1760,.022,'sine',.014)}else if(k=='toggle'){sndT(980,1240,.035,'sine',.02)}else if(k=='toggleoff'){sndT(1240,900,.035,'sine',.018)}
- else if(k=='lock'){sndT(240,170,.09,'triangle',.035);sndT(200,150,.08,'triangle',.03,.09)}else if(k=='claim'){sndT(1175,1175,.06,'sine',.05);sndT(1568,1568,.07,'sine',.05,.06);sndT(2349,2349,.14,'sine',.045,.12)}
+ else if(k=='lock'){sndT(260,180,.1,'triangle',.11);sndT(210,150,.11,'triangle',.1,.1);sndNf(500,.06,.05,0,'lowpass',1);sndNf(420,.06,.045,.1,'lowpass',1)}else if(k=='claim'){sndT(1175,1175,.06,'sine',.05);sndT(1568,1568,.07,'sine',.05,.06);sndT(2349,2349,.14,'sine',.045,.12)}
  else if(k=='coin'){sndT(1568,1568,.06,'sine',.06);sndT(2093,2093,.1,'sine',.055,.06)}else if(k=='whoosh'){sndNf(800,.22,.06,0,'bandpass',.6)}else if(k=='sparkle'){for(let i=0;i<3;i++)sndT(sndJ(2400+i*350),sndJ(2600+i*350),.05,'sine',.025,i*.06)}else if(k=='pop'){sndT(520,760,.04,'sine',.05)}}catch(e){}}
 /* Tierchen: leise, kurze Laute – Tonhöhe passend zum Tierchen, ohne Vibrato */
 /* niedliche Stimme: Stimmband-Schwingung (Sägezahn) durch zwei Formant-Filter → klingt wie ein kleines „ji-pii!“ oder „mmh“ */
@@ -3833,7 +3944,7 @@ function bpSayAuto(){const t=bpSayPersist(),cur=HP&&HP.el.querySelector('.hps');
    Erstes Mal: groß mit Ton, klappt dann zu drei Punkten zusammen. Später (z. B. beim Zurückkommen): kurz groß ohne Ton – nur wenn Platz ist. */
 function bpSay(t,o){o=o||{};if(!HP||!HP.el.isConnected||HP.el.classList.contains('gone'))return false;let b=HP.el.querySelector('.hps');
  if(!b){b=document.createElement('i');b.className='hps';b.dataset.a='hpsay';HP.el.appendChild(b)}
- const H=bpSay.H||(bpSay.H=new Set()),heard=H.has(t);H.add(t);b.dataset.t=t;if(o.p)b.dataset.p=1;else delete b.dataset.p;b.innerHTML=`<span class="hst"></span><span class="hsd"><i></i><i></i><i></i></span>`;b.querySelector('.hst').textContent=t;SAY={t,p:!!o.p};
+ const H=bpSay.H||(bpSay.H=new Set()),heard=H.has(t);H.add(t);b.dataset.t=t;if(o.p)b.dataset.p=1;else delete b.dataset.p;b.innerHTML=`<span class="hst"></span><span class="hsd"><i></i><i></i><i></i><b>💌</b></span>`;b.querySelector('.hst').textContent=t;SAY={t,p:!!o.p};
  b.classList.remove('open','mini','out');b.classList.add('open');bpSayPos();if(!bpSayRoom(b)&&!o.force){/* kurze Sätze ohne Platz: gar nicht zeigen (keine leere Punkte-Blase) */if(!o.p){b.remove();SAY=null;return false}b.classList.replace('open','mini');bpSayPos();if(!heard)try{bpTalk(HP.el,900)}catch(e){}return true}
  if(!heard)try{bpTalk(HP.el,Math.min(2600,900+t.length*30))}catch(e){}
  clearTimeout(bpSay.tm);bpSay.tm=setTimeout(()=>{const x=HP&&HP.el.querySelector('.hps');if(!x)return;if(x.dataset.p){x.classList.replace('open','mini');bpSayPos()}else{x.classList.add('out');setTimeout(()=>x.remove(),300)}},o.ms||(heard?3800:Math.min(6500,2600+t.length*45)));return true}
@@ -3867,11 +3978,11 @@ function icoDraw(a,b,m,S0,o){const K=o&&o.ios?1.34:1,c=document.createElement('c
 /* gewähltes Symbol in die Seite eintragen – wird beim „Zum Home-Bildschirm“ übernommen */
 function icoWebApply(){try{if(NP()!='web')return;const v=localStorage.getItem('geld_icow');if(!v)return;const[a,b,m]=v.split('_');if(!ICS[a]||!ICT[b]||!ICM[m])return;const u=icoDraw(a,b,m,180,{ios:1});
  let l=document.querySelector('link[rel=apple-touch-icon]');if(!l){l=document.createElement('link');l.rel='apple-touch-icon';document.head.appendChild(l)}l.href=u;
- const big=icoDraw(a,b,m,512,{ios:1}),mf={name:'Geld',short_name:'Geld',start_url:location.pathname,display:'standalone',background_color:m=='l'?'#ffffff':'#121a30',theme_color:m=='l'?'#ffffff':'#121a30',icons:[{src:big,sizes:'512x512',type:'image/png',purpose:'any'},{src:u,sizes:'180x180',type:'image/png'}]};
+ const big=icoDraw(a,b,m,512,{ios:1}),mf={name:'Geld',short_name:'Geld',start_url:location.origin+location.pathname,scope:location.origin+location.pathname.replace(/[^/]*$/,''),display:'standalone',background_color:m=='l'?'#ffffff':'#121a30',theme_color:m=='l'?'#ffffff':'#121a30',icons:[{src:big,sizes:'512x512',type:'image/png',purpose:'any'},{src:u,sizes:'180x180',type:'image/png'}]};
  let ml=document.querySelector('link[rel=manifest]');if(ml){ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}))}}catch(e){}}
 icoWebApply();
 /* Symbol als fertige Bilder speichern – ein kleines Skript im Kopf der Seite setzt sie beim nächsten Laden, bevor der Browser das Symbol liest */
-function icoWebSave(a,b,m){try{const u=icoDraw(a,b,m,180,{ios:1}),big=icoDraw(a,b,m,512,{ios:1}),mf={name:'Geld',short_name:'Geld',start_url:location.pathname,scope:location.pathname.replace(/[^/]*$/,''),display:'standalone',background_color:m=='l'?'#ffffff':'#121a30',theme_color:m=='l'?'#ffffff':'#121a30',icons:[{src:big,sizes:'512x512',type:'image/png',purpose:'any'},{src:u,sizes:'180x180',type:'image/png'}]};localStorage.setItem('geld_icod',JSON.stringify({a:u,mf:JSON.stringify(mf)}))}catch(e){}icoWebApply()}
+function icoWebSave(a,b,m){try{const u=icoDraw(a,b,m,180,{ios:1}),big=icoDraw(a,b,m,512,{ios:1}),mf={name:'Geld',short_name:'Geld',start_url:location.origin+location.pathname,scope:location.origin+location.pathname.replace(/[^/]*$/,''),display:'standalone',background_color:m=='l'?'#ffffff':'#121a30',theme_color:m=='l'?'#ffffff':'#121a30',icons:[{src:big,sizes:'512x512',type:'image/png',purpose:'any'},{src:u,sizes:'180x180',type:'image/png'}]};localStorage.setItem('geld_icod',JSON.stringify({a:u,mf:JSON.stringify(mf)}))}catch(e){}icoWebApply()}
 /* Erststart im Browser: „Als Web-App installieren?“ – dann Symbol wählen, dann Anleitung */
 const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 /* Im Browser kommt die Frage nach der Web-App vor allem anderen (auch vor Name und Geburtstag) */
@@ -3923,7 +4034,7 @@ function bpWlInit(w){if(!w||w.dataset.ini)return;w.dataset.ini=1;const c=w.query
   if((w.scrollLeft<=0&&dx>0)||(w.scrollLeft>=mx-1&&dx<0)){if(!ov){ov=1;x0=t.clientX}const d=t.clientX-x0;w.style.transform=`translateX(${(Math.sign(d)*Math.pow(Math.abs(d),.72)).toFixed(1)}px)`}},{passive:true});
  const end=()=>{if(!on)return;on=0;if(ov){w.style.transition='transform .45s cubic-bezier(.2,1.4,.4,1)';w.style.transform='';ov=0}};w.addEventListener('touchend',end,{passive:true});w.addEventListener('touchcancel',end,{passive:true})}
 function bpWlFx(w){const C=w.getBoundingClientRect(),cx=C.left+C.width/2;let best=null,bd=1e9;w.querySelectorAll('.bpw2').forEach(e=>{const q=e.getBoundingClientRect(),d=(q.left+q.width/2-cx)/q.width,a=Math.min(1,Math.abs(d));e.style.transform=`scale(${(1-a*.2).toFixed(3)})`;e.style.opacity=(1-a*.45).toFixed(2);if(Math.abs(d)<bd){bd=Math.abs(d);best=e}});
- w.querySelectorAll('.bpw2.ctr').forEach(e=>{if(e!=best)e.classList.remove('ctr')});if(best&&!best.classList.contains('ctr')){best.classList.add('ctr');bpWlParts(best.dataset.v)}}
+ w.querySelectorAll('.bpw2.ctr').forEach(e=>{if(e!=best)e.classList.remove('ctr')});if(best&&!best.classList.contains('ctr')){best.classList.add('ctr');/* Teile-Liste erst nach dem Ausrollen erneuern – sonst ruckelt das Wischen und bremst den Schwung */clearTimeout(bpWlFx.t);const v=best.dataset.v;bpWlFx.t=setTimeout(()=>{if(best.classList.contains('ctr'))bpWlParts(v)},180)}else if(best){clearTimeout(bpWlFx.t);const v=best.dataset.v;if(bpWlC!=v)bpWlFx.t=setTimeout(()=>bpWlParts(v),180)}}
 new MutationObserver(()=>{const w=document.querySelector('.bpwl2:not([data-ini])');if(w)requestAnimationFrame(()=>bpWlInit(w))}).observe(document.body,{childList:true,subtree:true});
 
 /* Spannungs-Teppich für die Geheim-Kugel: tiefes Brummen + Herzschlag, wird mit jedem Riss lauter und schneller */
@@ -3944,7 +4055,7 @@ function bpDiff(key){if(!key||/:std$/.test(key))return-1;const s=bpSrc(key);if(!
 function bpDiffC(key){const r=bpDiffR(key);return r<0?'':(BPR[r]||BPR[0]).c}
 const bpWDiff=parts=>Math.max(...parts.split(' ').map(bpDiff));
 /* Teile der Welt in der Mitte: farbig nach Seltenheit, mit Haken wenn schon da */
-var bpWlC=null;function bpWlParts(id){const p=$('#bpwlp');bpWlC=id;if(p)p.innerHTML=bpWlPartsH(id)}
+var bpWlC=null;function bpWlParts(id){const p=$('#bpwlp');if(bpWlC==id&&p&&p.childElementCount)return;bpWlC=id;if(p){const h=p.offsetHeight;p.style.minHeight=h+'px';p.innerHTML=bpWlPartsH(id);requestAnimationFrame(()=>{p.style.minHeight=''})}}
 function bpWlPartsH(id){const w=BPWL.find(x=>x[0]==id);if(!w)return'';const own=bpOwn(),gl=S.glass?' gl':'',N={th:'Hintergrund',ks:'Tasten',ak:'Akzentfarbe',fx:'Effekt',pf:'Konfetti'},
  SW={th:x=>`<i class="bpsw" style="${bpThSw(x)}"></i>`,ak:x=>`<i class="bpsw" style="background:${bpAkC(x)}"></i>`,ks:x=>`<i class="kp ks-${x}${gl}">7</i>`,fx:x=>`<i class="bpsw bpse">${BPFX[x][1]}</i>`,pf:x=>`<i class="bpsw bpse">${BPPF[x][1]}</i>`},
  TB={th:BPTH,ak:BPAK,ks:BPKS,fx:BPFX,pf:BPPF};
@@ -3995,8 +4106,13 @@ function tkFly(el,x){const r=el.getBoundingClientRect(),tg=$('#sh .bpn'),tr=tg?t
   row.style.height=row.offsetHeight+'px';void row.offsetWidth;row.classList.add('tkdis');try{sndFx('claim')}catch(_){}vib();
   setTimeout(()=>{try{if(tg){tg.classList.remove('tkhit');void tg.offsetWidth;tg.classList.add('tkhit')}}catch(_){}},560+n*70);
   setTimeout(()=>{busy=0;o.apply(self,args);const t2=$('#sh .bpn');if(t2){t2.classList.add('tkhit')}},460);setTimeout(()=>L.remove(),1500)}})();
-/* Medikit / Gegenstände: beim Schließen zuklappen statt einfach zu verschwinden */
-(()=>{const Z=(k,isOpen,sel)=>{const o=BPA[k];if(!o)return;let b=0;BPA[k]=function(){const p=isOpen()&&$(sel());if(!p||RM.matches||b)return b?undefined:o.apply(this,arguments);b=1;const a=arguments,s=this;try{sndFx('close')}catch(_){}p.classList.add('pclose');p.classList.remove('open');setTimeout(()=>{b=0;o.apply(s,a)},340)}};
+/* Medikit / Gegenstände: weich auf- und zuklappen (ganze Höhe, nicht nur halb) */
+(()=>{const anim=(p,open,done)=>{const h=p.scrollHeight;p.style.overflow='hidden';p.style.transition='none';p.style.height=(open?0:h)+'px';p.style.opacity=open?0:1;void p.offsetWidth;
+  p.style.transition='height .36s cubic-bezier(.3,.8,.3,1),opacity .28s,transform .36s cubic-bezier(.3,.8,.3,1),margin .36s';p.style.height=(open?h:0)+'px';p.style.opacity=open?1:0;p.style.transform=open?'none':'scale(.97)';if(!open)p.style.marginTop=p.style.marginBottom='0px';
+  setTimeout(()=>{if(open){p.style.height='';p.style.overflow='';p.style.transition='';p.style.transform=''}done&&done()},380)};
+ const Z=(k,isOpen,sel)=>{const o=BPA[k];if(!o)return;let b=0;BPA[k]=function(){if(b)return;const was=isOpen(),p=was&&$(sel());if(RM.matches)return o.apply(this,arguments);
+  if(p){b=1;const a=arguments,s=this;try{sndFx('close')}catch(_){}p.classList.add('pclosing');anim(p,0,()=>{b=0;o.apply(s,a)});return}
+  const r=o.apply(this,arguments);if(!was&&isOpen()){const n=$(sel());if(n){try{sndFx('open')}catch(_){}anim(n,1)}}return r}};
  Z('bpmk',()=>bpMkOpen,()=>'#sh .bpmk.open:not(#bpitp)');Z('bpit',()=>bpItOpen,()=>'#bpitp')})();
 /* Begrüßung (Name + Geburtstag): passt immer genau auf den Bildschirm, nichts scrollt – auch nicht mit Tastatur auf dem iPhone */
 (()=>{let on=0;const vv=window.visualViewport,fit=()=>{const o=$('#meov');if(!o)return;if(vv){o.style.top=vv.offsetTop+'px';o.style.height=vv.height+'px';o.style.bottom='auto'}if(scrollY)scrollTo(0,0)};
@@ -4008,8 +4124,42 @@ function tkFly(el,x){const r=el.getBoundingClientRect(),tg=$('#sh .bpn'),tr=tg?t
 /* iPhone als Web-App: Navigationsleiste sitzt richtig unten. Manche iOS-Versionen verkleinern den Anzeigebereich zusätzlich um den
    unteren Sicherheitsrand – dann würde der Abstand doppelt gezählt und die Leiste schwebte zu hoch über dem Inhalt. */
 (()=>{if(NP()!='web'||!isIOS())return;const de=document.documentElement,pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
- const fix=()=>{try{if(!pr.isConnected)document.body.appendChild(pr);const env=pr.offsetHeight,por=innerHeight>innerWidth,sh=por?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),gap=isPWA()?Math.max(0,sh-innerHeight-(visualViewport&&visualViewport.offsetTop||0)):0,v=Math.max(0,env-gap);de.style.setProperty('--sab',v+'px');de.classList.toggle('iospwa',isPWA())}catch(e){}};
+ const fix=()=>{try{if(!pr.isConnected)document.body.appendChild(pr);const env=pr.offsetHeight,por=innerHeight>innerWidth,sh=por?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),gap=isPWA()?Math.max(0,sh-innerHeight-(visualViewport&&visualViewport.offsetTop||0)):0;/* Leiste um die fehlende Höhe nach unten schieben (bis knapp über den Home-Balken) */de.style.setProperty('--sab',env+'px');de.style.setProperty('--vgap',Math.min(80,gap)+'px');de.classList.toggle('iospwa',isPWA())}catch(e){}};
  fix();addEventListener('resize',fix);addEventListener('orientationchange',()=>setTimeout(fix,300));document.addEventListener('visibilitychange',()=>setTimeout(fix,200))})();
+/* Kisten sind günstiger geworden: wer vorher zum alten Preis gekauft hat, bekommt die Differenz einmalig zurück */
+setTimeout(()=>{try{const B=S.bp;if(!B||!B.L||(B.f&&B.f.bxc56))return;const D={'Bronze':[30,25],'Silber':[80,65],'Gold':[160,130]};let sum=0,n=0;
+ B.L.forEach(e=>{const m=/^(Bronze|Silber|Gold)-Kiste geöffnet$/.exec(e.t||'');if(m&&e.sp&&-e.p==D[m[1]][0]){sum+=D[m[1]][0]-D[m[1]][1];n++}});(B.f||(B.f={})).bxc56=1;
+ if(sum>0){bpGive(sum,'Ausgleich: Kisten jetzt günstiger');save();setTimeout(()=>{try{bpPop(`💰 Kisten sind jetzt günstiger – für ${n} ${n==1?'Kiste':'Kisten'} zum alten Preis bekommst du ${sum} ⭐ zurück.`,{go:'k'})}catch(e){}},2500)}else save()}catch(e){}},2200);
+/* ===================== Einkaufsliste =====================
+   Schnell erreichbar: 🛒-Knopf auf der Startseite, Widget-Element & „+ Einkauf“-Knopf, Deep-Link geld://shop.
+   Standardmäßig an, in den Einstellungen abschaltbar. Abhaken freut den Begleiter, eine leere Liste feiert er. */
+const shopS=()=>{if(!S.shop||typeof S.shop!='object')S.shop={on:1,L:[],H:[]};const o=S.shop;if(!Array.isArray(o.L))o.L=[];if(!Array.isArray(o.H))o.H=[];if(o.on==null)o.on=1;return o};
+const shopOn=()=>!!shopS().on,shopOpenN=()=>shopS().L.filter(x=>!x.d).length;
+function shopBtn(){if(!shopOn())return'';const n=shopOpenN();return`<button class="shpb${n?'':' e'}" data-a="shop" aria-label="Einkaufsliste${n?', '+n+' offen':''}"><span>🛒</span>${n?`<b>${n}</b>`:''}</button>`}
+function shopWg(){if(!shopOn())return{l:'Einkaufsliste',v:'aus',z:'',u:''};const L=shopS().L.filter(x=>!x.d);return{l:L.length?'Einkaufsliste · '+L.length+' offen':'Einkaufsliste',v:L.length?L.slice(0,2).map(x=>x.t).join(', ')+(L.length>2?' +'+(L.length-2):''):'Alles erledigt ✓',z:'',u:''}}
+const shopSugg=()=>{const o=shopS(),op=new Set(o.L.filter(x=>!x.d).map(x=>x.t.toLowerCase()));return o.H.filter(t=>!op.has(t.toLowerCase())).slice(0,10)};
+function shopListH(){const o=shopS(),op=o.L.filter(x=>!x.d),dn=o.L.filter(x=>x.d),sg=shopSugg();
+ const row=x=>`<div class="shr${x.d?' dn':''}" data-i="${x.i}"><button class="shc" data-a="shtg" data-v="${x.i}" aria-label="${x.d?'Wieder offen':'Abhaken'}"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></button><span class="sht">${esc(x.t)}</span><button class="shx" data-a="shdel" data-v="${x.i}" aria-label="Löschen">✕</button></div>`;
+ return`${op.length?`<div class="card shl">${op.map(row).join('')}</div>`:`<div class="she"><span>${dn.length?'🎉':'🛒'}</span><b>${dn.length?'Alles eingekauft!':'Noch leer'}</b><small class="mu">${dn.length?'Super – die Liste ist abgehakt.':'Tippe oben ein, was du brauchst.'}</small></div>`}
+ ${sg.length?`<h5 class="eh">Schnell wieder hinzufügen</h5><div class="shsg">${sg.map(t=>`<button data-a="shsug" data-v="${esc(t)}">＋ ${esc(t)}</button>`).join('')}</div>`:''}
+ ${dn.length?`<h5 class="eh">Erledigt · ${dn.length}</h5><div class="card shl shd">${dn.map(row).join('')}</div><button class="cb shclr" data-a="shclr">Erledigte entfernen</button>`:''}`}
+function shopH(){return`<div class="shh"><div class="gr"></div><h4>🛒 Einkaufsliste</h4></div><div class="shp"><div class="shin"><div class="in"><input id="shi" maxlength="60" enterkeyhint="done" autocomplete="off" placeholder="Was brauchst du?"></div><button class="shad" data-a="shadd" aria-label="Hinzufügen">＋</button></div><div id="shls">${shopListH()}</div></div>`}
+function shopOpen(focus){if(!shopOn()){shopS().on=1;save()}openSheet(shopH());S.f&&(S.f.shp=1);const i=$('#shi');if(i){i.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();shopAdd(i.value)}});if(focus)setTimeout(()=>i.focus(),380)}}
+function shopRe(){const l=$('#shls');if(l)l.innerHTML=shopListH();const b=$('.shpb');if(b)b.outerHTML=shopBtn();try{wdSync()}catch(e){}}
+function shopAdd(t){t=String(t||'').trim();if(!t)return;const o=shopS();const ex=o.L.find(x=>x.t.toLowerCase()==t.toLowerCase());if(ex){if(ex.d){ex.d=0}else{vib();toast('Steht schon auf der Liste');return}}else o.L.unshift({i:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t,d:0});
+ try{S.bp&&S.bp.f&&(S.bp.f.shp=1)}catch(e){}save();const i=$('#shi');if(i){i.value='';i.focus()}shopRe();vib();try{sndFx('pop')}catch(e){}const r=$('#shls .shr');if(r){r.classList.add('nw')}}
+BPA.shop=()=>shopOpen(0);
+BPA.shadd=()=>{const i=$('#shi');shopAdd(i&&i.value)};
+BPA.shsug=v=>shopAdd(v);
+BPA.shtg=(v,b)=>{const o=shopS(),x=o.L.find(y=>y.i==v);if(!x)return;x.d=x.d?0:Date.now();if(x.d){o.H=[x.t,...o.H.filter(t=>t.toLowerCase()!=x.t.toLowerCase())].slice(0,30)}save();
+ const row=b&&b.closest('.shr');const fin=()=>{shopRe();if(x.d&&!shopOpenN())shopDone()};if(row&&x.d&&!RM.matches){row.classList.add('tick');try{sndFx('toggle')}catch(e){}vib();setTimeout(fin,420)}else{vib();fin()}};
+BPA.shdel=(v,b)=>{const o=shopS(),x=o.L.find(y=>y.i==v);if(!x)return;o.L=o.L.filter(y=>y!==x);save();const row=b&&b.closest('.shr');if(row&&!RM.matches){row.classList.add('del');setTimeout(shopRe,260)}else shopRe();toast('„'+x.t+'“ entfernt',()=>{o.L.unshift(x);save();shopRe()})};
+BPA.shclr=()=>{const o=shopS(),n=o.L.filter(x=>x.d).length;if(!n)return;const old=o.L.slice();o.L=o.L.filter(x=>!x.d);save();shopRe();vib();toast(n+(n==1?' Eintrag':' Einträge')+' entfernt',()=>{o.L=old;save();shopRe()})};
+BPA.shon=()=>{const o=shopS();o.on=o.on?0:1;save();render();vib()};
+/* Liste leer abgehakt: der Begleiter freut sich mit */
+function shopDone(){try{bpRain('🎉',18);sndFx('chime')}catch(e){}try{if(bpOn()&&bpPet()){sndPet('joy');S._shopCheer=Date.now()}}catch(e){}}
+/* Zurück auf der Startseite nach dem Einkauf: kurzer Jubel des Begleiters */
+setInterval(()=>{try{if(S._shopCheer&&!hSh&&!tab&&HP&&HP.el.isConnected&&!HP.busy){S._shopCheer=0;bpSay('Alles eingekauft – super! 🛒',{ms:3500});bpHpAct&&bpHpAct('hop')}}catch(e){}},1200);
 
 /* ===== Entwicklermodus: nur auf entsperrten Geräten sichtbar, eigener Testnutzer, alles umkehrbar ===== */
 const DEV=()=>!!localStorage.getItem('geld_devon'),DVK=()=>!!localStorage.getItem('geld_dev');let DVT=[];
@@ -4382,7 +4532,7 @@ else if(a=='wgex'){wgEx=wgEx==v?null:v;const c=$('#wgk');if(c)c.innerHTML=wgCatH
 else if(a=='wgadd'){const C=wgC(),it=C.items.find(x=>x.k==v);if(!it)return;if(!wgCanAdd(it)){toast(wgWhy(it));return}C.items=[...C.items.filter(x=>x.on&&x!==it),it,...C.items.filter(x=>!x.on&&x!==it)];it.on=true;wgEx=null;wgSave();wgPart();vib()}
 else if(a=='wgz'){const[k,z]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(!it||it.sz==z)return;if(it.on&&!wgCanSz(it,z)){const[w,h]=wgDim(),t={...it,sz:z,on:true};let m='';if(!wgFit([t],w,h).out.length)m=wgMinSz(t);toast(m?`„${SZN[z]}“ braucht ein Widget ab ${m}`:`„${SZN[z]}“ hat bei ${wgSzT()} keinen Platz – sonst würde ein anderes Element verschwinden`);vib();return}it.sz=z;wgSave();wgPart();vib()}
 else if(a=='wga'){const[k,al]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it){it.al=al;wgSave();wgPart();vib()}}
-else if(a=='wgg'){const[k,o]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it&&it.gl!=(o=='1')){it.gl=o=='1';wgSave();wgPart();vib()}}
+else if(a=='wgnl'){const[k,o]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it&&!!it.nl!=(o=='1')){it.nl=o=='1';wgSave();wgPart();vib()}} else if(a=='wgg'){const[k,o]=v.split(':'),it=wgC().items.find(x=>x.k==k);if(it&&it.gl!=(o=='1')){it.gl=o=='1';wgSave();wgPart();vib()}}
 else if(a=='wgb'){wgC().bg=v;wgSave();wgUpd();vib()}
 else if(a=='wgol'){wgC().ol=v=='1';wgSave();wgUpd();vib()}
 else if(a=='wgtm'){wgC().tm=v;wgSave();wgUpd();vib()}
