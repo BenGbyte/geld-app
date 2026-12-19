@@ -1715,7 +1715,8 @@ body[data-ak]:not([data-ak=""]) :is(.in,.vfa,.wyt,.nrow,.rhd):focus-within{outli
 :is(input,textarea):focus-visible{outline-offset:0}
 /* Monatsauswahl: Platz für das Leuchten des gewählten Monats (wurde unten abgeschnitten) */.cbd .cgm{padding:4px 0 16px}
 /* iPhone-Web-App: Leiste etwas tiefer – näher an den unteren Rand, Knöpfe bleiben über dem Home-Balken */
-html.iospwa .tabbar{bottom:calc(max(8px,calc(var(--sab) - 14px)) - var(--vgap,0px))}
+html.iospwa,html.iospwa body{height:var(--vhpx,100%)!important}
+html.iospwa .tabbar{bottom:var(--tbb,max(8px,calc(var(--sab) - 14px)))}
 
 .pwnote{font-size:13.5px;color:var(--mu);margin:0 0 10px;line-height:1.4}
 .pwk svg{width:17px;height:17px;vertical-align:-3px;color:var(--blue)}
@@ -1896,7 +1897,7 @@ body.glass .cb.dx{background:linear-gradient(135deg,color-mix(in srgb,var(--blue
 /* Entwicklermodus: Zeitreise (wirkt nur, solange der Testnutzer aktiv ist) */
 (()=>{try{const o=+localStorage.getItem('geld_devt')||0;if(o&&localStorage.getItem('geld_devon')){const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}}catch(e){}})();
 /* App-Version: bei jeder neuen index.html um 1 erhöhen. NATV = benötigte Version des Android-Teils (APK). */
-const APPV=56,NATV=24;
+const APPV=57,NATV=24;
 
 const $=s=>document.querySelector(s),K='geldapp1',P=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4124,7 +4125,9 @@ function tkFly(el,x){const r=el.getBoundingClientRect(),tg=$('#sh .bpn'),tr=tg?t
 /* iPhone als Web-App: Navigationsleiste sitzt richtig unten. Manche iOS-Versionen verkleinern den Anzeigebereich zusätzlich um den
    unteren Sicherheitsrand – dann würde der Abstand doppelt gezählt und die Leiste schwebte zu hoch über dem Inhalt. */
 (()=>{if(NP()!='web'||!isIOS())return;const de=document.documentElement,pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
- const fix=()=>{try{if(!pr.isConnected)document.body.appendChild(pr);const env=pr.offsetHeight,por=innerHeight>innerWidth,sh=por?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),gap=isPWA()?Math.max(0,sh-innerHeight-(visualViewport&&visualViewport.offsetTop||0)):0;/* Leiste um die fehlende Höhe nach unten schieben (bis knapp über den Home-Balken) */de.style.setProperty('--sab',env+'px');de.style.setProperty('--vgap',Math.min(80,gap)+'px');de.classList.toggle('iospwa',isPWA())}catch(e){}};
+ const fix=()=>{try{if(!pr.isConnected)document.body.appendChild(pr);const env=pr.offsetHeight,por=innerHeight>innerWidth,sh=por?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),gap=isPWA()?Math.max(0,sh-innerHeight-(visualViewport&&visualViewport.offsetTop||0)):0;/* Leiste um die fehlende Höhe nach unten schieben (bis knapp über den Home-Balken) *//* Manche iOS-Versionen geben der Web-App weniger Höhe als den ganzen Bildschirm (ohne Home-Balken-Bereich). „100vh“ wäre dann zu hoch und der untere Teil abgeschnitten:
+   Seite exakt auf die echte sichtbare Höhe setzen; die Leiste dann nur knapp über den unteren Rand, weil der Home-Balken schon außerhalb liegt. */
+const cut=gap>16;de.style.setProperty('--sab',(cut?0:env)+'px');de.style.setProperty('--vhpx',innerHeight+'px');de.style.setProperty('--tbb',(cut?8:Math.max(8,env-14))+'px');de.classList.toggle('ioscut',cut);de.classList.toggle('iospwa',isPWA())}catch(e){}};
  fix();addEventListener('resize',fix);addEventListener('orientationchange',()=>setTimeout(fix,300));document.addEventListener('visibilitychange',()=>setTimeout(fix,200))})();
 /* Kisten sind günstiger geworden: wer vorher zum alten Preis gekauft hat, bekommt die Differenz einmalig zurück */
 setTimeout(()=>{try{const B=S.bp;if(!B||!B.L||(B.f&&B.f.bxc56))return;const D={'Bronze':[30,25],'Silber':[80,65],'Gold':[160,130]};let sum=0,n=0;
