@@ -17,9 +17,26 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: bash build-android.sh
+      # geladene Bausteine aufheben: schneller, und der Paket-Server wird seltener gefragt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('package.json', 'build-android*.sh') }}
+          restore-keys: gradle-
+      - name: APK bauen
         env:
           GELD_KEYSTORE: ${{ secrets.GELD_KEYSTORE }}
+        run: |
+          # Der Paket-Server lehnt manchmal kurz ab („429 Too Many Requests“): dann nach einer Pause noch einmal
+          for i in 1 2 3; do
+            if bash build-android.sh; then exit 0; fi
+            [ "$i" = 3 ] && break
+            echo "::warning::Versuch $i hat nicht geklappt, neuer Versuch in $((i * 60)) Sekunden"
+            rm -rf android out www; sleep $((i * 60))
+          done
+          exit 1
       - name: APK als Download bereitstellen (Releases)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,7 +63,12 @@ jobs:
             echo "Keine neuere Beta."; gh release delete beta --cleanup-tag --yes 2>/dev/null || true; exit 0
           fi
           rm -rf android out www; cp beta.html index.html
-          if [ -f build-android-beta.sh ]; then bash build-android-beta.sh; else bash build-android.sh; fi
+          B=build-android.sh; [ -f build-android-beta.sh ] && B=build-android-beta.sh
+          for i in 1 2 3; do
+            if bash "$B"; then break; fi
+            [ "$i" = 3 ] && exit 1
+            rm -rf android out www; sleep $((i * 60))
+          done
           gh release delete beta --cleanup-tag --yes 2>/dev/null || true
           cp out/geld-app.apk out/Pocket.apk
           gh release create beta out/Pocket.apk out/geld-app.apk --title "Pocket Beta" --notes "Zum Ausprobieren. Hier kann noch etwas haken." --prerelease
