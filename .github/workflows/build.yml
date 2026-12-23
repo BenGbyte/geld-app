@@ -24,5 +24,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete latest --cleanup-tag --yes 2>/dev/null || true
-          gh release create latest out/geld-app.apk --title "Geld-App (aktuell)" --notes "Neueste Version der Geld-App. Datei geld-app.apk herunterladen und installieren." --latest
+          cp out/geld-app.apk out/Pocket.apk
+          N="Neueste Version von Pocket. Datei Pocket.apk herunterladen und installieren. (geld-app.apk ist dieselbe Datei für ältere Versionen.)"
+          # vorhandenen Download nur austauschen: so gibt es ihn auch dann noch, wenn hier etwas schiefgeht
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest out/Pocket.apk out/geld-app.apk --clobber
+            gh release edit latest --title "Pocket (aktuell)" --notes "$N" --latest
+          else
+            gh release create latest out/Pocket.apk out/geld-app.apk --title "Pocket (aktuell)" --notes "$N" --latest
+          fi
+      # Beta: nur, wenn eine beta.html da ist, die neuer ist als die Vollversion. Landet getrennt unter „beta“ und stört die Vollversion nie.
+      - name: Beta-APK bauen und bereitstellen
+        continue-on-error: true
+        env:
+          GELD_KEYSTORE: ${{ secrets.GELD_KEYSTORE }}
+          GH_TOKEN: ${{ github.token }}
+          GELD_BETA: 1
+        run: |
+          num() { sed -nE 's/.*const APPV=([0-9]+),.*/\1/p' "$1" | head -1; }
+          if [ ! -f beta.html ] || [ "$(num beta.html)" -le "$(num index.html)" ]; then
+            echo "Keine neuere Beta."; gh release delete beta --cleanup-tag --yes 2>/dev/null || true; exit 0
+          fi
+          rm -rf android out www; cp beta.html index.html
+          if [ -f build-android-beta.sh ]; then bash build-android-beta.sh; else bash build-android.sh; fi
+          gh release delete beta --cleanup-tag --yes 2>/dev/null || true
+          cp out/geld-app.apk out/Pocket.apk
+          gh release create beta out/Pocket.apk out/geld-app.apk --title "Pocket Beta" --notes "Zum Ausprobieren. Hier kann noch etwas haken." --prerelease

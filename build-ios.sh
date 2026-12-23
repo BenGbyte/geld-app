@@ -25,7 +25,7 @@ xcodebuild $T -scheme App -configuration Release -sdk iphoneos \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 mkdir -p Payload
 cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-zip -qr Geld-unsigned.ipa Payload
+zip -qr Pocket-unsigned.ipa Payload
 cd ../..
 mkdir -p out
-cp ios/App/Geld-unsigned.ipa out/
+cp ios/App/Pocket-unsigned.ipa out/
