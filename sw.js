@@ -1,6 +1,6 @@
 // Pocket: Seite zuerst aus dem Netz laden (Updates sofort), ohne Netz oder bei sehr langsamem Netz aus dem Speicher.
 // Der Name enthält den Ordner: alte und neue Adresse liegen auf derselben Seite und sollen sich nicht gegenseitig den Speicher leeren
-const P=new URL('./',self.location).pathname,C='pocket-v43'+P,FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','apple-touch-icon.png'];
+const P=new URL('./',self.location).pathname,C='pocket-v44'+P,FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','apple-touch-icon.png'];
 const alt=x=>x!=C&&(x.startsWith('geld-')||x.startsWith('pocket-')&&x.endsWith(P));
 // Safari zeigt eine weiße Seite, wenn die gespeicherte Antwort über eine Umleitung kam – daher immer als „saubere“ Antwort ablegen/ausliefern
 const clean=r=>r&&r.redirected?r.blob().then(b=>new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})):Promise.resolve(r);
