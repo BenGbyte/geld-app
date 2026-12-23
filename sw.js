@@ -1,5 +1,5 @@
 // Geld-App: Seite zuerst aus dem Netz laden (Updates sofort), ohne Netz oder bei sehr langsamem Netz aus dem Speicher.
-const C='geld-v37',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','apple-touch-icon.png'];
+const C='geld-v39',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','apple-touch-icon.png'];
 // Safari zeigt eine weiße Seite, wenn die gespeicherte Antwort über eine Umleitung kam – daher immer als „saubere“ Antwort ablegen/ausliefern
 const clean=r=>r&&r.redirected?r.blob().then(b=>new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})):Promise.resolve(r);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:'reload'}).then(r=>r.ok?clean(r).then(x=>c.put(f,x)):0).catch(()=>{})))).then(()=>self.skipWaiting()))});
