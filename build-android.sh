@@ -2003,7 +2003,7 @@ else
 fi
 
 # Versionsnummer steigt mit jedem Build, damit Android die neue APK als Update erkennt
-N=${GITHUB_RUN_NUMBER:-1}
+N=${GELD_NR:-${GITHUB_RUN_NUMBER:-1}}
 VNM=$(sed -nE "s/.*[^A-Za-z]VN='([0-9.]+)'.*/\\1/p" index.html | head -1); [ -n "$VNM" ] || VNM=1.1
 # Beta (GELD_BETA=1, siehe Workflow): Nummer liegt zwischen dieser und der nächsten Vollversion, damit beide sich gegenseitig ablösen können
 VC=$((N * 10 + ${GELD_BETA:-0} * 5)); BN=$(sed -nE "s/.*const BETA=([0-9]+);.*/\\1/p" index.html | head -1); VX="$VNM.$N"; [ "${BN:-0}" -gt 0 ] && VX="$VNM-beta$BN.$N"
