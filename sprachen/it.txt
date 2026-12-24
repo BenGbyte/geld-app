@@ -1,0 +1,2795 @@
+pocket-lang|it|66
+376fhm6g|h
+1jyjq034d|Pocket
+1ugb48t69|Tedesco
+1yvlwevqh|Inglese
+yy82b4ue|Francese
+1tjnj942o|Spagnolo
+1ds8klies|Italiano
+1wjfdk9yf|Polacco
+1ky8hb9zr|Turco
+yjx5qph7|pezzo
+yk04oisa|Parte
+1ed8l0drn|Pacchetto mancante
+1p04zzpv7|Nessuna connessione
+jbjgwee0|Rimuovi
+12sn4d7nh|Lingua
+dsubydzb|Le altre lingue si scaricano una volta e poi funzionano senza Internet. Le tue voci restano come sono
+1lvbmwyf0|Altra lingua
+ebi83gvy|Che lingua vuoi
+3bt42zav|Cibo
+1ntr8dopi|Cosmetici
+4j7emzp1|Salute
+1je4pyum|Vestiti
+a8fb5mti|Regali
+u6ujow24|Svago
+15er2p8na|Lavoro
+1gswdtc1a|Casa
+2ib3i7rh|Tempo libero
+3h1elcl8|Trasporti
+17t3dbcug|Altro
+hdm4oc66|Cibo e bevande
+1gp50i0is|Casa e famiglia
+17ikg4t6h|Trasporti e viaggi
+8phnjg50|Svago e tempo libero
+wro1i6sq|Shopping e cosmetici
+1z3x87vj|Salute e sport
+10asjm2b0|Tecnologia e abbonamenti
+xbve45t7|Lavoro e formazione
+k2oh5m4y|Finanze
+15ghz7zgz|Famiglia e animali
+1wf6admd6|Totale finora
+n7n4vn2t|nessun cambio
+3odtmnf7|Cambi
+3tdq95gf|al
+10ft33xv1|Nessun cambio caricato: apri l’app una volta con Internet
+bsbe51kd|Sul conto comune
+1san6y3wx|Partner
+1hv726k3w|versa
+71f4xywc|Dal conto comune
+3vygjssq|Entrata
+jr4vev5x|Prestato
+1ak0gic8o|Messo da parte
+e9m980su|Prelevato
+1wzpopyn4|Inserisci
+19f1u2xfz|Panoramica
+ccgdkqoy|Cronologia
+xs5c6qiu|Impostazioni
+1b0hraj5j|Domenica
+17l9o57d1|Lunedì
+bvdaajg|Martedì
+1jwe72qy8|Mercoledì
+22tb2wna|Giovedì
+yijwa743|Venerdì
+1cfkf17z3|Sabato
+3hnmhxf|do
+3hn5zs9|lu
+3hn54kc|ma
+3hn5ts3|me
+3hn5aki|gi
+3hn3lmb|ve
+3hnmfx1|sa
+1dd9f9ime|gennaio
+q36e0gu8|febbraio
+yjix8kyu|marzo
+3ep137bj|aprile
+3768jk2m|maggio
+yjst4tl9|giugno
+yjst33jj|luglio
+15cru84gq|agosto
+1p1q0uica|settembre
+1vkufv3zl|ottobre
+1l574hbt5|novembre
+1xgk4rned|dicembre
+eqstk3f9|Spesa
+jzcnevql|Prestare
+1izas0u3y|Risparmio
+3oltl83m|Oggi
+1e5ih7dnv|Ieri
+1rdkkljdp|Annulla
+10t5sr1rb|Registra versamento
+4qi9atax|Prelievo
+1rky1t5v7|Metti da parte
+3u4eekqi|Per cosa? (facoltativo
+1uq1kwd81|Commento
+1w86jl7ux|Commento (facoltativo
+1jgukp0uq|Ricorrente
+1ctv4b8ry|Altri inserimenti: ricorrente, dividi e conto comune
+1byrvofp7|Verso io
+jz5cpj71|In comune
+e5ox9bxl|Preleva
+17vidxrxv|Togli dai preferiti
+1tnjfbkw0|Aggiungi ai preferiti
+1m0j8mzfv|Rimuovi persona
+13qmpfs20|Dividi
+1e7mt5us|Per me
+1jjy4fhvt|Privato
+r880sv3z|ora è tra i preferiti
+dp4bs8js|Categoria
+qve9lqpe|tocca per scegliere, scorri su o giù per cambiare
+1joixw05o|Persona
+1sm7fe3lx|Scegli una persona
+x84azypc|Elimina dalla cronologia tutti quelli senza stella
+1w5g9cf1p|Svuota cronologia
+fcce1kfo|Elimina dalla cronologia
+1lb15hnqp|Inserisci un nome
+1p0pvzdtr|Conferma
+gm1tb8ds|persone scelte: insieme come un unico importo
+c4v4d9d5|Puoi sceglierne anche più di una
+c94ypryj|Preferiti
+147x9a1o3|Recenti
+1ix8bxlu7|Tocca ☆ e il nome resta in alto tra i preferiti
+wlx4iodu|Ancora nessuno salvato. Scrivi un nome in alto: la prossima volta sarà qui
+b6e7dewg|Mostra le ultime descrizioni
+ez294jt|Nuova categoria
+1lkdyhbvd|Al massimo sei persone alla volta
+9jmhe5jz|Aggiunto ai preferiti
+1tvetyo9s|aggiungi ai preferiti
+19y9j4qhi|Qui compaiono le tue ultime descrizioni
+1odqrn1ex|Spese
+1l9h44muc|Entrate
+15rfgg567|Filtro
+3765k2l8|Tipo
+1tu1ctic|Togli tutti i filtri
+1ivq1z7mv|Cerca
+184njeqj2|Importo
+376fwguo|gen
+3765xgz0|feb
+3765fi7o|mar
+3765lyjg|apr
+376g7obw|giu
+376g7qbu|lug
+3765hyng|ago
+376ngjmf|set
+376d5hsx|ott
+376cia5q|nov
+3767j2ia|dic
+1x3qc71x|Grafico
+14vrdeoda|Categorie principali
+it5nofcz|Anno precedente
+1p7nas39z|Spese nello stesso periodo
+1ay5bcozm|Anno precedente
+15c5g10f4|Anno successivo
+yjsiwkmg|Anno
+17l98m1q5|mesi
+1sv38lhmb|Tocca un mese
+eoxufpf|Tutti gli anni
+1bvmmz1y7|La tua categoria principale
+kicx7173|delle tue spese
+1wuunk6ny|Le prime
+1g61af341|Spesa più grande
+fw6hl24q|Riepilogo del mese
+19sn0rl9d|Il tuo mese in cifre. Tocca, scorri o premi Avanti
+19n4ypx9b|movimento
+1ibfur2k8|movimenti
+376kuv9f|giorno
+3ri664jg|giorni
+3hmhugc|in
+1dmd4lndz|Speso
+tt4yqiu8|al giorno
+1pvd7mk4o|Rispetto al mese precedente
+t5ejnzl|speso rispetto al mese precedente
+1gi40c7cd|Mese precedente
+mcbtjk1i|Prelevato dai risparmi
+wgl99nkr|messi da parte questo mese
+15yy0ty2i|presi dai tuoi risparmi questo mese
+1ipvudvh9|rimasti dopo spese e risparmi
+ihcrkde9|spesi in più di quanto è entrato
+18cget3q7|Bilancio
+y3r2gtf5|È tutto
+17k0wfptd|Ciao
+spqopdmn|Al prossimo riepilogo del mese
+1914wh7kv|Riepilogo dell’anno
+6kfvx33|Tutto il tuo anno in cifre. Tocca, scorri o premi Avanti
+1i8hh0ebo|Speso nell’anno
+45d0brxt|voci
+yny298l|al mese
+5tlk9v3r|Mese più parsimonioso
+ykwpgf8n|Mese più caro
+ef3lop7d|Il tuo anno mese per mese
+y9shxauo|delle tue entrate non li hai spesi
+6r4zi28y|Ti sono rimasti
+zbufslzn|alla fine
+lvz5tefc|spesi più di quanto entrato
+3g7okgdg|Grazie
+128ibolwp|Buon
+15p1w7it2|Fine
+1grqwnxjh|Avanti
+19odv3m84|Il tuo anno
+yjku2rot|Il tuo
+oaat2x6t|Recupera una parte
+zn8n6q1m|importi
+qgss5ar6|Prestato · ancora aperto
+3010blr5|aperto
+15yv5etch|Salda
+3etcw1m|Senza nome
+1x3ay4r4l|ancora aperto
+8k3rufpz|Tutto saldato
+1dgotrc5e|Tutto restituito
+yjyl79qz|Resto
+1ncfgngw4|Indietro
+375ub6ta|di
+1405xd8ic|restituiti
+1khwzla1w|Al momento nessuno ti deve nulla
+jimsj4jm|Restituito di recente
+16hs6v3o9|Elimina importo parziale
+1tt0ff0xs|Registra
+10uvpcmde|Notifiche
+n8t4uk36|Promemoria giornaliero
+187u1adbj|Ogni giorno all’ora che scegli arriva un breve messaggio per annotare le spese. Se quel giorno hai già inserito qualcosa, non arriva
+1jycpxk5q|Ora
+1xocp2zbn|Soldi prestati
+1a2wnqjhr|Ogni domenica alle 11 un promemoria finché non ti hanno restituito i soldi, con totale e nomi. Toccalo per aprire l’elenco
+rquj7131|Momenti di risparmio
+p6jcborw|Due volte a settimana, a un’ora casuale, l’app ti chiede se vuoi mettere da parte qualcosa. Se lo fai entro 24 ore, anche solo 1 centesimo, ricevi 1 punto bonus
+19dhoez9t|Per questo il programma bonus deve essere attivo
+1vfa91bh|Le notifiche ci sono solo nell’app Android
+ic92d9pv|Consenti le notifiche per Pocket
+2y12p836|oggi
+aw3ari5|hai già speso qualcosa? Annotalo subito
+10n0izwug|importo è
+1hndjhuoi|importi sono
+8s6735r|Backup
+213fobpj|È ora del backup. Due tocchi e tutto è al sicuro
+1ksynygrc|Momento di risparmio
+veajgz4b|Ti va di mettere da parte qualcosa? Ogni importo conta, anche 1 centesimo. Ricevi 1 punto bonus
+1ua1c1dvb|Tanti auguri
+1uzfhggmm|ha un regalo per te: tocca
+1n5i7zz5b|nell’app
+1p70cxcfu|Spese del mese
+12p6qgzdd|Tutto ciò che hai speso questo mese
+18ughlma8|Rimasto nel mese
+rb67gg4w|Ciò che resta dopo spese e risparmi
+y9t4ijdr|Entrate del mese
+1tdk3stpl|Totale delle tue entrate questo mese
+12vvij4bo|Ancora al giorno
+vx2lp7op|Soldi rimasti divisi per i giorni restanti
+13oy32nwn|Quota di risparmio
+qcx4qmc0|Parte delle entrate che metti da parte
+1mlft6qtq|Speso oggi
+m7gf2omg|Le tue spese di oggi
+vydfybd|Speso questa settimana
+rk8mvxg5|Da lunedì a oggi
+5cymm9ah|Tutto ciò che hai messo da parte in totale
+18g54171n|Prestato (aperto
+1ciyphf57|Soldi che devono ancora restituirti
+18eq73mrw|Bolle
+wnevout4|Entrate, spese e risparmi come nella panoramica. Tocca per aprire i dettagli nell’app
+yslv1no1|Apre direttamente l’inserimento di una spesa
+1dvg58gcu|Apre direttamente l’inserimento di un’entrata
+1yjh1h0c6|Apre direttamente l’inserimento di un prestito
+eq29akqe|Apre direttamente l’inserimento dei risparmi
+3vz3wpmr|Il tuo animaletto
+1tcxgbs8s|Il tuo compagno del programma bonus. Tocca per aprire la collezione
+1xjyc96ke|Lista della spesa
+13cn4r8jc|Cosa c’è ancora sulla lista della spesa: tocca per aprirla
+1wzyxni1m|Spesa
+11w2yoi5a|Apre la lista della spesa per aggiungere qualcosa
+b6x4iyg2|Animaletto e immagine
+v178y8py|Questo mese
+14spnbw7k|Oggi e settimana
+2x6c2gwa|In totale
+1u8lji7kv|Inserimento rapido
+1ogn4j1lf|Questa settimana
+sca5ibzh|Prestiti aperti
+3i6xnp87|Scegli un compagno nel programma bonus
+1fjv11xob|o ingrandisci il widget in „Dimensioni“
+1fa1sthf5|o ingrandisci il widget nella schermata Home
+18k5bs6gs|Sul widget non c’è più spazio. Togli un elemento o rimpiccioliscine uno
+10korn7kr|Serve un widget da
+zckxluou|Non entra in nessun widget
+1clb1ipmx|Ancora vuoto
+16gkr1ar6|Troppo piccolo per il contenuto
+1d7mp19n9|Tocca qui sotto ciò che vuoi vedere
+c8uruvc|Alla schermata Home
+3nwmtco2|Piccolo
+17k1sbstm|Medio
+yjkf5siq|Grande
+1ekd0q41k|Molto grande
+1gl6fd4sw|Sfalsato
+yjq74z83|In alto
+17k1sfjwx|Al centro
+3n1abllp|In basso
+64iu2akk|Triangolo
+n39i3l1p|Disposizione
+yjz44nm3|Stile
+15m8tp834|Colorato
+nenpgjvj|Liquid Glass
+3lov92y|A sinistra
+3h06dg9u|Centro
+1ih2a8u3y|A destra
+yjx5dkuc|Testo
+1vezjunv7|Con etichetta
+u22xkbf7|Solo importo
+3nsfqx7v|Pulsante
+yjkg8sni|Vetro
+1l5bdxn2b|solo importo
+1g9st5jel|Sul widget
+n5lmnl7|Nessuno spazio in
+d0a33tcz|Sposta
+rscwyyzk|scegli prima un compagno
+1k26lq7hd|nessuno spazio
+1xh40g3j9|Sfondo
+oxktt2lk|Trasparente
+1u6zjfnhn|Coprente
+15m8tllzv|Colori
+1s1ubszyx|Automatico
+yjtvu0pg|Chiaro
+177voewss|Scuro
+18or6hgs6|Carattere
+1ar8glyim|Normale
+gszrosgm|Con contorno
+1yirvbcou|Per questo serve l’ultimo aggiornamento dell’app
+1jxa7nc64|Per ingrandirlo ancora: tieni premuto il widget nella schermata Home e trascina il bordo
+52txe0ae|Schermata Home
+10hyvo7m|Caselle in larghezza × altezza
+18iyk087w|Larghezza
+yjrdrq4i|Altezza
+3fzd8cju|Dimensioni
+xf2v0dy1|Riempi tutte le caselle
+w9j1dx8f|Puoi anche trascinare le barre ai bordi dell’anteprima
+1guh161cb|Widget
+tigylrvr|Il tuo widget
+1a1im4zgd|Contenuto
+1omb3ljxj|Aspetto
+8reczlqn|Nuovo widget
+1d3i6b4o0|Valuta
+nvfnwygy|Torna all’inserimento
+sf5cc2xc|Ricorrenti
+utbb28q8|Affitto, stipendio, abbonamenti o risparmi: inseriscili una volta e contano ogni mese da soli
+1jkseb9cd|Preleva soldi
+yj1d8lx9|incl.
+1m5qmefk5|prestato
+zc44t5gl|Spese al mese
+16f02fg7e|Totale
+yenni387|indipendente dal mese
+6dum31pv|Messo da parte: non è più nei soldi del mese
+1dt01uwu6|Risparmiato dall’inizio
+1au12oidg|Somma di tutti gli avanzi mensili
+1cyn0a7qh|la tua parte di
+1rd55mps3|restituito
+1stjdcbqv|Ancora aperto
+at4pycj8|Restituito
+1cz83584w|Elimina
+jdhbtwiq|ricorrente
+147o24h7|Ancora nessuna voce
+dxshedf3|Nessun risultato per
+1bvu8gtdv|Nessun risultato
+1jy82bakw|voci
+170s9g12l|risultati
+1j8nlquji|Subito
+3768cv9n|min
+1wgpdixbp|Aggiornamento disponibile
+14hvog7n7|Backup da fare
+1omw7hvel|Backup da fare
+1futax3dz|Personale
+17tyk5mkw|Su di te
+zytdb5e3|Conto comune
+khb5hki6|Configura
+1s1gw53pr|Language
+1kpr74y6k|Tieni premuta la maniglia per ordinare
+1atcd8w6|Tieni premuto e sposta
+st86v4k2|Modifica
+puah1imu|Categorie
+1fs3ie3q1|Valute
+1aa4a2s6k|Tutti i totali sono nella valuta principale. Nella schermata di inserimento cambi le preferite scorrendo su o giù sul simbolo. I movimenti in altre valute sono convertiti con il cambio del loro giorno e poi non cambiano più
+nvtj6c4y|Preferito
+1g67p3rqx|Inserimento in centesimi
+180om3sss|Ogni cifra è un centesimo: se scrivi 1, compare
+1lp9g8319|Il nuovo giorno inizia
+18hfvqq5m|Fino ad allora vale il giorno prima: per la data delle nuove voci, i compiti, le caselle del calendario e il cambio di mese. Comodo se vai spesso a letto dopo mezzanotte
+1us0q6gg|Subito a portata con il pulsante 🛒 nella schermata di inserimento e come widget. Spunta, riaggiungi, fatto
+rndpg0ge|Adatta
+12hjbj727|Barra in basso
+1i3ba8hxx|Distanza dal bordo
+21s821hx|Compagno e suoni
+yjzvsc40|Suoni
+1inn1jjh3|Animaletto
+1h64q0sum|Tasti
+3765hens|No
+1e6z973xd|Dati e sicurezza
+3vjgoacw|Blocco app
+1l46onyvm|All’apertura l’app chiede
+5s051o1q|Blocca dopo
+unmu4zz9|Tutte le voci in un file, ad esempio prima di cambiare telefono
+1mytjmc1w|Esporta
+1lw2gbxj7|Importa
+qopphv89|Promemoria backup
+vsuld74f|Backup automatico
+4i40m4xc|Da fare ora
+1f0fa0d2v|Da fare: tocca qui
+r2y5n9ix|Prossima volta
+1phft5mta|Tutorial
+1qd7d21yb|Tutta l’app o solo un argomento
+9gwqinyj|Vedi
+xpy622gm|Elimina tutte le voci
+1yh22s216|Eliminare davvero tutto
+1nmwgxc2|Sicuro? Tocca ancora una volta
+i9oze7g3|Aiuto e aggiornamenti
+1eeyyjhe3|Piani di risparmio · mettere da parte
+1trx9za4e|Piano di risparmio
+18lstspq5|Soldi messi da parte in automatico, che non contano più nei soldi del mese
+9sbh8kem|Il mio contributo
+1k7owg3mz|Il tuo ordine permanente sul conto comune. Viene tolto dai soldi del mese
+1y2wc7w54|Contributo di
+1awht167q|Costi comuni
+1dy3os4as|Spesa comune
+1kbfp1hxb|Ad esempio affitto o luce dal conto comune. I tuoi soldi del mese restano intatti
+1uzfjgmqq|prossima:
+3r3frn8h|settimana
+1gt1ealnh|settimane
+3h1hrwaw|mese
+3ncg9dnh|anni
+1p8cov15n|ogni settimana
+15j29vta9|ogni anno
+3b6rgoq|ogni mese
+1eafcc133|settimane il
+1s01j79sn|anni a
+gfyld9dv|ogni anno a
+1859cocgi|questo mese
+nq210tg1|adattato
+s61or7kj|primo pagamento
+16vo80v2b|Finiti e previsti
+18dv3xrfj|Totale questo mese
+6r2gymki|Settimanale
+1tuw9zmy2|Mensile
+if0rxbkd|Annuale
+1tlhu3gi4|Descrizione (facoltativa
+13yl2auk0|Primo pagamento dell’anno
+16t2anl7f|Frequenza
+1ggpwz4i8|Vale da
+fjiqk3vd|Aggiungi
+1ag00ehjr|Tocca una bolla per vedere e modificare le voci del mese
+1d8h37wu6|Ripartizione
+kqyrtrgr|Spese fisse
+z1aj6dmj|Mostra meno
+12u3igd53|altre da mostrare
+6f26eetw|Ancora nessuna spesa questo mese
+1pxj3qzab|Per cosa hai speso
+k6io6zdp|Questo giorno è ancora nel futuro
+n4t7dxqb|Nessuna voce in questo giorno
+1926oauw8|Inserisci per questo giorno
+3tu2kxiv|Scala
+gaeadt9b|Spese giornaliere
+376e69nx|Log
+1g3806wpm|Singole spese di tutto il mese
+fq63iven|Tutto ciò che è entrato questo mese si divide così. „Rimasto“ è il denaro che c’è ancora: né speso né messo da parte
+13wflkd63|In rosso
+17o8ru56v|Ancora rimasto
+iykfamsq|È rimasto
+xn3vinlj|Dove sono i soldi
+3hn5gko|Tu
+1gmic8cow|Costi fissi
+16mzu0gk0|Questo mese nessuno ha ancora versato
+b6jkfs7s|Saldo
+ic3m1cg4|Sei in rosso
+1fzmenllz|Finito in rosso
+1jsd0zke4|Ancora rimasto questo mese
+1tyu6z4nm|con rimborso
+1s51jn8w8|messo da parte
+1uplao7y|prelevato
+1i0vir9ot|sul conto comune
+1k1xyqvf3|al giorno · ancora
+yjx28igi|giorni
+1vqnr1n1z|speso
+bvrjol27|Mese attuale
+m6h36d8f|ancora nulla messo da parte
+a7czko9c|delle entrate messo da parte
+1gfl90iqw|Ø al giorno
+14ygtptc9|senza costi fissi · con
+1t01t3ia0|Spesa più grande
+f0zg5q3|Rispetto al mese scorso
+9bw9fiw8|Vista
+1cmjdn1|Nessun cambio per
+1s8gwc1dr|apri l’app una volta con Internet
+15rh11xl|Aggiorna i cambi
+f3yoz5rt|Cerca, ad es. dollaro o USD
+n81f9otm|Scegli valuta
+miina0iw|Le tue valute
+24o9ku1k|In cima c’è la valuta principale: l’app ci calcola tutti i totali. Trascinane un’altra in alto per cambiarla
+4pq08ehm|Aggiungi altre
+uggls8b2|Valuta principale
+w3bh1oiu|Nessuna valuta trovata
+sors9rwb|Tutte le valute
+1iculu2vw|Gli importi restano uguali: ora sono in
+14qf8tlrj|importo ricorrente ora è in
+12bgjfll3|importi ricorrenti ora sono in
+1qfd171tn|Cosa fare degli importi attuali in
+4ft1kxhz|
+3hn9eos|Converti in
+1xr84f8w|
+1me4x4i7a|Ogni movimento è convertito con il cambio del suo mese. L’importo originale in
+kn5vmlnb|resta salvato e visibile, gli importi ricorrenti continuano in
+x9u1315p|
+9m2ihnkx|Cambia solo il simbolo
+mj353z4b|I numeri restano uguali. È la scelta giusta se in realtà usavi già l’app in
+14w59jxbv|
+8ga59v3v|Annulla
+jx8n2ib6|Conversione
+1ireazg|Nessun cambio disponibile: riprova con Internet
+1iuma6tct|Tutto in
+1y4h6bjqz|Spiegazione
+1faua661g|Standard
+3ldu1mo0|Oceano
+yjwhcrjd|Foresta
+1cp9kq6k8|Fiori di ciliegio
+femr789i|Polvere d’oro
+50idhcs4|Tramonto
+1x75mu7az|Luce polare
+1c05i6psx|Laguna
+1hjstb05k|Piuma di pavone
+89alt5zp|Primavera
+41yca4t6|Giungla
+bhi78pg|Spazio
+1cf3unz27|Notte al neon
+1jh2tuw5i|Abissi
+1cka19c7u|Preistoria
+1yeep6roz|Nido di brace
+169992zdf|Vetta delle tempeste
+hva1ha9w|Lago lunare
+1dr92f7nt|Cosmo
+1r4zi432h|Magia di luci
+107f6q0vy|Bosco d’inverno
+17gua2oyo|Notte di Capodanno
+2shkfpdd|Batticuore
+1x9yw0nnj|Prato di Pasqua
+132lynkba|Spiaggia d’estate
+kf0eso6i|Notte delle zucche
+yjmme7px|Blu
+f5gt98fy|Viola
+1jr6npq9e|Turchese
+yjkhtut0|Verde
+1bq4rh1sl|Arancione
+yk0bi1m5|Rosa
+yjka854n|Oro
+1ihlmqc6a|Grafite
+376mrw4g|Rosso
+88oxtj7v|Corallo
+1exs8oang|Smeraldo
+yjkgj34r|Brace
+1gy0txzq5|Celeste
+1jfc0diy8|Argento
+rolh1baz|Oro chiaro
+3f8wgpa5|Gelo
+yjytoi96|Rosé
+1gob684am|Acqua
+1s9z28mzw|Pastello
+yjtugk4s|Legno
+yjpj9rp9|Neon
+17pqz8r5l|Marmo
+1rwjsm0uy|Cielo stellato
+18b8yytn|Caramella
+3tdthcb6|Pietra
+37621mc8|Ghiaccio
+yjqwu7x3|Lava
+3r3727zb|Nuvola
+1bfx11ypa|Madreperla
+1d2vaqw7c|Aurora boreale
+1blfeu21q|Galassia
+7spw0k6o|Lanterne
+14accf4kq|Cuoricini
+ye78f5jb|Uova di Pasqua
+yjzjx9mz|Sabbia
+1bo6qgo1e|Zucca
+3ckwrj7v|Foglie cadenti
+1abv8bypy|Lucciole
+en93qr3j|Stelle cadenti
+3aoa9oke|Bollicine
+rbqjsbs9|Farfalle
+16cjm74xg|Scintille
+15olrln37|Piume
+1vcq21frd|Chiaro di luna
+wk2uu75|Aurore boreali
+87wo7qyy|Comete
+11nk83pp9|Luci fluttuanti
+o66t2sko|Nevicata
+14v9kzz2b|Fuochi d’artificio
+nf0jxvgb|Pioggia di petali
+3etj5uao|Gabbiani
+mx9fdfif|Pipistrelli
+10ia6ycr8|Luccichio
+1eis7pnyd|Cuori
+1iwk70en0|Stelle
+1bgchso5c|Foglie
+18homkohe|Fiori
+11xg5w47y|Palloncini
+1k80ysluf|Coriandoli
+3khlq3fp|Note
+zp9r0ba3|Pioggia di monete
+1im0w7zkt|Arcobaleno
+8wh6r3w3|Ossa
+3eyy3okc|Fuoco
+1joitc5q7|Perle
+hh87gemk|Stelle polari
+g791gouw|Luci
+1jydsihr9|Coppe
+v4gn1xul|Fiocchi di neve
+1v73d9e72|Conchiglie
+1q3idcedw|Zucche
+3hma4wmm|Bacca
+yjtagjnd|Biscotto
+1ebwm1nhb|Torta
+6nxm9yd0|Zucchero filato
+aznpuj61|Febbre dell’oro
+1cz37x577|Città al neon
+19u3eb7bn|Tana del drago
+eufch9ot|Magia d’inverno
+1qw7eu04o|Colore principale
+12kzxh63k|Effetto
+15zkc1t6r|Cibo
+1rczsb2q4|Comune
+1j7d59cx6|Raro
+12v5da969|Epico
+6xxbv62|Leggendario
+16exnhq7q|Segreto
+1se5mpcmi|Speciale
+18j326jxt|Bronzo
+1cpgckwpg|Conferma in 5 giorni „Tutto registrato
+saozvu1y|Trova il tuo animaletto in 5 giorni
+1320alwpw|Trova il tuo animaletto 3× senza alcun indizio
+b0bbk785|Apri l’app in 6 giorni
+1kueztgyq|Visita tutte e quattro le sezioni in 3 giorni
+ihpokljf|Conferma 3 giorni di fila „Tutto registrato
+d9liebid|Metti da parte qualcosa in 2 giorni, non importa quanto
+1alhj1cl4|Raccogli 25 punti questa settimana
+xu1imh63|Guarda la panoramica in 5 giorni
+10rclq3rx|Guarda la cronologia in 3 giorni
+14vfaa6hs|grazie alla tua casa
+c18ebq4e|Compagno
+whybxcys|in meno
+1ycri84ti|Prelievo dai risparmi
+1aket6dsd|per il prelievo
+1c0vi2znl|Momento di risparmio colto
+jo7v86dq|Risparmio eliminato
+z4wgw14b|Risparmio ripristinato
+7f2zi9y3|Prelievo eliminato
+oyci9idq|Prelievo ripristinato
+nz6p98om|„Tutto registrato“ confermato
+14vgxqmfs|Grazie per la conferma
+11gqhzdln|accanto a „Spese al mese
+1e4hqa5mv|dietro il nome del mese attuale
+wj16gveh|dietro „Ancora rimasto
+16dt1w2i|in una bolla della ripartizione
+zjknvoyu|solo con voci questo mese
+1sx8vt9ib|dietro un dato chiave
+1k6yd5qus|accanto alle spese giornaliere
+8xh5yjjd|accanto a „Per cosa hai speso
+4jyx5se2|solo con spese questo mese
+1f1eakznr|accanto alla panoramica annuale
+nltallpp|nell’elenco dei mesi dell’anno
+1a3sua68u|accanto ai totali dell’anno
+yjs150hq|accanto a „Messo da parte
+169g0th77|accanto a „Preleva soldi
+1pq8z31qr|il pulsante c’è solo se hai messo da parte qualcosa
+1c89a34hq|accanto alla ricerca
+15t26va22|accanto al filtro
+543i585g|dietro il nome del mese nel calendario
+wnijw9iv|nel calendario dietro un numero
+ogeas9pn|nel calendario del mese scorso
+kqejlqo|Vai indietro di un mese nel calendario
+1p1po9rzn|solo con voci nel mese scorso
+s8nl3l95|nella scelta del mese del calendario
+k5pjkp85|Tocca il nome del mese nel calendario
+ek72q5pr|accanto ai tuoi movimenti
+w5kb1gyu|solo con almeno un movimento
+qgx58mbo|accanto alla lingua
+cql4tex2|accanto al conto comune
+1u82adzcl|accanto alla lista della spesa
+kpjt9j2r|accanto alle categorie
+nsy5tys|accanto al tutorial
+ge9lilbb|accanto alla valuta
+1flf7l686|accanto al widget
+1jvixovnp|solo nell’app Android
+1oofm9f4l|accanto a „Liquid Glass
+lybjpmbi|nell’app web sostituisce il nascondiglio del widget
+g2oal69y|accanto al programma bonus
+16wio24p6|accanto alla ricerca di aggiornamenti
+pd79s4bi|accanto a „Esporta
+rmmvi5st|accanto a „Importa
+upikjm8u|Indizio
+8043wgxa|Secondo indizio
+11gb56cv6|Mostra il nascondiglio
+1n7t8bkwe|si è nascosto! Ti serve un indizio
+ed8zg7j1|Qui c’era
+1vy440eu4|un attimo fa … Un indizio
+zi3i1ae0|Solo impronte! Tocca „Indizio“ se ti serve aiuto
+3rpt1cz6|va a letto da solo
+1ygxytrw5|ha sonno e ora va a letto. Domattina si nasconderà di nuovo
+1gkzqbyxc|Nascondiglio
+l23w3y6g|non trovato: prossimo
+1c3g96wva|stanato
+1qqw0bi28|trovato → tesoro
+vfogfe6s|trovato! Mentre si nascondeva,
+gtitp9dh|ha scoperto qualcosa: tocca
+pbxic95l|nella schermata iniziale
+1kf1wskbm|Eccolo! Vedi le orecchie
+gh50oo8g|Qui da qualche parte
+eks9qkl4|Il tuo animaletto si nasconde da qualche parte
+yjwki7il|Mondo
+1kdxjzzn5|Probabilità non valide
+gagknxlr|viewBox
+17wz1ewqg|Pescato doppio
+eo8h0d55|Colpo di fortuna
+3ly4fnv1|Livello
+9deks8ti|porta al livello
+1a6vfc1ln|per il kit medico (dura
+14mvh8gng|Snack per il tuo animaletto: gratis in „Animaletti
+1d9ku187g|× cibo gratis
+100v30qt2|Nutrire così non costa punti
+3nz5txcf|Cassa
+16mld0mma|È nel kit medico: dura
+1ohugip9|Trovato nella cassa
+1syok5fbj|Con questi chiedi singoli pezzi di puzzle
+m17h9y58|Nuovo per il nido: così il tuo animaletto sogna meglio
+10ctmlsgm|Nuovo per la tua casa
+ag0k003s|Una nuova casa
+18gthuhs1|Buono
+f1ngp9ml|Per la tua prossima cassa
+gtdr9lc1|: valido 14 giorni
+18ir2fhnz|Quadrifoglio
+fd67v7yr|Più fortuna nelle prossime 2 casse
+1jdt96cvu|punti
+1j17pcb49|Accreditati subito
+rfh1eptt|Cassa (regalata) aperta
+1snofri6e|Cassa aperta
+50gl3i3m|Ti mancano ancora
+1m95fo1x|Spinta di fortuna ×
+1tcg2hu16|Tocca per aprire
+3o5avgpi|carta
+1e3qwtebc|carte
+inx9ju8e|Doppione
+41cpf2w0|Tocca per la prossima
+80ekanhz|Tocca per il riepilogo
+1j1mr8vg7|Ritrovamento
+ukmwkurq|Una figura speciale
+1tw7ygito|Senza livelli: resta con te per sempre
+13sek3cdi|Già al livello
+1nt3o6oe6|Creatura segreta scoperta
+fpfaplcr|Puzzle completo
+1ve1in121|pezzo di puzzle
+lwwdw8uk|pezzi di puzzle
+n904ipuh|Livello massimo raggiunto
+1r5ngh8w6|pezzi fino a
+19yo4z973|sbloccarlo
+376cnvx3|Novità
+10sn5m0xk|× gratis
+3rldsk4q|pezzi
+l2oofskm|Tocca ovunque per chiudere
+cb1oviy8|carta rimasta
+1r64ni8bm|carte rimaste
+zekr5mus|Ultima carta
+muon35ux|Qualcosa si muove
+ozciwnfj|Tocca la sfera
+1j3koduzm|LEGGENDARIO
+1ctr27j5x|Ancora
+16kyoqx85|Ci siamo quasi
+1sotu1l45|prende vita
+1xorqrfmb|E va bene … mi sono svegliato
+pvomohy9|Inserisci il tuo primo movimento
+jpgckqgs|Conferma per la prima volta „Tutto registrato
+s4op5oao|Trova il tuo animaletto nel suo nascondiglio
+10t51d5ph|Modifica un movimento
+jeg8be1|Crea una tua categoria
+oiqfdtuz|Fissa un inserimento rapido
+kc0jlbbx|Metti da parte qualcosa per la prima volta
+1sd9p50ee|Inserisci un movimento per un altro giorno
+12blkmdmt|Attiva Liquid Glass
+1r51omozm|Aggiungi una seconda valuta ai preferiti
+kk51b49s|Crea un importo ricorrente
+1fcsfgwd8|Filtra la cronologia
+1ee4xwzgz|Guarda un riepilogo del mese fino alla fine
+29vds0vk|Salva i tuoi dati con „Esporta
+1jz27oc4m|Aggiungi un widget alla schermata Home
+1l8pagx33|Configura il blocco app
+1evd96rpf|Attiva i momenti di risparmio
+250xtz9b|Cerca un movimento nella cronologia
+f9c2huvi|Fai il solletico al tuo animaletto (toccalo in „Animaletti
+1uz9ipthx|Dai da mangiare al tuo animaletto
+1avbnzhof|Tocca il tuo animaletto nella schermata iniziale
+15tr3foto|Apri una casella del
+386jbirm|Apri la tua prima cassa
+19pvhxinc|Prova un design
+2cg97d8x|Dai un design ai pulsanti del widget
+1gshy3gy4|Metti il tuo animaletto sul widget
+1979vsarg|Fatti consegnare una ricompensa dal tuo animaletto
+odzwzr23|Guarda il kit medico del tuo animaletto
+1gf3ljemo|Metti un oggetto in mano al tuo animaletto
+t51fhqs2|Inserisci nome e compleanno
+1282gm9x1|Apri la scatola del cibo
+c7kq95cj|Guarda le impostazioni dei suoni
+1xmbwb77x|Prova un’altra icona dell’app
+1p8kun8n4|Apri una categoria di design
+1gk2d63mx|Apri lo scomparto degli oggetti accanto al tuo animaletto
+owta6oj8|Scrivi qualcosa sulla tua nuova lista della spesa
+gjfhe6nq|Fai il giro dell’app
+w4y01egs|Guarda „Ricorrente“ nell’inserimento
+1bhus3dkd|Dividi un importo con qualcuno
+ich57jn1|Porta il tuo animaletto nel nido appena fa buio
+1ka7cz4f6|Manda un animaletto in gita
+wzbsw7if|Dai un’occhiata ai tuoi obiettivi
+1k69yp2wy|Spegni o accendi la lampada sopra il tuo animaletto
+kfesss9s|Dai un limite mensile a una categoria
+h2lc8fbz|Reinserisci una vecchia voce con „Ancora oggi“
+1q1wrs88i|Guarda le case per il tuo animaletto
+1oyg4rv7f|Metti un mobile o toglilo
+tqz6vb1d|Guarda come cresce la vostra amicizia
+v0pthn63|Prova una novità nella finestra di prova
+vzezwe8g|Guarda i nuovi link di Pocket
+jqxetr5|Fai saltare il tuo animaletto sui tasti (toccalo nella schermata iniziale
+13mng4cnq|Guarda un numero del tuo animaletto (toccalo più volte
+fakfymmy|Guarda gli obiettivi da maestro (in fondo a „Obiettivi
+1s3f94de9|Porta il tuo widget alla misura che vuoi
+hdj5g3w5|Tocca un mobile nella stanza
+ohvbkoou|Configura il promemoria backup
+2znl07fl|Configura il backup automatico
+s947tw46|Compito della settimana · nuovo ogni lunedì
+jnuq7dw3|il tuo animaletto
+14fvue1op|Inserisci 5 movimenti
+y65dlju3|Scrivi un commento a 3 movimenti
+3766yxt5|Dai a
+mbwcx0kq|qualcosa da mangiare
+1dy55fkn8|Fai il solletico a
+1r9lt6py1|in 2 giorni
+vl2i3ye6|Guarda la panoramica in 2 giorni
+i4f3ljzn|Scorri una volta la tua cronologia
+1fb12r9h5|Metti da parte qualcosa: vale anche un piano di risparmio
+3f1pqdad|Trova
+3i2j5hbv|Porta
+vjbhyspc|a letto una volta
+150gkn3jf|Apri una cassa
+srvcv2c4|Spunta qualcosa sulla lista della spesa
+14is8o949|Inserisci 50 movimenti
+bjqvksig|Trova il tuo animaletto 20×
+ygi5ra6g|Conferma 20× „Tutto registrato
+16cedknkf|Apri 10 casse
+1paqf5d11|Manda 5× qualcuno in gita
+1k4mlx4gc|Inserisci in totale
+qruci4qq|movimenti
+1lmtu9u4e|Tieni i conti per
+1ygeqyzev|mesi
+1d97yofip|Chiudi un mese in positivo
+18oq43mx4|Chiudi
+g5z2x08e|mesi in positivo
+1c2uar01a|Metti da parte qualcosa in
+nhgtmyi|mesi
+h5im7s68|Salva i tuoi dati in
+hv7slz29|mesi
+3to2ztkl|Guarda
+wwxccxe|riepiloghi del mese
+184ff3apq|Fatti restituire
+1squ0svnn|× soldi prestati
+376hcepa|Porta da te
+1nxwrrqd6|compagni
+124umgrix|Porta un compagno al livello
+376he2ge|Porta
+10fi8oyyc|compagni al livello
+1s1vwk3q9|Diventa migliore amico di un compagno
+v2uy0kja|Stringi una grande amicizia con
+1ngnknap0|compagni
+ylehzqmy|Ascolta
+15c6ksq86|sogni diversi
+1ja1qf2i6|Raccogli
+1gbixyr5p|cose per il nido
+hzlyta1g|mobili per la tua casa
+zlngj7z3|Possiedi
+f8oxs7bb|case diverse
+aw231hkx|cartoline diverse
+z5k8nm9q|Completa un mondo
+1s4auqnxv|Completa
+1grna78hy|mondi
+h4kg73y7|Apri tutte le caselle di un calendario
+qk3t8hbj|Apri tutte le caselle di
+1xdarhxmd|calendari
+14k1qly7e|mesi di fila in positivo
+376e8bfb|Per
+10s66gmbm|mesi di fila metti da parte qualcosa
+3oo7f5h9|Per
+1m59rxag0|mesi rispetta tutti i tuoi limiti
+1nfuz3o3m|Vale da tre categorie con limite
+1b8hj5q4c|Conferma
+12dpx8tm9|giorni di fila „Tutto registrato
+1j5yp7gps|Fai
+1dv6rfu0|giorni di fila senza spese
+1ffr1biyq|Vale se confermi ogni giorno con „Tutto registrato“
+1mej1k0eo|Guarda tutti i numeri di
+15z4uug7k|compagni
+fe4ar9ov|numeri già visti
+kmhx15xx|Guarda tutte le esibizioni di
+cskao9fb|oggetti
+13qmz24nm|Ogni oggetto ne ha tre
+llxaedkj|Vivi ognuna delle 8 birichinate della schermata iniziale 10×
+1470ykb55|Tasti, nascondersi, equilibrio, spingere
+10l2h8x6h|Porta tutti i
+1y7otxe9c|compagni comuni al livello
+1rz927gxa|compagni rari al livello
+1rtb0y28m|Porta da te tutti i
+igm4dyys|compagni segreti
+1rmtih7br|Obiettivi da maestro
+1rd8dwti7|Coppa da maestro
+7tvmr5ct|Coriandoli di coppe
+6kskngbe|Un saluto veloce
+1nwm467j3|Metti da parte qualcosa questo mese
+xqqrj1mp|Backup del mese: esporta i dati
+94nfscwm|Inserisci qualcosa in 8 giorni diversi
+1bi6sq1x5|Controlla i tuoi importi ricorrenti
+cu57dhbn|Ascolta 3 sogni
+1cp421uvu|Scegli il tuo primo compagno
+1fmpmju1|Toccalo e sceglilo in „Animaletti“
+1roh6y8q2|Prestito restituito
+1re7jf96z|Aperto da almeno 3 giorni
+1g1dmd6sa|Soldi prestati restituiti
+1ooms9fr7|per ogni voce aperta da almeno 3 giorni · massimo 2 a settimana
+qkn9l0v0|Non importa quanto: vale anche un piano di risparmio
+9fy4t1uh|Guarda il riepilogo del mese fino alla fine
+tx0zi4qy|Dà un distintivo del mese
+a06aukys|Backup del mese
+1wvj2qb13|Salvato in automatico
+1i1krjf5p|Una volta al mese: ci pensa il backup automatico
+15jg58zn5|Una volta al mese
+o8tezut0|chiuso in positivo
+n2fdz755|Ben gestito
+5ns8kkxa|È ancora tutto giusto? Gli abbonamenti si dimenticano facilmente
+4zfr9msq|I sogni si accumulano fino a una settimana
+1qq3f8h93|Resta in positivo a
+piwnqz27|
+16ezdp1zp|Adesso
+e8wijosy|Conteggio a fine mese
+djkiu9tf|Momento di risparmio: metti da parte qualcosa
+zihq0bzr|Fino a domani
+1gw9jxztv|Consola
+fpd0cuyk|una volta oggi
+xz55pntj|è ancora nel nascondiglio: prima cerca, poi tocca
+1cboe1dsd|Basta toccarlo: qui in alto, in „Animaletti“ o nella schermata iniziale
+14q1czndn|Dai oggi un’occhiata alla panoramica
+ld24f72v|Guarda oggi un attimo la cronologia
+8zx5yy94|Inserisci qualcosa oggi
+avx9j25i|Rotta sul risparmio: metti da parte 10×
+9pdfd9dx|Valgono al massimo 2 a settimana, anche dal piano di risparmio · i prelievi ti riportano indietro in proporzione
+1ia81vqeg|Apri l’app in
+1rr9ueqze|giorni
+1kueqyzs1|Le pause non sono un problema
+1q05yd2u8|obiettivi li avevi già raggiunti
+1pqawvpgz|Una ricompensa per tutto insieme
+1rd1xs2be|Un mese di programma bonus
+1me3q9s28|Un anno con Pocket
+ix06yk80|Ricomincia ogni anno
+96l5n78d|Inizio completato: tutti i
+1f18m0ae|compiti
+19aaayrxl|Distintivi del mese: cassa di bronzo
+twrkz2ha|Obiettivo da maestro
+fhuk01e3|Obiettivo da maestro raggiunto
+1q5p3sdht|Cassa ricevuta
+153apx983|La cassa ti aspetta in „Casse
+1co5vk9c1|Tocca un movimento per modificarlo
+1mp11fjil|Prima inserisci un movimento
+1s1ltprvv|Tocca
+hvgvwcre|e tieni premuto per il menu Animaletti
+38h78io4|Scegli prima un compagno
+1s74ko6wy|Tocca l’orologio accanto al commento e poi
+1w0dbu9jt|Inserisci un importo e poi tocca „➗ Dividi
+cm12dpa5|Il riepilogo del mese appare nei primi giorni del nuovo mese
+10p7x9lnb|I momenti di risparmio ci sono solo nell’app Android
+1oyc592uc|Attiva prima il programma bonus
+1walzdijk|Compito completato
+2p1wsl5d|altri compiti completati
+g6htxg3a|Calendario dell’Avvento
+1da20vvmp|Buon Natale
+dplnmvn1|Calendario di Capodanno
+1w7beplfv|Felice anno nuovo
+1wrtv3fgv|Calendario di San Valentino
+1kf12l1cz|Con tanto affetto
+1nx4p44mw|Calendario di Pasqua
+cksaqqdk|Buona Pasqua
+1eo1hski|Calendario dell’estate
+74krutgn|Buona estate
+v6zs783s|Calendario di Halloween
+6b06fenq|Buon Halloween
+yjpej3tp|Ancora
+1onr32tzx|Oggi è l’ultimo giorno
+1a46163en|qualcosa di nuovissimo
+8kzkeb5j|Alla fine
+r8b50mt2|puoi recuperare le caselle perse
+1s5g6nzqp|Casella
+1tmy0zlv|per la tua casa (solo qui) e
+45tt508g|un mobile
+wa7li8o|una nuova casa
+16ecvoyxm|per il nido
+ncsrikds|una cassa d’argento
+lqsgfjjb|una cassa d’oro
+yg21vav6|Questa casella si apre solo il
+1ehsy0jox|Questo ce l’hai già dall’ultima volta. Al suo posto ci sono
+1396rud6l|snack per il tuo animaletto
+1m6gnqxuj|dallo in „Animaletti
+naesltb7|per il kit medico (dura
+aaqhoyvm|Dietro l’ultima casella aspetta una figura speciale: resta con te per sempre
+fgbc10ko|Tocca per scartare
+1porft1oh|Tocca per continuare
+mm5ya89w|Compiti bonus
+db3hvu34|Ahi … mi sono fatto male
+10chuz1lz|Non sto per niente bene
+pf7vvvcp|Sto ancora male
+1mbcjcnt5|Ancora così buio … accendo la luce
+7a482ote|Buongiorno! Luce accesa
+1wyk88isi|Oh, fuori è ancora buio
+18r32gnnh|Si fa buio. Accendo la luce
+1a1030fpj|Così è più accogliente
+11fjmk0gi|Luce accesa
+1d8nko21s|Uaaah … è già mattina
+1ytc3cmd8|Hm? Stavo facendo un sogno così bello
+17w27045y|Solo altri cinque minuti
+yjzwu95n|Psst
+1be8m12d|ero già a letto
+1d6vi4xb9|Che sonno … che c’è
+170p06fm|si è nascosto
+df7kuhkl|Obiettivo da maestro „Fai
+zeiycy24|Animaletto segreto
+1g1ic1c1i|Figura a sorpresa nel calendario
+szm97lpp|Sorpresa nel calendario
+7b807wf|solo durante l’evento
+3htuzk94|Bonus
+1xyommgoy|Tutto di oggi registrato
+6zydzp3f|punto, anche se non hai speso nulla
+1u9dimbb|C’è tutto
+1wuhf5sq2|Non ho speso nulla
+usf9qafq|dorme profondamente
+ygqz2z45|dorme per terra
+hfvki1z1|ha sonno e presto dormirà
+1d2parhw3|ha sonno e vuole andare nel nido
+pl9sn19l|si è nascosto da qualche parte
+a5jkx2t4|è felice e contento
+1qc27foi0|non vede l’ora di passare la giornata con te
+1gm2uilaz|aspetta il tuo „Tutto registrato
+eixhy7m7|I punti premiano la costanza, mai lo spendere
+1ug55p5sv|si è fatto male
+1mqycomgq|è malato
+8l3v6jun|ha fame
+1a7r5eq6|Ascolta i sogni
+19tay2aec|Ascolta il sogno
+1ikvpc3i1|Disfa la valigia
+3mslur6h|nuove case
+8empuq2|Nuova casa
+nj2t66ou|nuovi mobili
+r0qd5ar2|Nuovo mobile
+1h1gh5gaa|nuovi animaletti
+mdkm34d8|è appena arrivato
+sqhsjggs|nuovi oggetti
+jx8q634|Nuovo oggetto
+1utzna6ps|× nuovo cibo
+1xeds15l3|Nuovo cibo
+1hc8i98ei|Più in basso
+3maqtg7k|Più in alto
+1g9j0yfnd|Ferito
+3odkl4qo|Malato
+17hcqbxtf|Affamato
+19goi11fd|punti in meno finché
+xckzu5px|non è di nuovo
+375n579v|
+18iyn8r5t|Freno
+ca802yi4|dei nuovi punti saldano ancora
+dmfjgxnf|punti di debito
+1dy4adn1r|Casse
+3rode298|Animaletti
+1ui8nhgi6|Design
+16km6zqxa|Ai tuoi animaletti
+6p2dpija|Ritira
+6fhbtqck|tappe
+3yh1uio8|Obiettivi
+i3yhmgkm|Scoprire
+1924ea850|Vale anche se non hai speso nulla
+slbm68qo|La domanda arriva dalle 17
+g3mu5rjx|Finché non guarisce, non si nasconde
+94jakk9c|Dorme ancora: domattina si nasconde di nuovo
+qoe05g6|Nascosto da qualche parte nell’app
+14uk94o34|con indizio ancora
+1nn943j2x|Mostra
+1s6kfy2wu|Mostra meno
+1dro9src7|Mostra tutto
+1sd7i8jjp|ultimo giorno
+x35ss07w|giorni rimasti
+tn4waauc|Per oggi è tutto fatto
+1qt6jeur4|Tutto fatto! Nuovi compiti lunedì
+3d4364sy|Questo mese
+5w17bvq3|Tutto fatto! Si riprende il primo del mese
+1d6p06k4s|Va sempre avanti
+gv4pgvsf|poi riparte da
+1tu80lc4s|Difficili, non roba da fare al volo. In cambio qui ci sono le ricompense migliori
+2xxqse3u|Raggiunto una volta, tuo per sempre
+1f2q6xuoy|I tuoi soldi sott’occhio
+13kyiukiw|I tuoi animaletti
+q23titkz|Casa e gite
+1peqmz7nx|Già fatto
+1sl0ip2va|Novità della versione
+44nmcr2f|Primi passi
+1obcv8ola|Hai scoperto tutto. Nuovi compiti con il prossimo aggiornamento
+7v395dl1|Ritira tutto
+vlc529cb|Si parte
+x494ejlr|Cronologia punti
+vvl4tlf|Per le spese non ci sono mai punti. Se prelevi dai risparmi, restituisci solo la quota di punti di quei versamenti
+cqnf0fbt|giorni di validità
+tapda327|ore di validità
+197m9fp6f|sta per scadere
+n2o5pltv|Offerta per un acquisto
+yk1ddtbb|pescate
+376sul6t|pescata
+1t8v82rmp|almeno 1×
+16jpzrz5b|Gratis
+13eg9oou6|All’inizio
+ulvh7dnl|i nuovi pezzi di solito vanno con i puzzle già iniziati: così il secondo compagno arriva presto
+7fu4zwcs|Probabilità per pescata
+hj6rtru3|Puzzle o ritrovamento
+1lruz5qik|delle pescate danno pezzi di puzzle. Altrimenti trovi snack, cibo gratis, medicine, punti, stelle cadenti, cose per il nido, mobili, un quadrifoglio o, in argento e oro, persino una nuova casa. Le percentuali sopra valgono per le pescate con pezzi
+owpbodqt|Pezzi per pescata
+1lx4oq1hb|Di solito uno, due più di rado, tre o quattro solo con molta fortuna. I puzzle iniziati escono un po’ più spesso, e chi è già con te riceve pezzi più facilmente di un animaletto nuovo
+1osz2ko2w|Garantito
+1ddc4a561|Ogni cassa d’argento contiene almeno un pezzo raro, ogni cassa d’oro almeno uno epico
+kglsdww0|Offerte
+1y9hp7m7k|Ogni tanto una cassa costa meno per una settimana. Trovi buoni nelle casse e in viaggio
+pgzqsl7f|Funziona allo stesso modo, ma molto più di rado. Il primo di solito appare al terzo o quarto anno
+riz6gbil|Ormai esce molto di rado. In quel caso ci sono stelle cadenti: comune 8, raro 12, epico 20, leggendario 40, segreto 80, con un po’ di fortuna il doppio
+1z0ddhb1j|Quando un puzzle è completo, l’animaletto prende vita. Altri pezzi lo portano fino al livello 3, con design in regalo. Dopo 18 pescate di puzzle senza progressi, il prossimo è garantito
+1pf8gne1y|Ancora nessuno: ogni riepilogo del mese visto ne dà uno
+ezrt57y1|Ancora 1 distintivo
+6fz5g0tw|distintivi
+tspbga8w|Distintivi del mese
+ju6njica|fino alla prossima cassa di bronzo
+1peml4l9j|Una figura speciale, senza livelli
+1gwue2uk6|Solo nel
+3bxall3n|Evento
+1b3s2px97|Può diventare il tuo compagno
+g0ivkbjj|Una stella in più
+1hiu56pdz|Numeri propri
+12fxld7yn|Da sbloccare
+sr91as8a|Potrai nutrirlo appena lo trovi
+3u3a7jsp|Assaggio
+1qanqx5g3|× nutrito
+c31up0lu|ancora segreto
+oqag6o6w|Si scopre solo provando
+jw1wn3dn|ti dice dopo ogni boccone se la direzione è giusta. Ciò che è ancora bloccato c’è come assaggio
+2lmsxisy|Cibo preferito
+3lajnlrl|Da fare
+148vwratk|Apri
+1etny6eey|Fame
+a2gaicyw|Scatola del cibo
+1gyl2ewo2|Alla gita
+1uwv4x0o4|scegli come compagno
+sffw5zoj|Questa figura c’è solo nel
+1vlui73op|I pezzi di puzzle sono nelle casse
+1mtqgrndz|Torna a
+3hnsa3m|Vai a
+xqm3bznx|Din don! Sono alla porta con la valigia piena
+1r611fqwi|è tornato
+1dtsow92d|Livello massimo: ormai molto raro nelle casse
+1efluqoyw|pezzi fino a
+1tq0r33l1|Effetti
+3eh76svk|Attivo
+1me8sxh6f|Completo
+mzadtrq5|Ancora bloccato
+a5yn8nbx|I tuoi design
+1nlbslyd|saldano il debito
+zf0haq7k|Ancora nessun punto
+jtobrfrx|Bonus aperto
+1l5d60pa9|Programma bonus
+iu9f08n4|I punti premiano la costanza: confermare ogni giorno, trovare l’animaletto nascosto, compiti, riepiloghi, calendari e risparmio. Per le spese non ci sono mai punti. Li scambi con casse piene di animaletti e design. Se lo disattivi sparisce tutto, ma i tuoi progressi restano salvati
+vsli0jop|Apri bonus
+3gaoxyoo|I tuoi
+7c3osmh6|è di nuovo tra le casse gratis
+186cb6on2|Continua con l’introduzione
+1ucq4qcdy|Ti diamo il benvenuto
+1hbyb25cf|Animaletti e punti bonus
+x5nbprun|Raccogli punti con la costanza, mai spendendo. Il tuo animaletto si nasconde ogni giorno in un posto diverso dell’app. Trovalo
+10mf9bxsj|Meglio senza? Nelle impostazioni puoi disattivare il programma bonus quando vuoi
+xbf852k6|Tocca per aprire la tua cassa iniziale
+16h527zsf|Qui trovi il tuo programma bonus
+r10jj262|Tocca „Animaletti
+cmi5rq7g|Tocca Klecks
+1clhm5kfm|Tocca qui per scegliere Klecks come compagno
+1bddda17j|Ottimo! Ora tocca „Compiti
+iruc1b85|Ritira la tua ricompensa
+jz5rdjfh|La tua cassa d’argento ti aspetta in „Casse
+1ol9gj2i8|Aprila gratis
+12uenpjdt|Immagine widget
+cgwlxrxd|si ottiene con tutte le cartoline di
+16vcj6t9p|è in viaggio
+1tswc6mu|La mia casa è ancora vuota. Me la arredi
+1cilayguc|Programma bonus disattivato: i tuoi progressi restano salvati
+1dp7y9xcj|Pulsanti
+z8cbhucq|Più avanti potrai usare qui i design dei tasti del programma bonus anche per i pulsanti del widget
+3epb2zbr|Mela
+3tsir2ka|Insalata
+3ojw9uim|Miele
+1ypzh6iiq|Popcorn
+yjpwm6ny|Nocciola
+3tdaa9nf|Sushi
+3uhe8tn5|Pizza
+1ehfcbes6|Hot dog
+17ruvgl21|Melone
+3h5x9rmj|Mango
+e1cnc3lx|Fragola
+1ammy1awm|Niente
+nf1p1662|Bacchetta magica
+15zf88jtt|Pallina rimbalzante
+s5ewuwno|Palline da giocoliere
+3ts8qomc|Bolle di sapone
+1rdm1yx7v|Stella filante
+gf6r8j7b|Palla di neve
+1wjevet1x|Cannone di coriandoli
+1r8px24uu|Torta di compleanno
+1b8pjuqq2|Palloncino a cuore
+17nnm8jct|Pennello per uova
+sfpzj0w8|Ombrellone
+15borx9wh|Lanterna di zucca
+1e3b54kk4|Macchina fotografica
+886c1p2r|Bussola
+16kua9xcd|Mappamondo
+1hkbrjb2z|Oggetto
+9ok28v9f|Bastoncino di zucchero
+bht5p2bc|Neveeeee
+1uiukl1pr|Cuore di pan di zenzero
+1litfzypg|Sa di Natale
+3o4rze2k|Cioccolata calda
+1wc73uwfe|Mmh, bella calda
+130urfw86|Krapfen
+u9tds0ly|Buon anno
+18j103b59|Gazzosa
+1qn8xcuv0|Che frizzantino
+8vvzb3fx|Biscotto della fortuna
+9oa2pu4e|Tanta fortuna per te
+1lclka04s|Cioccolatino
+cgz096v6|Ti voglio bene
+1cfdqqozc|Cioccolatino alla ciliegia
+yjtsrpkp|Hihi
+14aifeee6|Biscotto a cuore
+a3m8jibc|Volo dalla felicità
+1i6hv8aie|Uovo di cioccolato
+1v7h79t6j|Torta di carote
+eh7b3dqx|Hop, hop
+ye3gpise|Nido di Pasqua
+1ittpr94p|Pio pio
+i5maxne9|Ghiacciolo
+1jwcod430|Brrr, mi si gela il cervello
+du7hzh1n|Cocco
+1issd91nh|Festa al cocco
+a7vl0duz|Limonata
+dj1khw6u|Uuuh, aspra
+2rnkfias|Biscotto alla zucca
+3hy88qcu|Buuuh
+1ig9cy3q5|Dolcetto o scherzetto
+1jk0ymo6y|Gelatina molliccia
+1hne1olzt|Blob blob
+3nvgy4rk|Già meglio
+141obnnxl|Già aiuta
+yjlkry34|Gnam
+1c2vofnlx|Che buono
+yjlov4le|Mmmh
+1ezbof9c1|Gnam gnam
+z5fecn5j|Prendi prima il mio regalo
+f52ev59h|Ho le mani piene: prendi prima il sacchetto
+19q2srrdj|dorme
+14aga529i|Cibo e medicine solo da sveglio
+1b22f6frr|sta dormendo
+1jezx881e|Questo cibo è ancora bloccato
+jaxqro5c|Assaggio per
+56vmd59z|Un assaggio costa
+71nwm6ly|Cibo gratis per
+1c32ngphb|Cibo per
+4pgcy9kj|Nutrire costa 1 punto
+g6fh4kvi|Cibo preferito scoperto
+11f0kcvmn|Con quattro cuori vi porta il quinto
+19x83lcss|Mmh, quasi! Una cosa del genere è la mia preferita
+yt6w65a1|Oh, ci sei vicinissimo
+1barsstil|Buono! Qualcosa di dolce mi piacerebbe ancora di più
+1jtmxe597|Buono! Qualcosa di fruttato mi piacerebbe ancora di più
+1fd1hz7r7|Buono! Qualcosa di salato mi piacerebbe ancora di più
+11qw9enh|× · gratis
+3trogh9z|Snack
+1604ykaqe|Snack dal calendario · gratis
+qecc2mga|Regalo di compleanno
+hemd6p29|Buon compleanno
+1oniwsr9v|Oggi il tuo animaletto la tiene nella mano sinistra: poi la trovi nello scomparto degli oggetti
+1788td4gw|Cassa d’oro
+rymtbh2x|Ti aspetta gratis in „Casse“
+376jma32|Da
+1gk1dvsmi|il tuo compagno
+97txchjb|tanti auguri
+lu1oxr6n|Regalo
+jrfd1okm|Un nuovo oggetto
+sa41b4ia|il tuo compagno
+6z99n19|ora lo tiene in mano
+zv2u2ey|Snack per l’animaletto, nella scatola del cibo
+1rqlncr5r|Sorpresa
+1jjv5mur0|Ecco cosa c’era
+smrdjymm|Tocca per finire
+izcqmtyb|trovato
+urdj2ty|Ritrovamento consegnato
+14x2clwda|le ha trovate mentre si nascondeva
+1sgzwuua2|Cibo gratis
+1kfqik4ts|Un pasto lo offre la casa
+cl573aru|Cassa di bronzo
+1a9ake2ym|Ti aspetta in „Casse
+1kae0185i|Tocca per aprire
+u18hf2uo|Cerotto
+hauimz6n|non attacca più
+o2c21pmj|Medicina
+1umlb9lp9|scade
+1w32mf48q|Vitamine
+1fpusntn9|Borsa del ghiaccio
+1fnn98jh1|si scioglie
+ccht71nl|Benda
+1hqh1fezm|Tisana
+1r7q6mvsv|Sciroppo miracoloso
+1bojrx0ia|Limone
+h3s3zt9|Succo della forza
+1gt632lpl|cura un terzo
+1uav9tmic|cura tutto + extra
+1gg5yn6ym|Il tuo mese è di nuovo in positivo
+jp3ssvz1|non è più malato ma ha molta fame: nutrilo
+1lmu49c3o|×, poi tornano i punti pieni
+1jhjez692|non mangia da una settimana e ha fame. Basta un pasto
+d4fr8v5p|è sazio! Appena
+1q387peuk|guarisce, tornano i punti pieni
+h2jb54j|è sazio e felice: di nuovo punti pieni
+1sqiwj81e|ha ancora bisogno di
+hv1w9ibw|× cibo
+1cn9oevir|Spuki si è trasformato: ora si chiama Aurora e brilla nei colori dell’aurora boreale, come il suo mondo
+1o7ulaz95|malato: mese
+1si0d1z2l|si è ammalato: questo mese è uscito più di quanto c’era. Finché non guarisce ci sono meno punti. Tocca qui per le medicine
+15cb3ctf3|Ahi
+1fkwcrhwf|si è fatto male col prelievo e ha bisogno di un cerotto. Fino ad allora ci sono meno punti
+18eem6ymi|sta bene e non ha bisogno di nulla
+33luo4fe|Adesso non serve
+83q1zr13|Il kit medico è pieno
+miirkoeg|è guarito! Ma
+194717u8m|ha ancora fame: nutrilo
+6edfajgn|poi tornano i punti pieni
+1e0msflm9|è guarito! Da ora di nuovo punti pieni
+yjqzmjhp|Vuoto
+vdicyjej|Non sto bene … oggi niente numeri
+5ulxf28k|Mi aiuti
+3765hsna|Ahi
+1pkphm5sz|Mi serve
+12ltmabtz|Ho tanta fame
+7nfivna3|Prima si mangia, poi i numeri
+v5wavnxv|Mi brontola la pancia
+r1lc0kla|× cibo, per favore
+3qpgw87u|Ferita
+18opwuo5y|Fiacco
+1othtvdux|Raffreddore
+1v052i1ex|ancora circa 1 notte
+12ot6i0os|ancora circa
+1di61zpvn|notti
+376n3az0|h
+1ctnm3i8k|Serve
+1k26bauta|posti
+5itmqupa|guarisce. Col tempo passa anche da solo, nel nido due volte più in fretta
+1ojoj9sw2|e ancora
+nfn4em32|giorni protetto
+s4g2udwj|sta bene
+1d4yg08i2|Puoi comprare medicine appena
+bcvm3nxt|ne ha bisogno: a volte ce ne sono anche nelle casse
+7rsip5dd|Chiudi
+o2bno6ia|Kit medico
+1m3ajcbet|per te
+1iv3lxugs|Ben fatto
+1f4ewp24i|Ricevi
+1wuplii92|fatto
+3769yllh|Per
+14tr34v5h|L’ultimo indizio ti aiuterà
+l1ig0nud|Guardati intorno nell’app o chiedi aiuto
+emylmab6|ha ancora
+wju67so8|altri
+18lu9fr1z|non si sente bene: guarda il kit medico in „Animaletti
+3ubchjvj|Pausa
+1x6lversl|giorni → spinta di fortuna
+bwtbh569|Che bello rivederti dopo
+1egbmdlor|Ti abbiamo
+oe20jhpz|Che bello rivederti
+161ew59zp|tenuto da parte una cassa
+1ff352j9x|: più lunga l’assenza, migliore la cassa
+1mjt75kjg|Effetti del mondo
+lkdreom|Borsellino
+15g8hwrkr|Monete
+yjg2tkr8|Euro
+1763f19wz|Dollaro
+11l73bigy|Installa come app
+3p9gi7nv|Icona dell’app
+3uzuvoq0|Cambia icona
+3h1n3gy0|Soggetto
+3ew0yfb7|Colore
+x1divli3|Installa
+na5kx4ps|Non ricordare più
+c2o79f37|Usa come icona dell’app
+n83jo359|È la tua icona attuale
+2fvqc1gt|Solo nell’app Android
+4ghi7nrn|Prima ti serve l’ultimo aggiornamento dell’app
+9vov9eik|Impossibile cambiare l’icona
+1bdxpybc3|negli anni senza 29 febbraio festeggi il
+vd3psgc6|Tocca il tuo compleanno
+6trcfll9|Mese precedente
+yfrpm5kf|Mese successivo
+cszy3gey|Ti diamo il benvenuto in Pocket
+137dr4jcl|Cambia nome o compleanno
+1nteizs7i|Come possiamo chiamarti? E quando è il tuo compleanno? Così l’app ti saluta per nome, e quel giorno ti aspetta una sorpresa
+jszjywok|Salva
+1saviv5ev|Il tuo nome o soprannome
+1rst507c1|Compleanno
+12z1vc4pa|Resta solo sul tuo dispositivo
+q9wlupcl|Inserisci il tuo nome
+z61292x2|Scegli il tuo compleanno
+1mhakd0r6|Che bello averti qui
+1vxau5wpk|Buongiorno
+3oo77nan|Ciao
+w9nf2c8i|Buonasera
+376he9h1|Ehi
+1ormmsax4|si è nascosto! Cerca
+1utv8lxbr|nell’app: nella schermata iniziale si vede solo la zampa
+3r21klp5|Morbido
+3nwq0zhl|Clic
+vfmh267g|Versi degli animaletti
+ca0zzphb|Suoni dell’app
+iqt20l87|Suoni dei tasti
+c5aafqd0|Volume
+m0wzd41g|Ascolta
+hnsumvmn|Oggi ora è
+1hqbrf7h5|Un regalo per te
+wee6uwa0|Toccami
+1jvr8yh5v|Ho trovato qualcosa
+c56fpmu|Tocca il sacchetto
+yjllujnt|Menta
+180wqtubs|Classico
+3fy0hblh|Liscio
+hr906if8|Cyberpunk
+2nvhfcf6|Pocket ha un nuovo indirizzo. Per ricevere ancora gli aggiornamenti, aggiungi di nuovo l’app web
+i8lps4c8|Ora l’app si chiama „Pocket“ e ha una nuova icona. Il dispositivo le prende solo se aggiungi di nuovo l’app web
+1yuslkzbz|Reinstallala una volta
+10z8ml34v|Salva i dati
+zr7esal6|Salva il file sul dispositivo
+17p368e10|Esporta dati
+wu2g8d99|Apri il sito
+uc2wg1kv|Lì scegli un’icona e installi l’app
+psis2ruz|Vai al sito
+jh6qk62i|Recupera i dati
+1es5jx64m|Nella nuova app: Impostazioni → Backup → Importa
+606oq9ob|Elimina la vecchia app
+5lg8jtf1|Solo quando nella nuova c’è tutto: eliminandola spariscono anche i dati della vecchia
+1iwi23lvl|Più tardi
+3fhg395p|Non mostrare più
+e7hi3rlp|Non succede nulla? Il link è copiato: incollalo nel browser
+ko4snyfe|Pronta da installare
+1shvypw7s|Installa ora
+dhlso9bv|Safari non consente ai siti una propria finestra di installazione: con questi tre passaggi si fa comunque in fretta
+1smuoaq2y|In basso in Safari tocca
+1h9hla2f8|Condividi
+1iv2jg7yt|iPhone recenti: prima
+3ttbw7i5|Scegli
+1a4nq7cno|Aggiungi alla schermata Home
+fkxalw4y|se serve, scorri un po’ in basso
+1wgjj70wk|Apri come app web“ resta attivo, poi tocca
+15yucnf2v|e hai finito
+18zn5zppb|Apri il menu del browser
+506dwwcq|Installa app
+1qughtoii|Aggiungi a schermata Home
+d6avdy5i|Aggiungi ora
+9wxgmcaw|L’icona viene presa quando la aggiungi. Se l’app è già nella schermata Home, eliminala e aggiungila di nuovo
+c1jbpfxv|Capito
+1qt46fb1j|Oggetti
+1fzs06oci|Prima apri il regalo: intanto
+1id1p67dd|lo tiene con entrambe le mani
+upg9dde7|Nell’altra mano
+14byeyvzd|tiene un sacchetto
+13uomv0py|L’oggetto lo tiene
+10tpk0ptb|nella mano destra, anche nella schermata iniziale e nel widget
+r0ix24fm|Cuscino di piume
+1452vpt5p|Coperta di lana
+ud1p9xgb|Calzini morbidi
+m7z2lru5|Lucina notturna
+1ex1t1mam|Latte caldo
+zyjjkp5r|Orsacchiotto
+qut23ui8|Libro della buonanotte
+1yjt1d5gj|Carillon
+nksabpbn|Pecorelle da contare
+9khed31h|Stella fortunata
+13hx4dyyy|Letto di nuvole
+1qimc2aoi|Giostrina arcobaleno
+v1dpjd1r|Ho cavalcato una nuvola di zucchero filato
+14qbxawnq|Un pesce col cilindro mi ha detto l’ora
+13g6hgqq8|Ho attraversato il mare in un calzino
+twns1j39|Avevo un castello di biscotti. Dopo cinque minuti non c’era più
+vscmx8uq|Volevo contare le pecore, ma le pecore hanno contato me
+23quyfyv|La nostra casa è volata via con i palloncini
+1rdynsbk5|Siamo andati in due in bici fino alla luna
+1k81hfgsw|Ero il re delle carote. Un compito di grande responsabilità
+1fsi4623g|Ho letto un libro, e il libro ha letto me
+113fik5d3|Ho disceso il fiume in mezzo melone
+pzg1khbf|Ho perso una gara contro una lumaca. Per un pelo
+1thrkmtmt|Ho piantato una moneta ed è cresciuto un albero
+c8pwj1ph|I pinguini mi hanno insegnato a pattinare
+u5a2j18d|Gli alieni hanno ordinato la pizza. Da me
+1t9qqhuu8|Sono piovuti mirtilli
+1sf3v9r93|Una rana mi ha suonato una ninna nanna
+12usxm6a2|Un orsetto aveva la mappa del tesoro. Il tesoro era un pisolino
+9z2vtbxd|Le api mi hanno fatto una torta
+ex3vw5uh|Avevo una chiave che apriva tutte le porte
+19wujvk88|Una giraffa mi ha prestato la sciarpa. Era lunga
+14qf3i498|Ho potuto ridipingere l’arcobaleno
+p34kjhnn|Un elefante ha ballato in punta di piedi
+1a56yr19t|Ho abitato in un fungo. L’affitto era onesto
+11j43uu3m|Uno scoiattolo mi ha portato una lettera. Sapeva di nocciola
+ihm26q5y|Ho nuotato tra le stelle su una balena
+an9r69mb|Ho fatto colazione con un dinosauro
+e2fzb5fb|Al circo ero la stella della serata
+1eebts67c|Un mago mi ha regalato un desiderio. Lo conservo per te
+w4vzpsow|Avevamo un’isola tutta per noi due
+mct7vpy1|Un treno raccoglieva stelle, e io ho suonato il fischio
+8m3juzt9|Ho giocato a nascondino sott’acqua. Lì non mi trova nessuno
+1gpf5v8bm|Un draghetto mi ha mostrato la sua casa
+5p4vfo3k|Tutta la città brillava, solo per noi
+1cun3sbst|Dalla stella più luminosa ti ho visto salutare
+pbg2wl5r|Un unicorno mi ha svelato dove inizia l’arcobaleno
+1ju0cocau|La luna mi ha regalato un pezzetto di sé. Per te
+1kmv0jjl3|Un po’ spoglio
+dumfqkxu|Accogliente
+pmrsro8c|Morbidoso
+1q1atvdpv|Divino
+13ffq5avm|è ancora nascosto. Prima trovalo, poi nel nido
+1xpov0wuc|C’è ancora luce. Appena fa buio puoi portare
+1n28w86xo|nel nido
+a7odcrrh|dorme già profondamente
+1727ishl9|Che bel nido
+1xu1e40g6|Qui si dorme bene
+13xghg5vj|Qualche cosa nel nido sarebbe bello
+2u2g2cb0|Spegni la luce
+izyg0r2l|ha sonno
+1k32wt53j|Resta sveglio
+129a5e8qe|Dormi bene
+1wf4x9r5p|Le prossime sette notti si addormenta anche da solo. Conserva i suoi sogni per te
+16w021d8h|Zzz … mmh
+v7r9aopw|Mmh … smettila
+1qumbfajg|Zzz … biscotti … zzz
+3p45gkwi|Mpf
+6fmbwnxh|si tira su la coperta
+vjjf49c5|Zzz … subito … zzz
+oaflii5g|Mmmh … no
+ccv9rlx3|È ancora buio
+376fcg4e|Uff
+swbrb3qx|Stanzetta accogliente
+1d120ttud|Casa sull’albero
+1bhkubk12|Casetta fungo
+1gyhcos4w|Casa galleggiante
+yjopzm6m|Igloo
+wv3dzsti|Faro
+17gqzxcb4|Torre del castello
+1ik1v0pe9|Razzo
+ajascre3|Pianta da appartamento
+1ckh7kbll|Pouf
+jbnz0rn1|Baule dei giochi
+12gz1bue4|Libreria
+119qitaxe|Valigia
+1wagptu3m|Acquario
+3o4tr9qt|Camino
+cdbvkbah|Pianoforte
+ehzpib9f|Catena di luci
+1ocep23a3|Quadro preferito
+y23luelk|Orologio da parete
+jl0mwa3q|Ferro di cavallo
+vq88y1lh|Mensola delle coppe
+6bxf1ysw|Tappeto patchwork
+1fb3fb63w|Tappeto a righe
+1elk2lf23|Tappeto a stelle
+1ilwbe642|Albero di Natale
+19p5j6n1r|Quadro coi fuochi
+al9yojfl|Tappeto a cuore
+ye00zy7e|Cestino di Pasqua
+vje8prs3|Castello di sabbia
+e4kjv759|Lanterne di zucca
+nj0hg357|Fortuna nelle casse
+i3q27ezy|si ammala meno
+j56zk7wt|più tesori dalle gite
+3htwdjg9|Pavimento
+yjwh7dl3|Parete
+1giqoomie|Tappeto
+rdfd03w7|Affetto · ⭐ punti · 🌠 stelle cadenti · 🍀 fortuna nelle casse · 🩹 si ammala meno · 🧳 più tesori dalle gite
+wqaugtpb|Stella cadente
+5oc0ojkp|Accendi la lampada
+2w68uznr|Spegni la lampada
+1i3d4cm6k|Porta nel nido
+g5ijo6po|A letto: comodità
+5thn6cfo|Uaaah … è già mattina
+dnvxfmcc|Che luce! … Oh, ciao
+1g9ffqmzq|Uaaah … buongiorno
+14kp16mmg|Sbadiglio … sono sveglio
+102gxg48k|Oh, è già giorno
+ndc1jc50|Che bella luce
+1wl6v96pe|Clic! Che divertente
+kg9p4l2v|Ma fuori c’è già il sole
+ofrmavs|Oh, che buio! Mi porti nel nido
+1450011f5|Uh, non vedo più niente
+xrdh7dq3|Già a dormire? Allora portami nel nido
+ixr9ikve|Basta anche così
+zsavqjbt|Risparmiare luce, buona idea
+1p4sirsbk|sta ancora giocando
+1vh2z0kgy|ha ancora un regalo per te
+ge7d0c5i|A pancia vuota
+m6lunjr|non si addormenta
+1ir2nwqbi|Oggi nessun nuovo sogno
+14mnw198p|Sogno di
+uu4xhs5e|ascoltato
+3r9hcq90|Sogno
+1vqi3zwxa|Polvere di luna
+jdzfokgu|Un sogno d’oro
+1hokx0pjb|Un sogno speciale
+9uxr4hyx|Un nuovo sogno
+1bbhx4zhb|Questo sogno c’è già stato
+2v3yk34j|adora
+17q3h4ljr|Con questo sogna ancora meglio
+1p507yxnt|L’hai svegliato di notte: altrimenti sarebbe stato un po’ di più
+1mvww3zaj|Portalo a letto una volta a settimana e sognerà meglio
+1pzoei2fc|si è riposato: gli servono solo ancora
+3lopmq4k|Affetto
+vlgjv4lk|Amicizia con
+yjtw9sv0|cuore
+100k7dni9|per la casa
+1yi85pqlw|ti vuole un bene immenso: tutti i 5 cuori
+n9bakjov|ti vuole bene: cuore
+alfeyl75|Ricevi
+1v26ui1pn|di 5 cuori
+176q7bx1b|Migliori amici per sempre
+sp53yay|Per l’ultimo cuore: dai a
+spztvkto|il cibo preferito
+rdlazf6v|L’ultimo cuore arriva solo con il cibo preferito. Prova a scoprire cosa
+1gkt19q3m|preferisce
+1768lg8rk|fino al cuore
+1wfbckmww|I vostri cuori restano, anche se
+1b5o0g67g|al momento non è il tuo compagno
+jxweiaik|ricevuto: domani si continua
+15v2vpj3l|Da domani cresce la vostra amicizia
+lqlp17ct|al giorno
+1ijo377sd|ogni giorno in cui passi di qui
+ed2oy6vu|La tua casa ora dà
+46ff5osq|e i pezzi di
+17icpaxlh|escono più spesso
+1qmeaq16z|Così cresce l’affetto
+qsnycg4y|Ogni giorno in cui passi e
+17qk6gth5|è tuo compagno da un giorno intero, ricevi 💗. I giorni persi non costano nulla e ogni animaletto tiene i suoi cuori per sempre
+1gzo3l5qn|Case e mobili rari accelerano
+1fua673fz|Il quinto cuore arriva solo con il cibo preferito
+1im80n4b0|Regali: cuore 2 un mobile, cuore 3 una cassa di bronzo, cuore 5 una cassa d’argento e una casa. E ogni volta stelle cadenti
+1qlu3x9j3|Tocca per chiudere
+i0n2eww2|si ottengono con sogni e gite
+1yddtclgl|Pezzo di puzzle per
+mfu3ml9l|Dietro l’angolo
+8l80d4j6|In campagna
+x76x59cr|Grande viaggio
+1m5qxbv3n|Parco
+r5dfxoks|Le anatre ora mi conoscono per nome
+1s4bceooy|Panetteria
+1s70du83o|Mi hanno fatto assaggiare. Tutto
+18okrhxlr|Parco giochi
+1l0nsysxk|Lo scivolo si può fare anche al contrario
+jx0ey16p|Mercatino delle pulci
+1pr9a0yji|Ho trattato duramente e non ho comprato nulla
+87z1qjdz|Biblioteca
+1fr76pxgz|Qui bisogna fare pianissimo. Sssh
+6oa7twc2|Piscina
+199mtf2w|Sono salito sul trampolino da dieci. Per guardare
+yjt7d2om|Cinema
+1do78f9iv|I popcorn sono finiti già durante la pubblicità
+1w3epei6u|Fioraio
+y21y25vf|Qui tutto profuma di primavera
+1oaj7fi8e|Terrazza sul tetto
+1v24obcbe|Da quassù la nostra casa sembra minuscola
+11rkcsus0|Osservatorio
+732xnd5n|Ho dato il tuo nome a una stella
+1dzw6ff8t|Fattoria
+11y8qrwew|Le galline mi hanno eletto capo
+1iwpdnfv1|Spiaggia
+ny93xcdy|Ti ho scelto una conchiglia. La più bella
+d7es5tzl|Campeggio
+ao8sr1qz|I marshmallow ora sono la mia vita
+hto6teem|Rovine del castello
+gay4veuq|Ho difeso la torre eroicamente. Da un piccione
+ccmvvota|Campo di girasoli
+1krfhxlep|Qui guardano tutti nella stessa direzione. Anch’io
+14u2113nr|Parco divertimenti
+gfplsrx1|Tre volte sulle montagne russe. La mia pancia scriverà dopo
+tx87nd1|Porto turistico
+eg559zv3|Ero capitano! Per circa dieci minuti
+2it0f9qv|Baita
+1jh2vd4m4|La cioccolata era meglio delle mie curve
+4oc0toxq|Grotta di cristallo
+fgzesxvd|Qui luccica persino il buio
+4qy653f|Mongolfiera
+g3ks87uh|Quassù è tutto silenzioso. Ho pensato a te
+3ubev0f8|Parigi
+17mwvrq8i|Oh là là! Adesso lo so dire
+3tndd8jc|Deserto
+1mcis3d85|Sabbia. Ovunque. Anche nella mia valigia
+3rvkvnf3|Tokyo
+1ck1zhrl9|I treni sono più puntuali della mia fame
+15b9nti6u|New York
+16y3h1ea6|Qui è tutto alto. Tranne me
+cqpwk7cl|Venezia
+wsttpefi|Le strade sono d’acqua. Chi le pulisce
+1j9qfyjuf|Safari
+8y7manl9|Un leone mi ha fatto l’occhiolino. Credo
+1gjuohpvj|Mari del Sud
+18inclvaj|Ho fatto amicizia con un pesce
+1htam8skg|Un pappagallo ora dice il tuo nome
+1sq1qawnc|Luci polari
+1e6xyzrrn|Il cielo ha ballato. Anch’io
+yjlnbh3j|Luna
+17ua8wb95|Da qui la nostra casa brilla più bella che mai
+1q17ia4h4|Quasi arrivato
+1mtqg7fz5|Torna tra
+105q7jtv|Sono qui dietro l’angolo. C’è profumo di pane fresco
+1l6d7bfsb|Quante case! Mi sono perso solo tre volte
+1j4mp7uw4|Sto rotolando giù da una collina. Iuhuuu
+1dctuozpr|L’acqua mi solletica i piedi. Hihi
+1qyp0yens|Psst, gioco a nascondino con uno scoiattolo
+19n92a65o|Da quassù sembri una formica
+13exyxaes|Quanta sabbia in valigia
+gkhugnjf|Ho costruito un castello di sabbia. Ha persino la camera degli ospiti
+1mrowj8mk|Brrr! Il mio pupazzo di neve ora porta la mia sciarpa
+tzggaqqy|è tornato
+4qnbf9kl|è in viaggio
+ozebio5i|Vediamo cosa c’è in valigia
+1qx6yfi8s|Ancora nessuno
+1yld24i74|In gita va sempre un animaletto diverso dal tuo compagno. Appena ne hai un secondo, si parte
+3wo8zxb1|tra cui scegliere
+1h1c4f14n|Altri animaletti
+1x8n4gzbd|Si parte
+1mpjyznh7|Ora riposano tutti
+oyqyiesm|Chi va in gita
+1vdav4pvb|Porta una cartolina e stelle cadenti: più è lontano, più ce ne sono. Con un po’ di fortuna anche un pezzo di puzzle
+b6foz52p|Hai tutte le cartoline di un album? Allora il tuo compagno riceve un ricordo
+92fy3mgg|si sta ancora riposando
+eqnu621s|Gita
+1qsnuqjcx|saluta con la mano
+1bkeitdgb|A domani
+2fi6z1j9|Gita di
+162ziptml|Valigia di
+1bzmb8zjh|Ritorno dalla gita
+w6eywb69|Una cartolina rara
+19itgkvjf|Nuova cartolina
+1qho6yvrx|Questa cartolina l’avete già
+3eg636so|Album
+tjmxbvs5|è pieno! Il ricordo è tra gli oggetti
+1s02fsdkh|Incolla nell’album
+48j7qs8u|è nascosto
+r74rgdh1|Pisolino
+6f8tyx65|Ti aspetta un sogno
+j0kvjqzg|è sveglio
+1xjnfh7jd|È ora di andare a letto
+qxyydypu|di 30 cartoline
+1456ohsws|Casa
+auxk89f3|è tornato dalla gita
+1fla7afs3|Disfa la valigia
+xkdqwtnh|Cosa ha sognato
+wj2s09yz|
+142wtifxt|Ascolta il sogno di stanotte
+19nixp1m5|è a letto
+yjktu4jk|Rimbocca le coperte a
+n7ukfgf0|
+73s94mj0|a letto
+1of4uaw82|Una volta basta per tutta la settimana
+1qvuuyole|Il tuo compagno
+1uiy8k91d|le vede in sogno, chi viaggia le porta con sé. Usale per chiedere un pezzo di puzzle per un compagno che hai già
+1tnnyb1a7|La tua casa ora ti dà
+ti7u4mgk|La tua casa non ha ancora effetti
+1x2lxs7lh|Metti dei mobili o cambia casa
+1npnrn1bb|Qui è iniziato tutto
+1c57g6w32|Case
+reexzkwo|Ogni casa ha la sua lampada, la sua vista e il suo effetto, che vale finché ci abitate. Più è rara, più in fretta cresce la vostra amicizia. Le nuove case sono nelle casse d’argento e d’oro, e chi arriva al cuore 5 te ne regala una. Ogni animaletto ricorda la propria casa
+3ujzlixw|Posto
+36uxi0sg|posti
+1wtt857xl|Calendario
+pwpk2vz3|I mobili hanno effetto finché sono nella stanza. Più sono rari, più in fretta cresce la vostra amicizia. Li trovi nelle casse, e ogni animaletto te ne regala uno al cuore 2. Ognuno arreda la propria stanza: se cambi compagno, resta tutto com’era
+yjpjyhsv|Nido
+yjtzkaym|Casa
+3eu0idq1|Mobili
+sj3f4x8b|ha sognato e vorrebbe raccontartelo
+opizenmd|è ancora nascosto. Intanto il nido resta vuoto
+vssoss80|fa un pisolino
+49l62r4b|dorme fino a domattina
+m5f3hccq|è sveglio. Spegni la lampada e si riaddormenta
+2x5zeyo6|stasera alle 21 va da solo nel nido
+fuiglcja|È buio
+1f0p11kds|potrebbe già andare nel nido
+1l75n56im|Il nido è pronto. Appena fa buio puoi metterci
+1vuzcvnnb|
+owc9fyf2|Rimbocca le coperte
+10i0hiekq|Sveglia
+yp8txt65|Fai un pisolino
+fhqar0b4|Dalle casse
+lptqhhd3|dorme meglio con
+d45o6tt3|C’è una cosa che
+ybc21yea|adora. Prova a scoprire con cosa sogna meglio
+1hkd8p3pp|Ancora vuoto: domattina
+14mlbe6m4|racconterà il primo sogno
+r1hpotjh|Nel nido
+1n4e7ekpk|di 3 posti
+xx2agy|a notte
+121adxxyx|Metterlo a letto una volta basta per una settimana, i sogni ti aspettano. Dormire fa anche passare piano piano le malattie
+14l92xycc|Libro dei sogni
+33dayr3v|mobili
+1o87820mc|casse di bronzo
+v2j4ip9d|una cassa di bronzo
+1nlbdvp4l|casse d’argento
+1bs98pnpv|Ora i cuori portano più regali! Ricevi in aggiunta
+tws13umc|Rimborso per l’errore delle casse
+12rnoovjd|× cassa d’oro
+2b400bv7|Scusa! Per un errore nelle casse c’erano solo cose comuni. In cambio
+5xttjavi|casse d’oro
+pci1don0|una cassa d’oro
+1micop2rw|ti aspetta
+ggqawcna|Offerta: una cassa
+9jmrz7yb|questa settimana costa il
+1gnmg4uv2|in meno
+13z0o57hd|è tornato dalla gita! Tocca qui e disfa la valigia
+15g4uv0ma|Che sonno … mi porti a letto
+1ksxkggdo|dal livello
+eslvb5f3|dalla
+8v6yayd4|figura a sorpresa
+1mdkpo8eo|da un
+qk03e7j5|animaletto segreto
+7ee2ckws|Rimborso: casse ora più economiche
+i782ouf8|Le casse ora costano meno: per
+19hsrr1s3|al vecchio prezzo ricevi
+zih5gy80|Tutto fatto
+1qd8v1lkd|Di nuovo da fare
+6p9rzjz7|Spunta
+mvfdy7e5|Comprato tutto
+1xp70ld7d|Ottimo: la lista è completata
+no7e2xxd|Scrivi in alto cosa ti serve
+b0g6y0n0|Aggiungi di nuovo in fretta
+j2yhb99r|Fatto
+1sj7a4rxh|Togli le voci spuntate
+hdl06x55|Cosa ti serve
+gkpiskyy|È già sulla lista
+f9s4ep85|rimosso
+1x05bon1z|voce
+1ol6b3hyz|Comprato tutto: ottimo
+ymjq02ge|Sono
+mcgveybu|Ti mostro una volta tutta l’app: ci vogliono circa due minuti
+1poqovcjc|Sono io
+1j4gznn1d|Nell’app ci sono molte novità, quindi ti faccio fare tutto il giro. Ci vogliono circa due minuti: ciò che conosci già lo salti con un tocco
+1qtw684xe|Qui in alto scegli cosa inserire: una spesa, un’entrata, un prestito o un risparmio
+1axzwd7id|Lo conosci già: spesa, entrata, prestito o risparmio. Per un prestito scegli la persona con il simbolo accanto al commento
+kjtqibjn|L’importo si scrive con i tasti. Guarda: 12,50! Un errore? Tieni premuto ⌫ e sparisce tutto
+w48gzwss|In vacanza? Tocca il simbolo della valuta e scegline un’altra. Con i preferiti puoi anche scorrere qui su e giù
+106ltgypk|Questa è la ruota delle categorie: scorri su o giù per cambiare, tocca per vederle tutte. In fondo all’elenco ne crei di nuove
+rfl1hzhb|Novità: la ruota delle categorie al posto della lunga fila. Scorri su o giù per cambiare, tocca per vederle tutte. L’ultima categoria resta scelta
+1617sef5d|Accanto c’è posto per un commento. Con l’orologio si aprono le ultime descrizioni: fissa le più importanti con la stella
+zbbep6oy|Hai dimenticato qualcosa ieri? Qui cambi la data. E il carrello apre la lista della spesa
+1924gnztx|Hai dimenticato qualcosa ieri? Qui cambi la data
+h5cngmti|A sinistra c’è un ingranaggio con extra che servono solo ogni tanto. Un tocco li apre: te li mostro
+19vc67ppv|Ricorrente“ si è spostato qui dalle impostazioni. Tutto ciò che avevi configurato c’è ancora e continua a contare
+1n07447cl|Ricorrente“: qui inserisci una volta affitto, stipendio o abbonamenti. Poi contano ogni mese da soli
+1utwsrkp6|Dividi“: se hai pagato anche per altri, dividi l’importo tra più persone. Io ricordo chi ti deve ancora qualcosa
+1b5lcmcq|Nuovo è anche il posto del conto comune: qui scegli se qualcosa è privato o comune, anche per prestiti e risparmi
+jj3xh3dv|Nella panoramica vedi subito cosa resta questo mese e quanto fa al giorno
+1q9yjqlvz|Tocca una bolla per vedere cosa contiene. Sotto leggi dove sono finiti i tuoi soldi
+6vrj4kwa|Ogni barra è un giorno. Se una è enorme, passa a „Log“: così vedi anche quelle piccole
+qtqtetf|Nella cronologia ritrovi ogni movimento: con ricerca, filtro e calendario. I ricorrenti hanno il segno 🔁. Tocca per modificare
+ny5h11yb|Ora nella cronologia ci sono anche gli importi ricorrenti, con il segno 🔁. Ricerca, filtro e calendario ritrovano tutto
+1mg4g05g3|Con il calendario vai subito a un giorno. E ciò che elimini resta ancora un anno in „Eliminati di recente
+1mqxdosge|Qui gestisci il vostro conto comune
+1127phtvn|Avete un conto in due? Qui configuri un conto comune
+93kpspy3|Le impostazioni sono divise per argomento: inserimento, aspetto, compagno, notifiche e dati. Qui per esempio le tue valute
+d8u2m4d8|Le impostazioni hanno un nuovo ordine: inserimento, aspetto, compagno, notifiche e dati. Qui per esempio le tue valute
+1ed1y12ys|La barra in basso è troppo vicina al bordo? Qui la alzi un po’ alla volta
+1kxrgatp7|Il programma bonus con me, i compiti e le casse è facoltativo. Se preferisci l’app senza, disattivalo qui. I tuoi progressi restano salvati, se cambi idea
+1sh3yuozq|I tuoi dati sono solo sul tuo dispositivo. Fai un backup ogni tanto: subito sotto attivi un promemoria
+17c3eaof6|I tuoi dati sono solo sul tuo dispositivo. Fai un backup ogni tanto o attiva subito sotto quello automatico. Se salta una data, lo recupero alla prossima apertura
+smovdni1|c’è ancora una cassa
+g4m42rk7|ci sono ancora
+1w06e783e|Il nostro regno lo conosci già. La collezione è ricominciata: per i tuoi vecchi pezzi
+g65oxncz|per te. Vieni, ti mostro le novità
+1s0ks7i8|Il nostro regno lo conosci già. Vieni, ti mostro tutte le novità
+2mn3exiz|Questo è il nostro regno! La costanza dà punti, i punti danno casse, e nelle casse ci sono pezzi di nuovi animaletti. Per le spese non ci sono mai punti
+132shbpav|I compiti hanno sei sezioni. Le „Tappe“ ricominciano dopo ogni ricompensa, gli „Obiettivi“ si raggiungono una volta sola. È tutto facoltativo: passa quando vuoi
+w9lvfqf|Qui scambi i punti con le casse. Dentro ci sono pezzi di puzzle, a volte anche cibo, medicine o cose per il nido
+cnx9kfoh|Qui abito io! Dalla finestra vedi che ora è. Sotto c’è la mia scatola del cibo, a sinistra i miei oggetti e a destra il mio kit medico
+xuf16vpr|Questa è la mia lampada. Quando fa buio la accendo da solo, e per dormire la spengo. Se di notte accendi la luce, mi sveglio
+toipqbod|Sopra di me ci sono la mia casa e le gite. Se ne tocchi una, si apre proprio qui
+v3xl4yik|Qui sistemi il mio nido, la mia casa e i miei mobili. Se mi porti nel nido una volta a settimana quando è buio, dormo bene sette notti. Conservo i miei sogni per te
+14y5yau2q|Nei miei sogni raccolgo stelle cadenti. Con quelle chiedi un pezzo di puzzle per un compagno che hai già
+5w3usrc9|Mentre io resto con te, un altro animaletto può partire. Da ogni viaggio ti porta una cartolina: alcune sono davvero rare
+18pwlbaie|Da domani mi nascondo ogni giorno in un posto diverso: cercami! E adesso
+16lbdwaby|Ritira la tua prima ricompensa
+5lwlzg6k|Puoi riavviare questo tutorial quando vuoi nelle impostazioni
+1a93ix9x9|Tutto ciò che mi riguarda è solo per divertimento: mi fa piacere anche se passi solo ogni tanto. Puoi riavviare questo tutorial quando vuoi nelle impostazioni
+qvr7124w|Salta
+k544ori1|Ritira la ricompensa
+1u9hjzaa2|Va bene
+in1m3td3|Il tuo laboratorio di widget! In alto vedi sempre proprio ciò che sarà poi nella schermata Home
+4vyj7f11|Qui scegli cosa metterci: importi, bolle, pulsanti, la lista della spesa… o me. Con ＋ va sul widget
+1jru38iee|In „Aspetto“ regoli sfondo e colori, in „Dimensioni“ lo fai largo e alto quanto vuoi
+1tmxaq7tt|Fatto? Questo pulsante lo mette nella schermata Home. Lì lo tieni premuto per ingrandirlo
+1ev8uzrjz|Qui c’è tutto ciò che si ripete: spese, entrate e piani di risparmio. Sotto il nome c’è il totale di questo mese
+1w6hzc05s|Nuova voce: inserisci l’importo, scegli la frequenza, aggiungi. Da lì in poi conta da sola
+13bxuw8fc|Finisce un contratto? Tocca ✕ sulla voce: ti chiedo se vale ancora per questo mese. I mesi passati non cambiano
+14wpqwz2b|Ricorrente“ è per affitto, stipendio e abbonamenti, „Dividi“ per i conti con altri. E qui scegli se qualcosa è privato o comune
+1kyw2bnvb|Ricorrente“ è per affitto, stipendio e abbonamenti. „Dividi“ aiuta se hai pagato anche per altri
+10g26r3y5|Qui vedi chi paga quale parte. All’inizio sono tutte uguali: tocca un importo per cambiarlo
+pfagp36l|Qui aggiungi persone. Con ★ le ricordi per la prossima volta
+vxjg14l4|La tua parte è registrata come spesa, il resto come prestito. Quando ti restituiscono i soldi, lo spunti nella cronologia
+1kr3p0xip|Scrivi qui cosa ti serve e tocca ＋. Ciò che compri spesso te lo proporrò poi da solo
+1t07ilajq|Al negozio tocchi semplicemente ciò che hai preso. La lista c’è anche come widget
+atjoby94|Un conto comune è per i soldi che gestite insieme, ad esempio per affitto e spesa
+7vehmi7s|Ciò che versi viene tolto dai tuoi soldi del mese. Ciò che pagate insieme conta solo lì e non di nuovo da te
+1t3j02pd5|In cima c’è la valuta principale, in cui si calcola tutto. Sotto ci sono le preferite
+17wh2cqm|Con questo pulsante prendi i cambi aggiornati da Internet. I vecchi movimenti non cambiano
+11nofoodi|Qui scambi i punti con le casse. Più è preziosa la cassa, più facile è trovarci qualcosa di raro
+kxktn0ls|Ti incuriosisce? In „Probabilità per pescata“ trovi tutto, in chiaro
+17may3sc2|Questa è la mia lampada. Al buio la accendo da solo, per dormire la spengo. Se di notte accendi la luce, mi sveglio
+6rpa3f7|A ogni livello ricevi qualcosa di nuovo. La piccola anteprima mostra cosa: a colori vuol dire già tuo. Aprila per vedere di più
+1vbhp3yv4|Gli animaletti grigi aspettano ancora pezzi di puzzle. Toccane uno per vedere cosa sa fare
+i5ji74eg|Un mondo è un set di sfondo, colore, tasti ed effetto. Scorri: sotto vedi quali parti ti mancano
+1mmgwcqq8|Oppure mescola come vuoi: apri un gruppo e tocca ciò che ti piace
+4a3k8o5s|Questo è il mio kit medico. Se sto male o mi faccio male, tocca qui la medicina giusta. Non dura per sempre: guarda la data
+juy31d21|Qui sistemi casa mia: il nido, la casa e i mobili. Portami nel nido una volta a settimana quando è buio e dormirò bene. Conservo i miei sogni per te
+1uv9sj0c8|Ci stanno tre cose. Più è accogliente, più stelle cadenti porta ogni notte. Ne trovi di nuove nelle casse
+1gwfgj3v|Le stelle cadenti esaudiscono desideri: scambiale dall’animaletto con un pezzo di puzzle
+g5sbgivc|Mentre io resto con te, un altro animaletto può partire. Più lontano va, più a lungo sta via
+1ed9i5ocq|Ogni viaggio porta una cartolina. Alcune sono davvero rare
+1uhbr069g|Il mio forziere! Tocca qualcosa e lo tengo in mano, anche nella schermata iniziale e nel widget
+86257jdx|La tua prima voce è inserita! La trovi nella cronologia, e nella panoramica vedi cosa resta
+10arn10di|Alla panoramica
+dwzbc5qx|Segnato! Quando ti restituiscono i soldi, tocca ✓ nella cronologia. Se torna solo una parte, tocca la voce stessa
+18ugwsfy9|Promemoria per
+e68v1wno|È ora del backup! Due tocchi e tutto è al sicuro
+1j9u2vpr7|È ora del backup. Il browser ha bisogno del tuo ok
+1gtxh88w2|Fai il backup ora
+wbahqxmb|È già tardi … Mi porti a letto? Una volta basta per tutta la settimana, poi mi addormento da solo
+bjdqfq36|Buonanotte
+1bh2wutv5|Stanotte ho fatto un sogno! Vuoi sentirlo
+12taw5k1u|Racconta
+fkspiunk|Guarda, il
+ebijotqb|è arrivato! Ogni giorno ti aspetta una nuova casella, e alla fine c’è una sorpresa speciale
+6j57llbb|Al calendario
+16oy94xph|Hai già inserito tantissimo! Fai un backup: i tuoi dati sono solo su questo dispositivo
+1lf2yr7hv|Fai un backup
+9d43zcn0|vorrebbe vivere un’avventura. Mandalo in gita e riceverai una cartolina
+1h0nf9d2h|Affitto, stipendio o abbonamenti tornano ogni mese? Inseriscili una volta come ricorrenti e non ci pensi più
+ap59axyh|Mostrami come
+8dh6iobs|Sapevi che c’è un widget? Così nella schermata Home vedi cosa resta, e se vuoi ci sto anch’io
+9q2304wq|Crea widget
+b6hlv6gq|Il widget c’è nell’app Android
+1avd530n2|Novità di
+1wnwngeg2|Tredici compiti molto difficili che durano mesi: vedere tutti i numeri, un anno intero in positivo, rispettare ogni limite. In cambio casse d’oro, tante stelle cadenti e pezzi che non trovi altrove
+16cjynh7v|Ritira un obiettivo da maestro
+k8jm1t5l|Coppa da maestro in mano
+16ism5k4i|Altre lingue
+dnc849id|Francese, spagnolo, italiano, polacco e turco si scaricano nelle impostazioni. Poi funzionano anche senza Internet
+1iokmym5k|Widget su misura
+k2ewjwkm|Regola larghezza e altezza finché va bene, con i cursori o direttamente ai bordi dell’anteprima. Mostra il widget nelle misure della tua schermata Home
+154dxmzqb|Il giorno inizia quando vuoi tu
+1fxz013hr|Se inserisci spesso dopo mezzanotte, fai iniziare il nuovo giorno più tardi, ad esempio alle 3. Vale per voci, compiti e calendario
+c88tmagw|Tutti i tutorial in un posto
+1rctbf9mt|Scegli cosa vuoi rivedere: tutta l’app o solo un argomento
+4ivc4ioa|Prestare soldi a più persone
+td164uh6|Quando presti, tocca semplicemente più persone. Con la stella accanto al nome salvi subito qualcuno tra i preferiti
+1daofp4bg|Cosa aspetta, scritto lì
+1eyxvwy6u|I punti rossi ora si spiegano da soli: in „Ti aspetta“ leggi di cosa si tratta, e un tocco ti ci porta
+1pavbe3y7|Chiedi un pezzo di puzzle
+1pu48xlf|Se a un compagno manca un pezzo, lo compri con le stelle cadenti proprio sotto le cose da sbloccare
+1w61llkuo|Casa e viaggi
+1lc4vulxr|Mobili, effetti e cambi ora scorrono morbidi. La scheda di viaggio la trascini con il dito dal lato
+1s7jmei3s|Colori più tranquilli
+dv6yi2nu|Sfumature e pulsanti dell’inserimento ora prendono il colore che hai scelto per Pocket
+1iwg3blif|Piccole cose di
+jkgmes3w|Tutti i 46 animaletti sono stati controllati, i loro numeri seguono la gravità e l’ombra resta a terra. Il tempo di blocco si regola scorrendo, l’orologio della cronologia gira subito, i sogni si leggono bene e la scatola del cibo si apre anche se il tuo animaletto si nasconde
+1gj24qjfh|Numeri per ogni animaletto
+3cv3gsyc|Oltre cento nuovi movimenti: ogni animaletto ora ha i suoi numeri, e più è raro, più ne ha. Toccalo più volte
+6h87p9zx|Sui tasti
+zvwx6gi0|Nella schermata iniziale il tuo animaletto salta da un tasto all’altro, ci si nasconde dietro, sta in equilibrio sull’importo o insegue farfalle. Appena scrivi, si sposta. Quando si muove da solo, lo fa senza suoni
+sc6eozp1|Gli oggetti fanno di più
+wscqiuw2|Ogni oggetto ora ha tre esibizioni diverse. Con le bolle di sapone, per esempio, il tuo animaletto vola in una bolla gigante
+1v6yxs6yk|Tutti i suoni sono nuovi
+1axmo8kcs|Sono più bassi e morbidi e stanno bene insieme. Ogni specie ha la sua voce, e scegliendo un animaletto suona qualcosa di allegro. Fuori dal programma bonus resta tutto molto discreto
+e12ewxjd|Ogni animaletto ha casa sua
+125so3dqr|Ogni animaletto ora ricorda la propria casa e i propri mobili. I nuovi entrano in una stanzetta vuota che arredate insieme
+1c3dqfmpo|Tutto accanto alla scatola del cibo
+xrfr55er|A sinistra gli oggetti, a destra il kit medico, al centro la scatola del cibo. Così nulla sparisce più in un angolo
+1we04icqw|Subito dal tuo animaletto
+75zdt8bu|Se ne guardi altri, un pulsante ti riporta subito indietro. Gli animaletti dei calendari che non hai ancora sono pallidi e fermi, e „Zzz“ appare solo sul tuo
+1jl10xwpo|Calendari senza doppioni
+1oqzf0mce|Se hai già qualcosa da un anno precedente, dietro la casella ti aspetta un’altra ricompensa speciale
+1kqqi03cl|Più fluido e tranquillo
+1269ij6ug|Casa e gite si aprono senza sfarfallii, l’elenco degli animaletti scorre morbido e cambi sezione più in fretta. I compiti „Extra“ ora contano normalmente in settimana e mese
+1ceuxvuiw|Finestra di prova per le novità
+jm5u9hat|Ogni novità ora si apre in una finestra propria, in una seconda app con dati di esempio. Lì puoi toccare, salvare ed eliminare tutto senza cambiare nulla da te
+10jolfusw|Inserisci pure qualcosa: qui è tutto solo un esempio
+t6er984e|Breve presentazione dopo un aggiornamento
+10greub6r|Dopo un aggiornamento, alcune pagine da sfogliare e toccare ti mostrano l’essenziale. Chi apre Pocket per la prima volta vede la solita introduzione
+1p7tnhpbr|Nuovi link
+13r870yyo|Ora è tutto sotto „pocket“. Nelle impostazioni accanto alla versione puoi copiare o aprire i nuovi link
+ge9d4fap|Mobili e decorazioni
+vxgykync|Affetto che resta
+dq1z34fo|L’ultimo cuore
+1bl7tyrnj|Nascosto davvero
+trszq8yq|Prestiti restituiti a rate
+zyxw5yi6|Piccole cose
+1xseg4p9l|L’ultima categoria resta
+73lmh29w|Ancora oggi
+4t4as240|Ruota delle categorie
+18hyk4vq5|Dividi importo
+1fnj57rbz|Ultime descrizioni
+67qnh8h|Eliminati di recente
+13pokx5iv|Ordina categorie
+5m9t6agy|Offerte e buoni
+yjx53nq1|Prova
+1lc6wpso0|Amicizia
+56pvqino|Collezione da capo
+ui1tijvp|Nascondigli
+1dpobupqt|Carosello dei mondi
+3765lwje|App
+17m2gqtk1|Tutorial dell’app
+1pd9l62pe|Password
+cctgbje9|Versione
+ytvcvjtb|Password errata
+yjyla8u0|Supermercato
+3sx0ag7c|Scaffale
+18f533s2a|Fiori
+1h6qdsu8q|Benzina
+z8z2ocoi|Farmacia
+1c0gbyrz5|Portatile
+3n58zgis|Jonas
+yjirphif|Anna
+376e8df5|Lea
+1cjz9h4pi|Vacanza
+16exqs6bq|Stipendio
+3gzuj95f|Affitto
+9f5ym1yj|Streaming
+r6nv2dhj|Palestra
+yjmndlfj|Libro
+3h004mxq|Latte
+yjmrkei4|Pane
+yjft4ujs|Uova
+1u1jejyd0|Finestra di prova
+n9mtf2ko|Sei già nella finestra di prova
+h9dashut|Numero
+1n0i9a7e7|Dietro i tasti
+l0ov0vml|Tutt’intorno
+1inxl77j1|Rotolare
+izv3dfi7|Equilibrio
+1hqwzofyx|Spingere l’importo
+1ec1g5qj0|Farfalla
+11vod98t4|Troppo veloce
+3tsif4i|Salto
+1ca8t1oqy|Saltare
+17gpw8c0|Esibizione
+348um2m|Soldi che gestite insieme
+1o98ys6ws|Gite
+yjk8unpp|Soldi
+51d15n5l|Tutta l’app
+1lgg6mqng|App Android
+1rozam7b1|Link a Pocket
+3uj33wuo|Coppa
+1dcwwo1z3|Ogni giorno in cui passi conta
+zs7ix1nx|Tocca una volta per ogni giorno
+1wr8yv9vj|Vedi solo impronte finché non lo trovi
+os1zrcxs|L’indizio è proprio accanto
+ouyakm30|Impronte
+1ryrtmqu4|Segui le impronte
+8lgkhhoj|Trovato
+1g8ni2mrm|Se torna solo una parte, Pocket continua con il resto
+s6842fb3|Lo trovi in „Prestato
+1irsuhscm|Provare tutto senza rischi
+173wzj3c1|Ogni novità ha la sua finestra di prova con dati di esempio
+17fh0kkju|Le trovi tutte nelle impostazioni, alla „i“ accanto alla versione
+ook6k3j|Mostra menu di prova
+1l77i6q2k|Dati di esempio
+xnm4nvfh|Vedi tutto
+1hdpf4sjk|Pocket ha nuovi indirizzi
+zpfrylt7|I link con „geld-app“ presto non ci saranno più
+q33t9rb7|La tua app trova da sola gli aggiornamenti nel nuovo posto
+1i6fsh2xe|Più è raro, più ne ha. Tocca il tuo
+t0bdksws|Ora salta anche sui tuoi tasti
+1kyumasl0|Più bassi, più morbidi e di una sola famiglia
+9ryz2b5z|Ogni specie ha la sua voce
+de5ajln7|Tocca e ascolta
+odmxzndf|Ognuno ricorda casa e mobili
+3cw776g4|Oggetti e kit medico ora sono accanto alla scatola del cibo
+1wk58lnj1|Migliori amici
+93795d4b|Ne manca solo uno
+1hs1bai4s|Torna una parte
+tss3df1|Ancora una parte
+1c6qyea4a|Tutto restituito: ancora una volta
+a8idzety|Fatto
+1kihgwtnl|di 12 mesi in positivo
+1ekj2grsb|Errore di rete
+1p1x9zzml|Pagina di aggiornamento non trovata
+nz8k08a6|Risposta inattesa
+yjmaevyv|Beta
+r7sqjyh6|è arrivata
+1s90skdd9|C’è un aggiornamento
+1e53boquo|Nella finestra di prova non ci sono aggiornamenti
+1ogkcphep|Gli aggiornamenti ci sono solo nell’app installata
+ruh9l848|Aggiorna
+p2fp5dnt|Serve una nuova versione (APK) dell’app
+3luw6fkh|Scarica
+15u6djlpj|Hai l’ultima versione
+1fkcsq5s3|Ricerca aggiornamenti non riuscita
+1r2tn6j37|Aggiornamento in corso
+kmrnxk8k|Aggiornamento non riuscito
+xouon436|Versione beta
+ovqtzzjx|Da provare: qualcosa può ancora incepparsi. Prima salva i tuoi dati. Appena esce la versione finale, la ricevi come un normale aggiornamento
+100sepva5|Installa beta
+v57hlaue|Scarico la versione completa
+n6u3h1r3|Nessuna connessione
+hy5zxrk5|L’app viene reinstallata una volta. I tuoi dati restano
+6jo5ql6n|L’app si ricarica un attimo. I tuoi dati restano
+mupiuxzv|Aggiorna ora
+1qsypilw5|Caricamento
+1pjfypgja|La nuova APK è ancora in preparazione su GitHub. Riprova tra 1 o 2 minuti
+i25bv2pq|Il file scaricato non è un’APK di Pocket valida
+fppitmk0|Download non riuscito: riprova
+1pf1t9hyn|Consenti „Installa app“ per Pocket e poi torna qui
+1u3xq9qbc|Nella finestra di Android tocca „Aggiorna“
+1m3nsrwww|Riavvia l’aggiornamento
+1dcaa1717|Cerco aggiornamenti
+sg4fh15x|È disponibile un aggiornamento
+sm384vlz|Questo aggiornamento richiede un nuovo file dell’app
+3tcwuls7|Ricerca
+1qu81wa3w|Beta disponibile
+1sptur37d|Si cercano anche le versioni beta
+1rmiop848|Installa aggiornamento
+1511ggxvz|Scarica la nuova APK
+123xh4ru7|Beta, da provare
+4fps5ucq|Torna alla versione completa
+j10nnegy|I tuoi dati restano
+1iq9586dc|Aggiornamento auto
+159dxks5u|L’app cerca regolarmente una nuova versione su GitHub. Con „Aggiornamento auto“ si installa appena esci un attimo dall’app. I tuoi dati restano
+ns4f806|Mostra
+m0fn68bu|Novità
+wk556lfn|Face ID o codice del dispositivo
+1qg2vn6g8|Impronta, volto o blocco schermo
+tj0y9izo|Impronta, volto o PIN del telefono
+6we70ga8|Blocco Pocket
+vfp9fvef|Sblocca con Face ID
+1l7xyyfh9|Sblocca
+g7u8q9zd|Sblocca Pocket
+fqzpb7ud|Face ID / codice del dispositivo non è disponibile qui
+33abz5fr|Prima configura un blocco schermo nelle impostazioni del telefono (PIN, sequenza, impronta
+c43p6vuh|Disattiva il blocco app
+1awgdky44|Attiva il blocco app
+1gvxp2lv1|Blocco riconfigurato
+376d1oas|Solo
+plnwxhdl|Prestato insieme
+17v2ch0w|Versamento
+375knhbp|per
+mudwmqwi|Continua
+17lqawp5d|Continua (senza fine
+fv3z6kdo|Deve essere prima dell’ultimo giorno
+1ukitv4ek|Deve essere dopo il primo giorno
+1sleo8khg|Inizia il
+dcv3pkrs|Ultimo addebito entro
+1j7hm3r7z|Ora continua
+yjwn7xm3|Si paga
+12wj0n7uz|, la prima volta a
+rfaoc98h|In questo periodo non c’è nessun pagamento
+1uwukm7ul|Si paga esattamente 1×
+kqlmf2zq|×
+375q8q1g|e
+375kalud|a
+1h33vbarg|Pagamento
+1smk63fh1|Vale dal pagamento di quest’anno per tutti gli anni seguenti
+1p5mznqu2|Vale solo per i pagamenti di questo periodo. Poi torna l’importo di prima
+1e2h9a51l|Vale solo per il pagamento di
+1ltv98mh0|di questo solo anno
+p95bzgh4|Vale da questo mese per tutti i seguenti
+dp8baguq|Vale solo in questo periodo. Poi torna da solo l’importo di prima
+1wgz89ji1|Vale solo in questo mese. Poi torna l’importo di prima
+xsl6z6k2|continua
+1iafcjxnv|dopo il
+6kfz63kd|Togli la modifica
+avnsszx9|Ancora nessuna modifica. Puoi aggiungerne in „Cambia importo“
+109bomz6p|Da un anno, periodo o singolo
+14sfjrnlb|Da un mese, periodo o singolo
+7wcizb7t|Da anno
+vsrp64qc|Periodo
+2m44vqim|Un anno
+1bknef3jr|Da mese
+f545byr6|Un mese
+3hn2ehk|Da
+v64ptiqq|Fino a, compreso
+pgrd7wuw|Mese di pagamento
+2ec7znb7|Primo pagamento
+1avwlww5m|Ultimo pagamento
+ynkln4jg|Primo giorno
+vszgqb91|Ultimo giorno
+lm7n23pt|Primo mese
+17lt2mwhm|Ultimo mese
+1vvu8hk30|Nome, ad es
+1ovoutnub|Nuovo importo
+1rg219c82|modifica
+1rglqr9bt|Cambia importo
+1vzam4s12|sospeso
+p0ssxu80|finora
+1nb3toskq|Applica modifica
+97wa2hub|Durata
+19n1lkvpz|Elimina voce
+1dza6f3cp|La voce non è ancora iniziata e sparisce del tutto
+3humibe7|
+1fxs5uk1s|vale ancora quest’anno
+px8g4u3y|Sì, ancora una volta a
+cq1lzf6f|Poi è finita
+9wq96n8v|No, da subito non più
+100meferc|Il pagamento di
+iclai9gn|non conta più
+zbslie8q|Termina
+a6tyqyki|il prossimo di
+f72kz02a|viene annullato
+1g2qlmuag|Il pagamento per
+4cmif0f4|resta
+1nhiz55yb|Ancora una volta a
+13lchq7rt|Per esempio se il preavviso è ancora in corso
+l5jh492x|vale ancora questo mese
+mv2z6880|Sì, fino a fine
+ue0thr1f|Tutti i pagamenti di questo mese contano ancora
+rqpsylyh|Solo fino a oggi
+3dev23ir|I pagamenti dopo oggi non contano più
+5lybw27o|No, questo mese per niente
+r3rdrwz4|Tutto il mese non conta più
+3hmhtgb|a
+1azxjwglc|ancora
+4hf2oxcp|Sì, ancora questo mese
+1dui9myes|è finita
+1jh35hk4g|già non conta più
+3hn9dor|A
+1evffzol6|comunque non c’è nulla da pagare
+o56e0txd|Ancora fino a fine
+1wzzwmfun|Per esempio per via di un preavviso
+4tk6xig4|I mesi passati restano come sono
+g0z1vs52|Elimina anche dai mesi passati
+1lmkor2zq|Eliminare davvero ovunque? Tocca di nuovo
+qv8xyvr9|Voce eliminata: ora è in „Eliminati di recente
+vleaem9a|Elimina voce
+19snwib9d|Eliminata per sbaglio? Nessun problema: la voce resta poi un anno in „Eliminati di recente“ in fondo alla cronologia
+wj1nfc50|Mantieni
+pgit755n|eliminato
+1iyljpp8b|Il cestino è vuoto
+1k2nvh5on|Svuota il cestino per sempre
+1n6y7gjtp|Le voci eliminate restano qui un anno e si possono recuperare quando vuoi
+adywli1q|Ripristinato
+176r7f14j|Eliminare per sempre? Tocca di nuovo
+yic70ydq|Deve essere prima dell’ultimo pagamento
+1bdosny8|Deve essere dopo il primo pagamento
+16etjkn85|Pagamento ora a
+1q4z1ps6q|A“ è prima di „Da
+1duztd8d2|Sospeso
+3sfkbbvb|Deve essere prima dell’ultimo mese
+7yc8l7g7|Deve essere dopo il primo mese
+1bxhtcdij|Inizia ora
+x9jsjj6t|Finisce dopo
+44qoirwb|Inserisci una volta stipendio, affitto, abbonamenti o piani di risparmio: poi contano da soli
+jor9vqgk|Importi ricorrenti
+mr0b2jg3|Configura importi ricorrenti
+brw08lzl|Tocca una voce per adattarla solo per questo mese o da qui in poi
+stnqeh13|Ricorrenti questo mese
+weevnrz1|Gestisci importi fissi
+177hyjwyu|entrate ricorrenti
+zg9ls24u|Entrate ricorrenti
+rw1r8n9z|spese ricorrenti
+77c8ehnj|Spese ricorrenti
+13o1kyu1m|Piani di risparmio
+3o1u6hu7|Nessuna voce:
+bmeduw7y|questo mese
+fyak9fjd|aggiungi
+cqdflqq4|Nessun movimento singolo questo mese
+1suvogv6p|Movimenti singoli
+ji84qt5h|Inserisci prima l’importo da dividere
+376buv5j|Io
+10osx5phx|diviso in eccesso
+159lugk2a|da dividere
+fhbgy7et|Aggiungi persone: tutte hanno la stessa quota. Tocca un importo per cambiarlo
+fhrgvskk|La tua parte
+hu8fjjep|Dividi in parti uguali
+shrlm3xj|Nuova persona
+17zvf6u6e|Aggiungi persona
+8mukj12l|Aggiungi persone
+nkifh3ib|salva una persona tra i preferiti: sarà la prima anche nei prestiti
+6njg72dm|Dividi e registra
+1bc8e7twj|c’è già
+o3u10a6|Diviso: fa parte di
+tht16t6v|Prestato, ancora aperto
+11xfqsmn8|Messo da parte insieme
+1xux6g02|Avete versato esattamente lo stesso
+pnkwm47s|versati in più
+1m0qnn0hs|Versato dall’inizio
+19bad3l8v|Ancora nessun movimento comune
+ez13ztsj|Speso insieme
+1ltezl29q|Ordini permanenti e costi fissi
+15i34lofo|Disattiva il conto comune
+cr7fw6im|Nome, ad es. Anna
+cmudozjz|Per un conto che hai con qualcuno, ad esempio in coppia. Ciò che versi viene tolto dai tuoi soldi del mese. Le spese comuni escono poi dal conto comune, non di nuovo dai tuoi soldi
+gt32lmc0|Con chi
+toik5de9|Saldo attuale
+1gh5dsraz|Con chi hai il conto
+9p31irmh|Configurato: dietro l’ingranaggio dell’inserimento scegli „In comune
+s32v1cfg|Salvato
+1xvqv6xy9|Conto comune disattivato: i tuoi movimenti restano
+rnmzpue8|Restano aperti solo
+t137nof8|restituito
+yj27e7el|ancora
+4b5kpjg7|tutto saldato
+166gzpegi|Importo parziale eliminato
+kcr5apz9|Secondo l’estratto conto (facoltativo
+7gn8zm38|Modifica voce
+1trf517nd|provvisorio
+17p7r8mcw|Sull’estratto conto c’è un altro importo? Inseriscilo qui sotto
+b6sesu2k|inserisci l’importo addebitato o apri l’app con Internet
+3o3xmwec|Voce modificata
+1myxwsyyo|L’altro ieri
+1vglo5bjb|La voce che avevi iniziato c’è ancora
+s8kpjdh3|Scarta
+3thx8ack|Non hai più così tanto da parte
+1lswcvjb3|Inserito di nuovo oggi
+1gl4po20|Di questo passo a fine mese resteranno circa
+8kq045lh|Di questo passo a fine mese mancheranno circa
+1nyfqhp4r|oltre il tuo limite mensile
+1qmwjalib|Modifica categoria
+4naplx63|Eliminare davvero
+1e8lw4han|Elimina categoria
+t6pg26ya|Le voci esistenti appaiono poi come „Altro
+yjpg1uoi|Nome
+2to6tm1i|ad es. ♫ o
+okbck94x|Nessun limite
+9dfeo5zj|Simbolo personale
+1dofhnej4|Limite mensile
+7qm1w04i|Scegli data
+sejx0xwp|Nessun risultato il
+aihr47e9|Nessuna voce il
+ly66x6e4|Aggiungi ora
+1n3df1hrb|eliminato dalla cronologia
+1q7p1hhj|Eliminato dalla cronologia
+mbclio4k|Cronologia svuotata: i preferiti restano
+1q5a26f9l|importi segnati come restituiti
+1703zpca0|Segnato come restituito
+it27ve94|Scegli prima un compagno nel programma bonus
+1ncd66ror|richiede un widget da almeno
+dcwf86ru|a
+1tnkbvecg|non ha spazio: altrimenti sparirebbe un altro elemento
+1rdbjucdc|Nella finestra di Android tocca „Aggiungi“
+hy0655p3|Tieni premuta la schermata Home → Widget → Pocket
+1jxhgqx2b|Di nuovo aperto: non ancora restituito
+vxo2a9fb|Spesa mensile
+lt5ve6hu|aggiunto
+1y2fav9xp|Spesa mensile eliminata
+1ovga1phr|Spesa settimanale
+19p7kaxhh|Spesa settimanale eliminata
+3hmau94|da
+j89bvl8t|Eliminato del tutto
+rwp6siyg|Finito: non conta più da
+kbw573f9|
+wbuoaa5o|Finisce oggi
+awv6llfv|Cambi aggiornati
+1wrg0cr9n|Nessuna connessione: valgono gli ultimi cambi
+1rtsocz3v|La valuta principale ora è
+14t1y8z2r|Modifica da
+1ixw7nqe8|Mantieni almeno una categoria
+7pmr18sc|Categoria eliminata
+112og70ic|Spesa annuale
+wb7gncnk|Spesa annuale eliminata
+2v24qaeu|Piano di risparmio eliminato
+1obe1d4wg|Entrata
+1miaot8tw|Entrata eliminata
+1ao4duj6n|Elimina tutto
+2ydha5a7|Vengono eliminati tutte le voci, i movimenti ricorrenti, i piani di risparmio e i budget. Categorie, impostazioni e il tuo animaletto restano
+1b2usyll5|Prima esporta un backup
+t2wmk7xh|Tutte le voci eliminate
+10gr0vrqt|Ogni giorno
+yjit8hzf|Ogni
+uafhj1ij|Ogni settimana
+1xup9yxi9|in tutti i giorni
+4ajeccd6|Ogni mese
+tpu6lqpm|Documenti/Pocket
+13gaqog9g|Ancora nessuna scelta
+1bq8e1xpt|Cartella
+1js8629dl|Questa cartella non si può usare: scegline un’altra
+1nqj5jgpg|nessuna cartella
+sv736888|nessun permesso
+d5oo76w2|nessun accesso ai file
+1qgolx9i7|Backup auto
+1l9v2zc7u|Il backup automatico non è riuscito: ci riprovo alla prossima apertura
+i0yvlvzv|La tua cartella non era raggiungibile: salvato in Documenti/Pocket
+5w958m7a|Backup recuperato
+v73hyyq2|Viene salvato direttamente nella tua cartella
+thfdoc94|Finisce nell’app File in „Download
+14dvs8u2e|Finisce nei tuoi download
+1rj133lur|Condividi o invia
+aphartmh|Per esempio a te, nel cloud o sul nuovo telefono
+13qxqy3yl|Il backup contiene tutto
+1855zca8q|importi ricorrenti, categorie, lista della spesa
+rfpdc5ql|conto comune, „Eliminati di recente“, il tuo animaletto con tutti i pezzi di puzzle e le impostazioni
+a66xrvef|Salva come file
+2nej3avo|Avvio app“
+1watf0pxn|In „Avvio app“ imposta l’app su „Manuale“ e consenti tutto
+1o0n4hlkl|Apri avvio automatico
+159ipmwe|Poi consenti anche l’avvio automatico
+1lwm745el|L’ultima volta non è partito in background
+8ilr0yo6|Perché funzioni di sicuro
+dn2ljir6|Ho recuperato il backup all’apertura. Probabilmente l’ha fermato il risparmio energetico del telefono
+64ddryr0|Il telefono può fermare l’app in background. Disattiva l’ottimizzazione della batteria per
+14e81tvg9|e il backup funziona anche ad app chiusa
+6jlxukp2|Disattiva ottimizzazione batteria
+4pddf1on|Apri impostazioni dell’app
+bk52fjst|Nascondi avviso
+y5z06s40|Non ha funzionato: lo trovi nelle impostazioni Android in „App
+10fxy2aeu|Cambia cartella
+1oefkmx95|Scegli cartella
+10hllhcno|Meno
+yjlv9zjt|Più
+7hh6fwsy|Backup automatico
+stuhioc|Promemoria
+11tnscxtt|Qui purtroppo non si possono salvare file in automatico. Però te lo ricordo in tempo
+bq77lnyn|Funziona anche ad app chiusa. Ciò che manca lo recupero all’apertura
+1llakvncl|Funziona appena apri l’app
+1dv36m66|a settimana
+13q0uj02i|mesi all’anno
+1n6xkq1r9|mese all’anno
+1oam3ixb|all’anno
+ykix1yz4|Se un mese ha meno giorni, vale l’ultimo
+1ts2cfu5c|Aggiungi al calendario
+klay5ogc|Così il telefono ti avvisa anche ad app chiusa. Senza calendario te lo ricordo all’apertura. Dopo una modifica aggiungilo di nuovo ed elimina il vecchio appuntamento
+15ghi3php|Si salva in „Documenti/Pocket“. Una cartella a scelta e il backup ad app chiusa arrivano con il prossimo aggiornamento (APK
+1wya33y9|Ultimo backup automatico
+u5agq9xr|Ultimo tentativo non riuscito
+1l1hlxp9j|ci riprovo alla prossima apertura
+1vhdowke|Scegli ancora una cartella
+6d3b133l|Almeno uno deve restare
+yscwvu0|Promemoria ogni giorno alle
+rprr6plh|Ora del backup
+1w2tb2nf|Pocket: fai il backup
+wp92ejxn|Apri Pocket, vai nelle impostazioni e tocca „Esporta
+h07l2b9d|Pocket-backup.ics
+ndm8a8la|Apri il file e tocca „Aggiungi
+vyoep3e1|Salvato in
+gs8fh9dl|Nessun accesso alla cartella: sceglila di nuovo
+15tp2eved|Salvataggio diretto non riuscito: scegli un posto nella prossima finestra
+rhygsgki|Backup Pocket
+1lxslhyic|Salva backup
+145fxajpr|Esportazione non possibile
+j2dz8u2k|Backup salvato
+581izryn|Sostituire tutti i dati attuali con il file
+1klagrsd6|Dati importati
+1fle021pr|Impossibile leggere il file
+8pyvez6z|in più
+1as6ksd9t|l’attuale
+vswcxhy9|bloccato
+n1z3b3rj|gratis
+375j8lsx|volte
+1a5v7ndyz|ieri
+10cwfrwj4|finito
+mx8pajnx|guarito
+yjccc7dh|sazio
+w07lf8ru|inizia
+3262mdbf|ogni
+yivm3lkb|ogni
+2v445yi|a sinistra
+z4sqymq6|a destra
+o2avynj5|al centro
+31rqzll9|in basso
+yj3003sz|in alto
+sz7o98q|più in basso
+3110ro74|più in alto
+1dtp2awum|disponibile
+3twn8x8r|punto
+1hc87z8aq|animaletti
+3t2pwd|g
+1a6apicym|scelto
+yalwoksu|Tutto bene
+1ssrx1cn0|Non funziona? Riconfigura il blocco
+ranzevd9|Torna su
+1hdxsksc0|inserisci
+1iekr2igc|Registra spesa
+jtullte9|Registra entrata
+1qxyaumno|Registra prestito
+z03zb422|Metti da parte
+qbc1dohs|Registra prelievo
+1rybpeqr2|Le cifre successive spostano a sinistra, la virgola non serve
+yjc9hq2s|da
+10cwfraiy|: termina
+1pk5a3lyf|: gestisci
+gi7kidg7|completo
+375j1x1|con
+1z0qikgr0|salvato
+lc851p1n|non guarisce
+1fqjlgxyb|non è sazio
+16dpz65g3|Inserisci un importo e poi tocca „➗ Dividi“
+3mt96hl1|Uaaah
+w4e22cig|Fammi vedere
+10khy8cv2|No, grazie
+376bvf4n|NUOVO
+1eq4y5x45|Attenzione, spoiler
+19fahyi5g|Questa dimostrazione mostra animaletti o effetti che forse non hai ancora. Con la password puoi vederla lo stesso
+sjn0g8w2|Meglio di no
+6razmph9|Novità: coriandoli
+1m7z5mlab|Pocket è bloccato
+1rqf9neac|nascosto
+sp5rrm38|Di solito uno, due più di rado, tre o quattro solo con molta fortuna. I puzzle iniziati escono un po’ più spesso
+1ltbng5fz|Nell’app ci sono molte novità! Posso mostrarti tutto una volta? Ci vogliono meno di due minuti
+1q8nudlgt|La prima conversione era troppo generosa. Quindi di nuovo da capo, stavolta giusta
+sjhigpuh|Ora il raro è raro davvero, ma ogni ritrovamento vale di più
+17a9za2j0|Alla fine c’è di sicuro un nuovo compagno: ne avevi già uno
+e3983tut|di prima ora sono tante casse quante ne avresti avute finora con il nuovo sistema
+tmbu4ljj|fatto
+x3dhkzbt|I tuoi dati sono solo sul tuo dispositivo. Fai un backup ogni tanto o attiva subito sotto quello automatico
+18bsrwxm9|Ogni settimana il
+1oay1u8gy|Ogni mese il
+1oay1ubgz|Ogni mese
+3hmax9f|il
+3hmm5qn|alle
+yj5f7v2b|ogni
+o7kddxrn|giorni insieme
+ml8bbmbo|giorno insieme
+1r5mztvv3|Pezzi di
+6fujf1rb|porta a letto
+yivw6tzr|stanco
+2tdmrov4|attivo
+igwylg30|poi
+10dqd3qjg|ore
+1a07pdev2|Casse giuste
+ymqc7fyx|cura del tutto
+1c66eu7gf|bassa
+o2avuwfu|media
+yj0nqhhf|alta
+14nf9dxuh|molto alta
+1of3j7m46|oltre il limite di
+yni9u654|si gira dall’altra parte
+h4w9m3hv|ronf
+18gq6kput|brontola
+3lup00hy|Lampada
+5olwyx37|Limiti mensili
+1l8w7zfad|Le categorie sono giuste
+164500wkk|Per un errore, dal 22 dicembre una nuova categoria scelta non veniva salvata. È risolto. Tocca ciò che è classificato male
+1pd70u46o|Va bene così
+1a4ydc0my|Una categoria modificata
+nl1tl5et|categorie modificate
+in0i7u3s|in più
+vv8d616b|fino al tuo limite
+1d97e00qi|Da allora nessuna spesa: tutto a posto
+szl5kjl|punti · 🌠 stelle cadenti · 🍀 fortuna nelle casse · 🩹 si ammala meno · 🧳 più tesori dalle gite
+1kkkuda4a|Una vera casa
+3c1ha7a1|Extra
+yjfyk5k5|Prima trova
+1w1gct9hr|, poi c’è da mangiare
+1uejw9rvl|Ogni casa ha la sua lampada, la sua vista e il suo effetto, che vale finché ci abitate. Più è rara, più in fretta cresce la vostra amicizia. Le nuove case sono nelle casse d’argento e d’oro, e chi arriva al cuore 5 te ne regala una
+1xt0e08lc|I mobili hanno effetto finché sono nella stanza. Più sono rari, più in fretta cresce la vostra amicizia. Li trovi nelle casse, e ogni animaletto te ne regala uno al cuore 2
+3769hdeh|Autobus
+3hl2jw46|Musica
+1s1e0xbvv|Dentifricio
+1654jdft5|Bowling
+1j5y8clld|Scarpe
+861spihc|Concerto
+1gul6audw|Spesa settimanale
+376t3z1v|Zoo
+3jh7pqaa|Kebab
+ybin222|Mele
+1e3c0mn31|Caffè
+3768cg9a|Mia
+6ate0ojg|La finestra di prova ora non si carica. Riprova tra poco
+1iumclra7|Novità precedente
+a979qry9|Novità successiva
+1i02uyf4n|Da capo
+1oez1f1kb|Solo dati di esempio: i tuoi restano intatti
+1419mj555|Preparo la finestra di prova
+wnxooqpq|Browser e iPhone
+guvsjof6|Copia link
+otwb2u68|Apri link
+1qzlqs0ns|Pocket ha traslocato. I vecchi link con „geld-app“ presto non ci saranno più. La tua app trova da sola gli aggiornamenti nel nuovo posto
+fni7jrb3|Nella finestra di prova non si aprono link
+guvgrb87|case e 16 mobili sono nelle casse
+syxqet4z|Tocca un mobile o cambia casa
+jdw1ewo6|T-shirt
+8a6qnvw3|Copiato
+2tz50jln|chiede
+7z1vmr8|Français
+1knspcy0|Español
+1aufp0czq|Italiano
+1jylr2f2j|Polski
+1jr6qty9i|Türkçe
+wwttx06o|Scegli cosa va nella schermata Home
+cy92d513|L’ingranaggio
+1747btgu8|Ricorrente, dividi e soldi comuni
+1dez6awee|Inserisci affitto, stipendio e abbonamenti una volta sola
+eaao2mgw|Dividi un conto tra più persone
+1eqdq7f2x|Scrivi e spunta al negozio
+1v1sa9csg|Conto comune
+1q9ow361w|Valute estere, preferiti e cambi
+1n41dvstk|Lampada, livelli e pezzi di puzzle
+ntm3spe|Sistemare nido, casa e mobili
+urbuep57|Un animaletto parte e manda una cartolina
+1mhuelqhy|Scambiare punti e vedere le probabilità
+1q7lm24vk|Scegliere mondi o mescolare da sé
+qzc18hsl|La medicina giusta quando sta male
+7qu1gzg9|Mettergli qualcosa in mano e guardare
+ctwwp66|ti guida una volta attraverso tutto
+qqy7ffg7|Le piccole introduzioni si aprono con dati di esempio. Da te non cambia nulla
+8p20j535|Molto difficili, ma con le ricompense migliori
+g81m1ruv|Li trovi nei compiti, in fondo a „Obiettivi
+l998mx3z|Tocca la coppa
+1tk2v13hn|Scarichi una volta, poi va senza Internet
+kh2bpn8j|Le trovi nelle impostazioni in „Lingua
+6wgntiys|Tocca una lingua
+3olatj8r|Hello
+15p4rdw4c|Bonjour
+yjtugf43|Hola
+yjnf1dh7|Ciao
+3iw30ln7|Cześć
+okkjo58b|Merhaba
+m7jcchrv|Ora regoli liberamente larghezza e altezza
+puegqd8h|L’anteprima mostra le caselle della tua schermata Home
+1e0zgkc9u|Muovi il cursore
+a2lznv7t|Alle casse
+1rj32m4mk|Ti restano Klecks, i tuoi punti e le figure e i design dei calendari
+msh4ki96|Voce salvata
+1se6tyxa1|Snack ricevuto
+32d0j17|Porta a letto
+1rds90csk|Accendi la luce
+1w1lhyolc|A pancia vuota non mi addormento
+1g4r2wng7|Un attimo, sto ancora giocando
+udusbkeo|Prima il mio regalo
+1oeh8o43q|e per la casa
+1dycmgzrv|non conta
+1jitcmxs1|nessun limite
+je2200yy|ti ha tenuto da parte una cassa
+yj0sqb39|ecco
+1a66wxe2y|visti
+pchh9la1|Qui c’è tutto ciò che la versione
+1eugy39v9|sa fare. Tocca qualcosa per provarlo con dati di esempio
+1q0msf7jl|di Amor
+1lbwbpkk2|di Aurora
+1ibz320lg|di Bambus
+1q0i81epm|di Coco
+1q0ps3efe|di Eiko
+1kwhtxtg9|di Faulti
+yitr72fa|di Flatter
+1l06kqj2t|di Flipsi
+1l0efsq5y|di Flocke
+1kirbu8kc|di Fuchsi
+eauap5ud|di Glitzer
+17ltfj9eb|di Glutzahn
+1kbac9wpo|di Glücki
+1lquhqfsv|di Kosmo
+1mk8543xd|di Krabbi
+jidmf143|di Kuschel
+1ltac9oxy|di Kürbi
+eslcqcmc|di Leo
+1q0vytr9z|di Lumi
+1q0qzgtzt|di Okto
+1q0qr6ao2|di Otto
+1bzqrwusi|di Pracht
+1q06gc4li|di Rexi
+165lenxfv|di Rosalie
+iz6zzl9z|di Silberschwan
+1oavbjn9|di Sturmfeder
+1q0e3p6u4|di Tora
+1lh68w9f3|di Uhura
+1lcv3elwd|di Wally
+1lm7z49pl|di Blubb
+1lem8glvt|di Quaki
+nu6m1ive|di Stachel
+1r9btss80|di Hoppel
+1np6mbkc4|di Schnecki
+1bxjrtwak|di Piepsi
+1mtxzwra1|di Klecks
+1lhvqek24|di Turbo
+17smwb29m|di Summsi
+1mn7bsj4h|di Krümel
+1lxy92dsd|di Mampf
+1lu0gcgn4|di Nussi
+1lof3ov7f|di Frack
+1lxsa2lv1|di Mietz
+1lm1o3edm|di Bello
+1q06rodvx|di Rosa
+2sbmt9m5|di Flauschi
+1t5deav7n|Ogni 2 settimane il
+lobqrb81|Ogni 2 settimane, tutti i giorni
+1op8oo3zn|Ogni 2 mesi il
+1op8oo0zo|Ogni 2 mesi,
+2qrig6o4|Ogni 3 settimane il
+so8l4mn6|Ogni 3 settimane, tutti i giorni
+16rd4yqf8|Ogni 3 mesi il
+16rd4ypf9|Ogni 3 mesi,
+1yhe8td3p|Ogni 4 settimane il
+15kixf52b|Ogni 4 settimane, tutti i giorni
+1i89zolvp|Ogni 4 mesi il
+1i89zomvq|Ogni 4 mesi,
+dlbag0k6|Ogni 5 settimane il
+1pymmb4ic|Ogni 5 settimane, tutti i giorni
+urvihwba|Ogni 5 mesi il
+urvihzbb|Ogni 5 mesi,
+1gokcrnzr|Ogni 6 settimane il
+44v41fxh|Ogni 6 settimane, tutti i giorni
+jqczxjrr|Ogni 6 mesi il
+jqczxgrs|Ogni 6 mesi,
+1pb2iw2g8|Ogni 7 settimane il
+b4ryeqcm|Ogni 7 settimane, tutti i giorni
+1shg867c|Ogni 7 mesi il
+1shg857d|Ogni 7 mesi,
+1es7ui5wp|Ogni 8 settimane il
+18bn6wtsn|Ogni 8 settimane, tutti i giorni
+cyfxm1nt|Ogni 8 mesi il
+cyfxm2nu|Ogni 8 mesi,
+1sx8y3wca|Ogni 9 settimane il
+1spqvss7s|Ogni 9 settimane, tutti i giorni
+1oj5ieg4a|Ogni 9 mesi il
+1oj5iej4b|Ogni 9 mesi,
+1hoivpw6i|Ogni 10 settimane il
+7t8x6swo|Ogni 10 settimane, tutti i giorni
+161pxowxm|Ogni 10 mesi il
+161pxozxn|Ogni 10 mesi,
+18kxr11m3|Ogni 11 settimane il
+kjhlfpbt|Ogni 11 settimane, tutti i giorni
+clsudte3|Ogni 11 mesi il
+clsudue4|Ogni 11 mesi,
+c92fme2k|Ogni 12 settimane il
+e2hwnaru|Ogni 12 settimane, tutti i giorni
+7jsxxuto|Ogni 12 mesi il
+7jsxxttp|Ogni 12 mesi,
+cl573aru|Cassa di bronzo
+po6eh4uo|di bronzo: più lunga l’assenza, migliore la cassa
+fhv9da9y|Cassa di bronzo ricevuta
+1baghqlyj|Cassa di bronzo aperta
+gl7msi5y|Cassa di bronzo (regalata) aperta
+16gqbbdrl|Offerta: questa settimana una cassa di bronzo costa il
+17ny526am|La cassa di bronzo ora è in „Casse
+1bqjdmuke|La tua cassa di bronzo è di nuovo tra le casse gratis
+b90aqre|Per la tua prossima cassa di bronzo, valido 14 giorni
+1fb8mizw9|Cassa d’argento
+czrqudan|d’argento: più lunga l’assenza, migliore la cassa
+10rut43br|Cassa d’argento ricevuta
+gxepsc|Cassa d’argento aperta
+v9vzovn|Cassa d’argento (regalata) aperta
+1npi9t00|Offerta: questa settimana una cassa d’argento costa il
+1jpdrzn4t|La cassa d’argento ora è in „Casse
+16qacuj9r|La tua cassa d’argento è di nuovo tra le casse gratis
+1c58q6nvv|Per la tua prossima cassa d’argento, valido 14 giorni
+1788td4gw|Cassa d’oro
+1yzb29yba|d’oro: più lunga l’assenza, migliore la cassa
+xl3obkio|Cassa d’oro ricevuta
+1kteakj6d|Cassa d’oro aperta
+sa1m98lc|Cassa d’oro (regalata) aperta
+ocshfrzb|Offerta: questa settimana una cassa d’oro costa il
+1rlfbf444|La cassa d’oro ora è in „Casse
+7384949k|La tua cassa d’oro è di nuovo tra le casse gratis
+b4632kes|Per la tua prossima cassa d’oro, valido 14 giorni
+_pt|Parte
+_ov|{x} oltre il limite di {y}
+_od|{x} in più
+_l1|ancora {x}
+_l2|ancora {x} di {y}
+_un|ancora {x} fino al tuo limite
+_r| +([?!,.;:])(?=\s|$)=>$1
+_r|(\d)\. (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)=>$1 $2
+_r|(^| )il Lunedì=>$1il lunedì
+_r|(^| )il Martedì=>$1il martedì
+_r|(^| )il Mercoledì=>$1il mercoledì
+_r|(^| )il Giovedì=>$1il giovedì
+_r|(^| )il Venerdì=>$1il venerdì
+_r|(^| )il Sabato=>$1il sabato
+_r|(^| )il Domenica=>$1il domenica
+_r|fino a Livello=>fino al livello
+_r|(al|dal) Livello=>$1 livello
+_r|(del|nel|il) Calendario=>$1 calendario
+_r| e Lunedì=> e lunedì
+_r| e Martedì=> e martedì
+_r| e Mercoledì=> e mercoledì
+_r| e Giovedì=> e giovedì
+_r| e Venerdì=> e venerdì
+_r| e Sabato=> e sabato
+_r| e Domenica=> e domenica
+_r|^compiti$=>Compiti
+_r|\bogni Lunedì=>ogni lunedì
+_r|\bogni Martedì=>ogni martedì
+_r|\bogni Mercoledì=>ogni mercoledì
+_r|\bogni Giovedì=>ogni giovedì
+_r|\bogni Venerdì=>ogni venerdì
+_r|\bogni Sabato=>ogni sabato
+_r|\bogni Domenica=>ogni domenica
+_r|^(✓ )Indietro$=>$1Restituito
+_r|^(↩ )Indietro$=>$1Ripristina
+_r|^mondi$=>Mondi
+_r|^((?!1 )\d+) bloccato$=>$1 bloccati

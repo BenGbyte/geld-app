@@ -1,0 +1,2777 @@
+pocket-lang|tr|66
+376fhm6g|
+1jyjq034d|Pocket
+1ugb48t69|Almanca
+1yvlwevqh|İngilizce
+yy82b4ue|Fransızca
+1tjnj942o|İspanyolca
+1ds8klies|İtalyanca
+1wjfdk9yf|Lehçe
+1ky8hb9zr|Türkçe
+yjx5qph7|parça
+yk04oisa|Kısım
+1ed8l0drn|Paket eksik
+1p04zzpv7|Bağlantı yok
+jbjgwee0|Kaldır
+12sn4d7nh|Dil
+dsubydzb|Diğer diller bir kez indirilir, sonra internetsiz de çalışır. Kendi kayıtların olduğu gibi kalır
+1lvbmwyf0|Başka dil
+ebi83gvy|Hangi dili istersin
+3bt42zav|Yemek
+1ntr8dopi|Kozmetik
+4j7emzp1|Sağlık
+1je4pyum|Giyim
+a8fb5mti|Hediyeler
+u6ujow24|Eğlence
+15er2p8na|İş
+1gswdtc1a|Konut
+2ib3i7rh|Boş zaman
+3h1elcl8|Ulaşım
+17t3dbcug|Diğer
+hdm4oc66|Yeme içme
+1gp50i0is|Konut ve ev
+17ikg4t6h|Ulaşım ve seyahat
+8phnjg50|Eğlence ve boş zaman
+wro1i6sq|Alışveriş ve kozmetik
+1z3x87vj|Sağlık ve spor
+10asjm2b0|Teknoloji ve abonelikler
+xbve45t7|İş ve eğitim
+k2oh5m4y|Finans
+15ghz7zgz|Aile ve hayvanlar
+1wf6admd6|Şimdiki toplam
+n7n4vn2t|kur yok
+3odtmnf7|Kurlar
+3tdq95gf|tarih
+10ft33xv1|Henüz kur yok – bir kez internetle aç
+bsbe51kd|Ortak hesaba
+1san6y3wx|Partner
+1hv726k3w|yatırıyor
+71f4xywc|Ortak hesaptan
+3vygjssq|Gelir
+jr4vev5x|Ödünç verilen
+1ak0gic8o|Kenara konan
+e9m980su|Çekilen
+1wzpopyn4|Giriş
+19f1u2xfz|Özet
+ccgdkqoy|Geçmiş
+xs5c6qiu|Ayarlar
+1b0hraj5j|Pazar
+17l9o57d1|Pazartesi
+bvdaajg|Salı
+1jwe72qy8|Çarşamba
+22tb2wna|Perşembe
+yijwa743|Cuma
+1cfkf17z3|Cumartesi
+3hnmhxf|Pz
+3hn5zs9|Pt
+3hn54kc|Sa
+3hn5ts3|Ça
+3hn5aki|Pe
+3hn3lmb|Cu
+3hnmfx1|Ct
+1dd9f9ime|Ocak
+q36e0gu8|Şubat
+yjix8kyu|Mart
+3ep137bj|Nisan
+3768jk2m|Mayıs
+yjst4tl9|Haziran
+yjst33jj|Temmuz
+15cru84gq|Ağustos
+1p1q0uica|Eylül
+1vkufv3zl|Ekim
+1l574hbt5|Kasım
+1xgk4rned|Aralık
+eqstk3f9|Gider
+jzcnevql|Ödünç
+1izas0u3y|Birikim
+3oltl83m|Bugün
+1e5ih7dnv|Dün
+1rdkkljdp|Geri al
+10t5sr1rb|Yatırmayı kaydet
+4qi9atax|Çekme
+1rky1t5v7|Kenara koy
+3u4eekqi|Ne için? (isteğe bağlı
+1uq1kwd81|Not
+1w86jl7ux|Not (isteğe bağlı
+1jgukp0uq|Düzenli
+1ctv4b8ry|Diğer girişler: düzenli, bölüşme ve ortak hesap
+1byrvofp7|Ben yatırıyorum
+jz5cpj71|Ortak
+e5ox9bxl|Çek
+17vidxrxv|Favorilerden çıkar
+1tnjfbkw0|Favorilere ekle
+1m0j8mzfv|Kişiyi kaldır
+13qmpfs20|Bölüş
+1e7mt5us|Benim için
+1jjy4fhvt|Özel
+r880sv3z|artık favori
+dp4bs8js|Kategori
+qve9lqpe|seçmek için dokun, değiştirmek için yukarı veya aşağı kaydır
+1joixw05o|Kişi
+1sm7fe3lx|Kişi seç
+x84azypc|Yıldızsız olanların hepsini geçmişten sil
+1w5g9cf1p|Geçmişi temizle
+fcce1kfo|Geçmişten sil
+1lb15hnqp|Ad gir
+1p0pvzdtr|Onayla
+gm1tb8ds|kişi seçildi – hepsi tek tutar olarak
+c4v4d9d5|Birden fazlasını da seçebilirsin
+c94ypryj|Favoriler
+147x9a1o3|Son kullanılanlar
+1ix8bxlu7|☆ simgesine dokun, ad favori olarak üstte kalır
+wlx4iodu|Henüz kimse kayıtlı değil. Yukarıya bir ad yaz – bir dahaki sefere burada olur
+b6e7dewg|Son açıklamaları göster
+ez294jt|Yeni kategori
+1lkdyhbvd|Aynı anda en fazla altı kişi
+9jmhe5jz|Favorilere eklendi
+1tvetyo9s|favorilere ekle
+19y9j4qhi|Son açıklamaların burada görünür
+1odqrn1ex|Giderler
+1l9h44muc|Gelirler
+15rfgg567|Filtre
+3765k2l8|Tür
+1tu1ctic|Tüm filtreleri kapat
+1ivq1z7mv|Ara
+184njeqj2|Tutar
+376fwguo|Oca
+3765xgz0|Şub
+3765fi7o|Mar
+3765lyjg|Nis
+376g7obw|Haz
+376g7qbu|Tem
+3765hyng|Ağu
+376ngjmf|Eyl
+376d5hsx|Eki
+376cia5q|Kas
+3767j2ia|Ara
+1x3qc71x|Grafik
+14vrdeoda|En çok harcanan kategoriler
+it5nofcz|Önceki yıl
+1p7nas39z|Aynı dönemdeki giderler
+1ay5bcozm|Önceki yıl
+15c5g10f4|Sonraki yıl
+yjsiwkmg|Yıl
+17l98m1q5|ay
+1sv38lhmb|Bir aya dokun
+eoxufpf|Tüm yıllar
+1bvmmz1y7|En çok harcadığın kategori
+kicx7173|tek seferlik giderlerinin
+1wuunk6ny|İlk
+1g61af341|En büyük gider
+fw6hl24q|Ay özeti
+19sn0rl9d|Ayın rakamlarla. Dokun, kaydır veya Devam’a bas
+19n4ypx9b|kayıt
+1ibfur2k8|kayıt
+376kuv9f|gün
+3ri664jg|gün
+3hmhugc|·
+1dmd4lndz|Harcanan
+tt4yqiu8|günlük
+1pvd7mk4o|Önceki aya göre
+t5ejnzl|harcandı, önceki aya göre
+1gi40c7cd|Önceki ay
+mcbtjk1i|Birikimden çekilen
+wgl99nkr|bu ay kenara koydun
+15yy0ty2i|bu ay birikiminden aldın
+1ipvudvh9|gider ve birikimden sonra kaldı
+ihcrkde9|gelirden fazla harcandı
+18cget3q7|Bilanço
+y3r2gtf5|Bu kadardı
+17k0wfptd|Hoşça kal
+spqopdmn|Bir sonraki ay özetinde görüşürüz
+1914wh7kv|Yıl özeti
+6kfvx33|Tüm yılın rakamlarla. Dokun, kaydır veya Devam’a bas
+1i8hh0ebo|Yıl içinde harcanan
+45d0brxt|kayıt
+yny298l|aylık
+5tlk9v3r|En tutumlu ay
+ykwpgf8n|En pahalı ay
+ef3lop7d|Yılının gidişatı
+y9shxauo|gelirinin harcanmadan kaldı
+6r4zi28y|Sana kalan:
+zbufslzn|yıl sonunda
+lvz5tefc|gelirden fazla harcandı
+3g7okgdg|Teşekkürler
+128ibolwp|Güzel bir
+15p1w7it2|Tamam
+1grqwnxjh|Devam
+19odv3m84|Yılın
+yjku2rot|Senin
+oaat2x6t|Bir kısmını geri al
+zn8n6q1m|tutar
+qgss5ar6|Ödünç verilen · açık
+3010blr5|açık
+15yv5etch|Kapat
+3etcw1m|Adsız
+1x3ay4r4l|hâlâ açık
+8k3rufpz|Hepsi kapandı
+1dgotrc5e|Hepsi geri geldi
+yjyl79qz|Kalan
+1ncfgngw4|Geri
+375ub6ta|/
+1405xd8ic|geri geldi
+1khwzla1w|Şu an kimsenin sana borcu yok
+jimsj4jm|Yakında geri alınan
+16hs6v3o9|Kısmi tutarı sil
+1tt0ff0xs|Kaydet
+10uvpcmde|Bildirimler
+n8t4uk36|Günlük hatırlatma
+187u1adbj|Her gün seçtiğin saatte giderlerini girmen için kısa bir mesaj gelir. O gün zaten bir şey girdiysen gelmez
+1jycpxk5q|Saat
+1xocp2zbn|Ödünç verilen para
+1a2wnqjhr|Ödünç verdiğin para geri gelmediği sürece her pazar saat 11’de toplam ve adlarla bir hatırlatma. Dokununca liste açılır
+rquj7131|Birikim anları
+p6jcborw|Haftada iki kez rastgele bir saatte uygulama kenara bir şey koymak isteyip istemediğini sorar. 24 saat içinde koyarsan – 1 sent bile olsa – 1 bonus puan alırsın
+19dhoez9t|Bunun için bonus programı açık olmalı
+1vfa91bh|Bildirimler yalnızca Android uygulamasında var
+ic92d9pv|Pocket için bildirimlere izin ver
+2y12p836|bugün
+aw3ari5|bir şey harcadın mı? Hemen gir
+10n0izwug|tutar
+1hndjhuoi|tutar
+8s6735r|Yedekleme
+213fobpj|Yedekleme zamanı. İki dokunuş ve her şey güvende
+1ksynygrc|Birikim anı
+veajgz4b|Şimdi kenara bir şey koymak ister misin? Her tutar sayılır – 1 sent bile. Karşılığı 1 bonus puan
+1ua1c1dvb|İyi ki doğdun
+1uzfhggmm|sana bir hediye getirdi – dokun:
+1n5i7zz5b|uygulamada
+1p70cxcfu|Ayın giderleri
+12p6qgzdd|Bu ay harcadığın her şey
+18ughlma8|Ay için kalan
+rb67gg4w|Gider ve birikimden sonra kalan
+y9t4ijdr|Ayın gelirleri
+1tdk3stpl|Bu ayki gelirlerinin toplamı
+12vvij4bo|Günlük kalan
+vx2lp7op|Kalan paranın kalan günlere bölümü
+13oy32nwn|Birikim oranı
+qcx4qmc0|Gelirinden kenara koyduğun pay
+1mlft6qtq|Bugün harcanan
+m7gf2omg|Bugünkü giderlerin
+vydfybd|Bu hafta harcanan
+rk8mvxg5|Pazartesiden bugüne
+5cymm9ah|Toplam kenara koydukların
+18g54171n|Ödünç verilen (açık
+1ciyphf57|Geri alacağın para
+18eq73mrw|Baloncuklar
+wnevout4|Özetteki gibi gelir, gider ve kenara konan. Dokununca ayrıntılar uygulamada açılır
+yslv1no1|Doğrudan gider girişini açar
+1dvg58gcu|Doğrudan gelir girişini açar
+1yjh1h0c6|Doğrudan ödünç girişini açar
+eq29akqe|Doğrudan kenara koyma girişini açar
+3vz3wpmr|Hayvancığın
+1tcxgbs8s|Bonus programındaki yoldaşın. Dokununca koleksiyonun açılır
+1xjyc96ke|Alışveriş listesi
+13cn4r8jc|Alışveriş listende kalanlar – dokununca liste açılır
+1wzyxni1m|Alışveriş
+11w2yoi5a|Bir şey eklemek için alışveriş listesini açar
+b6x4iyg2|Hayvancık ve resim
+v178y8py|Bu ay
+14spnbw7k|Bugün ve hafta
+2x6c2gwa|Toplam
+1u8lji7kv|Hızlı giriş
+1ogn4j1lf|Bu hafta
+sca5ibzh|Açık ödünçler
+3i6xnp87|Bonus programından bir yoldaş seç
+1fjv11xob|ya da „Boyut“ altında widget’ı büyüt
+1fa1sthf5|ya da widget’ı ana ekranda büyüt
+18k5bs6gs|Widget’ta yer kalmadı. Bir öğeyi kaldır ya da küçült
+10korn7kr|En az şu boyutta widget ister:
+zckxluou|Hiçbir widget’a sığmaz
+1clb1ipmx|Henüz boş
+16gkr1ar6|İçerik için çok küçük
+1d7mp19n9|Görmek istediklerine aşağıdan dokun
+c8uruvc|Ana ekrana ekle
+3nwmtco2|Küçük
+17k1sbstm|Orta
+yjkf5siq|Büyük
+1ekd0q41k|Çok büyük
+1gl6fd4sw|Kaydırılmış
+yjq74z83|Üstte
+17k1sfjwx|Ortada
+3n1abllp|Altta
+64iu2akk|Üçgen
+n39i3l1p|Düzen
+yjz44nm3|Stil
+15m8tp834|Renkli
+nenpgjvj|Liquid Glass
+3lov92y|Sol
+3h06dg9u|Orta
+1ih2a8u3y|Sağ
+yjx5dkuc|Metin
+1vezjunv7|Etiketli
+u22xkbf7|Yalnız tutar
+3nsfqx7v|Düğme
+yjkg8sni|Cam
+1l5bdxn2b|yalnız tutar
+1g9st5jel|Widget’ta
+n5lmnl7|Yer yok:
+d0a33tcz|Taşı
+rscwyyzk|önce yoldaş seç
+1k26lq7hd|yer yok
+1xh40g3j9|Arka plan
+oxktt2lk|Saydam
+1u6zjfnhn|Opak
+15m8tllzv|Renkler
+1s1ubszyx|Otomatik
+yjtvu0pg|Açık
+177voewss|Koyu
+18or6hgs6|Yazı
+1ar8glyim|Normal
+gszrosgm|Konturlu
+1yirvbcou|Bunun için uygulamanın en yeni sürümü gerekli
+1jxa7nc64|Daha da büyütmek için ana ekranda widget’a basılı tut ve kenarından çek
+52txe0ae|Ana ekran
+10hyvo7m|Yan yana × alt alta kare
+18iyk087w|Genişlik
+yjrdrq4i|Yükseklik
+3fzd8cju|Boyut
+xf2v0dy1|Kareleri tam doldur
+w9j1dx8f|Önizlemenin kenarındaki çubukları da çekebilirsin
+1guh161cb|Widget
+tigylrvr|Widget’ın
+1a1im4zgd|İçerik
+1omb3ljxj|Görünüm
+8reczlqn|Yeni widget
+1d3i6b4o0|Para birimi
+nvfnwygy|Girişe dön
+sf5cc2xc|Düzenli olanlar
+utbb28q8|Kira, maaş, abonelik veya birikim: bir kez gir, her ay kendiliğinden sayılır
+1jkseb9cd|Para çek
+yj1d8lx9|dahil
+1m5qmefk5|ödünç
+zc44t5gl|Aylık giderler
+16f02fg7e|Toplam
+yenni387|aydan bağımsız
+6dum31pv|Kenara kondu – artık aylık paranda değil
+1dt01uwu6|Baştan beri biriken
+1au12oidg|Tüm aylık artıların toplamı
+1cyn0a7qh|payın, toplam
+1rd55mps3|geri alındı
+1stjdcbqv|Hâlâ açık
+at4pycj8|Geri aldım
+1cz83584w|Sil
+jdhbtwiq|düzenli
+147o24h7|Henüz kayıt yok
+dxshedf3|Sonuç yok:
+1bvu8gtdv|Sonuç yok
+1jy82bakw|kalem
+170s9g12l|sonuç
+1j8nlquji|Hemen
+3768cv9n|dk
+1wgpdixbp|Güncelleme var
+14hvog7n7|Yedekleme zamanı
+1omw7hvel|Yedekleme zamanı
+1futax3dz|Kişisel
+17tyk5mkw|Hakkında
+zytdb5e3|Ortak hesap
+khb5hki6|Ayarla
+1s1gw53pr|Language
+1kpr74y6k|Sıralamak için tutamağa basılı tut
+1atcd8w6|Basılı tut ve taşı
+st86v4k2|Düzenle
+puah1imu|Kategoriler
+1fs3ie3q1|Para birimleri
+1aa4a2s6k|Tüm toplamlar ana para biriminde gösterilir. Giriş ekranında simgenin üzerinde yukarı veya aşağı kaydırarak favoriler arasında geçersin. Diğer para birimlerindeki kayıtlar kendi gününün kuruyla çevrilir ve sonra değişmez
+nvtj6c4y|Favori
+1g67p3rqx|Sent girişi
+180om3sss|Her rakam bir senttir: 1 yazınca şunu görürsün:
+1lp9g8319|Yeni gün başlangıcı
+18hfvqq5m|O saate kadar önceki gün sayılır – yeni kayıtların tarihi, görevler, takvim kapıları ve ay değişimi için. Sık sık gece yarısından sonra yatıyorsan kullanışlı
+1us0q6gg|Giriş ekranındaki 🛒 düğmesiyle ve widget olarak hemen elinin altında. İşaretle, yeniden ekle, bitti
+rndpg0ge|Uyarla
+12hjbj727|Alt çubuk
+1i3ba8hxx|Kenardan uzaklık
+21s821hx|Yoldaş ve sesler
+yjzvsc40|Sesler
+1inn1jjh3|Hayvancık
+1h64q0sum|Tuşlar
+3765hens|Kapalı
+1e6z973xd|Veri ve güvenlik
+3vjgoacw|Uygulama kilidi
+1l46onyvm|Açılışta uygulama şunu sorar:
+5s051o1q|Kilitleme süresi
+unmu4zz9|Tüm kayıtlar bir dosyada – örneğin telefon değiştirmeden önce
+1mytjmc1w|Dışa aktar
+1lw2gbxj7|İçe aktar
+qopphv89|Yedekleme hatırlatması
+vsuld74f|Otomatik yedekleme
+4i40m4xc|Şimdi zamanı
+1f0fa0d2v|Zamanı geldi – dokun
+r2y5n9ix|Sıradaki
+1phft5mta|Eğitimler
+1qd7d21yb|Tüm uygulama ya da tek bir konu
+9gwqinyj|Göster
+xpy622gm|Tüm kayıtları sil
+1yh22s216|Gerçekten her şey silinsin mi
+1nmwgxc2|Emin misin? Bir kez daha dokun
+i9oze7g3|Yardım ve güncellemeler
+1eeyyjhe3|Birikim planları · kenara koyma
+1trx9za4e|Birikim planı
+18lstspq5|Otomatik kenara konan ve artık aylık parana sayılmayan para
+9sbh8kem|Katkım
+1k7owg3mz|Ortak hesaba düzenli ödemen. Aylık parandan düşülür
+1y2wc7w54|Katkı:
+1awht167q|Ortak giderler
+1dy3os4as|Ortak gider
+1kbfp1hxb|Örneğin ortak hesaptan kira veya elektrik. Kendi aylık parana dokunulmaz
+1uzfjgmqq|sıradaki:
+3r3frn8h|hafta
+1gt1ealnh|hafta
+3h1hrwaw|ay
+3ncg9dnh|yıl
+1p8cov15n|her hafta
+15j29vta9|her yıl
+3b6rgoq|her ay
+1eafcc133|haftada bir, gün:
+1s01j79sn|yılda bir, ay:
+gfyld9dv|her yıl, ay:
+1859cocgi|bu ay
+nq210tg1|uyarlandı
+s61or7kj|ilk ödeme
+16vo80v2b|Bitenler ve planlananlar
+18dv3xrfj|Bu ayın toplamı
+6r2gymki|Haftalık
+1tuw9zmy2|Aylık
+if0rxbkd|Yıllık
+1tlhu3gi4|Açıklama (isteğe bağlı
+13yl2auk0|Yılın ilk ödemesi
+16t2anl7f|Sıklık
+1ggpwz4i8|Başlangıç
+fjiqk3vd|Ekle
+1ag00ehjr|Ayın kalemlerini görmek ve düzenlemek için bir baloncuğa dokun
+1d8h37wu6|Dağılım
+kqyrtrgr|Sabit giderler
+z1aj6dmj|Daha az göster
+12u3igd53|tane daha göster
+6f26eetw|Bu ay henüz gider yok
+1pxj3qzab|Nereye harcandı
+k6io6zdp|Bu gün henüz gelmedi
+n4t7dxqb|O gün kayıt yok
+1926oauw8|Bu gün için gir
+3tu2kxiv|Ölçek
+gaeadt9b|Günlük giderler
+376e69nx|Log
+1g3806wpm|Tüm aydaki tek giderler
+fq63iven|Bu ay gelen her şey bu kalemlere dağılır. „Kalan“ hâlâ duran paradır – ne harcandı ne kenara kondu
+13wflkd63|Ekside
+17o8ru56v|Kalan
+iykfamsq|Artan
+xn3vinlj|Para nerede
+3hn5gko|Sen
+1gmic8cow|Sabit masraflar
+16mzu0gk0|Bu ay henüz kimse yatırmadı
+b6jkfs7s|Bakiye
+ic3m1cg4|Eksidesin
+1fzmenllz|Ekside bitti
+1jsd0zke4|Bu ay kalan
+1tyu6z4nm|geri ödemeyle
+1s51jn8w8|kenara kondu
+1uplao7y|çekildi
+1i0vir9ot|ortak hesaba
+1k1xyqvf3|günlük · kalan
+yjx28igi|gün
+1vqnr1n1z|harcandı
+bvrjol27|Bu ay
+m6h36d8f|henüz kenara bir şey konmadı
+a7czko9c|gelirin kenara kondu
+1gfl90iqw|Ø günlük
+14ygtptc9|sabit masraflar hariç · dahil
+1t01t3ia0|En büyük gider
+f0zg5q3|Önceki aya göre
+9bw9fiw8|Görünüm
+1cmjdn1|Kur yok:
+1s8gwc1dr|bir kez internetle aç
+15rh11xl|Kurları güncelle
+f3yoz5rt|Ara, örn. dolar veya USD
+n81f9otm|Para birimi seç
+miina0iw|Para birimlerin
+24o9ku1k|En üstte ana para birimin durur – uygulama tüm toplamları onda hesaplar. Değiştirmek için başkasını yukarı çek
+4pq08ehm|Başka ekle
+uggls8b2|Ana para birimi
+w3bh1oiu|Para birimi bulunamadı
+sors9rwb|Tüm para birimleri
+1iculu2vw|Tutarlar aynı kalır – artık para birimi:
+14qf8tlrj|düzenli tutar artık şu birimde:
+12bgjfll3|düzenli tutar artık şu birimde:
+1qfd171tn|Şimdiki tutarların ne olsun:
+4ft1kxhz|
+3hn9eos|Şuna çevir:
+1xr84f8w|
+1me4x4i7a|Her kayıt kendi ayının kuruyla çevrilir. Asıl tutar, birim
+kn5vmlnb|, görünür kalır; düzenli tutarların birimi değişmez:
+x9u1315p|
+9m2ihnkx|Yalnız simgeyi değiştir
+mj353z4b|Rakamlar aynı kalır. Uygulamayı zaten şu birimle kullanıyorsan doğru seçim:
+14w59jxbv|
+8ga59v3v|Vazgeç
+jx8n2ib6|Çevriliyor
+1ireazg|Kur yok – internetle yeniden dene
+1iuma6tct|Hepsi:
+1y4h6bjqz|Açıklama
+1faua661g|Standart
+3ldu1mo0|Okyanus
+yjwhcrjd|Orman
+1cp9kq6k8|Kiraz çiçeği
+femr789i|Altın tozu
+50idhcs4|Gün batımı
+1x75mu7az|Kutup ışığı
+1c05i6psx|Lagün
+1hjstb05k|Tavus tüyü
+89alt5zp|İlkbahar
+41yca4t6|Orman derinliği
+bhi78pg|Uzay
+1cf3unz27|Neon gecesi
+1jh2tuw5i|Derin deniz
+1cka19c7u|Tarih öncesi
+1yeep6roz|Kor yuvası
+169992zdf|Fırtına tepesi
+hva1ha9w|Ay gölü
+1dr92f7nt|Kozmos
+1r4zi432h|Işık büyüsü
+107f6q0vy|Kış ormanı
+17gua2oyo|Yılbaşı gecesi
+2shkfpdd|Kalp çarpıntısı
+1x9yw0nnj|Paskalya çayırı
+132lynkba|Yaz plajı
+kf0eso6i|Balkabağı gecesi
+yjmme7px|Mavi
+f5gt98fy|Mor
+1jr6npq9e|Turkuaz
+yjkhtut0|Yeşil
+1bq4rh1sl|Turuncu
+yk0bi1m5|Pembe
+yjka854n|Altın
+1ihlmqc6a|Grafit
+376mrw4g|Kırmızı
+88oxtj7v|Mercan
+1exs8oang|Zümrüt
+yjkgj34r|Kor
+1gy0txzq5|Gök mavisi
+1jfc0diy8|Gümüş
+rolh1baz|Açık altın
+3f8wgpa5|Kırağı
+yjytoi96|Gül kurusu
+1gob684am|Su
+1s9z28mzw|Pastel
+yjtugk4s|Ahşap
+yjpj9rp9|Neon
+17pqz8r5l|Mermer
+1rwjsm0uy|Yıldızlı gök
+18b8yytn|Şeker
+3tdthcb6|Taş
+37621mc8|Buz
+yjqwu7x3|Lav
+3r3727zb|Bulut
+1bfx11ypa|Sedef
+1d2vaqw7c|Kuzey ışığı
+1blfeu21q|Galaksi
+7spw0k6o|Fener ışığı
+14accf4kq|Kalpçikler
+ye78f5jb|Paskalya yumurtaları
+yjzjx9mz|Kum
+1bo6qgo1e|Balkabağı
+3ckwrj7v|Yaprak dökümü
+1abv8bypy|Ateş böcekleri
+en93qr3j|Kayan yıldızlar
+3aoa9oke|Kabarcıklar
+rbqjsbs9|Kelebekler
+16cjm74xg|Kıvılcımlar
+15olrln37|Tüyler
+1vcq21frd|Ay parıltısı
+wk2uu75|Kuzey ışıkları
+87wo7qyy|Kuyruklu yıldızlar
+11nk83pp9|Süzülen ışıklar
+o66t2sko|Kar yağışı
+14v9kzz2b|Havai fişek
+nf0jxvgb|Çiçek yağmuru
+3etj5uao|Martılar
+mx9fdfif|Yarasalar
+10ia6ycr8|Işıltı
+1eis7pnyd|Kalpler
+1iwk70en0|Yıldızlar
+1bgchso5c|Yapraklar
+18homkohe|Çiçekler
+11xg5w47y|Balonlar
+1k80ysluf|Konfeti
+3khlq3fp|Notalar
+zp9r0ba3|Para yağmuru
+1im0w7zkt|Gökkuşağı
+8wh6r3w3|Kemikler
+3eyy3okc|Ateş
+1joitc5q7|İnciler
+hh87gemk|Kutup yıldızları
+g791gouw|Işıklar
+1jydsihr9|Kupalar
+v4gn1xul|Kar taneleri
+1v73d9e72|Deniz kabukları
+1q3idcedw|Balkabakları
+3hma4wmm|Çilekçik
+yjtagjnd|Kurabiye
+1ebwm1nhb|Pasta
+6nxm9yd0|Pamuk şeker
+aznpuj61|Altına hücum
+1cz37x577|Neon şehir
+19u3eb7bn|Ejderha ini
+eufch9ot|Kış büyüsü
+1qw7eu04o|Vurgu rengi
+12kzxh63k|Efekt
+15zkc1t6r|Mama
+1rczsb2q4|Sıradan
+1j7d59cx6|Nadir
+12v5da969|Destansı
+6xxbv62|Efsanevi
+16exnhq7q|Gizli
+1se5mpcmi|Özel
+18j326jxt|Bronz
+1cpgckwpg|5 gün onayla: „Hepsi kayıtlı
+saozvu1y|Hayvancığını 5 gün bul
+1320alwpw|Hayvancığını 3× ipucu almadan bul
+b0bbk785|Uygulamaya 6 gün bak
+1kueztgyq|3 gün dört bölümün hepsine uğra
+ihpokljf|3 gün üst üste onayla: „Hepsi kayıtlı
+d9liebid|2 gün kenara bir şey koy – ne kadar olduğu önemli değil
+1alhj1cl4|Bu hafta 25 puan topla
+xu1imh63|Özete 5 gün bak
+10rclq3rx|Geçmişe 3 gün bak
+14vfaa6hs|evin sayesinde
+c18ebq4e|Yoldaş
+whybxcys|daha az
+1ycri84ti|Kenardakinden çekme
+1aket6dsd|çekme için
+1c0vi2znl|Birikim anı değerlendirildi
+jo7v86dq|Kenara konan silindi
+z4wgw14b|Kenara konan geri getirildi
+7f2zi9y3|Çekme silindi
+oyci9idq|Çekme geri getirildi
+nz6p98om|„Hepsi kayıtlı“ onaylandı
+14vgxqmfs|Onayladığın için teşekkürler
+11gqhzdln|şunun yanında: „Aylık giderler
+1e4hqa5mv|bu ayın yazısının arkasında
+wj16gveh|şunun arkasında: „Kalan
+16dt1w2i|dağılımın bir baloncuğunda
+zjknvoyu|ancak bu ay kayıt varsa
+1sx8vt9ib|bir göstergenin arkasında
+1k6yd5qus|günlük giderlerin yanında
+8xh5yjjd|şunun yanında: „Nereye harcandı
+4jyx5se2|ancak bu ay gider varsa
+1f1eakznr|yıl özetinin yanında
+nltallpp|yılın ay listesinde
+1a3sua68u|yıl toplamlarının yanında
+yjs150hq|şunun yanında: „Kenara konan
+169g0th77|şunun yanında: „Para çek
+1pq8z31qr|düğme ancak kenarda bir şey varsa çıkar
+1c89a34hq|aramanın yanında
+15t26va22|filtrenin yanında
+543i585g|takvimde ay adının arkasında
+wnijw9iv|takvimde bir sayının arkasında
+ogeas9pn|önceki ayın takviminde
+kqejlqo|Takvimde bir ay geri git
+1p1po9rzn|ancak önceki ay kayıt varsa
+s8nl3l95|takvimin ay seçiminde
+k5pjkp85|Takvimde ay adına dokun
+ek72q5pr|kayıtlarının yanında
+w5kb1gyu|ancak en az bir kayıt varsa
+qgx58mbo|dilin yanında
+cql4tex2|ortak hesabın yanında
+1u82adzcl|alışveriş listesinin yanında
+kpjt9j2r|kategorilerin yanında
+nsy5tys|eğitimin yanında
+ge9lilbb|para biriminin yanında
+1flf7l686|widget’ın yanında
+1jvixovnp|yalnız Android uygulamasında
+1oofm9f4l|şunun yanında: „Liquid Glass
+lybjpmbi|web uygulamasında widget saklanma yerinin yerine geçer
+g2oal69y|bonus programının yanında
+16wio24p6|güncelleme aramasının yanında
+pd79s4bi|şunun yanında: „Dışa aktar
+rmmvi5st|şunun yanında: „İçe aktar
+upikjm8u|İpucu
+8043wgxa|İkinci ipucu
+11gb56cv6|Saklandığı yeri göster
+1n7t8bkwe|saklandı! İpucu ister misin
+ed8zg7j1|Az önce buradaydı:
+1vy440eu4|… İpucu ister misin
+zi3i1ae0|Sadece izler kalmış! Yardım istersen „İpucu“ya dokun
+3rpt1cz6|kendiliğinden yatmaya gidiyor
+1ygxytrw5|yoruldu ve şimdi yatıyor. Yarın sabah yeniden saklanacak
+1gkzqbyxc|Saklanma yeri
+l23w3y6g|bulunamadı – sıradaki
+1c3g96wva|yerinden çıkarıldı
+1qqw0bi28|bulundu → buluntu
+vfogfe6s|bulundu! Saklanırken
+gtitp9dh|bir şey keşfetti – dokun:
+pbxic95l|başlangıç ekranında
+1kf1wskbm|İşte! Kulakçıkları görüyor musun
+gh50oo8g|Buralarda bir yerde
+eks9qkl4|Hayvancığın bir yerlerde saklanıyor
+yjwki7il|Dünya
+1kdxjzzn5|Geçersiz şanslar
+gagknxlr|viewBox
+17wz1ewqg|Çift çıktı
+eo8h0d55|Şanslı vuruş
+3ly4fnv1|Seviye
+9deks8ti|şu seviyede getiriyor:
+1a6vfc1ln|ilk yardım çantasına (dayanma süresi
+14mvh8gng|Hayvancığın için atıştırmalık – ücretsiz ver: „Hayvanlar
+1d9ku187g|× ücretsiz mama
+100v30qt2|Beslerken puan harcamazsın
+3nz5txcf|Sandık
+16mld0mma|İlk yardım çantasında – dayanma süresi
+1ohugip9|Sandıkta bulundu
+1syok5fbj|Bununla tek tek yapboz parçası dileyebilirsin
+m17h9y58|Yuva için yeni – hayvancığın daha güzel rüya görür
+10ctmlsgm|Evin için yeni
+ag0k003s|Yeni bir ev
+18gthuhs1|Kupon
+f1ngp9ml|Sıradaki sandığın için:
+gtdr9lc1|– 14 gün geçerli
+18ir2fhnz|Yonca
+fd67v7yr|Sonraki 2 sandığında daha çok şans
+1jdt96cvu|puan
+1j17pcb49|Hemen eklendi
+rfh1eptt|Sandık (hediye) açıldı
+1snofri6e|Sandık açıldı
+50gl3i3m|Bunun için eksik:
+1m95fo1x|Şans artışı ×
+1tcg2hu16|Açmak için dokun
+3o5avgpi|kart
+1e3qwtebc|kart
+inx9ju8e|Tekrar
+41cpf2w0|Sonraki için dokun
+80ekanhz|Özet için dokun
+1j1mr8vg7|Buluntu
+ukmwkurq|Özel bir figür
+1tw7ygito|Seviyesi yok – hep seninle kalır
+13sek3cdi|Şimdiden seviye
+1nt3o6oe6|Gizli yaratık keşfedildi
+fpfaplcr|Yapboz tamam
+1ve1in121|yapboz parçası
+lwwdw8uk|yapboz parçası
+n904ipuh|En yüksek seviyeye ulaşıldı
+1r5ngh8w6|parça ·
+19yo4z973|açmak için
+376cnvx3|Yeni
+10sn5m0xk|× ücretsiz
+3rldsk4q|parça
+l2oofskm|Kapatmak için herhangi bir yere dokun
+cb1oviy8|kart kaldı
+1r64ni8bm|kart kaldı
+zekr5mus|Son kart
+muon35ux|Orada bir şey kıpırdıyor
+ozciwnfj|Küreye dokun
+1j3koduzm|EFSANEVİ
+1ctr27j5x|Bir daha
+16kyoqx85|Az kaldı
+1sotu1l45|canlanıyor
+1xorqrfmb|Peki … uyandım işte
+pvomohy9|İlk kaydını gir
+jpgckqgs|İlk kez onayla: „Hepsi kayıtlı
+s4op5oao|Hayvancığını saklandığı yerde bul
+10t51d5ph|Bir kaydı düzenle
+jeg8be1|Kendi kategorini oluştur
+oiqfdtuz|Bir hızlı girişi sabitle
+kc0jlbbx|İlk kez kenara bir şey koy
+1sd9p50ee|Başka bir gün için kayıt gir
+12blkmdmt|Liquid Glass’ı aç
+1r51omozm|İkinci bir para birimini favorilere ekle
+kk51b49s|Düzenli bir tutar oluştur
+1fcsfgwd8|Geçmişi filtrele
+1ee4xwzgz|Bir ay özetini sonuna kadar izle
+29vds0vk|Verilerini yedekle: „Dışa aktar
+1jz27oc4m|Ana ekrana bir widget ekle
+1l8pagx33|Uygulama kilidini kur
+1evd96rpf|Birikim anlarını aç
+250xtz9b|Geçmişte bir kayıt ara
+f9c2huvi|Hayvancığını gıdıkla (şurada dokun: „Hayvanlar
+1uz9ipthx|Hayvancığını besle
+1avbnzhof|Başlangıç ekranında hayvancığına dokun
+15tr3foto|Bir kapı aç:
+386jbirm|İlk sandığını aç
+19pvhxinc|Bir tasarım dene
+2cg97d8x|Widget düğmelerine bir tasarım ver
+1gshy3gy4|Hayvancığını widget’a koy
+1979vsarg|Hayvancığından bir ödül al
+odzwzr23|Hayvancığının ilk yardım çantasına bak
+1gf3ljemo|Hayvancığının eline bir eşya ver
+t51fhqs2|Adını ve doğum gününü gir
+1282gm9x1|Mama kutusunu aç
+c7kq95cj|Ses ayarlarına bak
+1xmbwb77x|Başka bir uygulama simgesi dene
+1p8kun8n4|Bir tasarım kategorisini aç
+1gk2d63mx|Hayvancığının yanındaki eşya bölmesini aç
+owta6oj8|Yeni alışveriş listene bir şey yaz
+gjfhe6nq|Uygulama turunu yap
+w4y01egs|Girişteki „Düzenli“ye bir bak
+1bhus3dkd|Bir tutarı biriyle bölüş
+ich57jn1|Hava kararınca hayvancığını yuvaya götür
+1ka7cz4f6|Bir hayvancığı geziye gönder
+wzbsw7if|Hedeflerine göz at
+1k69yp2wy|Hayvancığının üstündeki lambayı kapat veya aç
+kfesss9s|Bir kategoriye aylık limit koy
+h2lc8fbz|Eski bir kaydı „Bugün tekrar“ ile gir
+1q1wrs88i|Hayvancığın için evlere bak
+1oyg4rv7f|Bir mobilya yerleştir ya da kaldır
+tqz6vb1d|Dostluğunuzun nasıl büyüdüğüne bak
+v0pthn63|Test penceresinde bir yeniliği dene
+vzezwe8g|Yeni Pocket bağlantılarına bak
+jqxetr5|Hayvancığını tuşların üzerinde zıplat (başlangıç ekranında dokun
+13mng4cnq|Hayvancığının bir numarasını izle (birkaç kez dokun
+fakfymmy|Usta hedeflerine bak (en altta: „Hedefler
+1s3f94de9|Widget’ını istediğin boyuta getir
+hdj5g3w5|Odada bir mobilyaya dokun
+ohvbkoou|Yedekleme hatırlatmasını kur
+2znl07fl|Otomatik yedeklemeyi kur
+s947tw46|Haftanın görevi · her pazartesi yeni
+jnuq7dw3|hayvancığın
+14fvue1op|5 kayıt gir
+y65dlju3|3 kayda not yaz
+3766yxt5|Besle:
+mbwcx0kq|
+1dy55fkn8|Gıdıkla:
+1r9lt6py1|, 2 gün
+vl2i3ye6|Özete 2 gün bak
+i4f3ljzn|Geçmişine bir kez göz gezdir
+1fb12r9h5|Kenara bir şey koy – birikim planı da sayılır
+3f1pqdad|Bul:
+3i2j5hbv|Yuvaya yatır:
+vjbhyspc|(1×)
+150gkn3jf|Bir sandık aç
+srvcv2c4|Alışveriş listesinde bir şeyi işaretle
+14is8o949|50 kayıt gir
+bjqvksig|Hayvancığını 20× bul
+ygi5ra6g|20× onayla: „Hepsi kayıtlı
+16cedknkf|10 sandık aç
+1paqf5d11|5× birini geziye gönder
+1k4mlx4gc|Toplam
+qruci4qq|kayıt gir
+1lmtu9u4e|
+1ygeqyzev|ay kayıt tut
+1d97yofip|Bir ayı artıda kapat
+18oq43mx4|
+g5z2x08e|ayı artıda kapat
+1c2uar01a|
+nhgtmyi|ayda kenara bir şey koy
+h5im7s68|
+hv7slz29|ayda verilerini yedekle
+3to2ztkl|
+wwxccxe|ay özeti izle
+184ff3apq|
+1squ0svnn|× ödünç verdiğini geri al
+376hcepa|
+1nxwrrqd6|yoldaş edin
+124umgrix|Bir yoldaşı şu seviyeye çıkar:
+376he2ge|Çıkar:
+10fi8oyyc|yoldaş → seviye
+1s1vwk3q9|Bir yoldaşla en iyi dost ol
+v2uy0kja|En iyi dost ol:
+1ngnknap0|yoldaşla
+ylehzqmy|
+15c6ksq86|farklı rüya dinle
+1ja1qf2i6|Topla:
+1gbixyr5p|yuva eşyası
+hzlyta1g|ev için mobilya
+zlngj7z3|Sahip ol:
+f8oxs7bb|farklı ev
+aw231hkx|farklı kartpostal
+z5k8nm9q|Bir dünyayı tamamla
+1s4auqnxv|Tamamla:
+1grna78hy|dünya
+h4kg73y7|Bir takvimin tüm kapılarını aç
+qk3t8hbj|Tüm kapıları aç:
+1xdarhxmd|takvim
+14k1qly7e|ayı üst üste artıda kapat
+376e8bfb|
+10s66gmbm|ay üst üste kenara bir şey koy
+3oo7f5h9|
+1m59rxag0|ay tüm limitlerine uy
+1nfuz3o3m|Limitli en az üç kategoriyle sayılır
+1b8hj5q4c|Onayla:
+12dpx8tm9|gün üst üste „Hepsi kayıtlı
+1j5yp7gps|
+1dv6rfu0|gün üst üste gidersiz geçir
+1ffr1biyq|Her birini „Hepsi kayıtlı“ ile onaylarsan sayılır
+1mej1k0eo|Tüm numaralarını izle:
+15z4uug7k|yoldaş
+fe4ar9ov|numara izledin
+kmhx15xx|Tüm gösterileri izle:
+cskao9fb|eşya
+13qmz24nm|Her eşyanın üç gösterisi var
+llxaedkj|Başlangıç ekranındaki 8 yaramazlığın her birini 10× yaşa
+1470ykb55|Tuşlar, saklanma, denge, itme
+10l2h8x6h|Hepsini çıkar:
+1y7otxe9c|sıradan yoldaş → seviye
+1rz927gxa|nadir yoldaş → seviye
+1rtb0y28m|Hepsini edin:
+igm4dyys|gizli yoldaş
+1rmtih7br|Usta hedefleri
+1rd8dwti7|Usta kupası
+7tvmr5ct|Kupa konfetisi
+6kskngbe|Kısa bir uğrama
+1nwm467j3|Bu ay kenara bir şey koy
+xqqrj1mp|Aylık yedek: verileri dışa aktar
+94nfscwm|8 farklı günde bir şey gir
+1bi6sq1x5|Düzenli tutarlarını gözden geçir
+cu57dhbn|3 rüya dinle
+1cp421uvu|İlk yoldaşını seç
+1fmpmju1|„Hayvanlar“ altında dokun ve seç
+1roh6y8q2|Ödünç verilen geri geldi
+1re7jf96z|En az 3 gün açık kaldı
+1g1dmd6sa|Ödünç para geri geldi
+1ooms9fr7|en az 3 gün açık kalan her kayıt için · haftada en çok 2
+qkn9l0v0|Ne kadar olduğu önemli değil – birikim planı da sayılır
+9fy4t1uh|Ay özetini sonuna kadar izle
+tx0zi4qy|Bir ay rozeti kazandırır
+a06aukys|Aylık yedek
+1wvj2qb13|Otomatik yedeklendi
+1i1krjf5p|Ayda bir – otomatik yedekleme senin yerine yapar
+15jg58zn5|Ayda bir
+o8tezut0|artıda kapandı
+n2fdz755|İyi idare edildi
+5ns8kkxa|Hepsi hâlâ doğru mu? Abonelikler kolay unutulur
+4zfr9msq|Rüyalar bir haftaya kadar birikir
+1qq3f8h93|Artıda kal:
+piwnqz27|
+16ezdp1zp|Şu an
+e8wijosy|Hesap ay sonunda
+djkiu9tf|Birikim anı: kenara bir şey koy
+zihq0bzr|Yarına kadar
+1gw9jxztv|Teselli et:
+fpd0cuyk|, bugün bir kez
+xz55pntj|hâlâ saklanıyor – önce bul, sonra dokun
+1cboe1dsd|Dokunman yeter – burada yukarıda, „Hayvanlar“da veya başlangıç ekranında
+14q1czndn|Bugün özete bir göz at
+ld24f72v|Bugün geçmişine kısaca bak
+8zx5yy94|Bugün bir şey gir
+avx9j25i|Birikim rotası: 10× kenara koy
+9pdfd9dx|Haftada en çok 2 sayılır, birikim planı da dahil · çekmeler oranında geri götürür
+1ia81vqeg|Uygulamaya bak:
+1rr9ueqze|gün
+1kueqyzs1|Ara vermek sorun değil
+1q05yd2u8|hedefe zaten ulaşmıştın
+1pqawvpgz|Hepsi için tek ödül
+1rd1xs2be|Bonus programında bir ay
+1me3q9s28|Pocket ile bir yıl
+ix06yk80|Her yıl baştan başlar
+96l5n78d|Başlangıç tamam –
+1f18m0ae|görev
+19aaayrxl|Ay rozetleri: bronz sandık
+twrkz2ha|Usta hedefi
+fhuk01e3|Usta hedefine ulaşıldı
+1q5p3sdht|Sandık alındı
+153apx983|Sandık seni bekliyor: „Sandıklar
+1co5vk9c1|Düzenlemek için bir kayda dokun
+1mp11fjil|Önce bir kayıt gir
+1s1ltprvv|Dokun:
+hvgvwcre|ve hayvan menüsü için basılı tut
+38h78io4|Önce bir yoldaş seç
+1s74ko6wy|Notun yanındaki saate, sonra şuna dokun:
+1w0dbu9jt|Bir tutar gir, sonra şuna dokun: „➗ Bölüş
+cm12dpa5|Ay özeti yeni ayın ilk günlerinde görünür
+10p7x9lnb|Birikim anları yalnız Android uygulamasında var
+1oyc592uc|Önce bonus programını aç
+1walzdijk|Görev tamam
+2p1wsl5d|görev daha tamam
+g6htxg3a|Noel takvimi
+1da20vvmp|Mutlu Noeller
+dplnmvn1|Yeni yıl takvimi
+1w7beplfv|Mutlu yıllar
+1wrtv3fgv|Sevgililer Günü takvimi
+1kf12l1cz|Sevgiyle
+1nx4p44mw|Paskalya takvimi
+cksaqqdk|Mutlu Paskalyalar
+1eo1hski|Yaz takvimi
+74krutgn|Güzel yazlar
+v6zs783s|Cadılar Bayramı takvimi
+6b06fenq|Mutlu Cadılar Bayramı
+yjpej3tp|Kalan
+1onr32tzx|Bugün son gün
+1a46163en|yepyeni bir şey
+8kzkeb5j|Sonunda
+r8b50mt2|kaçırdığın kapıları sonradan açabilirsin
+1s5g6nzqp|Kapı
+1tmy0zlv|evin için (yalnız burada) ve
+45tt508g|bir mobilya
+wa7li8o|yeni bir ev
+16ecvoyxm|yuva için
+ncsrikds|gümüş sandık
+lqsgfjjb|altın sandık
+yg21vav6|Bu kapı ancak şu tarihte açılır:
+1ehsy0jox|Bunu geçen seferden biliyorsun. Karşılığında:
+1396rud6l|hayvancığın için atıştırmalık
+1m6gnqxuj|beslemek için: „Hayvanlar
+naesltb7|ilk yardım çantasına (dayanma süresi
+aaqhoyvm|Son kapının ardında özel bir figür bekliyor – hep seninle kalır
+fgbc10ko|Paketi açmak için dokun
+1porft1oh|Devam etmek için dokun
+mm5ya89w|Bonus görevleri
+db3hvu34|Of … canım yandı
+10chuz1lz|Hiç iyi değilim
+pf7vvvcp|Hâlâ hastayım
+1mbcjcnt5|Hâlâ çok karanlık … ışığı yakayım
+7a482ote|Günaydın! Işık açık
+1wyk88isi|Aa, dışarısı hâlâ kapkaranlık
+18r32gnnh|Hava kararıyor. Işığı yakayım
+1a1030fpj|Böyle daha rahat
+11fjmk0gi|Işığı aç
+1d8nko21s|Uaaah … sabah oldu mu
+1ytc3cmd8|Hm? Ne güzel rüya görüyordum
+17w27045y|Beş dakika daha
+yjzwu95n|Şşt
+1be8m12d|yatmıştım bile
+1d6vi4xb9|Esniyorum … ne oldu
+170p06fm|saklandı
+df7kuhkl|Usta hedefi „
+zeiycy24|Gizli hayvancık
+1g1ic1c1i|Takvimde sürpriz figür
+szm97lpp|Takvimde sürpriz
+7b807wf|yalnız etkinlik sırasında
+3htuzk94|Bonus
+1xyommgoy|Bugünün hepsi kayıtlı
+6zydzp3f|puan – hiç harcamadıysan bile
+1u9dimbb|Hepsi burada
+1wuhf5sq2|Hiç harcama yok
+usf9qafq|derin derin uyuyor
+ygqz2z45|yerde uyuyor
+hfvki1z1|yoruldu, yakında uyuyacak
+1d2parhw3|yoruldu ve yuvasına gitmek istiyor
+pl9sn19l|bir yere saklandı
+a5jkx2t4|keyfi yerinde
+1qc27foi0|seninle geçecek güne seviniyor
+1gm2uilaz|şunu bekliyor: „Hepsi kayıtlı
+eixhy7m7|Puanlar düzenli olmanın karşılığı – asla para harcamanın değil
+1ug55p5sv|yaralandı
+1mqycomgq|hasta
+8l3v6jun|acıktı
+1a7r5eq6|Rüyaları dinle
+19tay2aec|Rüyayı dinle
+1ikvpc3i1|Valizi aç
+3mslur6h|yeni ev
+8empuq2|Yeni ev
+nj2t66ou|yeni mobilya
+r0qd5ar2|Yeni mobilya
+1h1gh5gaa|yeni hayvancık
+mdkm34d8|yeni geldi
+sqhsjggs|yeni eşya
+jx8q634|Yeni eşya
+1utzna6ps|× yeni mama
+1xeds15l3|Yeni mama
+1hc8i98ei|Daha aşağı
+3maqtg7k|Daha yukarı
+1g9j0yfnd|Yaralı
+3odkl4qo|Hasta
+17hcqbxtf|Aç
+19goi11fd|daha az puan;
+xckzu5px|yeniden
+375n579v|olana kadar
+18iyn8r5t|Fren
+ca802yi4|yeni puanların şu borcu kapatır:
+dmfjgxnf|puan borç
+1dy4adn1r|Sandıklar
+3rode298|Hayvanlar
+1ui8nhgi6|Tasarımlar
+16km6zqxa|Hayvanlarına
+6p2dpija|Al
+6fhbtqck|aşama
+3yh1uio8|Hedefler
+i3yhmgkm|Keşfet
+1924ea850|Hiç harcamadıysan da sayılır
+slbm68qo|Soru saat 17’den sonra gelir
+g3mu5rjx|İyileşene kadar saklanmaz
+94jakk9c|Hâlâ uyuyor – yarın sabah yeniden saklanır
+qoe05g6|Uygulamada bir yerde saklı
+14uk94o34|ipucuyla kalan
+1nn943j2x|Göster
+1s6kfy2wu|Daha az göster
+1dro9src7|Hepsini göster
+1sd7i8jjp|son gün
+x35ss07w|gün kaldı
+tn4waauc|Bugünlük hepsi tamam
+1qt6jeur4|Hepsi tamam! Yeni görevler pazartesi
+3d4364sy|Bu ay
+5w17bvq3|Hepsi tamam! Ayın birinde devam
+1d6p06k4s|Hep devam eder
+gv4pgvsf|sonra yeniden:
+1tu80lc4s|Zor, öyle ara sıra yapılacak gibi değil. Karşılığında en güzel ödüller burada
+2xxqse3u|Bir kez ulaşınca hep senin
+1f2q6xuoy|Paran göz önünde
+13kyiukiw|Hayvancıkların
+q23titkz|Ev ve geziler
+1peqmz7nx|Tamamlananlar
+1sl0ip2va|Yenilikler, sürüm
+44nmcr2f|Başlangıç
+1obcv8ola|Hepsini keşfettin. Yeni görevler sonraki güncellemeyle gelir
+7v395dl1|Hepsini al
+vlc529cb|Haydi başla
+x494ejlr|Puan geçmişi
+vvl4tlf|Giderler için asla puan yok. Kenara koyduğunu çekersen yalnız o yatırmaların puanı oranında geri gider
+cqnf0fbt|gün geçerli
+tapda327|saat geçerli
+197m9fp6f|birazdan bitiyor
+n2o5pltv|Tek alım için teklif
+yk1ddtbb|çekiliş
+376sul6t|çekiliş
+1t8v82rmp|en az 1×
+16jpzrz5b|Ücretsiz
+13eg9oou6|Başlangıçta
+ulvh7dnl|yeni parçalar çoğunlukla başladığın yapbozlara uyar – böylece ikinci yoldaşın çabuk gelir
+7fu4zwcs|Çekiliş başına şans
+hj6rtru3|Yapboz ya da buluntu
+1lruz5qik|oranında çekiliş yapboz parçası getirir. Diğerlerinde atıştırmalık, ücretsiz mama, ilaç, puan, kayan yıldız, yuva eşyası, mobilya, yonca ya da – gümüş ve altında – yeni bir ev bile çıkar. Yukarıdaki yüzdeler parçalı çekilişler içindir
+owpbodqt|Çekiliş başına parça
+1lx4oq1hb|Çoğunlukla bir, iki daha seyrek, üç ya da dört ancak çok şansla. Başlanmış yapbozlar biraz daha sık gelir; zaten yanında olanlar yepyeni bir hayvancıktan daha kolay parça alır
+1osz2ko2w|Kesin olan
+1ddc4a561|Her gümüş sandıkta en az bir nadir, her altın sandıkta en az bir destansı parça vardır
+kglsdww0|Teklifler
+1y9hp7m7k|Ara sıra bir sandık bir hafta ucuzlar. Kuponları sandıklarda ve gezilerde bulursun
+pgzqsl7f|Aynı şekilde işler, yalnız çok daha seyrek. İlki çoğu zaman üçüncü ya da dördüncü yılda çıkar
+riz6gbil|Artık çok seyrek gelir. O zaman kayan yıldız verir: sıradan 8, nadir 12, destansı 20, efsanevi 40, gizli 80 – biraz şansla iki katı
+1z0ddhb1j|Yapboz tamamlanınca hayvancık canlanır. Sonraki parçalar onu 3. seviyeye kadar çıkarır – tasarımlar da gelir. İlerlemesiz 18 yapboz çekilişinden sonra bir sonraki ilerleme kesindir
+1pf8gne1y|Henüz yok – izlenen her ay özeti bir tane getirir
+ezrt57y1|1 rozet daha
+6fz5g0tw|rozet
+tspbga8w|Ay rozetleri
+ju6njica|sonraki bronz sandığa kadar
+1peml4l9j|Özel bir figür – seviyesiz
+1gwue2uk6|Yalnız burada:
+3bxall3n|Etkinlik
+1b3s2px97|Yoldaşın olabilir
+g0ivkbjj|Bir yıldız daha
+1hiu56pdz|Kendi numaraları
+12fxld7yn|Açılacaklar
+sr91as8a|Bulunca besleyebilirsin
+3u3a7jsp|Tadımlık
+1qanqx5g3|× beslendi
+c31up0lu|henüz gizli
+oqag6o6w|Ancak deneyerek bulunur
+jw1wn3dn|her lokmadan sonra doğru yolda olup olmadığını söyler. Kilitli olanlar tadımlık olarak var
+2lmsxisy|En sevdiği mama
+3lajnlrl|Açık
+148vwratk|Aç
+1etny6eey|Açlık
+a2gaicyw|Mama kutusu
+1gyl2ewo2|Geziye git
+1uwv4x0o4|yoldaş olarak seç
+sffw5zoj|Bu figür yalnız burada var:
+1vlui73op|Yapboz parçaları sandıklardan çıkar
+1mtqgrndz|Geri dön:
+3hnsa3m|Git:
+xqm3bznx|Ding dong! Dolu valizimle kapıdayım
+1r611fqwi|geri döndü
+1dtsow92d|En yüksek seviye – sandıklardan artık çok seyrek çıkar
+1efluqoyw|parça ·
+1tq0r33l1|Efektler
+3eh76svk|Etkin
+1me8sxh6f|Tamam
+mzadtrq5|Henüz kilitli
+a5yn8nbx|Tasarımların
+1nlbslyd|borcu kapatır
+zf0haq7k|Henüz puan yok
+jtobrfrx|Bonus açıldı
+1l5d60pa9|Bonus programı
+iu9f08n4|Puanlar düzenli olmanın karşılığı: her gün onaylamak, saklanan hayvancığını bulmak, görevler, ay özetleri, takvimler ve kenara koymak. Giderler için asla puan yok. Puanları hayvancık ve tasarım çıkan sandıklarla değişirsin. Kapatınca hepsi kaybolur, durumun kayıtlı kalır
+vsli0jop|Bonusu aç
+3gaoxyoo|Senin
+7c3osmh6|yeniden ücretsiz sandıkların arasında
+186cb6on2|Tanıtıma devam
+1ucq4qcdy|Hoş geldin
+1hbyb25cf|Hayvancıklar ve bonus puanlar
+x5nbprun|Düzenli kaldıkça puan topla – asla para harcayarak değil. Hayvancığın her gün uygulamanın başka bir yerine saklanır. Bul onu
+10mf9bxsj|Olmasın mı? Bonus programını ayarlardan istediğin zaman kapatabilirsin
+xbf852k6|Başlangıç sandığını açmak için dokun
+16h527zsf|Bonus programın burada
+r10jj262|Şuna dokun: „Hayvanlar
+cmi5rq7g|Klecks’e dokun
+1clhm5kfm|Klecks’i yoldaş seçmek için buraya dokun
+1bddda17j|Harika! Şimdi şuna dokun: „Görevler
+iruc1b85|Ödülünü al
+jz5rdjfh|Gümüş sandığın burada bekliyor: „Sandıklar
+1ol9gj2i8|Aç – ücretsiz
+12uenpjdt|Widget resmi
+cgwlxrxd|tüm kartpostallarıyla gelir:
+16vcj6t9p|şu an yolda
+1tswc6mu|Evim hâlâ boş. Bana döşer misin
+1cilayguc|Bonus programı kapalı – durumun kayıtlı kalır
+1dp7y9xcj|Düğmeler
+z8cbhucq|Bonus programındaki tuş tasarımlarını ileride burada widget düğmeleri için de kullanabilirsin
+3epb2zbr|Elma
+3tsir2ka|Salata
+3ojw9uim|Bal
+1ypzh6iiq|Patlamış mısır
+yjpwm6ny|Fındık
+3tdaa9nf|Suşi
+3uhe8tn5|Pizza
+1ehfcbes6|Sosisli
+17ruvgl21|Kavun
+3h5x9rmj|Mango
+e1cnc3lx|Çilek
+1ammy1awm|Hiçbir şey
+nf1p1662|Sihirli değnek
+15zf88jtt|Zıpzıp top
+s5ewuwno|Jonglör topları
+3ts8qomc|Sabun köpüğü
+1rdm1yx7v|Maytap
+gf6r8j7b|Kar küresi
+1wjevet1x|Konfeti topu
+1r8px24uu|Doğum günü pastası
+1b8pjuqq2|Kalpli balon
+17nnm8jct|Yumurta fırçası
+sfpzj0w8|Güneş şemsiyesi
+15borx9wh|Balkabağı feneri
+1e3b54kk4|Kamera
+886c1p2r|Pusula
+16kua9xcd|Yerküre
+1hkbrjb2z|Eşya
+9ok28v9f|Baston şekeri
+bht5p2bc|Kaaaar
+1uiukl1pr|Zencefilli kalp
+1litfzypg|Tam Noel tadında
+3o4rze2k|Kakao
+1wc73uwfe|Mmm, sıcacık
+130urfw86|Berliner
+u9tds0ly|Yeni yıla
+18j103b59|Gazoz
+1qn8xcuv0|Gıdıklıyor
+8vvzb3fx|Şans kurabiyesi
+9oa2pu4e|Bol şans sana
+1lclka04s|Çikolata
+cgz096v6|Seni seviyorum
+1cfdqqozc|Vişneli çikolata
+yjtsrpkp|Hihi
+14aifeee6|Kalpli kurabiye
+a3m8jibc|Mutluluktan uçuyorum
+1i6hv8aie|Çikolata yumurta
+1v7h79t6j|Havuçlu kek
+eh7b3dqx|Hop, hop
+ye3gpise|Paskalya yuvası
+1ittpr94p|Cik cik
+i5maxne9|Buzlu şeker
+1jwcod430|Brrr, beynim dondu
+du7hzh1n|Hindistan cevizi
+1issd91nh|Hindistan cevizi partisi
+a7vl0duz|Limonata
+dj1khw6u|Uuuh, ekşi
+2rnkfias|Balkabaklı kurabiye
+3hy88qcu|Böö
+1ig9cy3q5|Şeker mi şaka mı
+1jk0ymo6y|Jöle
+1hne1olzt|Lıkır lıkır
+3nvgy4rk|Daha iyi
+141obnnxl|İyi geldi
+yjlkry34|Nam
+1c2vofnlx|Lezzetli
+yjlov4le|Mmmh
+1ezbof9c1|Ham ham
+z5fecn5j|Önce hediyemi al
+f52ev59h|Ellerim dolu – önce keseyi al
+19q2srrdj|uyuyor
+14aga529i|Mama ve ilaç yalnız uyanıkken
+1b22f6frr|şu an uyuyor
+1jezx881e|Bu mama henüz kilitli
+jaxqro5c|Tadımlık:
+56vmd59z|Tadımlığın bedeli
+71nwm6ly|Ücretsiz mama:
+1c32ngphb|Mama:
+4pgcy9kj|Beslemek 1 puan
+g6fh4kvi|En sevdiği mama bulundu
+11f0kcvmn|Dört kalpteyken beşincisini getirir
+19x83lcss|Mmm, az kaldı! En çok bu türden şeyleri severim
+yt6w65a1|Oo, bu çok yaklaştı
+1barsstil|Lezzetli! Tatlı bir şey daha da hoşuma gider
+1jtmxe597|Lezzetli! Meyveli bir şey daha da hoşuma gider
+1fd1hz7r7|Lezzetli! Tuzlu bir şey daha da hoşuma gider
+11qw9enh|× · ücretsiz
+3trogh9z|Atıştırmalık
+1604ykaqe|Takvimden atıştırmalıklar · ücretsiz
+qecc2mga|Doğum günü hediyesi
+hemd6p29|Doğum günün kutlu olsun
+1oniwsr9v|Bugün hayvancığın onu sol elinde tutuyor – sonra eşya bölmesinde bulursun
+1788td4gw|Altın sandık
+rymtbh2x|„Sandıklar“ altında ücretsiz seni bekliyor
+376jma32|Kimden:
+1gk1dvsmi|yoldaşından
+97txchjb|iyi dilekler
+lu1oxr6n|Hediye
+jrfd1okm|Yeni bir eşya
+sa41b4ia|yoldaşın
+6z99n19|onu şimdi elinde tutuyor
+zv2u2ey|Hayvancık için atıştırmalık – mama kutusunda
+1rqlncr5r|Sürpriz
+1jjv5mur0|İçinden bunlar çıktı
+smrdjymm|Bitirmek için dokun
+izcqmtyb|bulundu
+urdj2ty|Buluntu teslim edildi
+14x2clwda|bunları saklanırken buldu
+1sgzwuua2|Ücretsiz mama
+1kfqik4ts|Bir öğün bizden
+cl573aru|Bronz sandık
+1a9ake2ym|Burada bekliyor: „Sandıklar
+1kae0185i|Açmak için dokun
+u18hf2uo|Yara bandı
+hauimz6n|yapışmaz olur
+o2c21pmj|İlaç
+1umlb9lp9|süresi dolar
+1w32mf48q|Vitamin
+1fpusntn9|Buz torbası
+1fnn98jh1|erir
+ccht71nl|Sargı
+1hqh1fezm|Bitki çayı
+1r7q6mvsv|Mucize şurup
+1bojrx0ia|Limon
+h3s3zt9|Güç suyu
+1gt632lpl|üçte birini iyileştirir
+1uav9tmic|tam iyileştirir + ekstra
+1gg5yn6ym|Ayın yeniden artıda
+jp3ssvz1|artık hasta değil ama çok aç – besle:
+1lmu49c3o|×, sonra yine tam puan alırsın
+1jhjez692|bir haftadır bir şey yemedi ve acıktı. Bir kez beslemek yeter
+d4fr8v5p|doydu! Şu iyileşince:
+1q387peuk|– tam puan gelir
+h2jb54j|doydu ve mutlu – yeniden tam puan
+1sqiwj81e|hâlâ ihtiyacı var:
+hv1w9ibw|× mama
+1cn9oevir|Spuki dönüştü: artık adı Aurora ve kutup ışığı renkleriyle parlıyor – dünyası da öyle
+1o7ulaz95|hasta: ay
+1si0d1z2l|hastalandı: bu ay olandan fazlası çıktı. İyileşene kadar daha az puan var. İlaç için buraya dokun
+15cb3ctf3|Of
+1fkwcrhwf|çekme sırasında yaralandı ve yara bandına ihtiyacı var. O zamana kadar daha az puan var
+18eem6ymi|sağlıklı ve bir şeye ihtiyacı yok
+33luo4fe|Bu şu an işe yaramaz
+83q1zr13|İlk yardım çantası dolu
+miirkoeg|iyileşti! Ama
+194717u8m|hâlâ aç – besle:
+6edfajgn|sonra yine tam puan alırsın
+1e0msflm9|iyileşti! Artık yeniden tam puan var
+yjqzmjhp|Boş
+vdicyjej|İyi değilim … bugün numara yok
+5ulxf28k|Yardım eder misin
+3765hsna|Of
+1pkphm5sz|İhtiyacım var:
+12ltmabtz|Çok açım
+7nfivna3|Önce yemek, sonra numaralar
+v5wavnxv|Karnım gurulduyor
+r1lc0kla|× mama, lütfen
+3qpgw87u|Yara
+18opwuo5y|Halsiz
+1othtvdux|Soğuk algınlığı
+1v052i1ex|yaklaşık 1 gece daha
+12ot6i0os|yaklaşık
+1di61zpvn|gece
+376n3az0|sa
+1ctnm3i8k|Gereken
+1k26bauta|yer
+5itmqupa|iyileşene kadar. Zamanla kendiliğinden de geçer, yuvada iki kat hızlı
+1ojoj9sw2|ve
+nfn4em32|gün daha korumalı
+s4g2udwj|sağlıklı
+1d4yg08i2|İlacı ihtiyaç olunca alabilirsin:
+bcvm3nxt|– bazen sandıklardan da çıkar
+7rsip5dd|Kapat
+o2bno6ia|İlk yardım
+1m3ajcbet|senin için
+1iv3lxugs|Aferin
+1f4ewp24i|Karşılığı:
+1wuplii92|tamamlandı
+3769yllh|Kimin için:
+14tr34v5h|Son ipucu işine yarar
+l1ig0nud|Uygulamada etrafına bak – ya da yardım al
+emylmab6|şunlara sahip:
+wju67so8|tane daha
+18lu9fr1z|iyi hissetmiyor – ilk yardıma bak: „Hayvanlar
+3ubchjvj|Mola
+1x6lversl|gün → şans artışı
+bwtbh569|Tekrar hoş geldin, geçen süre:
+1egbmdlor|Senin için sakladık:
+oe20jhpz|Tekrar hoş geldin
+161ew59zp|bir
+1ff352j9x|sandık – ne kadar uzun yoksan sandık o kadar iyi
+1mjt75kjg|Dünya efektleri
+lkdreom|Cüzdan
+15g8hwrkr|Madeni paralar
+yjg2tkr8|Euro
+1763f19wz|Dolar
+11l73bigy|Uygulama olarak yükle
+3p9gi7nv|Uygulama simgesi
+3uzuvoq0|Simgeyi değiştir
+3h1n3gy0|Motif
+3ew0yfb7|Renk
+x1divli3|Yükle
+na5kx4ps|Bir daha hatırlatma
+c2o79f37|Uygulama simgesi yap
+n83jo359|Şu anki simgen
+2fvqc1gt|Yalnız Android uygulamasında
+4ghi7nrn|Bunun için önce en yeni güncelleme gerekli
+9vov9eik|Simge değiştirilemedi
+1bdxpybc3|29 Şubat olmayan yıllarda kutlama günün:
+vd3psgc6|Doğum gününe dokun
+6trcfll9|Önceki ay
+yfrpm5kf|Sonraki ay
+cszy3gey|Pocket’a hoş geldin
+137dr4jcl|Adını veya doğum gününü değiştir
+1nteizs7i|Sana nasıl hitap edelim? Doğum günün ne zaman? Böylece uygulama seni adınla karşılar – o gün de bir sürpriz bekler
+jszjywok|Kaydet
+1saviv5ev|Adın ya da takma adın
+1rst507c1|Doğum günü
+12z1vc4pa|Yalnız cihazında kalır
+q9wlupcl|Lütfen adını gir
+z61292x2|Lütfen doğum gününü seç
+1mhakd0r6|İyi ki geldin
+1vxau5wpk|Günaydın
+3oo77nan|Merhaba
+w9nf2c8i|İyi akşamlar
+376he9h1|Selam
+1ormmsax4|saklandı! Ara:
+1utv8lxbr|uygulamanın içinde – başlangıç ekranında yalnız pati kaldı
+3r21klp5|Yumuşak
+3nwq0zhl|Tık
+vfmh267g|Hayvancık sesleri
+ca0zzphb|Uygulama sesleri
+iqt20l87|Tuş sesleri
+c5aafqd0|Ses düzeyi
+m0wzd41g|Dinle
+hnsumvmn|Bugün artık
+1hqbrf7h5|Sana bir hediye
+wee6uwa0|Bana dokun
+1jvr8yh5v|Bir şey buldum
+c56fpmu|Keseye dokun
+yjllujnt|Nane
+180wqtubs|Klasik
+3fy0hblh|Düz
+hr906if8|Cyberpunk
+2nvhfcf6|Pocket’ın yeni bir adresi var. Güncelleme almaya devam etmek için web uygulamasını bir kez yeniden ekle
+i8lps4c8|Uygulamanın adı artık „Pocket“ ve yeni bir simgesi var. Cihazın bunları ancak web uygulamasını yeniden eklersen alır
+1yuslkzbz|Lütfen bir kez yeniden yükle
+10z8ml34v|Verileri yedekle
+zr7esal6|Dosyayı cihazına kaydet
+17p368e10|Verileri dışa aktar
+wu2g8d99|Siteyi aç
+uc2wg1kv|Orada bir simge seçip uygulamayı yüklersin
+psis2ruz|Siteye git
+jh6qk62i|Verileri geri al
+1es5jx64m|Yeni uygulamada: Ayarlar → Yedekleme → İçe aktar
+606oq9ob|Eski uygulamayı sil
+5lg8jtf1|Ancak yenisinde her şey varsa – silince eskisinin verileri de kaybolur
+1iwi23lvl|Sonra
+3fhg395p|Bir daha gösterme
+e7hi3rlp|Bir şey olmadı mı? Bağlantı kopyalandı – tarayıcıya yapıştır
+ko4snyfe|Yüklemeye hazır
+1shvypw7s|Şimdi yükle
+dhlso9bv|Safari sitelerin kendi yükleme penceresine izin vermez – bu üç adımla yine de çabuk olur
+1smuoaq2y|Safari’de altta şuna dokun:
+1h9hla2f8|Paylaş
+1iv2jg7yt|yeni iPhone’lar: önce
+3ttbw7i5|Seç:
+1a4nq7cno|Ana Ekrana Ekle
+fkxalw4y|gerekirse biraz aşağı kaydır
+1wgjj70wk|Web uygulaması olarak aç“ açık kalsın ve dokun:
+15yucnf2v|– tamam
+18zn5zppb|Tarayıcı menüsünü aç
+506dwwcq|Uygulamayı yükle
+1qughtoii|Ana ekrana ekle
+d6avdy5i|Şimdi ekle
+9wxgmcaw|Simge eklerken alınır. Uygulama zaten ana ekrandaysa oradan sil ve yeniden ekle
+c1jbpfxv|Anladım
+1qt46fb1j|Eşyalar
+1fzs06oci|Önce hediyeyi aç – o zamana kadar
+1id1p67dd|onu iki eliyle tutuyor
+upg9dde7|Öbür elinde:
+14byeyvzd|bir kese tutuyor
+13uomv0py|Eşyayı tutan:
+10tpk0ptb|– sağ elinde, başlangıç ekranında ve widget’ta da
+r0ix24fm|Tüy yastık
+1452vpt5p|Yün battaniye
+ud1p9xgb|Yumuşak çoraplar
+m7z2lru5|Gece lambası
+1ex1t1mam|Ilık süt
+zyjjkp5r|Oyuncak ayı
+qut23ui8|İyi geceler kitabı
+1yjt1d5gj|Müzik kutusu
+nksabpbn|Sayılacak koyunlar
+9khed31h|Şans yıldızı
+13hx4dyyy|Bulut yatak
+1qimc2aoi|Gökkuşağı dönencesi
+v1dpjd1r|Pamuk şekerden bir buluta bindim
+14qbxawnq|Silindir şapkalı bir balık bana saati söyledi
+13g6hgqq8|Bir çorabın içinde denizi geçtim
+twns1j39|Kurabiyeden bir şatom vardı. Beş dakikada bitti
+vscmx8uq|Koyunları sayacaktım ama koyunlar beni saydı
+23quyfyv|Evimiz balonlarla uçup gitti
+1rdynsbk5|İkimiz bisikletle aya gittik
+1k81hfgsw|Havuçların kralıydım. Sorumluluğu büyük bir iş
+1fsi4623g|Bir kitap okudum, kitap da beni okudu
+113fik5d3|Yarım kavunun içinde nehirden aşağı kürek çektim
+pzg1khbf|Bir salyangozla yarışı kaybettim. Kıl payı
+1thrkmtmt|Bir bozuk para diktim, ağaç oldu
+c8pwj1ph|Penguenler bana buz patenini öğretti
+u5a2j18d|Uzaylılar pizza söyledi. Benden
+1t9qqhuu8|Yaban mersini yağdı
+1sf3v9r93|Bir kurbağa bana ninni çaldı
+12usxm6a2|Bir ayıcığın hazine haritası vardı. Hazine şekerlemeymiş
+9z2vtbxd|Arılar bana pasta yaptı
+ex3vw5uh|Her kapıyı açan bir anahtarım vardı
+19wujvk88|Bir zürafa bana atkısını verdi. Uzundu
+14qf3i498|Gökkuşağını yeniden boyadım
+p34kjhnn|Bir fil parmak uçlarında dans etti
+1a56yr19t|Bir mantarda oturdum. Kirası makuldü
+11j43uu3m|Bir sincap bana mektup getirdi. Fındık kokuyordu
+ihm26q5y|Bir balinanın sırtında yıldızların arasında yüzdüm
+an9r69mb|Bir dinozorla kahvaltı ettim
+e2fzb5fb|Sirkte gecenin yıldızıydım
+1eebts67c|Bir sihirbaz bana dilek hakkı verdi. Senin için saklıyorum
+w4vzpsow|Yalnız ikimize ait bir adamız vardı
+mct7vpy1|Bir tren yıldız topluyordu, kornayı ben çaldım
+8m3juzt9|Su altında saklambaç oynadım. Orada beni kimse bulamaz
+1gpf5v8bm|Küçük bir ejderha bana evini gösterdi
+5p4vfo3k|Bütün şehir yalnız bizim için parladı
+1cun3sbst|En parlak yıldızda oturup el salladığını gördüm
+pbg2wl5r|Bir tek boynuzlu at bana gökkuşağının nerede başladığını söyledi
+1ju0cocau|Ay bana kendinden bir parça verdi. Senin için
+1kmv0jjl3|Biraz boş
+dumfqkxu|Rahat
+pmrsro8c|Sıcacık
+1q1atvdpv|Cennet gibi
+13ffq5avm|hâlâ saklanıyor. Önce bul, sonra yuvaya
+1xpov0wuc|Hava hâlâ aydınlık. Kararınca yuvasına götürebilirsin:
+1n28w86xo|
+a7odcrrh|çoktan derin uykuda
+1727ishl9|Ne güzel bir yuva
+1xu1e40g6|Burada iyi uyunur
+13xghg5vj|Yuvada birkaç eşya güzel olurdu
+2u2g2cb0|Işığı kapat
+izyg0r2l|yoruldu
+1k32wt53j|Biraz daha uyanık kal
+129a5e8qe|İyi uykular
+1wf4x9r5p|Önümüzdeki yedi gece kendi kendine de uyur. Rüyalarını senin için saklar
+16w021d8h|Zzz … mmh
+v7r9aopw|Mmh … yapma
+1qumbfajg|Zzz … kurabiye … zzz
+3p45gkwi|Hımpf
+6fmbwnxh|yorganı çekiyor
+vjjf49c5|Zzz … birazdan … zzz
+oaflii5g|Mmmh … hayır
+ccv9rlx3|Hâlâ karanlık
+376fcg4e|Of
+swbrb3qx|Sıcacık oda
+1d120ttud|Ağaç ev
+1bhkubk12|Mantar ev
+1gyhcos4w|Tekne ev
+yjopzm6m|İglu
+wv3dzsti|Deniz feneri
+17gqzxcb4|Şato kulesi
+1ik1v0pe9|Roket
+ajascre3|Saksı bitkisi
+1ckh7kbll|Armut koltuk
+jbnz0rn1|Oyuncak kutusu
+12gz1bue4|Kitaplık
+119qitaxe|Bavul
+1wagptu3m|Akvaryum
+3o4tr9qt|Şömine
+cdbvkbah|Piyano
+ehzpib9f|Işık zinciri
+1ocep23a3|Sevilen tablo
+y23luelk|Duvar saati
+jl0mwa3q|At nalı
+vq88y1lh|Kupa rafı
+6bxf1ysw|Yamalı halı
+1fb3fb63w|Çizgili halı
+1elk2lf23|Yıldızlı halı
+1ilwbe642|Noel ağacı
+19p5j6n1r|Havai fişek tablosu
+al9yojfl|Kalpli halı
+ye00zy7e|Paskalya sepeti
+vje8prs3|Kumdan kale
+e4kjv759|Balkabağı fenerleri
+nj0hg357|Sandıklarda şans
+i3q27ezy|daha seyrek hastalık
+j56zk7wt|gezilerde daha çok buluntu
+3htwdjg9|Zemin
+yjwh7dl3|Duvar
+1giqoomie|Halı
+rdfd03w7|Sevgi · ⭐ puan · 🌠 kayan yıldız · 🍀 sandıklarda şans · 🩹 daha seyrek hastalık · 🧳 gezilerde daha çok buluntu
+wqaugtpb|Kayan yıldız
+5oc0ojkp|Lambayı yak
+2w68uznr|Lambayı söndür
+1i3d4cm6k|Yuvaya götür
+g5ijo6po|Yatağa: rahatlık
+5thn6cfo|Uaaah … sabah oldu bile
+dnvxfmcc|Ne aydınlık! … Oo, merhaba
+1g9ffqmzq|Uaaah … günaydın
+14kp16mmg|Esniyorum … uyandım
+102gxg48k|Aa, gün doğmuş
+ndc1jc50|Ne güzel aydınlık
+1wl6v96pe|Tık! Çok eğlenceli
+kg9p4l2v|Dışarıda güneş var ya
+ofrmavs|Aa, karanlık! Beni yuvama götürür müsün
+1450011f5|Uu, hiçbir şey göremiyorum
+xrdh7dq3|Uyku vakti mi? O zaman beni yuvama götür
+ixr9ikve|Böyle de yeter
+zsavqjbt|Elektrikten tasarruf, iyi fikir
+1p4sirsbk|hâlâ oynuyor
+1vh2z0kgy|sana vereceği bir hediye daha var
+ge7d0c5i|Aç karnına
+m6lunjr|uyuyamaz
+1ir2nwqbi|Bugün yeni rüya yok
+14mnw198p|Rüya:
+uu4xhs5e|dinlendi
+3r9hcq90|Rüya
+1vqi3zwxa|Ay tozu
+jdzfokgu|Altın bir rüya
+1hokx0pjb|Özel bir rüya
+9uxr4hyx|Yeni bir rüya
+1bbhx4zhb|Bu rüya daha önce görülmüştü
+2v3yk34j|çok seviyor:
+17q3h4ljr|Bununla daha güzel rüya görür
+1p507yxnt|Onu gece uyandırdın – yoksa biraz daha fazla olurdu
+1mvww3zaj|Haftada bir kez yatırırsan daha güzel rüya görür
+1pzoei2fc|dinlendi – artık yalnız gereken:
+3lopmq4k|Sevgi
+vlgjv4lk|Dostluk:
+yjtw9sv0|kalp
+100k7dni9|ev için
+1yi85pqlw|seni her şeyden çok seviyor: 5 kalbin hepsi
+n9bakjov|seni seviyor: kalp
+alfeyl75|Karşılığında:
+1v26ui1pn|/ 5 kalp
+176q7bx1b|Sonsuza dek en iyi dost
+sp53yay|Son kalp için ver:
+spztvkto|– en sevdiği mama
+rdlazf6v|Son kalp yalnız en sevdiği mamayla gelir. En çok neyi sevdiğini dene:
+1gkt19q3m|
+1768lg8rk|sonraki kalp:
+1wfbckmww|Kalpleriniz kalır, yoldaşın olmasa bile:
+1b5o0g67g|
+jxweiaik|alındı – yarın devam
+15v2vpj3l|Dostluğunuz yarından itibaren büyür
+lqlp17ct|günde
+1ijo377sd|uğradığın her gün
+ed2oy6vu|Evin şu an veriyor:
+46ff5osq|ve parçaları:
+17icpaxlh|daha sık gelir
+1qmeaq16z|Sevgi böyle büyür
+qsnycg4y|Uğradığın ve yoldaşının en az bir gündür yanında olduğu her gün (
+17qk6gth5|) 💗 kazanırsın. Kaçırılan günler bir şey kaybettirmez ve her hayvancık kalplerini hep korur
+1gzo3l5qn|Nadir evler ve mobilyalar hızlandırır
+1fua673fz|Beşinci kalp yalnız en sevdiği mamayla gelir
+1im80n4b0|Hediyeler: 2. kalp bir mobilya, 3. kalp bronz sandık, 5. kalp gümüş sandık ve bir ev. Her seferinde kayan yıldızlar da var
+1qlu3x9j3|Kapatmak için dokun
+i0n2eww2|rüyalar ve gezilerle kazanılır
+1yddtclgl|Yapboz parçası:
+mfu3ml9l|Hemen köşede
+8l80d4j6|Kırlara
+x76x59cr|Büyük yolculuk
+1m5qxbv3n|Şehir parkı
+r5dfxoks|Ördekler artık adımı biliyor
+1s4bceooy|Fırın
+1s70du83o|Tadına baktım. Hepsinin
+18okrhxlr|Oyun parkı
+1l0nsysxk|Kaydıraktan geri geri de kayılıyor
+jx0ey16p|Bit pazarı
+1pr9a0yji|Sıkı pazarlık ettim ve hiçbir şey almadım
+87z1qjdz|Kütüphane
+1fr76pxgz|Burada çok sessiz olmak gerek. Şşşt
+6oa7twc2|Yüzme havuzu
+199mtf2w|On metrelik kuleye çıktım. Bakmak için
+yjt7d2om|Sinema
+1do78f9iv|Patlamış mısır daha reklamlarda bitti
+1w3epei6u|Çiçekçi
+y21y25vf|Burada her şey bahar kokuyor
+1oaj7fi8e|Çatı terası
+1v24obcbe|Buradan evimiz minicik görünüyor
+11rkcsus0|Gözlemevi
+732xnd5n|Bir yıldıza senin adını verdim
+1dzw6ff8t|Çiftlik
+11y8qrwew|Tavuklar beni şef seçti
+1iwpdnfv1|Plaj
+ny93xcdy|Sana bir deniz kabuğu seçtim. En güzelini
+d7es5tzl|Kamp alanı
+ao8sr1qz|Marshmallow artık benim hayatım
+hto6teem|Kale harabesi
+gay4veuq|Kuleyi kahramanca savundum. Bir güvercine karşı
+ccmvvota|Ayçiçeği tarlası
+1krfhxlep|Burada herkes aynı yöne bakıyor. Ben de
+14u2113nr|Lunapark
+gfplsrx1|Üç kez hız treni. Karnım sonra yazacak
+tx87nd1|Yelken limanı
+eg559zv3|Kaptandım! Aşağı yukarı on dakika
+2it0f9qv|Kayak kulübesi
+1jh2vd4m4|Kakao dönüşlerimden daha iyiydi
+4oc0toxq|Kristal mağara
+fgzesxvd|Burada karanlık bile parlıyor
+4qy653f|Sıcak hava balonu
+g3ks87uh|Yukarısı çok sessiz. Seni düşündüm
+3ubev0f8|Paris
+17mwvrq8i|Oh là là! Artık bunu söyleyebiliyorum
+3tndd8jc|Çöl
+1mcis3d85|Kum. Her yerde. Valizimde bile
+3rvkvnf3|Tokyo
+1ck1zhrl9|Trenler açlığımdan daha dakik
+15b9nti6u|New York
+16y3h1ea6|Burada her şey yüksek. Ben hariç
+cqpwk7cl|Venedik
+wsttpefi|Sokaklar sudan. Bunları kim siliyor
+1j9qfyjuf|Safari
+8y7manl9|Bir aslan bana göz kırptı. Galiba
+1gjuohpvj|Güney denizleri
+18inclvaj|Bir balıkla dost oldum
+1htam8skg|Bir papağan artık senin adını söylüyor
+1sq1qawnc|Kutup ışıkları
+1e6xyzrrn|Gökyüzü dans etti. Ben de
+yjlnbh3j|Ay
+17ua8wb95|Evimiz en güzel buradan parlıyor
+1q17ia4h4|Az kaldı
+1mtqg7fz5|Dönüş:
+105q7jtv|Hemen köşedeyim. Burası taze ekmek kokuyor
+1l6d7bfsb|Ne çok ev! Şimdiye kadar yalnız üç kez kayboldum
+1j4mp7uw4|Şu an bir tepeden yuvarlanıyorum. Yuhuuu
+1dctuozpr|Su ayaklarımı gıdıklıyor. Hihi
+1qyp0yens|Şşt, bir sincapla saklambaç oynuyorum
+19n92a65o|Buradan karınca gibi görünüyorsun
+13exyxaes|Valizde epey kum var
+gkhugnjf|Kumdan bir kale yaptım. Misafir odası bile var
+1mrowj8mk|Brrr! Kardan adamım artık benim atkımı takıyor
+tzggaqqy|geri döndü
+4qnbf9kl|yolda
+ozebio5i|Bakalım valizde ne var
+1qx6yfi8s|Henüz kimse yok
+1yld24i74|Geziye hep yoldaşından başka bir hayvancık çıkar. İkincisi olunca başlar
+3wo8zxb1|seçenek
+1h1c4f14n|Daha çok hayvancık
+1x8n4gzbd|Haydi yola
+1mpjyznh7|Şu an hepsi dinleniyor
+oyqyiesm|Geziye kim çıksın
+1vdav4pvb|Bir kartpostal ve kayan yıldızlar getirir – ne kadar uzak, o kadar çok. Şansla bir yapboz parçası da
+b6foz52p|Bir albümün tüm kartları tamam mı? O zaman yoldaşın bir hatıra alır
+92fy3mgg|hâlâ dinleniyor
+eqnu621s|Gezi
+1qsnuqjcx|veda için el sallıyor
+1bkeitdgb|Yarın görüşürüz
+2fi6z1j9|Gezi:
+162ziptml|Valiz:
+1bzmb8zjh|Gezi bitti
+w6eywb69|Nadir bir kart
+19itgkvjf|Yeni kartpostal
+1qho6yvrx|Bu kart sizde zaten var
+3eg636so|Albüm
+tjmxbvs5|doldu! Hatıra eşyaların arasında
+1s02fsdkh|Albüme yapıştır
+48j7qs8u|saklanıyor
+r74rgdh1|Şekerleme
+6f8tyx65|Bir rüya bekliyor
+j0kvjqzg|uyanık
+1xjnfh7jd|Yatma vakti
+qxyydypu|/ 30 kart
+1456ohsws|Yuvam
+auxk89f3|geziden döndü
+1fla7afs3|Valizi aç
+xkdqwtnh|Rüyasında ne gördü:
+wj2s09yz|
+142wtifxt|Bu geceki rüyayı dinle
+19nixp1m5|yatakta
+yjktu4jk|Üstünü ört:
+n7ukfgf0|
+73s94mj0|yatağa
+1of4uaw82|Bir kez bütün haftaya yeter
+1qvuuyole|Yoldaşın
+1uiy8k91d|onları rüyasında görür, gezginler de getirir. Bunlarla zaten sende olan bir yoldaş için yapboz parçası dile
+1tnnyb1a7|Evin sana şu an veriyor:
+ti7u4mgk|Evinin henüz bir etkisi yok
+1x2lxs7lh|Mobilya koy ya da başka bir eve taşın
+1npnrn1bb|Her şey burada başladı
+1c57g6w32|Evler
+reexzkwo|Her evin kendi lambası, manzarası ve etkisi var – orada oturduğunuz sürece geçerli. Ev ne kadar nadirse dostluğunuz o kadar hızlı büyür. Yeni evler gümüş ve altın sandıklardan çıkar; sende 5. kalbe ulaşan sana bir ev hediye eder. Her hayvancık kendi evini hatırlar
+3ujzlixw|Yer
+36uxi0sg|yer
+1wtt857xl|Takvim
+pwpk2vz3|Mobilyalar odada durdukça etki eder. Ne kadar nadirse dostluğunuz o kadar hızlı büyür. Sandıklarda bulursun; her hayvancık 2. kalpte bir tane hediye eder. Her biri kendi odasını döşer: yoldaşını değiştirsen de her şey yerinde kalır
+yjpjyhsv|Yuva
+yjtzkaym|Ev
+3eu0idq1|Mobilya
+sj3f4x8b|rüya gördü ve sana anlatmak istiyor
+opizenmd|hâlâ saklanıyor. O zamana kadar yuva boş kalır
+vssoss80|şekerleme yapıyor
+49l62r4b|yarın sabaha kadar uyuyor
+m5f3hccq|uyandı. Lambayı söndür, uyumaya devam eder
+2x5zeyo6|bugün saat 21’de kendi yuvasına gider
+fuiglcja|Hava karanlık
+1f0p11kds|artık yuvaya gidebilir
+1l75n56im|Yuva hazır. Hava kararınca yatırabilirsin:
+1vuzcvnnb|
+owc9fyf2|Üstünü ört
+10i0hiekq|Uyandır
+yp8txt65|Şekerleme yap
+fhqar0b4|Sandıklardan
+lptqhhd3|en iyi şununla uyur:
+d45o6tt3|Bir eşyayı çok sever:
+ybc21yea|. En güzel neyle rüya gördüğünü dene
+1hkd8p3pp|Henüz boş – yarın sabah
+14mlbe6m4|ilk rüyasını anlatır
+r1hpotjh|Yuvada
+1n4e7ekpk|/ 3 yer
+xx2agy|gecede
+121adxxyx|Bir kez yatırmak bir haftaya yeter, rüyalar o kadar seni bekler. Uyku hastalıkları da yavaşça geçirir
+14l92xycc|Rüya kitabı
+33dayr3v|mobilya
+1o87820mc|bronz sandık
+v2j4ip9d|bir bronz sandık
+1nlbdvp4l|gümüş sandık
+1bs98pnpv|Kalpler artık daha çok hediye getiriyor! Sana sonradan verilen:
+tws13umc|Sandık hatası için telafi
+12rnoovjd|× altın sandık
+2b400bv7|Özür dileriz! Bir hata yüzünden sandıklardan yalnız sıradan şeyler çıkıyordu. Karşılığında
+5xttjavi|altın sandık
+pci1don0|bir altın sandık
+1micop2rw|seni bekliyor
+ggqawcna|Teklif: bir
+9jmrz7yb|sandık bu hafta
+1gnmg4uv2|daha ucuz
+13z0o57hd|geziden döndü! Buraya dokun ve valizi aç
+15g4uv0ma|Esniyorum … beni yatırır mısın
+1ksxkggdo|en az seviye
+eslvb5f3|şundan:
+8v6yayd4|sürpriz figür
+1mdkpo8eo|kimden:
+qk03e7j5|gizli hayvancık
+7ee2ckws|Telafi: sandıklar artık daha ucuz
+i782ouf8|Sandıklar artık daha ucuz – eski fiyattan alınan
+19hsrr1s3|için sana verilen:
+zih5gy80|Hepsi tamam
+1qd8v1lkd|Yeniden açık
+6p9rzjz7|İşaretle
+mvfdy7e5|Hepsi alındı
+1xp70ld7d|Harika – liste tamamlandı
+no7e2xxd|Gerekenleri yukarıya yaz
+b0g6y0n0|Hızlıca yeniden ekle
+j2yhb99r|Tamam
+1sj7a4rxh|Tamamlananları kaldır
+hdl06x55|Neye ihtiyacın var
+gkpiskyy|Zaten listede
+f9s4ep85|kaldırıldı
+1x05bon1z|kayıt
+1ol6b3hyz|Hepsi alındı – harika
+ymjq02ge|Benim adım
+mcgveybu|Sana bütün uygulamayı bir kez göstereyim – yaklaşık iki dakika sürer
+1poqovcjc|Ben geldim
+1j4gznn1d|Uygulamada çok şey yeni, o yüzden seni bir kez baştan sona gezdireyim. Yaklaşık iki dakika sürer – bildiklerini dokunup geç
+1qtw684xe|Burada yukarıda ne gireceğini seçersin: gider, gelir, ödünç veya birikim
+1axzwd7id|Bunu biliyorsun: gider, gelir, ödünç veya birikim. Ödünç verirken kişiyi notun yanındaki simgeden seçersin
+kjtqibjn|Tutar tuşlarla girilir. Bak: 12,50! Yanlış mı oldu? ⌫ tuşuna basılı tut, hepsi silinir
+w48gzwss|Tatilde misin? Para birimi simgesine dokun ve başka birini seç. Favorilerin varsa burada yukarı aşağı da kaydırabilirsin
+106ltgypk|Bu kategori çarkı: yukarı veya aşağı kaydırınca değişir, dokununca hepsi görünür. Listenin sonunda yenilerini eklersin
+rfl1hzhb|Yeni: uzun sıra yerine kategori çarkı. Yukarı veya aşağı kaydırınca değişir, dokununca hepsi görünür. Son kategorin seçili kalır
+1617sef5d|Yanına bir not sığar. Saat simgesi son açıklamalarını açar – en önemlilerini yıldızla sabitlersin
+zbbep6oy|Dün bir şey mi unuttun? Tarihi burada değiştirirsin. Alışveriş arabası da listeni açar
+1924gnztx|Dün bir şey mi unuttun? Tarihi burada değiştirirsin
+h5cngmti|Solunda, ara sıra gereken ekstraların olduğu bir dişli var. Dokununca açılır – sana göstereyim
+19vc67ppv|Düzenli“ ayarlardan buraya taşındı. Kurduğun her şey hâlâ duruyor ve sayılmaya devam ediyor
+1n07447cl|Düzenli“: kira, maaş veya abonelikleri buraya bir kez girersin. Sonra her ay kendiliğinden sayılır
+1utwsrkp6|Bölüş“: başkaları için de ödediysen tutarı birkaç kişiye bölersin. Kimin borcu kaldığını ben aklımda tutarım
+1b5lcmcq|Ortak hesabın yeri de yeni: bir şeyin özel mi ortak mı olduğunu burada seçersin – ödünç verirken ve kenara koyarken de
+jj3xh3dv|Özette bu ay ne kaldığını hemen görürsün – ve bunun günlük karşılığını
+1q9yjqlvz|Arkasındaki kalemleri görmek için bir baloncuğa dokun. Altında paranın nereye gittiği yazar
+6vrj4kwa|Her çubuk bir gün. Biri çok büyükse „Log“a geç – küçükleri de görürsün
+qtqtetf|Geçmişte her kaydı bulursun: arama, filtre ve takvimle. Düzenli olanlarda 🔁 işareti var. Düzenlemek için dokun
+ny5h11yb|Geçmişte artık düzenli tutarların da var, 🔁 işaretiyle. Arama, filtre ve takvim her şeyi bulur
+1mg4g05g3|Takvimle doğrudan bir güne atlarsın. Sildiklerin de bir yıl daha burada kalır: „Son silinenler
+1mqxdosge|Ortak hesabınızı burada yönetirsin
+1127phtvn|İki kişi hesap mı tutuyorsunuz? Ortak hesabı burada kurarsın
+93kpspy3|Ayarlar konulara göre sıralı: giriş, görünüm, yoldaş, bildirimler ve veriler. Örneğin para birimlerin burada
+d8u2m4d8|Ayarların sırası yeni: giriş, görünüm, yoldaş, bildirimler ve veriler. Örneğin para birimlerin burada
+1ed1y12ys|Alt çubuk kenara çok mu yakın? Burada azar azar yukarı alırsın
+1kxrgatp7|Benimle, görevler ve sandıklarla olan bonus programı isteğe bağlı. Uygulamayı onsuz istiyorsan burada kapatırsın. Fikrini değiştirirsen diye durumun kayıtlı kalır
+1sh3yuozq|Verilerin yalnız cihazında. Ara sıra yedek al – hemen altında bir hatırlatma açarsın
+17c3eaof6|Verilerin yalnız cihazında. Ara sıra yedek al – ya da hemen altında otomatik olanı aç. Bir tarihi kaçırırsa sonraki açılışta ben tamamlarım
+smovdni1|bir sandık daha var
+g4m42rk7|hâlâ duran:
+1w06e783e|Krallığımızı zaten biliyorsun. Koleksiyon baştan başladı – eski yapboz parçaların için
+g65oxncz|hazır. Gel, yenilikleri göstereyim
+1s0ks7i8|Krallığımızı zaten biliyorsun. Gel, burada nelerin yeni olduğunu göstereyim
+2mn3exiz|İşte krallığımız! Düzenli olunca puan, puanla sandık gelir; sandıklarda da yeni hayvancıkların yapboz parçaları var. Para harcamak için asla puan yok
+132shbpav|Görevlerin altı bölümü var. „Aşamalar“ her ödülden sonra baştan başlar, „Hedefler“e yalnız bir kez ulaşırsın. Hepsi isteğe bağlı – istediğin zaman uğra
+w9lvfqf|Burada puanları sandıklarla değişirsin. İçlerinde yapboz parçaları, bazen mama, ilaç ya da yuva eşyası olur
+cnx9kfoh|Ben burada oturuyorum! Pencerede günün hangi saati olduğunu görürsün. Altında mama kutum, solunda eşyalarım, sağında ilk yardım çantam var
+xuf16vpr|Bu benim lambam. Hava kararınca kendim yakarım, uyurken söndürürüm. Gece ışığı açarsan uyanırım
+toipqbod|Üstümde yuvam ve geziler var. Birine dokununca hemen burada açılır
+v3xl4yik|Yuvamı, evimi ve mobilyalarımı burada düzenlersin. Beni haftada bir kez karanlıkta yuvama götürürsen yedi gece iyi uyurum. Rüyalarımı senin için saklarım
+14y5yau2q|Rüyalarımda kayan yıldız toplarım. Bunlarla sende olan bir yoldaş için istediğin yapboz parçasını dilersin
+5w3usrc9|Ben yanında kalırken başka bir hayvancık geziye çıkabilir. Her geziden sana bir kartpostal getirir – bazıları gerçekten nadir
+18pwlbaie|Yarından itibaren her gün başka yere saklanırım – ara beni! Şimdi ise
+16lbdwaby|İlk ödülünü al
+5lwlzg6k|Bu eğitimi ayarlardan istediğin zaman yeniden başlatabilirsin
+1a93ix9x9|Benimle ilgili her şey yalnız eğlence için – ara sıra uğrasan da sevinirim. Bu eğitimi ayarlardan istediğin zaman yeniden başlatırsın
+qvr7124w|Atla
+k544ori1|Ödülü al
+1u9hjzaa2|Tamamdır
+in1m3td3|Widget atölyen! Yukarıda hep ana ekranda duracak hâlini görürsün
+4vyj7f11|İçinde ne olacağını burada seçersin: tutarlar, baloncuklar, düğmeler, alışveriş listesi – ya da ben. ＋ ile widget’a gelir
+1jru38iee|Arka planı ve renkleri „Görünüm“ altında ayarlar, enini ve boyunu „Boyut“ altında dilediğin gibi çekersin
+1tmxaq7tt|Hazır mı? Bu düğme onu ana ekranına koyar. Orada basılı tutup büyütebilirsin
+1ev8uzrjz|Tekrarlanan her şey burada: giderler, gelirler ve birikim planları. Adın altında bu ayın toplamı yazar
+1w6hzc05s|Yeni kalem: tutarı gir, sıklığı seç, ekle. Sonra kendiliğinden sayılır
+13bxuw8fc|Bir sözleşme mi bitiyor? Kalemdeki ✕ işaretine dokun – bu ay hâlâ geçerli mi diye sorarım. Geçmiş aylar değişmez
+14wpqwz2b|Düzenli“ kira, maaş ve abonelikler için, „Bölüş“ başkalarıyla hesaplar için. Bir şeyin özel mi ortak mı olduğunu da burada seçersin
+1kyw2bnvb|Düzenli“ kira, maaş ve abonelikler için. Başkaları için de ödediysen „Bölüş“ işine yarar
+10g26r3y5|Kimin ne kadar üstlendiğini burada görürsün. Başta herkes eşit – değiştirmek için bir tutara dokun
+pfagp36l|Kişileri buradan eklersin. ★ ile bir dahaki sefere hatırlanırlar
+vxjg14l4|Kendi payın gider, kalanı ödünç olarak kaydedilir. Para geri gelince geçmişte işaretlersin
+1kr3p0xip|Gerekeni buraya yaz ve ＋ işaretine dokun. Sık aldıklarını sonra kendim öneririm
+1t07ilajq|Mağazada aldıklarına dokunman yeter. Liste widget olarak da var
+atjoby94|Ortak hesap birlikte yönettiğiniz para içindir – örneğin kira ve alışveriş için
+7vehmi7s|Yatırdığın aylık parandan düşer. Birlikte ödedikleriniz yalnız orada sayılır, sende bir daha sayılmaz
+1t3j02pd5|En üstte ana para birimin var, her şey onda toplanır. Altında favorilerin durur
+17wh2cqm|Bu düğmeyle güncel kurları internetten alırsın. Eski kayıtlar bundan etkilenmez
+11nofoodi|Burada puanları sandıklarla değişirsin. Sandık ne kadar değerliyse nadir bir şey çıkma şansı o kadar yüksek
+kxktn0ls|Merak mı ettin? „Çekiliş başına şans“ altında her şey açıkça yazıyor
+17may3sc2|Bu benim lambam. Karanlıkta kendim yakar, uyurken söndürürüm. Gece ışığı açarsan uyanırım
+6rpa3f7|Her seviyede yeni bir şey alırsın. Küçük önizleme ne olduğunu gösterir – renkliyse zaten senin. Daha fazlası için aç
+1vbhp3yv4|Gri hayvancıklar hâlâ yapboz parçası bekliyor. Neler yapabildiğini görmek için birine dokun
+i5ji74eg|Bir dünya; arka plan, renk, tuş ve efektten oluşan settir. Kaydır – altında hangi parçaların eksik olduğunu görürsün
+1mmgwcqq8|Ya da kendin karıştır: bir grubu aç ve beğendiğine dokun
+4a3k8o5s|Bu benim ilk yardım çantam. Hastaysam ya da yaralıysam burada doğru ilaca dokunursun. Sonsuza dek dayanmaz – tarihe bak
+juy31d21|Yuvamı, evimi ve mobilyaları burada düzenlersin. Beni haftada bir kez karanlıkta yuvama götür, iyi uyurum. Rüyalarımı senin için saklarım
+1uv9sj0c8|İçine üç eşya sığar. Ne kadar rahatsa her gece o kadar çok kayan yıldız getirir. Yenilerini sandıklarda bulursun
+1gwfgj3v|Kayan yıldızlar dilekleri gerçekleştirir: hayvancığın yanında onları yapboz parçasıyla değiş
+g5sbgivc|Ben yanında kalırken başka bir hayvancık geziye çıkabilir. Ne kadar uzağa giderse o kadar uzun kalır
+1ed9i5ocq|Her gezi bir kartpostal getirir. Bazıları gerçekten nadir
+1uhbr069g|Hazine sandığım! Bir şeye dokun, elime alayım – başlangıç ekranında ve widget’ta da
+86257jdx|İlk kaydın tamam! Onu geçmişte bulursun, özette de ne kaldığını görürsün
+10arn10di|Özete git
+dwzbc5qx|Aklımda! Para geri gelince geçmişte ✓ işaretine dokun. Yalnız bir kısmı gelirse kaydın kendisine dokun
+18ugwsfy9|Hatırlatma:
+e68v1wno|Yedekleme zamanı! İki dokunuş ve her şey güvende
+1j9u2vpr7|Yedekleme zamanı geldi. Tarayıcının bunun için onayına ihtiyacı var
+1gtxh88w2|Şimdi yedekle
+wbahqxmb|Geç oldu … Beni yatırır mısın? Bir kez bütün haftaya yeter, sonra kendim uyurum
+bjdqfq36|İyi geceler
+1bh2wutv5|Bu gece bir rüya gördüm! Dinlemek ister misin
+12taw5k1u|Anlat
+fkspiunk|Bak,
+ebijotqb|geldi! Her gün yeni bir kapı bekliyor, sonunda da özel bir sürpriz var
+6j57llbb|Takvime git
+16oy94xph|Epey kayıt girdin! Bir yedek al – verilerin yalnız bu cihazda
+1lf2yr7hv|Yedek al
+9d43zcn0|bir macera yaşamak istiyor. Geziye gönder, sana kartpostal gelsin
+1h0nf9d2h|Kira, maaş ya da abonelikler her ay mı geliyor? Bir kez düzenli olarak gir, bir daha düşünme
+ap59axyh|Nasıl olduğunu göster
+8dh6iobs|Bir widget olduğunu biliyor muydun? Ana ekranda ne kaldığını görürsün – istersen ben de orada otururum
+9q2304wq|Widget oluştur
+b6hlv6gq|Widget Android uygulamasında var
+1avd530n2|Yenilikler:
+1wnwngeg2|Aylar süren on üç çok zor görev: tüm numaraları görmek, bir yıl artıda kalmak, her limite uymak. Karşılığında altın sandıklar, bol kayan yıldız ve başka yerde olmayan parçalar var
+16cjynh7v|Usta hedefini al
+k8jm1t5l|Usta kupasını eline ver
+16ism5k4i|Başka diller
+dnc849id|Fransızca, İspanyolca, İtalyanca, Lehçe ve Türkçeyi ayarlardan indirirsin. Sonra internetsiz de çalışırlar
+1iokmym5k|Ölçüye göre widget
+k2ewjwkm|Uyana kadar eni ve boyu çek – kaydırıcılarla ya da doğrudan önizlemenin kenarlarından. Widget’ı ana ekranının ölçülerinde gösterir
+154dxmzqb|Gün istediğin zaman başlar
+1fxz013hr|Sık sık gece yarısından sonra giriyorsan yeni günü daha geç başlat, örneğin saat 3’te. Kayıtlar, görevler ve takvim için geçerli
+c88tmagw|Tüm eğitimler tek yerde
+1rctbf9mt|Yeniden görmek istediğini seç: bütün uygulama ya da tek bir konu
+4ivc4ioa|Birkaç kişiye ödünç ver
+td164uh6|Ödünç verirken birkaç kişiye dokunman yeter. Adın yanındaki yıldızla birini hemen favori yaparsın
+1daofp4bg|Bekleyenler yazıyor
+1eyxvwy6u|Kırmızı noktalar artık kendini açıklıyor: „Seni bekliyor“ altında konusu yazar, bir dokunuş seni oraya götürür
+1pavbe3y7|Yapboz parçası dile
+1pu48xlf|Bir yoldaşın parçası eksikse onu kayan yıldızla açılacakların hemen altında alırsın
+1w61llkuo|Yuva ve geziler
+1lc4vulxr|Mobilyalar, etkiler ve geçişler artık yumuşakça kayıyor. Gezi kartını parmağınla yandan çekersin
+1s7jmei3s|Daha sakin renkler
+dv6yi2nu|Girişteki geçişler ve düğmeler artık Pocket için seçtiğin rengi alıyor
+1iwg3blif|Küçük şeyler:
+jkgmes3w|46 hayvancığın hepsi denetlendi, numaraları yer çekimine uyuyor ve gölge yerde kalıyor. Kilit süresi kaydırılarak ayarlanıyor, geçmişteki saat hemen dönüyor, rüyalar rahat okunuyor ve hayvancığın saklansa da mama kutusu açılıyor
+1gj24qjfh|Her hayvancığa numaralar
+3cv3gsyc|Yüzden fazla yeni hareket: her hayvancığın artık kendi numaraları var, ne kadar nadirse o kadar çok. Birkaç kez dokun
+6h87p9zx|Tuşların üzerinde
+zvwx6gi0|Başlangıç ekranında hayvancığın tuştan tuşa zıplar, arkasına saklanır, tutarın üzerinde dengede durur ya da kelebek kovalar. Yazmaya başlayınca yoldan çekilir. Kendi kendine hareket ederken ses çıkarmaz
+sc6eozp1|Eşyalar daha çok şey yapıyor
+wscqiuw2|Her eşyanın artık üç farklı gösterisi var. Örneğin sabun köpüğüyle hayvancığın dev bir baloncukta süzülüyor
+1v6yxs6yk|Tüm sesler yeni
+1axmo8kcs|Daha kısık, daha yumuşak ve birbirine uyumlu. Her türün kendi sesi var; hayvancık seçince neşeli bir şey çalar. Bonus programının dışında ses neredeyse hiç yok
+e12ewxjd|Her hayvancığın kendi evi
+125so3dqr|Evini ve mobilyasını artık her hayvancık kendi hatırlıyor. Yeniler, birlikte döşeyeceğiniz boş bir odaya taşınır
+1c3dqfmpo|Hepsi mama kutusunun yanında
+xrfr55er|Solda eşyalar, sağda ilk yardım, ortada mama kutusu. Artık köşede hiçbir şey kaybolmuyor
+1we04icqw|Hayvancığına hızlı dönüş
+75zdt8bu|Başkalarına bakarken bir düğme seni hemen geri götürür. Sende henüz olmayan takvim hayvancıkları soluk ve hareketsiz; „Zzz“ de yalnız seninkinde görünür
+1jl10xwpo|Tekrarsız takvimler
+1oqzf0mce|Bir parçayı önceki yıldan biliyorsan kapının ardında başka özel bir ödül bekler
+1kqqi03cl|Daha akıcı ve sakin
+1269ij6ug|Yuva ve gezi titremeden açılıyor, hayvan listesi yumuşak kayıyor ve bölümler arasında daha hızlı geçiyorsun. „Ekstra“ görevler artık hafta ve aya normal sayılıyor
+1ceuxvuiw|Yenilikler için test penceresi
+jm5u9hat|Her yenilik artık kendi penceresinde, örnek verili ikinci bir uygulamada açılıyor. Orada her şeye dokunabilir, kaydedip silebilirsin; sende hiçbir şey değişmez
+10jolfusw|Rahatça bir şey gir – burada her şey yalnız örnek
+t6er984e|Güncelleme sonrası kısa tanıtım
+10greub6r|Güncellemeden sonra çevirip dokunabileceğin birkaç sayfa en önemlileri gösterir. Pocket’ı ilk kez açanlar her zamanki tanıtımı görür
+1p7tnhpbr|Yeni bağlantılar
+13r870yyo|Artık her şey „pocket“ altında. Ayarlarda sürümün yanından yeni bağlantıları kopyalayabilir ya da açabilirsin
+ge9d4fap|Mobilya ve süs
+vxgykync|Kalıcı sevgi
+dq1z34fo|Son kalp
+1bl7tyrnj|Gerçekten saklı
+trszq8yq|Ödüncü parça parça geri al
+zyxw5yi6|Küçük şeyler
+1xseg4p9l|Son kategorin kalır
+73lmh29w|Bugün tekrar
+4t4as240|Kategori çarkı
+18hyk4vq5|Tutarı bölüş
+1fnj57rbz|Son açıklamalar
+67qnh8h|Son silinenler
+13pokx5iv|Kategorileri sırala
+5m9t6agy|Teklifler ve kuponlar
+yjx53nq1|Test
+1lc6wpso0|Dostluk
+56pvqino|Koleksiyon baştan
+ui1tijvp|Saklanma yerleri
+1dpobupqt|Dünya atlıkarıncası
+3765lwje|Uygulama
+17m2gqtk1|Uygulama eğitimi
+1pd9l62pe|Parola
+cctgbje9|Sürüm
+ytvcvjtb|Yanlış parola
+yjyla8u0|Market
+3sx0ag7c|Raf
+18f533s2a|Çiçek
+1h6qdsu8q|Yakıt
+z8z2ocoi|Eczane
+1c0gbyrz5|Dizüstü
+3n58zgis|Jonas
+yjirphif|Anna
+376e8df5|Lea
+1cjz9h4pi|Tatil
+16exqs6bq|Maaş
+3gzuj95f|Kira
+9f5ym1yj|Dizi ve film
+r6nv2dhj|Spor salonu
+yjmndlfj|Kitap
+3h004mxq|Süt
+yjmrkei4|Ekmek
+yjft4ujs|Yumurta
+1u1jejyd0|Test penceresi
+n9mtf2ko|Zaten test penceresindesin
+h9dashut|Numara
+1n0i9a7e7|Tuşların arkasında
+l0ov0vml|Çepeçevre
+1inxl77j1|Yuvarlanma
+izv3dfi7|Denge
+1hqwzofyx|Tutarı itme
+1ec1g5qj0|Kelebek
+11vod98t4|Çok hızlı koştu
+3tsif4i|Takla
+1ca8t1oqy|Zıplama
+17gpw8c0|Gösteri
+348um2m|Birlikte yönettiğiniz para
+1o98ys6ws|Geziler
+yjk8unpp|Para
+51d15n5l|Bütün uygulama
+1lgg6mqng|Android uygulaması
+1rozam7b1|Pocket bağlantıları
+3uj33wuo|Kupa
+1dcwwo1z3|Uğradığın her gün sayılır
+zs7ix1nx|Her gün için bir kez dokun
+1wr8yv9vj|Onu bulana kadar yalnız izleri görürsün
+os1zrcxs|İpucu hemen yanında
+ouyakm30|Ayak izleri
+1ryrtmqu4|İzleri takip et
+8lgkhhoj|Bulundu
+1g8ni2mrm|Yalnız bir kısmı gelirse Pocket kalanla devam eder
+s6842fb3|Şurada bulursun: „Ödünç verilen
+1irsuhscm|Her şeyi risksiz dene
+173wzj3c1|Her yeniliğin örnek verili kendi test penceresi var
+17fh0kkju|Hepsini ayarlarda sürümün yanındaki „i“ simgesinde bulursun
+ook6k3j|Test menüsünü göster
+1l77i6q2k|Örnek veriler
+xnm4nvfh|Hepsini gör
+1hdpf4sjk|Pocket’ın yeni adresleri var
+zpfrylt7|„geld-app“ içeren bağlantılar yakında kalkacak
+q33t9rb7|Uygulaman güncellemeleri yeni yerinde kendisi bulur
+1i6fsh2xe|Ne kadar nadirse o kadar çok. Seninkine dokun
+t0bdksws|Artık tuşlarının üzerinde de zıplıyor
+1kyumasl0|Daha kısık, daha yumuşak ve aynı aileden
+9ryz2b5z|Her türün kendi sesi var
+de5ajln7|Dokun ve dinle
+odmxzndf|Ev ve mobilyayı her biri kendi hatırlar
+3cw776g4|Eşyalar ve ilk yardım artık mama kutusunun yanında
+1wk58lnj1|En iyi dost
+93795d4b|Artık yalnız bir tane eksik
+1hs1bai4s|Bir kısmı geri geliyor
+tss3df1|Bir kısmı daha
+1c6qyea4a|Hepsi geri geldi – bir daha
+a8idzety|Başardın
+1kihgwtnl|/ 12 ay artıda
+1ekj2grsb|Ağ hatası
+1p1x9zzml|Güncelleme sayfası bulunamadı
+nz8k08a6|Beklenmeyen yanıt
+yjmaevyv|Beta
+r7sqjyh6|geldi
+1s90skdd9|Bir güncelleme var
+1e53boquo|Test penceresinde güncelleme yok
+1ogkcphep|Güncellemeler yalnız yüklü uygulamada var
+ruh9l848|Güncelle
+p2fp5dnt|Yeni uygulama sürümü (APK) gerekli
+3luw6fkh|İndir
+15u6djlpj|En yeni sürüm sende
+1fkcsq5s3|Güncelleme araması başarısız
+1r2tn6j37|Güncelleniyor
+kmrnxk8k|Güncelleme başarısız
+xouon436|Beta sürümü
+ovqtzzjx|Denemek için: burada hâlâ takılan şeyler olabilir. Önce verilerini yedekle. Tam sürüm çıkınca onu normal güncelleme olarak alırsın
+100sepva5|Betayı yükle
+v57hlaue|Tam sürüm indiriliyor
+n6u3h1r3|Bağlantı yok
+hy5zxrk5|Bunun için uygulama bir kez yeniden yüklenir. Verilerin korunur
+6jo5ql6n|Uygulama kısaca yeniden açılır. Verilerin korunur
+mupiuxzv|Şimdi güncelle
+1qsypilw5|Yükleniyor
+1pjfypgja|Yeni APK GitHub’da hâlâ hazırlanıyor. Lütfen 1–2 dakika sonra yeniden dene
+i25bv2pq|İndirilen dosya geçerli bir Pocket APK’sı değil
+fppitmk0|İndirme başarısız – lütfen yeniden dene
+1pf1t9hyn|Pocket için „Uygulama yükleme“ iznini ver, sonra geri dön
+1u3xq9qbc|Android penceresinde „Güncelle“ye dokun
+1m3nsrwww|Lütfen güncellemeyi yeniden başlat
+1dcaa1717|Güncelleme aranıyor
+sg4fh15x|Bir güncelleme var
+sm384vlz|Bu güncelleme yeni bir uygulama dosyası istiyor
+3tcwuls7|Arama
+1qu81wa3w|Beta var
+1sptur37d|Beta sürümleri de aranıyor
+1rmiop848|Güncellemeyi yükle
+1511ggxvz|Yeni APK’yı indir
+123xh4ru7|Beta – denemek için
+4fps5ucq|Tam sürüme dön
+j10nnegy|Verilerin korunur
+1iq9586dc|Oto-güncelleme
+159dxks5u|Uygulama GitHub’da düzenli olarak yeni sürüm arar. „Oto-güncelleme“ ile uygulamadan kısaca çıkınca yüklenir. Verilerin korunur
+ns4f806|Göster
+m0fn68bu|Yenilikler
+wk556lfn|Face ID veya cihaz kodu
+1qg2vn6g8|Parmak izi, yüz veya ekran kilidi
+tj0y9izo|Parmak izi, yüz veya telefonunun PIN’i
+6we70ga8|Pocket kilidi
+vfp9fvef|Face ID ile aç
+1l7xyyfh9|Kilidi aç
+g7u8q9zd|Pocket kilidini aç
+fqzpb7ud|Face ID / cihaz kodu burada kullanılamıyor
+33abz5fr|Önce telefon ayarlarından bir ekran kilidi kur (PIN, desen, parmak izi
+c43p6vuh|Uygulama kilidini kapat
+1awgdky44|Uygulama kilidini aç
+1gvxp2lv1|Kilit yeniden kuruldu
+376d1oas|Yalnız
+plnwxhdl|Birlikte ödünç verildi
+17v2ch0w|Yatırma
+375knhbp|için:
+mudwmqwi|Devam ediyor
+17lqawp5d|Devam ediyor (sonu yok
+fv3z6kdo|Son günden önce olmalı
+1ukitv4ek|İlk günden sonra olmalı
+1sleo8khg|Başlangıç:
+dcv3pkrs|Son çekim en geç
+1j7hm3r7z|Artık devam ediyor
+yjwn7xm3|Ödenir:
+12wj0n7uz|– ilk kez:
+rfaoc98h|Bu dönemde ödeme yok
+1uwukm7ul|Tam 1× ödenir
+kqlmf2zq|×
+375q8q1g|ve
+375kalud|–
+1h33vbarg|Ödeme
+1smk63fh1|Bu yılki ödemeden başlayıp sonraki tüm yıllar için geçerli
+1p5mznqu2|Yalnız bu dönemdeki ödemeler için geçerli. Sonra yine eski tutar geçerli olur
+1e2h9a51l|Yalnız şu ödeme için geçerli:
+1ltv98mh0|(yalnız bu yıl)
+p95bzgh4|Bu aydan başlayıp sonraki tüm aylar için geçerli
+dp8baguq|Yalnız bu dönemde geçerli. Sonra eski tutar kendiliğinden döner
+1wgz89ji1|Yalnız bu ayda geçerli. Sonra yine eski tutar geçerli olur
+xsl6z6k2|devam ediyor
+1iafcjxnv|şundan sonra:
+6kfz63kd|Değişikliği kaldır
+avnsszx9|Henüz değişiklik yok. „Tutarı değiştir“ altında ekleyebilirsin
+109bomz6p|Bir yıldan itibaren, dönem ya da tek
+14sfjrnlb|Bir aydan itibaren, dönem ya da tek
+7wcizb7t|Şu yıldan
+vsrp64qc|Dönem
+2m44vqim|Tek yıl
+1bknef3jr|Şu aydan
+f545byr6|Tek ay
+3hn2ehk|Başlangıç:
+v64ptiqq|Bitiş, dahil
+pgrd7wuw|Ödeme ayı
+2ec7znb7|İlk ödeme
+1avwlww5m|Son ödeme
+ynkln4jg|İlk gün
+vszgqb91|Son gün
+lm7n23pt|İlk ay
+17lt2mwhm|Son ay
+1vvu8hk30|Ad, örn
+1ovoutnub|Yeni tutar
+1rg219c82|düzenle
+1rglqr9bt|Tutarı değiştir
+1vzam4s12|askıda
+p0ssxu80|şimdiye kadar
+1nb3toskq|Değişikliği uygula
+97wa2hub|Süre
+19n1lkvpz|Kalemi sil
+1dza6f3cp|Kalem henüz başlamadı ve tamamen kaybolur
+3humibe7|
+1fxs5uk1s|bu yıl hâlâ sayılsın mı
+px8g4u3y|Evet, bir kez daha:
+cq1lzf6f|Sonra bitiyor
+9wq96n8v|Hayır, artık sayılmasın
+100meferc|Ödeme:
+iclai9gn|artık sayılmaz
+zbslie8q|Bitir
+a6tyqyki|sıradaki:
+f72kz02a|düşer
+1g2qlmuag|Şunun ödemesi:
+4cmif0f4|korunur
+1nhiz55yb|Bir kez daha:
+13lchq7rt|Örneğin fesih süresi devam ediyorsa
+l5jh492x|bu ay hâlâ sayılsın mı
+mv2z6880|Evet, ay sonuna kadar:
+ue0thr1f|Bu aydaki tüm ödemeler hâlâ sayılır
+rqpsylyh|Yalnız bugüne kadar
+3dev23ir|Bugünden sonraki ödemeler artık sayılmaz
+5lybw27o|Hayır, bu ay hiç sayılmasın
+r3rdrwz4|Ayın tamamı artık sayılmaz
+3hmhtgb|
+1azxjwglc|hâlâ sayılsın mı
+4hf2oxcp|Evet, bu ay hâlâ
+1dui9myes|bitiyor
+1jh35hk4g|artık sayılmıyor
+3hn9dor|
+1evffzol6|zaten bir ödeme yok
+o56e0txd|Ay sonuna kadar:
+1wzzwmfun|Örneğin bir fesih süresi yüzünden
+4tk6xig4|Geçmiş aylar olduğu gibi kalır
+g0z1vs52|Geçmiş aylardan da sil
+1lmkor2zq|Gerçekten her yerden silinsin mi? Yeniden dokun
+qv8xyvr9|Kayıt silindi – artık burada: „Son silinenler
+vleaem9a|Kaydı sil
+19snwib9d|Yanlışlıkla mı silindi? Sorun değil: kayıt bir yıl boyunca geçmişin en altındaki „Son silinenler“de durur
+wj1nfc50|Sakla
+pgit755n|silindi
+1iyljpp8b|Çöp kutusu boş
+1k2nvh5on|Çöp kutusunu kalıcı olarak boşalt
+1n6y7gjtp|Silinen kayıtlar bir yıl burada kalır ve istediğin zaman geri alınabilir
+adywli1q|Geri getirildi
+176r7f14j|Kalıcı olarak silinsin mi? Yeniden dokun
+yic70ydq|Son ödemeden önce olmalı
+1bdosny8|İlk ödemeden sonra olmalı
+16etjkn85|Ödeme artık:
+1q4z1ps6q|Bitiş“, başlangıçtan önce: „Başlangıç
+1duztd8d2|Askıya alındı
+3sfkbbvb|Son aydan önce olmalı
+7yc8l7g7|İlk aydan sonra olmalı
+1bxhtcdij|Yeni başlangıç:
+x9jsjj6t|Bitiş:
+44qoirwb|Maaş, kira, abonelik ya da birikim planını bir kez gir – sonra kendiliğinden sayılır
+jor9vqgk|Düzenli tutarlar
+mr0b2jg3|Düzenli tutarları kur
+brw08lzl|Yalnız bu ay ya da bundan sonrası için uyarlamak üzere bir kaleme dokun
+stnqeh13|Bu ayın düzenlileri
+weevnrz1|Sabit tutarları yönet
+177hyjwyu|düzenli gelir
+zg9ls24u|Düzenli gelirler
+rw1r8n9z|düzenli gider
+77c8ehnj|Düzenli giderler
+13o1kyu1m|Birikim planları
+3o1u6hu7|Yok:
+bmeduw7y|bu ay
+fyak9fjd|ekle
+cqdflqq4|Bu ay tek seferlik kayıt yok
+1suvogv6p|Tek seferlik kayıtlar
+ji84qt5h|Önce bölüşmek istediğin tutarı gir
+376buv5j|Ben
+10osx5phx|fazla dağıtıldı
+159lugk2a|dağıtılacak
+fhbgy7et|Kişi ekle – herkes aynı payı alır. Değiştirmek için bir tutara dokun
+fhrgvskk|Senin payın
+hu8fjjep|Eşit dağıt
+shrlm3xj|Yeni kişi
+17zvf6u6e|Kişi ekle
+8mukj12l|Kişileri ekle
+nkifh3ib|bir kişiyi favori yapar – ödünç verirken de en önde durur
+6njg72dm|Bölüş ve kaydet
+1bc8e7twj|zaten ekli
+o3u10a6|Bölüşüldü – birlikte olduğu:
+tht16t6v|Ödünç verildi, hâlâ açık
+11xfqsmn8|Birlikte kenara konan
+1xux6g02|İkiniz de tam aynı tutarı yatırdınız
+pnkwm47s|daha fazla yatırdı
+1m0qnn0hs|Baştan beri yatırılan
+19bad3l8v|Henüz ortak kayıt yok
+ez13ztsj|Birlikte harcanan
+1ltezl29q|Düzenli ödemeler ve sabit giderler
+15i34lofo|Ortak hesabı kapat
+cr7fw6im|Ad, örn. Anna
+cmudozjz|Biriyle, örneğin eşinle tuttuğun bir hesap için. Yatırdığın aylık parandan düşer. Ortak giderler ortak hesaptan çıkar – senin parandan bir daha düşmez
+gt32lmc0|Kiminle
+toik5de9|Güncel bakiye
+1gh5dsraz|Hesabı kiminle tutuyorsun
+9p31irmh|Kuruldu – girişteki dişlinin arkasında şunu seç: „Ortak
+s32v1cfg|Kaydedildi
+1xvqv6xy9|Ortak hesap kapatıldı – kayıtların korunur
+rnmzpue8|Yalnız açık kalan:
+t137nof8|geri alındı
+yj27e7el|kalan
+4b5kpjg7|hepsi kapandı
+166gzpegi|Kısmi tutar silindi
+kcr5apz9|Hesap özetine göre (isteğe bağlı
+7gn8zm38|Kaydı düzenle
+1trf517nd|geçici
+17p7r8mcw|Hesap özetinde başka bir tutar mı var? Aşağıya gir
+b6sesu2k|çekilen tutarı gir ya da uygulamayı internetle aç
+3o3xmwec|Kayıt değiştirildi
+1myxwsyyo|Evvelsi gün
+1vglo5bjb|Yarım kalan kaydın hâlâ burada
+s8kpjdh3|Vazgeç
+3thx8ack|Kenarda bu kadar kalmadı
+1lswcvjb3|Bugün bir kez daha girildi
+1gl4po20|Bu gidişle ay sonunda kalacak olan yaklaşık
+8kq045lh|Bu gidişle ay sonunda eksik kalacak olan yaklaşık
+1nyfqhp4r|aylık limitinin üzerinde
+1qmwjalib|Kategoriyi düzenle
+4naplx63|Gerçekten silinsin mi
+1e8lw4han|Kategoriyi sil
+t6pg26ya|Mevcut kayıtlar şöyle görünür: „Diğer
+yjpg1uoi|Ad
+2to6tm1i|örn. ♫ veya
+okbck94x|Limit yok
+9dfeo5zj|Kendi işaretin
+1dofhnej4|Aylık limit
+7qm1w04i|Tarih seç
+sejx0xwp|Sonuç yok:
+aihr47e9|Kayıt yok:
+ly66x6e4|Sonradan ekle
+1n3df1hrb|geçmişten silindi
+1q7p1hhj|Geçmişten silindi
+mbclio4k|Geçmiş temizlendi – favoriler kalır
+1q5a26f9l|tutar geri alındı olarak işaretlendi
+1703zpca0|Geri alındı olarak işaretlendi
+it27ve94|Önce bonus programından bir yoldaş seç
+1ncd66ror|en az şu boyutta widget ister:
+dcwf86ru|şu boyutta:
+1tnkbvecg|sığmıyor – yoksa başka bir öğe kaybolur
+1rdbjucdc|Android penceresinde „Ekle“ye dokun
+hy0655p3|Ana ekrana uzun bas → Widget’lar → Pocket
+1jxhgqx2b|Yeniden açık – henüz geri alınmadı
+vxo2a9fb|Aylık gider
+lt5ve6hu|eklendi
+1y2fav9xp|Aylık gider silindi
+1ovga1phr|Haftalık gider
+19p7kaxhh|Haftalık gider silindi
+3hmau94|başlangıç:
+j89bvl8t|Tamamen silindi
+rwp6siyg|Bitti – artık sayılmıyor, başlangıç:
+kbw573f9|
+wbuoaa5o|Bugün bitiyor
+awv6llfv|Kurlar güncellendi
+1wrg0cr9n|Bağlantı yok – son kurlar geçerli
+1rtsocz3v|Ana para birimi artık
+14t1y8z2r|Değişiklik, başlangıç:
+1ixw7nqe8|En az bir kategori kalmalı
+7pmr18sc|Kategori silindi
+112og70ic|Yıllık gider
+wb7gncnk|Yıllık gider silindi
+2v24qaeu|Birikim planı silindi
+1obe1d4wg|Gelir
+1miaot8tw|Gelir silindi
+1ao4duj6n|Hepsini sil
+2ydha5a7|Tüm kayıtlar, düzenli tutarlar, birikim planları ve bütçeler silinir. Kategoriler, ayarlar ve hayvancığın kalır
+1b2usyll5|Önce bir yedek dışa aktar
+t2wmk7xh|Tüm kayıtlar silindi
+10gr0vrqt|Her gün
+yjit8hzf|Her
+uafhj1ij|Her hafta
+1xup9yxi9|tüm günlerde
+4ajeccd6|Her ay
+tpu6lqpm|Belgeler/Pocket
+13gaqog9g|Henüz seçilmedi
+1bq8e1xpt|Klasör
+1js8629dl|Bu klasör kullanılamıyor – lütfen başka birini seç
+1nqj5jgpg|klasör yok
+sv736888|izin yok
+d5oo76w2|dosya erişimi yok
+1qgolx9i7|Oto-yedek
+1l9v2zc7u|Otomatik yedekleme olmadı – sonraki açılışta yeniden denerim
+i0yvlvzv|Klasörüne ulaşılamadı – Belgeler/Pocket içine kaydedildi
+5w958m7a|Yedekleme tamamlandı
+v73hyyq2|Doğrudan klasörüne kaydedilir
+thfdoc94|Dosyalar uygulamasında buraya gelir: „İndirilenler
+14dvs8u2e|İndirilenlere gelir
+1rj133lur|Paylaş ya da gönder
+aphartmh|Örneğin kendine, buluta ya da yeni telefonuna
+13qxqy3yl|Yedek her şeyi içerir
+1855zca8q|düzenli tutarlar, kategoriler, alışveriş listesi
+rfpdc5ql|ortak hesap, „Son silinenler“, tüm yapboz parçalarıyla hayvancığın ve ayarların
+a66xrvef|Dosya olarak kaydet
+2nej3avo|Uygulama başlatma“
+1watf0pxn|„Uygulama başlatma“ altında uygulamayı „Manuel“ yap ve hepsine izin ver
+1o0n4hlkl|Otomatik başlatmayı aç
+159ipmwe|Sonra otomatik başlatmaya da izin ver
+1lwm745el|Son seferde arka planda çalışmadı
+8ilr0yo6|Kesin çalışması için
+dn2ljir6|Yedeklemeyi açılışta tamamladım. Büyük olasılıkla telefonunun pil tasarrufu durdurdu
+64ddryr0|Telefonun uygulamayı arka planda durdurabilir. Pil optimizasyonunu şunun için kapat:
+14e81tvg9|– yedekleme uygulama kapalıyken de çalışır
+6jlxukp2|Pil optimizasyonunu kapat
+4pddf1on|Uygulama ayarlarını aç
+bk52fjst|Notu gizle
+y5z06s40|Olmadı – Android ayarlarında burada bulursun: „Uygulamalar
+10fxy2aeu|Klasörü değiştir
+1oefkmx95|Klasör seç
+10hllhcno|Daha az
+yjlv9zjt|Daha çok
+7hh6fwsy|Otomatik yedekleme
+stuhioc|Hatırlatma
+11tnscxtt|Burada dosyalar kendiliğinden kaydedilemiyor. Bunun yerine sana zamanında hatırlatırım
+bq77lnyn|Uygulama kapalıyken de çalışır. Kaçanı açılışta tamamlarım
+1llakvncl|Uygulamayı açınca çalışır
+1dv36m66|haftada
+13q0uj02i|ay (yılda)
+1n6xkq1r9|ay (yılda)
+1oam3ixb|yılda
+ykix1yz4|Ayda daha az gün varsa sonuncusu sayılır
+1ts2cfu5c|Takvime ekle
+klay5ogc|O zaman telefonun uygulama kapalıyken de haber verir. Takvim olmadan açılışta hatırlatırım. Bir değişiklikten sonra yeniden ekle ve eski kaydı sil
+15ghi3php|„Belgeler/Pocket“ içine kaydedilir. Kendi klasörün ve uygulama kapalıyken yedekleme sonraki güncellemeyle gelir (APK
+1wya33y9|Son otomatik yedek
+u5agq9xr|Son deneme başarısız
+1l1hlxp9j|sonraki açılışta yeniden denerim
+1vhdowke|Bir de klasör seç
+6d3b133l|En az biri kalmalı
+yscwvu0|Her gün hatırlatma saati:
+rprr6plh|Yedekleme saati
+1w2tb2nf|Pocket: yedek al
+wp92ejxn|Pocket’ı aç, ayarlara git ve şuna dokun: „Dışa aktar
+h07l2b9d|Pocket-yedek.ics
+ndm8a8la|Dosyayı aç ve şuna dokun: „Ekle
+vyoep3e1|Kaydedildiği yer:
+gs8fh9dl|Klasöre erişim yok – lütfen yeniden seç
+15tp2eved|Doğrudan kaydedilemedi – sonraki pencerede bir yer seç
+rhygsgki|Pocket yedeği
+1lxslhyic|Yedeği kaydet
+145fxajpr|Dışa aktarılamıyor
+j2dz8u2k|Yedek kaydedildi
+581izryn|Tüm güncel veriler dosyayla değiştirilsin mi
+1klagrsd6|Veriler içe aktarıldı
+1fle021pr|Dosya okunamadı
+8pyvez6z|tane daha
+1as6ksd9t|şu anki
+vswcxhy9|kilitli
+n1z3b3rj|ücretsiz
+375j8lsx|kez
+1a5v7ndyz|dün
+10cwfrwj4|bitti
+mx8pajnx|iyi
+yjccc7dh|tok
+w07lf8ru|başlangıç:
+3262mdbf|her
+yivm3lkb|her
+2v445yi|solda
+z4sqymq6|sağda
+o2avynj5|ortada
+31rqzll9|altta
+yj3003sz|üstte
+sz7o98q|daha aşağı
+3110ro74|daha yukarı
+1dtp2awum|var
+3twn8x8r|puan
+1hc87z8aq|hayvan
+3t2pwd|g
+1a6apicym|seçildi
+yalwoksu|Her şey yolunda
+1ssrx1cn0|Olmuyor mu? Kilidi yeniden kur
+ranzevd9|Yukarı
+1hdxsksc0|gir
+1iekr2igc|Gideri kaydet
+jtullte9|Geliri kaydet
+1qxyaumno|Ödüncü kaydet
+z03zb422|Kenara koy
+qbc1dohs|Çekmeyi kaydet
+1rybpeqr2|Sonraki rakamlar sola kaydırır, virgüle gerek yok
+yjc9hq2s|başlangıç
+10cwfraiy|– bitir
+1pk5a3lyf|– yönet
+gi7kidg7|tamam
+375j1x1|ile
+1z0qikgr0|kaydedildi
+lc851p1n|iyileşene kadar
+1fqjlgxyb|doyana kadar
+16dpz65g3|Bir tutar gir, sonra şuna dokun: „➗ Bölüş“
+3mt96hl1|Uaaah
+w4e22cig|Göster bakalım
+10khy8cv2|Hayır, teşekkürler
+376bvf4n|YENİ
+1eq4y5x45|Dikkat, spoiler
+19fahyi5g|Bu gösterim, belki henüz sende olmayan hayvancıkları veya efektleri gösterir. Parolayla yine de izleyebilirsin
+sjn0g8w2|İstemem
+6razmph9|Yeni: konfeti
+1m7z5mlab|Pocket kilitli
+1rqf9neac|saklı
+sp5rrm38|Çoğunlukla bir, iki daha seyrek, üç ya da dört ancak çok şansla. Başlanmış yapbozlar biraz daha sık gelir
+1ltbng5fz|Uygulamada çok şey yeni! Sana hepsini bir kez göstereyim mi? İki dakika bile sürmez
+1q8nudlgt|İlk çevrim fazla cömertti. Bu yüzden bir daha, bu kez adil
+sjhigpuh|Nadir artık gerçekten nadir, ama her buluntu daha değerli
+17a9za2j0|Sonunda kesin yeni bir yoldaş var – zaten bir tane vardı
+e3983tut|eskiden kalanlar, yeni sistemde bugüne dek alacağın kadar sandığa dönüştü
+tmbu4ljj|tamam
+x3dhkzbt|Verilerin yalnız cihazında. Ara sıra yedek al – ya da hemen altında otomatik olanı aç
+18bsrwxm9|Her hafta, gün:
+1oay1u8gy|Her ay, gün:
+1oay1ubgz|Her ay
+3hmax9f|gün:
+3hmm5qn|saat
+yj5f7v2b|her
+o7kddxrn|gün birlikte
+ml8bbmbo|gün birlikte
+1r5mztvv3|Parçalar:
+6fujf1rb|yatır
+yivw6tzr|yorgun
+2tdmrov4|etkin
+igwylg30|sonra
+10dqd3qjg|saat
+1a07pdev2|Adil sandıklar
+ymqc7fyx|tam iyileştirir
+1c66eu7gf|düşük
+o2avuwfu|orta
+yj0nqhhf|yüksek
+14nf9dxuh|çok yüksek
+1of3j7m46|limitin üzerinde:
+yni9u654|öbür yana dönüyor
+h4w9m3hv|horr
+18gq6kput|homurtu
+3lup00hy|Lamba
+5olwyx37|Aylık limitler
+1l8w7zfad|Kategoriler doğru mu
+164500wkk|Bir hata yüzünden 22 Aralık’tan beri yeni seçilen kategori kaydedilmiyordu. Düzeltildi. Yanlış yerde olana dokun
+1pd70u46o|Böyle iyi
+1a4ydc0my|Bir kategori değişti
+nl1tl5et|kategori değişti
+in0i7u3s|fazla
+vv8d616b|limitine kadar
+1d97e00qi|O günden beri gider yok – her şey yolunda
+szl5kjl|puan · 🌠 kayan yıldız · 🍀 sandıklarda şans · 🩹 daha seyrek hastalık · 🧳 gezilerde daha çok buluntu
+1kkkuda4a|Gerçek bir yuva
+3c1ha7a1|Ekstra
+yjfyk5k5|Önce bul:
+1w1gct9hr|– sonra mama var
+1uejw9rvl|Her evin kendi lambası, manzarası ve etkisi var – orada oturduğunuz sürece geçerli. Ev ne kadar nadirse dostluğunuz o kadar hızlı büyür. Yeni evler gümüş ve altın sandıklardan çıkar; sende 5. kalbe ulaşan sana bir ev hediye eder
+1xt0e08lc|Mobilyalar odada durdukça etki eder. Ne kadar nadirse dostluğunuz o kadar hızlı büyür. Sandıklarda bulursun; her hayvancık 2. kalpte bir tane hediye eder
+3769hdeh|Otobüs
+3hl2jw46|Müzik
+1s1e0xbvv|Diş macunu
+1654jdft5|Bowling
+1j5y8clld|Ayakkabı
+861spihc|Konser
+1gul6audw|Haftalık alışveriş
+376t3z1v|Hayvanat bahçesi
+3jh7pqaa|Döner
+ybin222|Elma
+1e3c0mn31|Kahve
+3768cg9a|Mia
+6ate0ojg|Test penceresi şu an yüklenmiyor. Birazdan yeniden dene
+1iumclra7|Önceki yenilik
+a979qry9|Sonraki yenilik
+1i02uyf4n|Baştan
+1oez1f1kb|Yalnız örnek veriler – gerçek verilerine dokunulmaz
+1419mj555|Test penceresi hazırlanıyor
+wnxooqpq|Tarayıcı ve iPhone
+guvsjof6|Bağlantıyı kopyala
+otwb2u68|Bağlantıyı aç
+1qzlqs0ns|Pocket taşındı. „geld-app“ içeren eski bağlantılar yakında kalkacak. Uygulaman güncellemeleri yeni yerinde kendisi bulur
+fni7jrb3|Test penceresinde bağlantılar açılmaz
+guvgrb87|ev ve 16 mobilya sandıklarda
+syxqet4z|Bir mobilyaya dokun ya da evi değiştir
+jdw1ewo6|Tişört
+8a6qnvw3|Kopyalandı
+2tz50jln|soruyor
+7z1vmr8|Français
+1knspcy0|Español
+1aufp0czq|Italiano
+1jylr2f2j|Polski
+1jr6qty9i|Türkçe
+wwttx06o|Ana ekrana ne geleceğini seç
+cy92d513|Dişli
+1747btgu8|Düzenli, bölüşme ve ortak para
+1dez6awee|Kira, maaş ve abonelikleri bir kez gir
+eaao2mgw|Bir hesabı birkaç kişiye böl
+1eqdq7f2x|Yaz, mağazada işaretle
+1v1sa9csg|Ortak hesap
+1q9ow361w|Yabancı para, favoriler ve kurlar
+1n41dvstk|Lamba, seviyeler ve yapboz parçaları
+ntm3spe|Yuva, ev ve mobilyayı düzenle
+urbuep57|Bir hayvancık geziye çıkar ve kartpostal yollar
+1mhuelqhy|Puanları değiş ve şansları gör
+1q7lm24vk|Dünya seç ya da kendin karıştır
+qzc18hsl|Hastayken doğru ilaç
+7qu1gzg9|Eline bir şey ver ve izle
+ctwwp66|seni bir kez her yerde gezdirir
+qqy7ffg7|Kısa tanıtımlar örnek verilerle açılır. Sende hiçbir şey değişmez
+8p20j535|Çok zor, ama ödülleri en güzel
+g81m1ruv|Görevlerin en altında bulursun: „Hedefler
+l998mx3z|Kupaya dokun
+1tk2v13hn|Bir kez indir, sonra internetsiz çalışır
+kh2bpn8j|Ayarlarda burada bulursun: „Dil
+6wgntiys|Bir dile dokun
+3olatj8r|Hello
+15p4rdw4c|Bonjour
+yjtugf43|Hola
+yjnf1dh7|Ciao
+3iw30ln7|Cześć
+okkjo58b|Merhaba
+m7jcchrv|Eni ve boyu artık serbestçe çekersin
+puegqd8h|Önizleme ana ekranının karelerini gösterir
+1e0zgkc9u|Kaydırıcıyı çek
+a2lznv7t|Sandıklara
+1rj32m4mk|Klecks, puanların ve takvimlerden gelen figür ve tasarımlar sende kalır
+msh4ki96|Kayıt kaydedildi
+1se6tyxa1|Atıştırmalık alındı
+32d0j17|Yatır
+1rds90csk|Işığı aç
+1w1lhyolc|Aç karnına uyuyamam
+1g4r2wng7|Bir dakika, hâlâ oynuyorum
+udusbkeo|Önce hediyem
+1oeh8o43q|ve ev için
+1dycmgzrv|sayılmaz
+1jitcmxs1|limit yok
+je2200yy|senin için sakladı: bir
+yj0sqb39|işte
+1a66wxe2y|görüldü
+pchh9la1|Yeni ne varsa burada: sürüm
+1eugy39v9|– örnek verilerle denemek için birine dokun
+1q0msf7jl|– Amor
+1lbwbpkk2|– Aurora
+1ibz320lg|– Bambus
+1q0i81epm|– Coco
+1q0ps3efe|– Eiko
+1kwhtxtg9|– Faulti
+yitr72fa|– Flatter
+1l06kqj2t|– Flipsi
+1l0efsq5y|– Flocke
+1kirbu8kc|– Fuchsi
+eauap5ud|– Glitzer
+17ltfj9eb|– Glutzahn
+1kbac9wpo|– Glücki
+1lquhqfsv|– Kosmo
+1mk8543xd|– Krabbi
+jidmf143|– Kuschel
+1ltac9oxy|– Kürbi
+eslcqcmc|– Leo
+1q0vytr9z|– Lumi
+1q0qzgtzt|– Okto
+1q0qr6ao2|– Otto
+1bzqrwusi|– Pracht
+1q06gc4li|– Rexi
+165lenxfv|– Rosalie
+iz6zzl9z|– Silberschwan
+1oavbjn9|– Sturmfeder
+1q0e3p6u4|– Tora
+1lh68w9f3|– Uhura
+1lcv3elwd|– Wally
+1lm7z49pl|– Blubb
+1lem8glvt|– Quaki
+nu6m1ive|– Stachel
+1r9btss80|– Hoppel
+1np6mbkc4|– Schnecki
+1bxjrtwak|– Piepsi
+1mtxzwra1|– Klecks
+1lhvqek24|– Turbo
+17smwb29m|– Summsi
+1mn7bsj4h|– Krümel
+1lxy92dsd|– Mampf
+1lu0gcgn4|– Nussi
+1lof3ov7f|– Frack
+1lxsa2lv1|– Mietz
+1lm1o3edm|– Bello
+1q06rodvx|– Rosa
+2sbmt9m5|– Flauschi
+1t5deav7n|2 haftada bir, gün:
+lobqrb81|2 haftada bir, tüm günler
+1op8oo3zn|2 ayda bir, gün:
+1op8oo0zo|2 ayda bir,
+2qrig6o4|3 haftada bir, gün:
+so8l4mn6|3 haftada bir, tüm günler
+16rd4yqf8|3 ayda bir, gün:
+16rd4ypf9|3 ayda bir,
+1yhe8td3p|4 haftada bir, gün:
+15kixf52b|4 haftada bir, tüm günler
+1i89zolvp|4 ayda bir, gün:
+1i89zomvq|4 ayda bir,
+dlbag0k6|5 haftada bir, gün:
+1pymmb4ic|5 haftada bir, tüm günler
+urvihwba|5 ayda bir, gün:
+urvihzbb|5 ayda bir,
+1gokcrnzr|6 haftada bir, gün:
+44v41fxh|6 haftada bir, tüm günler
+jqczxjrr|6 ayda bir, gün:
+jqczxgrs|6 ayda bir,
+1pb2iw2g8|7 haftada bir, gün:
+b4ryeqcm|7 haftada bir, tüm günler
+1shg867c|7 ayda bir, gün:
+1shg857d|7 ayda bir,
+1es7ui5wp|8 haftada bir, gün:
+18bn6wtsn|8 haftada bir, tüm günler
+cyfxm1nt|8 ayda bir, gün:
+cyfxm2nu|8 ayda bir,
+1sx8y3wca|9 haftada bir, gün:
+1spqvss7s|9 haftada bir, tüm günler
+1oj5ieg4a|9 ayda bir, gün:
+1oj5iej4b|9 ayda bir,
+1hoivpw6i|10 haftada bir, gün:
+7t8x6swo|10 haftada bir, tüm günler
+161pxowxm|10 ayda bir, gün:
+161pxozxn|10 ayda bir,
+18kxr11m3|11 haftada bir, gün:
+kjhlfpbt|11 haftada bir, tüm günler
+clsudte3|11 ayda bir, gün:
+clsudue4|11 ayda bir,
+c92fme2k|12 haftada bir, gün:
+e2hwnaru|12 haftada bir, tüm günler
+7jsxxuto|12 ayda bir, gün:
+7jsxxttp|12 ayda bir,
+cl573aru|Bronz sandık
+po6eh4uo|bronz sandık – ne kadar uzun yoksan sandık o kadar iyi
+fhv9da9y|Bronz sandık alındı
+1baghqlyj|Bronz sandık açıldı
+gl7msi5y|Bronz sandık (hediye) açıldı
+16gqbbdrl|Teklif: bronz sandık bu hafta
+17ny526am|Bronz sandık artık burada: „Sandıklar
+1bqjdmuke|Bronz sandığın yeniden ücretsizlerin arasında
+b90aqre|Sıradaki bronz sandığın için – 14 gün geçerli
+1fb8mizw9|Gümüş sandık
+czrqudan|gümüş sandık – ne kadar uzun yoksan sandık o kadar iyi
+10rut43br|Gümüş sandık alındı
+gxepsc|Gümüş sandık açıldı
+v9vzovn|Gümüş sandık (hediye) açıldı
+1npi9t00|Teklif: gümüş sandık bu hafta
+1jpdrzn4t|Gümüş sandık artık burada: „Sandıklar
+16qacuj9r|Gümüş sandığın yeniden ücretsizlerin arasında
+1c58q6nvv|Sıradaki gümüş sandığın için – 14 gün geçerli
+1788td4gw|Altın sandık
+1yzb29yba|altın sandık – ne kadar uzun yoksan sandık o kadar iyi
+xl3obkio|Altın sandık alındı
+1kteakj6d|Altın sandık açıldı
+sa1m98lc|Altın sandık (hediye) açıldı
+ocshfrzb|Teklif: altın sandık bu hafta
+1rlfbf444|Altın sandık artık burada: „Sandıklar
+7384949k|Altın sandığın yeniden ücretsizlerin arasında
+b4632kes|Sıradaki altın sandığın için – 14 gün geçerli
+_pt|Kısım
+_ov|{y} limitinin {x} üzerinde
+_od|{x} fazla
+_l1|kalan {x}
+_l2|kalan {x} / {y}
+_un|limitine kalan {x}
+_r| +([?!,.;:])(?=\s|$)=>$1
+_r|(\d)\. (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)=>$1 $2
+_r|(\d[\d.,]*)\s?%=>%$1
+_r|(Kalan|kalan) (\d+) (gün|saat|sa|dk|hafta|ay)(?![a-zçğıöşü])=>$2 $3 kaldı
+_r|Rüyasında ne gördü: ([^?]+)\?=>$1 rüyasında ne gördü?
+_r|(\d) min(?![a-zçğıöşü])=>$1 dk
+_r|  +=> 
+_r|Kimin için: (“[^”]*”):=>$1 için:
+_r|^görev$=>Görevler
+_r|^(✓ )Geri$=>$1Geri geldi
+_r|^(↩ )Geri$=>$1Geri al
+_r|^dünya$=>Dünyalar
+_r|(\d)\. (Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)(?![a-zçğıöşü])=>$1 $2

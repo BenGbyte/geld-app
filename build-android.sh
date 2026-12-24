@@ -155,7 +155,7 @@ import java.net.URL;
 @CapacitorPlugin(name = "LiveUpdate")
 public class LiveUpdatePlugin extends Plugin {
   // Version des Android-Teils. Muss zu NATV in der index.html passen.
-  static final int NAT = 26;
+  static final int NAT = 27;
 
   private SharedPreferences up() { return getContext().getSharedPreferences("geld_update", Context.MODE_PRIVATE); }
   private SharedPreferences cap() {
@@ -924,6 +924,7 @@ public class WidgetDataPlugin extends Plugin {
         .putString("per", call.getString("per", "{}"))
         .putString("va", call.getString("va", "c"))
         .putInt("yo", call.getInt("yo", 0))
+        .putString("mg", call.getString("mg", "[0,0,0,0]"))
         .putBoolean("ol", Boolean.TRUE.equals(call.getBoolean("ol", false)))
         .putString("tm", call.getString("tm", "a"))
         .putString("pet", call.getString("pet", ""))
@@ -945,13 +946,49 @@ public class WidgetDataPlugin extends Plugin {
         x.put("id", id);
         x.put("w", d[0]);
         x.put("h", d[1]);
+        // Felder: Samsung nennt sie, sonst hilft der Widget-Typ GWcr (Spalten, Zeilen beim Hinzufügen)
+        try {
+          android.os.Bundle b = m.getAppWidgetOptions(id);
+          x.put("cs", b == null ? 0 : b.getInt("semAppWidgetColumnSpan", 0));
+          x.put("rs", b == null ? 0 : b.getInt("semAppWidgetRowSpan", 0));
+        } catch (Exception ignored) {}
+        String n = k.getSimpleName();
+        if (n.length() == 4 && n.startsWith("GW")) {
+          x.put("pc", n.charAt(2) - '0');
+          x.put("pr", n.charAt(3) - '0');
+        }
         a.put(x);
       }
       o.put("list", a);
     } catch (Exception e) {
       o.put("list", new JSONArray());
     }
+    try { o.put("dev", dev()); } catch (Exception ignored) {}
     call.resolve(o);
+  }
+
+  // Angaben zum Handy, damit die Vorschau in der App das Raster des Startbildschirms gut trifft
+  private JSObject dev() {
+    JSObject d = new JSObject();
+    d.put("man", String.valueOf(Build.MANUFACTURER));
+    try {
+      android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_MAIN).addCategory(android.content.Intent.CATEGORY_HOME);
+      android.content.pm.ResolveInfo r = getContext().getPackageManager().resolveActivity(i, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+      if (r != null && r.activityInfo != null) d.put("la", r.activityInfo.packageName);
+    } catch (Exception ignored) {}
+    d.put("st", bar("status_bar_height"));
+    d.put("nb", bar("navigation_bar_height"));
+    return d;
+  }
+
+  private int bar(String n) {
+    try {
+      android.content.res.Resources r = getContext().getResources();
+      int id = r.getIdentifier(n, "dimen", "android");
+      return id == 0 ? 0 : Math.round(r.getDimensionPixelSize(id) / r.getDisplayMetrics().density);
+    } catch (Exception e) {
+      return 0;
+    }
   }
 
   @PluginMethod
@@ -1049,6 +1086,23 @@ public class GeldWidget extends AppWidgetProvider {
     if (w <= 0) w = 170;
     if (h <= 0) h = 80;
     return new int[] {w, h};
+  }
+
+  static int[] mgOf(String s) {
+    int[] m = new int[4];
+    try {
+      JSONArray a = new JSONArray(s);
+      for (int i = 0; i < 4; i++) m[i] = Math.max(0, Math.min(600, a.optInt(i, 0)));
+    } catch (Exception ignored) {}
+    return m;
+  }
+
+  // mindestens 40 dp bleiben sichtbar
+  static void fitMg(int[] m, int i, int len) {
+    int s = m[i] + m[i + 2], x = Math.max(0, len - 40);
+    if (s <= x) return;
+    m[i] = m[i] * x / s;
+    m[i + 2] = m[i + 2] * x / s;
   }
 
   static int sz(String s) { return "x".equals(s) ? 3 : "l".equals(s) ? 2 : "m".equals(s) ? 1 : 0; }
@@ -1255,12 +1309,13 @@ public class GeldWidget extends AppWidgetProvider {
     String td = new SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(new Date());
     String items = p.getString("items", "[]"), bg = p.getString("bg", "g"), va = "c";
     int yo = p.getInt("yo", 0);
+    int[] mg = mgOf(p.getString("mg", ""));
     boolean ol = p.getBoolean("ol", false);
     String tm = p.getString("tm", "a");
     String ks = p.getString("ks", "std");
     try {
       JSONObject c = new JSONObject(p.getString("per", "{}")).optJSONObject(String.valueOf(id));
-      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); yo = c.optInt("yo", yo); ol = c.optBoolean("ol", ol); tm = c.optString("tm", tm); ks = c.optString("ks", ks); }
+      if (c != null) { items = c.optString("items", items); bg = c.optString("bg", bg); yo = c.optInt("yo", yo); JSONArray mj = c.optJSONArray("mg"); if (mj != null) mg = mgOf(mj.toString()); ol = c.optBoolean("ol", ol); tm = c.optString("tm", tm); ks = c.optString("ks", ks); }
     } catch (Exception ignored) {}
     JSONArray a;
     try { a = new JSONArray(items); } catch (Exception e) { a = new JSONArray(); }
@@ -1268,7 +1323,11 @@ public class GeldWidget extends AppWidgetProvider {
     // Nur so weit, wie dabei kein Element verloren geht.
     // Schieberegler yo: Abstand zur Mitte, begrenzt auf den Bereich, in dem alle Elemente sichtbar bleiben – gleich wie wgOffY() in der index.html
     float off = 0;
-    if (Build.VERSION.SDK_INT >= 31) {
+    // Freier Rand (links, oben, rechts, unten in dp): so breit und hoch, wie das Widget in der App gezogen wurde – gleich wie wgMg() in der index.html
+    fitMg(mg, 0, w);
+    fitMg(mg, 1, h);
+    boolean own = mg[0] + mg[1] + mg[2] + mg[3] > 0;
+    if (!own && yo != 0 && Build.VERSION.SDK_INT >= 31) {
       int n0 = fitCount(a, w, h), lo = 0, hi = 0;
       for (int o = -24; o < 0; o++) if (fitCount(a, w, h + o) >= n0) { lo = o; break; }
       for (int o = 24; o > 0; o--) if (fitCount(a, w, h - o) >= n0) { hi = o; break; }
@@ -1279,6 +1338,14 @@ public class GeldWidget extends AppWidgetProvider {
     }
 
     RemoteViews v = new RemoteViews(pkg, lay(ctx, R.layout.widget_geld, ol, tm));
+    if (own) {
+      float dn = ctx.getResources().getDisplayMetrics().density;
+      v.setViewPadding(android.R.id.background, Math.round(mg[0] * dn), Math.round(mg[1] * dn), Math.round(mg[2] * dn), Math.round(mg[3] * dn));
+      w -= mg[0] + mg[2];
+      h -= mg[1] + mg[3];
+    } else {
+      v.setViewPadding(android.R.id.background, 0, 0, 0, 0);
+    }
     if (off != 0) {
       try {
         v.setViewLayoutMargin(R.id.w_box, RemoteViews.MARGIN_TOP, Math.max(0f, off), TypedValue.COMPLEX_UNIT_DIP);
@@ -1448,7 +1515,7 @@ public class GeldWidget extends AppWidgetProvider {
 JAVA
 
 # Je Größe ein eigener Widget-Typ (in der Widget-Auswahl ausgeblendet), damit die App ein Widget direkt in der gewählten Größe hinzufügen kann
-GW_SIZES="11 21 12 31 22 41 13 32 42 23 43"
+GW_SIZES="11 21 12 31 22 41 13 32 42 23 43 33 14 24 34 44 51 52 53 54"
 for sz in $GW_SIZES; do echo "package de.geld.app; public class GW$sz extends GeldWidget {}" > "android/app/src/main/java/de/geld/app/GW$sz.java"; done
 {
   echo 'package de.geld.app;'
@@ -1687,7 +1754,7 @@ for o in v h; do
     android:autoSizeTextType="uniform"
     android:background="@drawable/widget_btn"
     android:gravity="center"
-    android:maxLines="2"
+    android:maxLines="1"
     android:paddingLeft="6dp"
     android:paddingRight="6dp"
     android:textColor="#FFFFFFFF"
@@ -1965,10 +2032,15 @@ XML
 python3 - <<'PY'
 p='android/app/src/main/AndroidManifest.xml'
 s=open(p,encoding='utf-8').read()
-rcv='        <receiver android:name=".GeldWidget" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />\n        </receiver>\n        <receiver android:name=".GW11" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_11" />\n        </receiver>\n        <receiver android:name=".GW21" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_21" />\n        </receiver>\n        <receiver android:name=".GW12" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_12" />\n        </receiver>\n        <receiver android:name=".GW31" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_31" />\n        </receiver>\n        <receiver android:name=".GW22" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_22" />\n        </receiver>\n        <receiver android:name=".GW41" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_41" />\n        </receiver>\n        <receiver android:name=".GW13" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_13" />\n        </receiver>\n        <receiver android:name=".GW32" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_32" />\n        </receiver>\n        <receiver android:name=".GW42" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_42" />\n        </receiver>\n        <receiver android:name=".GW23" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_23" />\n        </receiver>\n        <receiver android:name=".GW43" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_43" />\n        </receiver>\n        <provider android:name=".ApkProvider" android:authorities="${applicationId}.geldapk" android:exported="false" android:grantUriPermissions="true">\n            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/geld_apk_paths" />\n        </provider>\n    </application>'
+rcv='        <receiver android:name=".GeldWidget" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />\n        </receiver>\n'
+# je Größe ein eigener Typ (Liste wie GW_SIZES)
+rcv+=''.join('        <receiver android:name=".GW%s" android:exported="false">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_%s" />\n        </receiver>\n'%(z,z) for z in '11 21 12 31 22 41 13 32 42 23 43 33 14 24 34 44 51 52 53 54'.split())+'        <provider android:name=".ApkProvider" android:authorities="${applicationId}.geldapk" android:exported="false" android:grantUriPermissions="true">\n            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/geld_apk_paths" />\n        </provider>\n    </application>'
 if 'GeldWidget' not in s:
     assert s.count('</application>')==1
     s=s.replace('</application>', rcv)
+# Welche App ist der Startbildschirm? (für das Raster in der Widget-Vorschau)
+if '<queries>' not in s:
+    s=s.replace('</manifest>','    <queries>\n        <intent>\n            <action android:name="android.intent.action.MAIN" />\n            <category android:name="android.intent.category.HOME" />\n        </intent>\n    </queries>\n</manifest>')
 open(p,'w',encoding='utf-8').write(s)
 print('Widget im Manifest angemeldet')
 PY
