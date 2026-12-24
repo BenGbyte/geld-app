@@ -1,4 +1,4 @@
-pocket-lang|es|66
+pocket-lang|es|67
 376fhm6g|h
 1jyjq034d|Pocket
 1ugb48t69|Alemán
@@ -2639,6 +2639,123 @@ yj0sqb39|aquí tienes
 1a66wxe2y|vistos
 pchh9la1|Aquí está todo lo que la versión
 1eugy39v9|sabe hacer. Toca algo para probarlo con datos de ejemplo
+1gyziwijg|Demostración
+r192jghy|Lleva algo nuevo a una excursión
+pz9mfxoj|Consigue una pieza favorita que una mascota trae al subir de nivel
+1ijtke246|cosas para el equipaje
+skf7s7z|Envía a tus mascotas a
+zx5huk5g|insignias del mes: cofre de bronce y
+19f9ompi7|para tu casa y
+1qbjn9gni|estaba en el fondo de la bolsa
+101prpppt|Navidad
+1k8f5xsrw|Nochevieja
+19izi6f7h|San Valentín
+1bp880kqg|Pascua
+1j8k366nk|Verano
+1p4n4eyt2|Halloween
+1k22i92vu|Mueble
+1c8ywcsvo|un mueble nuevo
+16f6s6z4x|Equipaje
+12in318za|algo para el equipaje
+4va8uqje|Para el nido
+1b53vyezo|algo para el nido
+1ovb1dona|una sorpresa
+1f9gt6wcg|Para el equipaje
+3nlvh6v6|Lámpara de pie
+1d2npct6j|Mecedora
+1i5zsbqkk|Caballete
+159kw8quy|Telescopio
+12q9pgk5q|Espejo
+a2qxba5c|Mapamundi
+1edxl11u5|Alfombra pradera
+1ou7elehy|Alfombra nube
+tiwsz31b|Tarro de miel
+1e39vvask|Cactus
+1luffpkgw|Rascador
+1r34g606|Hucha
+lenaek14|Hamaca
+gz42le5m|Maceta de bambú
+lby7c4u4|Ojo de buey
+n378o4wk|Corona de flores
+1q9j1f4f6|Alfombra huella
+1hvsc94f|Alfombra suave
+qgn7x5kb|Corona de Navidad
+8vw6lqh8|Trébol de la suerte
+1bx6hqs2|Ramo de rosas
+1hahrz4fm|Guirnalda de huevos
+n751ip3n|Toalla de playa
+64q7qlqd|Guirnalda de murciélagos
+u55gz2ry|Banderines de cumple
+1uiuh7jtd|Casa de jengibre
+1y0hqm91r|más estrellas fugaces
+f1nxyi6k|más piezas de puzle
+1inqqa521|más recuerdos
+1ujvzboye|más postales nuevas y raras
+1goqw8o8|vuelve antes
+xionqz2v|descanso más corto después
+5g1jl7fp|Maleta con ruedas
+tohikhaz|Maleta de cuadros
+vmg57v7|Maleta veloz
+yl6h1o1m|Baúl de viaje
+1v3a8w3ib|Maleta estrellada
+78co313d|Maleta mágica
+19t72pyl6|Maleta caracol
+1pl8mhs5o|Saco de regalos
+1c15p77i9|Cestita de huevos
+kl168e2s|Cubo calabaza
+1glv9kbtn|Mapa
+1fjorsgsm|Termo
+fpxhn44i|Paraguas
+bire8eni|Botas de montaña
+uic8l2uo|Linterna
+12a91v0ra|Saco de dormir
+yjrcrtlx|Lupa
+1inxl73j5|Patinete
+95mpntjz|Moneda de la suerte
+1me1vtdej|Fiambrera
+io7q5f4p|Prismáticos
+w5n3y0jc|Patines de hielo
+1whdwo5fj|Gafas de buceo
+2xr63ph9|Mensaje en botella
+1jres3m5k|Tabla de surf
+vky7sn4j|Bengalas
+1o0ajd7kb|Carta de amor
+132h4y65k|Gafas de sol
+1dqymk6eg|Maleta
+1xm3lpjoz|Accesorios
+1l3yv1k3k|para el equipaje
+12p8qrm42|Accesorio
+1xonzac6m|La primera
+99c1wuek|Hueco libre
+1jidqh2o6|Estrellas fugaces · 🧩 Piezas de puzle · 🎁 Recuerdos · 💌 Postales nuevas y raras · ⏱️ Viaje más corto · 💤 Descanso más corto
+ndz9lsbe|Qué se lleva
+skdieuh8|Trae una postal y estrellas fugaces: cuanto más lejos, más. Con suerte también una pieza de puzle, un mueble o equipaje
+96nutyy|Hasta pronto
+13bdipngr|Cada casa tiene su lámpara, sus vistas y su efecto, que dura mientras viváis allí. Cuanto más rara es la casa, más rápido crece vuestra amistad. Las casas nuevas están en cofres de plata y de oro y en algunas metas, y cada mascota que llega al corazón 5 te regala una. Cada mascota recuerda su propia casa
+ix6zihvx|Los muebles funcionan mientras están en la habitación. Cuanto más raros, más rápido crece vuestra amistad. Los encuentras en cofres y maletas, por tareas y corazones, y algunos los trae una mascota al subir de nivel. Los de los calendarios están en la habitación en su temporada y luego descansan en el desván. Cada mascota decora su propia habitación
+fyhxfdxv|vuelve el
+18tam9pmz|del desván
+1i8544zdn|Nuevas recompensas por tus niveles y casillas
+c24tkptp|Recompensas más variadas
+1p902tgey|Muebles, casas y equipaje ya no están solo en los cofres: también los hay por niveles, casillas, regalos, corazones y metas, y los viajeros los traen. Diecisiete mascotas traen su pieza favorita al alcanzar un nuevo nivel
+bbo6jkoi|Recompensa de nivel
+24a4f07e|Recoger una meta
+14dnrbc8w|Hallazgo en el cofre
+127f5eovs|Equipaje para excursiones
+serd2wyo|Lleva una maleta y dos accesorios. Traen más estrellas fugaces, piezas de puzle, recuerdos o postales raras; otros acortan el viaje o el descanso posterior. Tu mascota lleva la maleta en la pata durante el camino
+171fndzuz|Enviar
+dknj5jlj|Primero envía a alguien
+1p3wabyu|Muebles nuevos
+1hpj7ytux|Veinticinco piezas nuevas, de la hamaca al telescopio. Cada una tiene también su propia sorpresa al tocarla en la habitación
+9o107fup|Otra habitación
+32vhh2o2|Piezas festivas
+1thk8sybi|Los calendarios ahora también esconden muebles y equipaje, y en Navidad hasta una casa de jengibre. Los muebles festivos están en la habitación en su temporada y luego esperan en el desván hasta volver solos
+vx4eyq4s|Toca una mascota y la verás enseguida en su propia habitación, mientras Casa y Excursión se pliegan. Casa siempre muestra a tu compañero. Las mascotas que te faltan ahora se ven todas igual de pálidas y borrosas
+18x5nsq4g|Ahora también hay muebles, casas y equipaje por niveles, casillas, regalos y metas
+eqp5vupa|Muchas mascotas traen su pieza favorita
+15y5tqvw3|Van una maleta y dos accesorios
+1cpjbv5lt|Traen más estrellas fugaces, piezas de puzle y recuerdos
+18pgmt1lf|Toca una maleta
 1q0msf7jl|de Amor
 1lbwbpkk2|de Aurora
 1ibz320lg|de Bambus

@@ -1,4 +1,4 @@
-pocket-lang|pl|66
+pocket-lang|pl|67
 376fhm6g|godz.
 1jyjq034d|Pocket
 1ugb48t69|Niemiecki
@@ -2639,6 +2639,123 @@ yj0sqb39|proszę
 1a66wxe2y|obejrzano
 pchh9la1|Tu jest wszystko, co wersja
 1eugy39v9|potrafi. Dotknij czegoś, aby wypróbować na przykładowych danych
+1gyziwijg|Pokaz
+r192jghy|Spakuj na wycieczkę coś nowego
+pz9mfxoj|Zdobądź ulubioną rzecz, którą zwierzak przynosi z nowym poziomem
+1ijtke246|rzeczy do bagażu
+skf7s7z|Wyślij zwierzaki na
+zx5huk5g|odznak miesiąca: brązowa skrzynia i
+19f9ompi7|do domu i
+1qbjn9gni|leżało na samym dnie worka
+101prpppt|Boże Narodzenie
+1k8f5xsrw|Sylwester
+19izi6f7h|Walentynki
+1bp880kqg|Wielkanoc
+1j8k366nk|Lato
+1p4n4eyt2|Halloween
+1k22i92vu|Mebel
+1c8ywcsvo|nowy mebel
+16f6s6z4x|Bagaż
+12in318za|coś do bagażu
+4va8uqje|Do gniazda
+1b53vyezo|coś do gniazda
+1ovb1dona|niespodzianka
+1f9gt6wcg|Do bagażu
+3nlvh6v6|Lampa stojąca
+1d2npct6j|Fotel bujany
+1i5zsbqkk|Sztaluga
+159kw8quy|Teleskop
+12q9pgk5q|Lustro
+a2qxba5c|Mapa świata
+1edxl11u5|Dywan łąka
+1ou7elehy|Dywan chmurka
+tiwsz31b|Garnek miodu
+1e39vvask|Kaktus
+1luffpkgw|Drapak
+1r34g606|Skarbonka
+lenaek14|Hamak
+gz42le5m|Bambus w doniczce
+lby7c4u4|Bulaj
+n378o4wk|Wianek z kwiatów
+1q9j1f4f6|Dywan łapka
+1hvsc94f|Puszysty dywan
+qgn7x5kb|Wieniec świąteczny
+8vw6lqh8|Koniczyna na szczęście
+1bx6hqs2|Bukiet róż
+1hahrz4fm|Girlanda z pisanek
+n751ip3n|Ręcznik plażowy
+64q7qlqd|Girlanda z nietoperzy
+u55gz2ry|Urodzinowe chorągiewki
+1uiuh7jtd|Domek z piernika
+1y0hqm91r|więcej spadających gwiazd
+f1nxyi6k|więcej puzzli
+1inqqa521|więcej pamiątek
+1ujvzboye|więcej nowych i rzadkich kartek
+1goqw8o8|szybszy powrót
+xionqz2v|krótsza przerwa potem
+5g1jl7fp|Walizka na kółkach
+tohikhaz|Walizka w kratę
+vmg57v7|Szybka walizka
+yl6h1o1m|Kufer podróżny
+1v3a8w3ib|Gwiezdna walizka
+78co313d|Magiczna walizka
+19t72pyl6|Walizka ślimak
+1pl8mhs5o|Worek z prezentami
+1c15p77i9|Koszyk na pisanki
+kl168e2s|Wiaderko dynia
+1glv9kbtn|Mapa
+1fjorsgsm|Termos
+fpxhn44i|Parasol
+bire8eni|Buty trekkingowe
+uic8l2uo|Latarka
+12a91v0ra|Śpiwór
+yjrcrtlx|Lupa
+1inxl73j5|Hulajnoga
+95mpntjz|Szczęśliwa moneta
+1me1vtdej|Pudełko na prowiant
+io7q5f4p|Lornetka
+w5n3y0jc|Łyżwy
+1whdwo5fj|Maska do nurkowania
+2xr63ph9|List w butelce
+1jres3m5k|Deska surfingowa
+vky7sn4j|Zimne ognie
+1o0ajd7kb|List miłosny
+132h4y65k|Okulary słoneczne
+1dqymk6eg|Walizka
+1xm3lpjoz|Dodatki
+1l3yv1k3k|do bagażu
+12p8qrm42|Dodatek
+1xonzac6m|Twoja pierwsza
+99c1wuek|Wolne miejsce
+1jidqh2o6|Spadające gwiazdy · 🧩 Puzzle · 🎁 Pamiątki · 💌 Nowe i rzadkie kartki · ⏱️ Krótsza podróż · 💤 Krótsza przerwa
+ndz9lsbe|Co zabrać
+skdieuh8|Przywozi kartkę i spadające gwiazdy – im dalej, tym więcej. Przy odrobinie szczęścia także puzzel, mebel albo bagaż
+96nutyy|Do zobaczenia
+13bdipngr|Każdy dom ma swoją lampę, widok i działanie, które trwa, dopóki tam mieszkacie. Im rzadszy dom, tym szybciej rośnie wasza przyjaźń. Nowe domy są w srebrnych i złotych skrzyniach oraz w niektórych celach, a kto osiągnie serce 5, podaruje ci jeden. Każdy zwierzak pamięta swój własny dom
+ix6zihvx|Meble działają, dopóki stoją w pokoju. Im rzadsze, tym szybciej rośnie wasza przyjaźń. Znajdziesz je w skrzyniach i walizkach, za zadania i serca, a niektóre zwierzak przynosi z nowym poziomem. Rzeczy z kalendarzy stoją w pokoju w swoim sezonie, a potem odpoczywają na strychu. Każdy zwierzak urządza własny pokój
+fyhxfdxv|wraca
+18tam9pmz|ze strychu
+1i8544zdn|Nowe nagrody za poziomy i okienka
+c24tkptp|Bardziej różnorodne nagrody
+1p902tgey|Meble, domy i bagaż nie są już tylko w skrzyniach: dostaniesz je też za poziomy, okienka, prezenty, serca i cele, a podróżnicy je przywożą. Siedemnaście zwierzaków przynosi swoją ulubioną rzecz, gdy osiągną nowy poziom
+bbo6jkoi|Nagroda za poziom
+24a4f07e|Odbierz cel
+14dnrbc8w|Znalezisko w skrzyni
+127f5eovs|Bagaż na wycieczki
+serd2wyo|Spakuj walizkę i dwa dodatki. Dają więcej spadających gwiazd, puzzli, pamiątek lub rzadkich kartek, inne skracają podróż albo przerwę po niej. W drodze zwierzak niesie walizkę w łapce
+171fndzuz|Wyślij
+dknj5jlj|Najpierw wyślij kogoś
+1p3wabyu|Nowe meble
+1hpj7ytux|Dwadzieścia pięć nowych rzeczy, od hamaka po teleskop. Każda ma też własną niespodziankę, gdy dotkniesz jej w pokoju
+9o107fup|Inny pokój
+32vhh2o2|Świąteczne rzeczy
+1thk8sybi|W kalendarzach są teraz też meble i bagaż, a na Boże Narodzenie nawet domek z piernika. Świąteczne meble stoją w pokoju w swoim sezonie, a potem czekają na strychu, aż same wrócą
+vx4eyq4s|Dotknij zwierzaka, a od razu zobaczysz go w jego pokoju, a Dom i Wycieczka się zwiną. Dom zawsze pokazuje twojego towarzysza. Brakujące zwierzaki są teraz wszystkie tak samo blade i rozmyte
+18x5nsq4g|Meble, domy i bagaż są teraz też za poziomy, okienka, prezenty i cele
+eqp5vupa|Wiele zwierzaków przynosi ulubioną rzecz
+15y5tqvw3|Jadą z nim walizka i dwa dodatki
+1cpjbv5lt|Dają więcej spadających gwiazd, puzzli i pamiątek
+18pgmt1lf|Dotknij walizki
 1q0msf7jl|– Amor
 1lbwbpkk2|– Aurora
 1ibz320lg|– Bambus

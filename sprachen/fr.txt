@@ -1,4 +1,4 @@
-pocket-lang|fr|66
+pocket-lang|fr|67
 376fhm6g|h
 1jyjq034d|Pocket
 1ugb48t69|Allemand
@@ -2639,6 +2639,123 @@ yj0sqb39|voilà
 1a66wxe2y|vus
 pchh9la1|Voici tout ce que la version
 1eugy39v9|sait faire. Touche un élément pour l’essayer avec des données d’exemple
+1gyziwijg|Démo
+r192jghy|Emporte quelque chose de nouveau pour une excursion
+pz9mfxoj|Obtiens un objet préféré qu’un animal apporte en montant de niveau
+1ijtke246|objets de voyage
+skf7s7z|Envoie tes animaux en
+zx5huk5g|badges du mois : coffre de bronze et
+19f9ompi7|pour ta maison et
+1qbjn9gni|c’était tout au fond du sac
+101prpppt|Noël
+1k8f5xsrw|Nouvel An
+19izi6f7h|Saint-Valentin
+1bp880kqg|Pâques
+1j8k366nk|Été
+1p4n4eyt2|Halloween
+1k22i92vu|Meuble
+1c8ywcsvo|un nouveau meuble
+16f6s6z4x|Bagages
+12in318za|un objet de voyage
+4va8uqje|Pour le nid
+1b53vyezo|un objet pour le nid
+1ovb1dona|une surprise
+1f9gt6wcg|Pour les bagages
+3nlvh6v6|Lampadaire
+1d2npct6j|Fauteuil à bascule
+1i5zsbqkk|Chevalet
+159kw8quy|Télescope
+12q9pgk5q|Miroir
+a2qxba5c|Carte du monde
+1edxl11u5|Tapis prairie
+1ou7elehy|Tapis nuage
+tiwsz31b|Pot de miel
+1e39vvask|Cactus
+1luffpkgw|Arbre à chat
+1r34g606|Tirelire
+lenaek14|Hamac
+gz42le5m|Bambou en pot
+lby7c4u4|Hublot
+n378o4wk|Couronne de fleurs
+1q9j1f4f6|Tapis patte
+1hvsc94f|Tapis tout doux
+qgn7x5kb|Couronne de Noël
+8vw6lqh8|Trèfle porte-bonheur
+1bx6hqs2|Bouquet de roses
+1hahrz4fm|Guirlande d’œufs
+n751ip3n|Serviette de plage
+64q7qlqd|Guirlande chauves-souris
+u55gz2ry|Fanions d’anniversaire
+1uiuh7jtd|Maison en pain d’épices
+1y0hqm91r|plus d’étoiles filantes
+f1nxyi6k|plus de pièces de puzzle
+1inqqa521|plus de souvenirs
+1ujvzboye|plus de cartes nouvelles et rares
+1goqw8o8|retour plus rapide
+xionqz2v|pause plus courte après
+5g1jl7fp|Valise à roulettes
+tohikhaz|Valise à carreaux
+vmg57v7|Valise éclair
+yl6h1o1m|Malle de voyage
+1v3a8w3ib|Valise étoilée
+78co313d|Valise magique
+19t72pyl6|Valise escargot
+1pl8mhs5o|Hotte de cadeaux
+1c15p77i9|Panier à œufs
+kl168e2s|Seau citrouille
+1glv9kbtn|Carte
+1fjorsgsm|Thermos
+fpxhn44i|Parapluie
+bire8eni|Chaussures de marche
+uic8l2uo|Lampe de poche
+12a91v0ra|Sac de couchage
+yjrcrtlx|Loupe
+1inxl73j5|Trottinette
+95mpntjz|Pièce porte-bonheur
+1me1vtdej|Boîte à goûter
+io7q5f4p|Jumelles
+w5n3y0jc|Patins à glace
+1whdwo5fj|Masque de plongée
+2xr63ph9|Bouteille à la mer
+1jres3m5k|Planche de surf
+vky7sn4j|Cierges magiques
+1o0ajd7kb|Lettre d’amour
+132h4y65k|Lunettes de soleil
+1dqymk6eg|Valise
+1xm3lpjoz|Accessoires
+1l3yv1k3k|pour les bagages
+12p8qrm42|Accessoire
+1xonzac6m|Ta première
+99c1wuek|Place libre
+1jidqh2o6|Étoiles filantes · 🧩 Pièces de puzzle · 🎁 Souvenirs · 💌 Cartes nouvelles et rares · ⏱️ Voyage plus court · 💤 Pause plus courte
+ndz9lsbe|On emporte quoi
+skdieuh8|Rapporte une carte postale et des étoiles filantes – plus c’est loin, plus il y en a. Avec de la chance aussi une pièce de puzzle, un meuble ou un objet de voyage
+96nutyy|À bientôt
+13bdipngr|Chaque maison a sa lampe, sa vue et son effet, valable tant que vous y habitez. Plus la maison est rare, plus votre amitié grandit vite. Les nouvelles maisons se trouvent dans les coffres d’argent et d’or et dans certains objectifs, et chaque animal qui atteint le cœur 5 t’en offre une. Chaque animal se souvient de sa propre maison
+ix6zihvx|Les meubles agissent tant qu’ils sont dans la pièce. Plus ils sont rares, plus votre amitié grandit vite. Tu en trouves dans les coffres et les valises, pour les tâches et les cœurs, et un animal en apporte parfois avec un nouveau niveau. Ceux des calendriers sont là pendant leur saison, puis se reposent au grenier. Chaque animal aménage sa propre chambre
+fyhxfdxv|revient le
+18tam9pmz|du grenier
+1i8544zdn|Nouvelles récompenses pour tes niveaux et tes cases
+c24tkptp|Des récompenses variées
+1p902tgey|Meubles, maisons et bagages ne sont plus seulement dans les coffres : tu en reçois aussi pour les niveaux, les cases, les cadeaux, les cœurs et les objectifs, et les voyageurs en rapportent. Dix-sept animaux apportent leur objet préféré dès qu’ils atteignent un nouveau niveau
+bbo6jkoi|Récompense de niveau
+24a4f07e|Récupérer un objectif
+14dnrbc8w|Trouvaille dans le coffre
+127f5eovs|Des bagages pour les excursions
+serd2wyo|Emporte une valise et deux accessoires. Ils rapportent plus d’étoiles filantes, de pièces de puzzle, de souvenirs ou de cartes rares, d’autres raccourcissent le voyage ou la pause qui suit. En route, ton animal porte la valise dans sa patte
+171fndzuz|Envoyer
+dknj5jlj|Envoie d’abord quelqu’un
+1p3wabyu|Nouveaux meubles
+1hpj7ytux|Vingt-cinq nouveautés, du hamac au télescope. Chacune a aussi sa petite surprise quand tu la touches dans la pièce
+9o107fup|Autre chambre
+32vhh2o2|Pièces de fête
+1thk8sybi|Les calendriers contiennent maintenant aussi des meubles et des bagages, et même une maison en pain d’épices à Noël. Les meubles de fête sont dans la pièce pendant leur saison, puis attendent au grenier jusqu’à leur retour
+vx4eyq4s|Touche un animal et tu le vois aussitôt dans sa propre chambre, tandis que Maison et Excursion se replient. Maison montre toujours ton compagnon. Les animaux qui te manquent sont maintenant tous pâles et flous de la même façon
+18x5nsq4g|Meubles, maisons et bagages se gagnent maintenant aussi avec niveaux, cases, cadeaux et objectifs
+eqp5vupa|Beaucoup d’animaux apportent leur objet préféré
+15y5tqvw3|Une valise et deux accessoires sont du voyage
+1cpjbv5lt|Ils rapportent plus d’étoiles filantes, de pièces de puzzle et de souvenirs
+18pgmt1lf|Touche une valise
 1q0msf7jl|d’Amor
 1lbwbpkk2|d’Aurora
 1ibz320lg|de Bambus

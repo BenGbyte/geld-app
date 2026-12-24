@@ -1,4 +1,4 @@
-pocket-lang|tr|66
+pocket-lang|tr|67
 376fhm6g|
 1jyjq034d|Pocket
 1ugb48t69|Almanca
@@ -2639,6 +2639,123 @@ yj0sqb39|işte
 1a66wxe2y|görüldü
 pchh9la1|Yeni ne varsa burada: sürüm
 1eugy39v9|– örnek verilerle denemek için birine dokun
+1gyziwijg|Gösteri
+r192jghy|Bir gezi için yeni bir şey al
+pz9mfxoj|Bir hayvanın yeni seviyede getirdiği gözde bir parçayı al
+1ijtke246|bagaj eşyası
+skf7s7z|Hayvanlarını gönder:
+zx5huk5g|ay rozeti: Bronz sandık ve
+19f9ompi7|evin için ve
+1qbjn9gni|torbanın en dibindeydi
+101prpppt|Noel
+1k8f5xsrw|Yılbaşı
+19izi6f7h|Sevgililer Günü
+1bp880kqg|Paskalya
+1j8k366nk|Yaz
+1p4n4eyt2|Cadılar Bayramı
+1k22i92vu|Mobilya
+1c8ywcsvo|yeni bir mobilya
+16f6s6z4x|Bagaj
+12in318za|bagaj için bir şey
+4va8uqje|Yuva için
+1b53vyezo|yuva için bir şey
+1ovb1dona|bir sürpriz
+1f9gt6wcg|Bagaj için
+3nlvh6v6|Lambader
+1d2npct6j|Sallanan sandalye
+1i5zsbqkk|Resim sehpası
+159kw8quy|Teleskop
+12q9pgk5q|Ayna
+a2qxba5c|Dünya haritası
+1edxl11u5|Çayır halısı
+1ou7elehy|Bulut halı
+tiwsz31b|Bal kavanozu
+1e39vvask|Kaktüs
+1luffpkgw|Tırmalama ağacı
+1r34g606|Kumbara
+lenaek14|Hamak
+gz42le5m|Saksıda bambu
+lby7c4u4|Lomboz
+n378o4wk|Çiçek çelengi
+1q9j1f4f6|Pati halı
+1hvsc94f|Yumuşak halı
+qgn7x5kb|Noel çelengi
+8vw6lqh8|Şans yoncası
+1bx6hqs2|Gül buketi
+1hahrz4fm|Yumurta süsü
+n751ip3n|Plaj havlusu
+64q7qlqd|Yarasa süsü
+u55gz2ry|Doğum günü flaması
+1uiuh7jtd|Zencefilli ev
+1y0hqm91r|daha çok kayan yıldız
+f1nxyi6k|daha çok yapboz parçası
+1inqqa521|daha çok hediyelik
+1ujvzboye|daha çok yeni ve nadir kart
+1goqw8o8|daha çabuk dönüş
+xionqz2v|sonrasında daha kısa mola
+5g1jl7fp|Tekerlekli bavul
+tohikhaz|Kareli bavul
+vmg57v7|Hızlı bavul
+yl6h1o1m|Seyahat sandığı
+1v3a8w3ib|Yıldızlı bavul
+78co313d|Sihirli bavul
+19t72pyl6|Salyangoz bavul
+1pl8mhs5o|Hediye çuvalı
+1c15p77i9|Yumurta sepeti
+kl168e2s|Balkabağı kova
+1glv9kbtn|Harita
+1fjorsgsm|Termos
+fpxhn44i|Şemsiye
+bire8eni|Yürüyüş botu
+uic8l2uo|El feneri
+12a91v0ra|Uyku tulumu
+yjrcrtlx|Büyüteç
+1inxl73j5|Scooter
+95mpntjz|Şans parası
+1me1vtdej|Yemek kutusu
+io7q5f4p|Dürbün
+w5n3y0jc|Buz pateni
+1whdwo5fj|Dalış gözlüğü
+2xr63ph9|Şişede mektup
+1jres3m5k|Sörf tahtası
+vky7sn4j|Maytaplar
+1o0ajd7kb|Aşk mektubu
+132h4y65k|Güneş gözlüğü
+1dqymk6eg|Bavul
+1xm3lpjoz|Aksesuarlar
+1l3yv1k3k|bagaj için
+12p8qrm42|Aksesuar
+1xonzac6m|İlkin
+99c1wuek|Boş yer
+1jidqh2o6|Kayan yıldızlar · 🧩 Yapboz parçaları · 🎁 Hediyelikler · 💌 Yeni ve nadir kartlar · ⏱️ Daha kısa gezi · 💤 Daha kısa mola
+ndz9lsbe|Yanına ne alsın
+skdieuh8|Bir kartpostal ve kayan yıldızlar getirir – ne kadar uzaksa o kadar çok. Şansın varsa bir yapboz parçası, mobilya ya da bagaj da
+96nutyy|Görüşürüz
+13bdipngr|Her evin kendi lambası, manzarası ve etkisi vardır; orada yaşadığınız sürece geçerlidir. Ev ne kadar nadirse dostluğunuz o kadar hızlı büyür. Yeni evler Gümüş ve Altın sandıklarda ve bazı hedeflerde bulunur, 5. kalbe ulaşan her hayvan sana bir ev hediye eder. Her hayvan kendi evini hatırlar
+ix6zihvx|Mobilyalar odada durdukları sürece etkilidir. Ne kadar nadirse dostluğunuz o kadar hızlı büyür. Onları sandıklarda ve bavullarda, görevler ve kalplerle bulursun, bazılarını da bir hayvan yeni seviyede getirir. Takvimlerden gelenler mevsiminde odada durur, sonra tavan arasında dinlenir. Her hayvan kendi odasını döşer
+fyhxfdxv|geri gelişi:
+18tam9pmz|(tavan arasından)
+1i8544zdn|Seviyelerin ve kapıların için yeni ödüller
+c24tkptp|Daha çeşitli ödüller
+1p902tgey|Mobilyalar, evler ve bagaj artık yalnızca sandıklarda değil: seviyeler, kapılar, hediyeler, kalpler ve hedefler için de var, gezginler de getiriyor. On yedi hayvan yeni bir seviyeye ulaşınca gözde parçasını getirir
+bbo6jkoi|Seviye ödülü
+24a4f07e|Hedef ödülünü al
+14dnrbc8w|Sandıktan çıkan
+127f5eovs|Geziler için bagaj
+serd2wyo|Bir bavul ve iki aksesuar al. Daha çok kayan yıldız, yapboz parçası, hediyelik ya da nadir kart getirirler, bazıları geziyi ya da sonrasındaki molayı kısaltır. Hayvanın yolda bavulu patisinde taşır
+171fndzuz|Yola çıkar
+dknj5jlj|Önce birini gönder
+1p3wabyu|Yeni mobilyalar
+1hpj7ytux|Hamaktan teleskopa yirmi beş yeni parça. Odada dokununca her birinin kendi sürprizi var
+9o107fup|Başka oda
+32vhh2o2|Bayram parçaları
+1thk8sybi|Takvimlerde artık mobilya ve bagaj da var, Noel’de bir zencefilli ev bile. Bayram mobilyaları mevsiminde odada durur, sonra kendiliğinden dönene kadar tavan arasında bekler
+vx4eyq4s|Bir hayvana dokununca onu hemen kendi odasında görürsün, Ev ve Gezi kapanır. Ev her zaman yol arkadaşını gösterir. Henüz sende olmayan hayvanların hepsi artık aynı şekilde soluk ve bulanık görünür
+18x5nsq4g|Mobilya, ev ve bagaj artık seviyeler, kapılar, hediyeler ve hedefler için de var
+eqp5vupa|Birçok hayvan gözde parçasını getirir
+15y5tqvw3|Bir bavul ve iki aksesuar da geliyor
+1cpjbv5lt|Daha çok kayan yıldız, yapboz parçası ve hediyelik getirirler
+18pgmt1lf|Bir bavula dokun
 1q0msf7jl|– Amor
 1lbwbpkk2|– Aurora
 1ibz320lg|– Bambus
